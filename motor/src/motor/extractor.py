@@ -9,7 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
-from motor import llm
+from motor import config, llm
 from motor.catalogo import Bloque, Campo
 from motor.localizar import ESTRATEGIAS
 from motor.muestras import Ejemplo
@@ -93,6 +93,44 @@ def _permitidos(c: Campo) -> list[str] | None:
     return _SI_NO if c.tipo == "si_no" else None
 
 
+_SEP_NOMBRE = " · "
+
+
+def _secciones_tarifa(bloque: Bloque) -> dict[str, list[str]]:
+    """Categoría -> nombres de las secciones del bloque (solo bloques de Tarifas por sección)."""
+    if bloque.hoja != "Tarifas":
+        return {}
+    secciones: dict[str, str] = {}
+    for c in bloque.campos:
+        base = c.key.rsplit(".", 1)[-1]
+        if base.endswith(("_minimo", "_maximo")):
+            secciones.setdefault(base[:-7], c.nombre.rsplit(_SEP_NOMBRE, 1)[0])
+    cats: dict[str, list[str]] = {k: [] for k in (*config.CATEGORIAS_TARIFA_SECCIONES, "servicios")}
+    for base, nombre in secciones.items():
+        if base.startswith(config.SECCIONES_TARIFA_SIN_CATEGORIA):
+            continue
+        cat = next((k for k, ini in config.CATEGORIAS_TARIFA_SECCIONES.items()
+                    if base.startswith(ini)), "servicios")
+        cats[cat].append(nombre)
+    return {k: v for k, v in cats.items() if v}
+
+
+def _instruccion_tarifa_unica(bloque: Bloque) -> str | None:
+    """Instrucción de tarifa única por categoría; solo para bloques de Tarifas por sección."""
+    cats = _secciones_tarifa(bloque)
+    if not cats:
+        return None
+    L = ["TARIFA ÚNICA POR CATEGORÍA: si el acuerdo establece una sola tarifa para toda una "
+         "categoría (industrial, comercial, de servicios o financiera) sin desglosar secciones, "
+         "asigna ese valor (mínimo y máximo) a todas las secciones de esa categoría y cita el "
+         "texto que la establece. Si una sección no tiene tarifa en el acuerdo, ni propia ni por "
+         "categoría, déjala vacía. Secciones de cada categoría:"]
+    L += [f"- {k}: {'; '.join(v)}" for k, v in cats.items()]
+    L.append("Las secciones de agricultura, minas, electricidad y agua no pertenecen a estas "
+             "categorías: dales tarifa solo si el acuerdo las nombra.")
+    return "\n".join(L)
+
+
 def _bloque_pregunta(bloque: Bloque, ejemplos: list[Ejemplo]) -> str:
     L = [f"BLOQUE: {bloque.nombre} (hoja {bloque.hoja})"]
     if bloque.presencia_key:
@@ -108,6 +146,9 @@ def _bloque_pregunta(bloque: Bloque, ejemplos: list[Ejemplo]) -> str:
         for i, e in enumerate(ejemplos, 1):
             L.append(f"Ejemplo {i}: cita: {e.cita!r}; valores: "
                      f"{json.dumps(e.valores, ensure_ascii=False)}")
+    unica = _instruccion_tarifa_unica(bloque)
+    if unica:
+        L.append(unica)
     L.append("Responde en JSON.")
     return "\n".join(L)
 

@@ -209,3 +209,64 @@ def test_campos_y_unidades_nulos_no_rompen(tmp_path):
     e = extraer_bloque(bloque_sp, P, cli(tmp_path, texto), [], [])
     assert e.estado == "ENCONTRADO" and e.intentos == 1
     assert all(c.valor is None for c in e.campos)
+
+
+# --- pedido de Tarifas: tarifa única por categoría ------------------------------------------
+import hashlib  # noqa: E402
+
+from motor import config  # noqa: E402
+from motor.muestras import Ejemplo  # noqa: E402
+
+
+def _bloque_secciones():
+    def c(base, nombre):
+        return [Campo(key=f"t.{base}_{s}", nombre=f"{nombre} · {n}", columna="E", tipo="numero",
+                      unidad="por_mil", criterio="la tarifa") for s, n in
+                (("minimo", "Mínimo"), ("maximo", "Máximo"))]
+    campos = (c("industrias_manufactureras", "Industrias manufactureras")
+              + c("comercio_al_por_mayor_y_menor", "Comercio al por mayor y menor")
+              + c("actividades_financieras_y_de_seguros", "Actividades financieras y de seguros")
+              + c("educacion", "Educación") + c("construccion", "Construcción")
+              + c("explotacion_de_minas_y_canteras", "Explotación de minas y canteras"))
+    return Bloque(key="t", nombre="Tarifas", hoja="Tarifas",
+                  columnas={"art": "A", "pag": "B", "cita": "C"}, campos=campos)
+
+
+def test_pedido_de_tarifas_incluye_tarifa_unica_por_categoria():
+    m = armar_mensajes(_bloque_secciones(), {1: "x"}, [], "completa")
+    pedido = m[-1]["content"]
+    assert "TARIFA ÚNICA POR CATEGORÍA" in pedido
+    assert "- industrial: Industrias manufactureras" in pedido
+    assert "- servicios: Educación; Construcción" in pedido
+    assert "Explotación de minas y canteras;" not in pedido  # sin categoría
+    assert pedido.endswith("Responde en JSON.")
+    assert m[0]["content"] == armar_mensajes(bloque_sp, {1: "x"}, [], "completa")[0]["content"]
+
+
+def test_pedido_de_otras_hojas_y_de_tarifas_sin_secciones_no_cambia():
+    # bloque_tarifa no tiene campos _minimo/_maximo: nada de la instrucción
+    assert "TARIFA ÚNICA" not in armar_mensajes(bloque_tarifa, {1: "x"}, [], "completa")[-1]["content"]
+    assert "TARIFA ÚNICA" not in armar_mensajes(bloque_sp, {1: "x"}, [], "localizada")[-1]["content"]
+
+
+# Huella de los mensajes de todos los bloques que NO son de Tarifas, calculada con el código
+# anterior al cambio: si cambia, la caché en disco de esos bloques se invalida y se paga de nuevo.
+HUELLA_BLOQUES_SIN_TARIFAS = "0433dd3c89301500b24648ccd3b7f33989df72d2857480e76c640ef31f2bb838"
+HUELLA_ECOMMERCE = "3dc5a26d190fd9bd106b14b6c47330ee548a10ae92ff075c041935755579576c"
+
+
+def test_mensajes_de_otros_bloques_no_cambian_con_el_catalogo_real():
+    from motor.catalogo import cargar_yaml
+    cat = cargar_yaml(config.CATALOGO)
+    h, h2 = hashlib.sha256(), hashlib.sha256()
+    for b in cat.bloques:
+        for est in ("completa", "localizada"):
+            if b.hoja != "Tarifas":
+                e = [Ejemplo("s", "cita x", {b.campos[0].key: "si"})] if b.campos else []
+                m = armar_mensajes(b, {1: "pagina uno", 2: "dos"}, e, est)
+                h.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
+            elif b.key == config.BLOQUES_TABLA[1]:
+                m = armar_mensajes(b, {1: "p"}, [], est)
+                h2.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
+    assert h.hexdigest() == HUELLA_BLOQUES_SIN_TARIFAS
+    assert h2.hexdigest() == HUELLA_ECOMMERCE

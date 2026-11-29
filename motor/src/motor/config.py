@@ -47,6 +47,16 @@ BLOQUES_TABLA: tuple[str, ...] = (
     "tarifas.tarifas_actividades_economicas",
     "tarifas.tarifas_de_ica_e_commerce",
 )
+# Tarifas por sección: categorías del acuerdo y secciones del catálogo (por el inicio del nombre del
+# campo, sin el sufijo _minimo/_maximo). `servicios` es el resto, salvo las secciones sin categoría.
+CATEGORIAS_TARIFA_SECCIONES: dict[str, tuple[str, ...]] = {
+    "industrial": ("industrias_manufactureras",),
+    "comercial": ("comercio_al_por_mayor",),
+    "financiera": ("actividades_financieras",),
+}
+SECCIONES_TARIFA_SIN_CATEGORIA: tuple[str, ...] = (
+    "agricultura_", "explotacion_de_minas", "suministro_de_electricidad", "distribucion_de_agua",
+)
 N_EJEMPLOS: int = 3
 CONCURRENCIA: int = 8
 # Estrategia elegida por `motor evaluar` en el grupo de ajuste: citas reales 100 % en ambas y
