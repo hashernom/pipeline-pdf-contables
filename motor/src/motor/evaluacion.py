@@ -8,15 +8,18 @@ from pathlib import Path
 from rapidfuzz import fuzz
 
 from motor import config
-from motor.catalogo import Catalogo, cargar_yaml
+from motor.catalogo import HOJA_TARIFAS, Catalogo, cargar_yaml
 from motor.extractor import MODELO_NO_ENCONTRO, SIN_RESPUESTA, SIN_TEXTO
-from motor.muestras import Referencia, referencias
+from motor.muestras import Clave, Referencia, referencias
 from motor.normalizar import texto_busqueda, valor_canonico
 
 TOLERANCIA = 1e-6
 UMBRAL_TEXTO_LIBRE = 90.0
 MAX_DESACUERDOS = 5
 _PAGINA = re.compile(r"\d+(?:\.0+)?")
+# Tarifas: mínimo de secciones con valor para juzgar si la referencia de un documento es plana.
+MIN_SECCIONES_TARIFA_PLANA = 3
+_SUFIJOS_TARIFA = ("_minimo", "_maximo")
 
 
 @dataclass
@@ -41,6 +44,8 @@ class Metricas:
     revisar_comparables: int = 0
     hallazgos_sin_referencia: int = 0
     claves_excluidas: int = 0
+    # referencias de Tarifas no informativas que salieron del denominador de `acierto`
+    valores_excluidos_tarifas: int = 0
     # (sha256, bloque_key, campo_key, esperado, extraído, cita); solo en "total"
     desacuerdos: list[tuple[str, str, str, str, str, str]] = field(default_factory=list)
 
@@ -105,6 +110,58 @@ def _cero_es_no_aplica(v: str | None) -> str | None:
     return "no_aplica" if n is not None and n == 0 else v
 
 
+def _seccion_y_extremo(campo_key: str) -> tuple[str, str] | None:
+    """("<bloque>.<seccion>", "minimo" | "maximo") si el campo es una tarifa de sección."""
+    for suf in _SUFIJOS_TARIFA:
+        if campo_key.endswith(suf):
+            return campo_key[:-len(suf)], suf[1:]
+    return None
+
+
+def claves_tarifa_no_informativas(refs: dict[Clave, Referencia]) -> set[Clave]:
+    """Referencias de Tarifas (bloque de secciones) que no sirven para medir al motor.
+
+    La validación manual del grupo de ajuste mostró que la matriz suele repetir un valor
+    plano en todas las secciones o colapsar un rango a un solo número (informe
+    `docs/informes/validacion-tarifas.md`). Se miran solo referencias `confiable` con valor
+    numérico distinto de cero, por documento (sha256). Se excluyen:
+
+    (a) todas las tarifas del documento si tienen el mismo valor en al menos
+        `MIN_SECCIONES_TARIFA_PLANA` secciones (referencia plana);
+    (b) todos los pares mínimo/máximo del documento si, con al menos
+        `MIN_SECCIONES_TARIFA_PLANA` secciones con ambos extremos, en todas mínimo = máximo.
+
+    (b) se evalúa por documento y no por sección: una sección con mínimo = máximo es legítima
+    cuando el acuerdo fija una tarifa única (en la validación, salud 6 y 6 o construcción 10 y
+    10 coincidían con el PDF), y solo es sospechosa cuando todas las secciones se comportan
+    así. Es la lectura conservadora de la recomendación del informe: excluye de menos.
+    """
+    por_doc: dict[str, dict[str, dict[str, float]]] = {}
+    for (sha, hoja, campo), r in refs.items():
+        if (hoja != HOJA_TARIFAS or r.bloque_key != config.BLOQUES_TABLA[0]
+                or r.veredicto != "confiable"):
+            continue
+        se = _seccion_y_extremo(campo)
+        v = _a_float(valor_canonico(r.valor))
+        if se is None or v is None or v == 0:
+            continue
+        por_doc.setdefault(sha, {}).setdefault(se[0], {})[se[1]] = v
+    excluidas: set[Clave] = set()
+    for sha, secciones in por_doc.items():
+        valores = {v for ext in secciones.values() for v in ext.values()}
+        pares = [e for e in secciones.values() if len(e) == 2]
+        plana = (len(secciones) >= MIN_SECCIONES_TARIFA_PLANA
+                 and max(valores) - min(valores) <= TOLERANCIA)
+        colapsada = (len(pares) >= MIN_SECCIONES_TARIFA_PLANA
+                     and all(abs(e["minimo"] - e["maximo"]) <= TOLERANCIA for e in pares))
+        if not (plana or colapsada):
+            continue
+        for seccion, ext in secciones.items():
+            if plana or len(ext) == 2:
+                excluidas |= {(sha, HOJA_TARIFAS, f"{seccion}_{e}") for e in ext}
+    return excluidas
+
+
 def _igual(tipo: str, esperado: str, extraido: str) -> bool:
     ref = valor_canonico(esperado)
     mot = valor_canonico(extraido)
@@ -125,6 +182,7 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
     cat = cat or cargar_yaml(config.CATALOGO)
     tipos = {c.key: c.tipo for b in cat.bloques for c in b.campos}
     refs, excluidas = referencias(set_csv)
+    no_informativas = claves_tarifa_no_informativas(refs)
     refs_bloque: dict[tuple[str, str, str], list[Referencia]] = {}
     for clave in sorted(refs):
         r = refs[clave]
@@ -179,6 +237,11 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
             tipo = tipos.get(f["campo_key"], "si_no")
             # §6.5: el 0 de la matriz es "no aplica" y no sirve de dato de referencia
             if tipo == "numero" and _a_float(valor_canonico(ref.valor)) == 0:
+                continue
+            # referencia plana o colapsada de Tarifas: no mide al motor (ver la función)
+            if ref.veredicto == "confiable" and (sha, hoja, f["campo_key"]) in no_informativas:
+                for m in nivel + acum(f"campo:{f['campo_key']}"):
+                    m.valores_excluidos_tarifas += 1
                 continue
             # §6.8.3: un bloque de presencia que el motor no encontró cuenta como "no"
             extraido = "no" if f["rol"] == "presencia" and not encontrado else f["valor"]

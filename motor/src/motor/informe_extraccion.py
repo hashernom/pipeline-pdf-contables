@@ -124,7 +124,12 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
     excluidas = max((r["total"].claves_excluidas for r in resultados.values()), default=0)
     fallidos = [f"`{n}`: {len(c.get('documentos_fallidos') or [])}"
                 for n, c in sorted(costo.items())]
+    excl = [f"`{n}`: {r['total'].valores_excluidos_tarifas}" for n, r in sorted(resultados.items())]
     L += ["## Limitaciones", "",
+          "- Referencias de Tarifas excluidas de la métrica porque no son informativas (la matriz "
+          "repite un mismo valor en todas las secciones del documento, o mínimo y máximo "
+          "coinciden en todas; regla en `claves_tarifa_no_informativas`), por corrida: "
+          + ", ".join(excl) + ".",
           f"- Claves excluidas por valores en conflicto entre filas de la matriz: {excluidas}.",
           "- Documentos que fallaron y se omitieron, por corrida: "
           + (", ".join(fallidos) if fallidos else "sin datos") + ".",

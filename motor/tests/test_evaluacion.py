@@ -330,3 +330,79 @@ def test_informe_lista_bloques_sin_ejemplos(tmp_path, cat, monkeypatch):
                       particion=[("a1", "ajuste"), ("p1", "prueba")])
     limitaciones = t.split("## Limitaciones")[1].split("## Criterios")[0]
     assert f"`{B2}`" in limitaciones and f"`{B1}`" not in limitaciones
+
+
+# --- Tarifas: referencias planas o colapsadas no entran al acierto ---------------------------
+BT = config.BLOQUES_TABLA[0]
+SECCIONES = ["industrias", "comercio", "servicios", "financieras"]
+
+
+def _tarifas(sha, valores):
+    """valores: {seccion: (minimo, maximo)} -> (filas del oro, filas de extracción con '9')."""
+    oro, ext = [], []
+    for sec, (mn, mx) in valores.items():
+        for suf, v in (("minimo", mn), ("maximo", mx)):
+            k = f"{BT}.{sec}_{suf}"
+            oro.append(ref(BT, k, str(v), sha=sha))
+            ext.append(fila(BT, k, "9", sha=sha))
+    return oro, ext
+
+
+def _evaluar_tarifas(tmp_path, cat, **docs):
+    oro, ext = [], []
+    for sha, valores in docs.items():
+        o, e = _tarifas(sha, valores)
+        oro += o
+        ext += e
+    return evaluar(ext_csv(tmp_path / "e.csv", ext), oro_csv(tmp_path / "o.csv", oro), None)
+
+
+def test_tarifa_plana_se_excluye(tmp_path, cat):
+    plana = {s: (8, 8) for s in SECCIONES}
+    m = _evaluar_tarifas(tmp_path, cat, d1=plana)["total"]
+    assert m.valores_comparables == 0 and m.valores_excluidos_tarifas == 8
+
+
+def test_tarifa_no_plana_se_incluye(tmp_path, cat):
+    variada = {"industrias": (5, 7), "comercio": (4, 10), "servicios": (6, 6), "financieras": (5, 5)}
+    m = _evaluar_tarifas(tmp_path, cat, d1=variada)["total"]
+    assert m.valores_comparables == 8 and m.valores_excluidos_tarifas == 0
+
+
+def test_tarifa_plana_necesita_minimo_de_secciones(tmp_path, cat):
+    m = _evaluar_tarifas(tmp_path, cat, d1={"industrias": (8, 8), "comercio": (8, 8)})["total"]
+    assert m.valores_comparables == 4 and m.valores_excluidos_tarifas == 0
+
+
+def test_rango_colapsado_en_todas_las_secciones_se_excluye(tmp_path, cat):
+    colapsada = {"industrias": (5, 5), "comercio": (7, 7), "servicios": (6, 6),
+                 "financieras": (10, 10)}
+    m = _evaluar_tarifas(tmp_path, cat, d1=colapsada)["total"]
+    assert m.valores_comparables == 0 and m.valores_excluidos_tarifas == 8
+
+
+def test_exclusion_es_por_documento_y_el_cero_no_cuenta(tmp_path, cat):
+    plana = {s: (8, 8) for s in SECCIONES}
+    # d2 no es plana (valores distintos); el cero de d3 no cuenta como sección con valor
+    variada = {"industrias": (5, 7), "comercio": (5, 5)}
+    ceros = {"industrias": (5, 5), "comercio": (5, 5), "servicios": (0, 0), "financieras": (0, 0)}
+    m = _evaluar_tarifas(tmp_path, cat, d1=plana, d2=variada, d3=ceros)["total"]
+    assert m.valores_excluidos_tarifas == 8 and m.valores_comparables == 4 + 8
+
+
+def test_exclusion_no_toca_otros_bloques_ni_el_resto_del_documento(tmp_path, cat):
+    oro, ext = _tarifas("d1", {s: (8, 8) for s in SECCIONES})
+    oro.append(ref(B1, B1 + ".pres", "si", sha="d1"))
+    ext.append(fila(B1, B1 + ".pres", "si", sha="d1", rol="presencia"))
+    m = evaluar(ext_csv(tmp_path / "e.csv", ext), oro_csv(tmp_path / "o.csv", oro), None)["total"]
+    assert m.valores_comparables == 1 and m.valores_ok == 1 and m.valores_excluidos_tarifas == 8
+
+
+def test_informe_muestra_exclusiones_de_tarifas(tmp_path, cat):
+    oro, ext = _tarifas("d1", {s: (8, 8) for s in SECCIONES})
+    r = {"prueba_completa": evaluar(ext_csv(tmp_path / "e.csv", ext),
+                                    oro_csv(tmp_path / "o.csv", oro), None)}
+    a = escribir(r, {}, [], tmp_path / "a.md").read_bytes()
+    assert a == escribir(r, {}, [], tmp_path / "b.md").read_bytes()
+    t = a.decode("utf-8")
+    assert "excluidas de la métrica" in t and "`prueba_completa`: 8" in t
