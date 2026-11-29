@@ -70,10 +70,15 @@ def _catalogo(enriquecer: bool = False) -> None:
 
 
 def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
+    import os
     import sys
 
     from motor import catalogo, corrida, llm, muestras
 
+    if not os.environ.get("DEEPSEEK_API_KEY"):
+        print("Falta la variable de entorno DEEPSEEK_API_KEY. Defínela antes de extraer; "
+              "no se estimó ni se corrió nada.", file=sys.stderr)
+        return 4
     ruta_part = config.EXTRACCION / "particion.csv"
     if not ruta_part.exists():
         muestras.escribir_particion(muestras.particion(config.ORO / "set_de_oro.csv"), ruta_part)

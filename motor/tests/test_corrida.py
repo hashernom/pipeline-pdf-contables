@@ -241,3 +241,19 @@ def test_describir_error_quita_el_id_de_pedido_y_acorta():
     e = Error402("Error code: 402 - Insufficient Balance (request_id: abc-123)")
     assert _describir_error(e) == "Error402: Error code: 402 - Insufficient Balance"
     assert len(_describir_error(Error402("x" * 1000))) <= 220
+
+
+def test_describir_error_borra_la_clave(monkeypatch):
+    from motor.corrida import _describir_error
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "secreto-123456")
+    e = Error402("Bad key secreto-123456 y también sk-abcdef123456XYZ fin")
+    d = _describir_error(e)
+    assert "secreto-123456" not in d and "sk-abcdef" not in d and "[clave]" in d
+
+
+def test_cli_sin_clave_sale_con_mensaje(monkeypatch, entorno, capsys):
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    assert main(["extraer", "--grupo", "ajuste", "--estrategia", "localizada", "--si"]) == 4
+    err = capsys.readouterr().err
+    assert "DEEPSEEK_API_KEY" in err
+    assert not list((entorno / "extraccion").glob("extracciones_*"))
