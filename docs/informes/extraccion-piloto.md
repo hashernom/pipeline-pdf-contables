@@ -2,58 +2,60 @@
 
 Citas reales mide alucinación: de los bloques `ENCONTRADO`, cuántos tienen una cita que aparece en el documento (verde o amarillo). La cobertura se lee siempre junto a las citas reales: de los bloques confiables del set de oro, cuántos encontró el motor. El acierto en valores usa solo referencias `confiable`.
 
+El 100 % de citas reales es una garantía del sistema, no una medida del modelo: el verificador descarta toda cita que no aparece en el documento y deja ese bloque en rojo. Lo que mide al modelo es la tasa de citas rechazadas: de las citas que devolvió, qué parte inventó o copió mal y fue descartada.
+
 ## Corrida prueba_completa
 
 ### Total
 
-| Corrida | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| total | 100.0 % | 88.0 % | 97.0 % (802/827) | 93.6 % | 79.8 % (5847/7325) | 387 |
+| Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| total | 100.0 % | 1.0 % | 88.0 % | 97.0 % (802/827) | 93.6 % | 79.8 % (5847/7325) | 387 |
 
 ### Por hoja
 
-| Hoja | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 85.2 % (1035/1215) | 40 |
-| Elementos del tributo | 100.0 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.3 % (4329/5077) | 288 |
-| Tarifas | 100.0 % | 15.1 % | 97.2 % (35/36) | 97.1 % | 46.8 % (483/1033) | 59 |
+| Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| Actividades No Sujetas | 100.0 % | 0.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 85.2 % (1035/1215) | 40 |
+| Elementos del tributo | 100.0 % | 1.2 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.3 % (4329/5077) | 288 |
+| Tarifas | 100.0 % | 0.9 % | 15.1 % | 97.2 % (35/36) | 97.1 % | 46.8 % (483/1033) | 59 |
 
 ### Los 10 bloques con peor acierto
 
-| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/3) | 4 |
-| tarifas.tarifas_actividades_economicas | 100.0 % | 11.8 % | 100.0 % (35/35) | 97.1 % | 46.9 % (483/1030) | 55 |
-| elementos_del_tributo.base_presunta_minima | 100.0 % | 31.8 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 15 |
-| elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 100.0 % | 55.6 % (5/9) | 100.0 % | 55.6 % (5/9) | 13 |
-| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 92.3 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 72.2 % (252/349) | 19 |
-| elementos_del_tributo.base_gravable | 100.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 76.9 % (249/324) | 13 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
-| elementos_del_tributo.anticipo | 100.0 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
+| Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/3) | 4 |
+| tarifas.tarifas_actividades_economicas | 100.0 % | 1.0 % | 11.8 % | 100.0 % (35/35) | 97.1 % | 46.9 % (483/1030) | 55 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 4.3 % | 31.8 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 15 |
+| elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 55.6 % (5/9) | 100.0 % | 55.6 % (5/9) | 13 |
+| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.3 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 72.2 % (252/349) | 19 |
+| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 76.9 % (249/324) | 13 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
+| elementos_del_tributo.anticipo | 100.0 % | 2.2 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
 
 ### Los 10 bloques con mejor acierto
 
-| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| elementos_del_tributo.hecho_imponible | 100.0 % | 95.1 % | 100.0 % (35/35) | 100.0 % | 100.0 % (35/35) | 65 |
-| elementos_del_tributo.sujeto_activo | 100.0 % | 98.0 % | 98.7 % (77/78) | 90.9 % | 97.4 % (76/78) | 18 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 95.6 % | 97.8 % (44/45) | 90.9 % | 93.3 % (42/45) | 39 |
-| elementos_del_tributo.periodo_gravable | 100.0 % | 97.9 % | 96.1 % (74/77) | 90.5 % | 92.7 % (508/548) | 13 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 95.1 % | 98.9 % (87/88) | 96.6 % | 90.2 % (714/792) | 3 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 93.3 % | 100.0 % (83/83) | 89.2 % | 88.8 % (1547/1742) | 7 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.8 % (995/1159) | 24 |
-| elementos_del_tributo.anticipo | 100.0 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
+| Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| elementos_del_tributo.hecho_imponible | 100.0 % | 1.9 % | 95.1 % | 100.0 % (35/35) | 100.0 % | 100.0 % (35/35) | 65 |
+| elementos_del_tributo.sujeto_activo | 100.0 % | 1.9 % | 98.0 % | 98.7 % (77/78) | 90.9 % | 97.4 % (76/78) | 18 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 2.2 % | 95.6 % | 97.8 % (44/45) | 90.9 % | 93.3 % (42/45) | 39 |
+| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 97.9 % | 96.1 % (74/77) | 90.5 % | 92.7 % (508/548) | 13 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 1.9 % | 95.1 % | 98.9 % (87/88) | 96.6 % | 90.2 % (714/792) | 3 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 93.3 % | 100.0 % (83/83) | 89.2 % | 88.8 % (1547/1742) | 7 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.8 % (995/1159) | 24 |
+| elementos_del_tributo.anticipo | 100.0 % | 2.2 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
 
 ### Señales secundarias
 
 - Campos de texto libre (parecido >= 90): 74/165.
 - Referencias `revisar` (no entran al acierto): 1354/1855 coinciden.
 - Hallazgos sin referencia (no cuentan como error): 387.
-- Costo y tiempo: 0.03 USD por documento (3.34 USD en 104 documentos), 25.3 s por documento.
+- Costo y tiempo: 0.10 USD por documento (10.14 USD en 104 documentos), 55.2 s por documento.
 
 ### Ejemplos de desacuerdo
 
@@ -72,54 +74,54 @@ Citas reales mide alucinación: de los bloques `ENCONTRADO`, cuántos tienen una
 
 ### Total
 
-| Corrida | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| total | 100.0 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 73.1 % (1741/2383) | 115 |
+| Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| total | 100.0 % | 0.8 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 73.1 % (1741/2383) | 115 |
 
 ### Por hoja
 
-| Hoja | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.1 % (321/377) | 11 |
-| Elementos del tributo | 100.0 % | 96.2 % | 97.6 % (201/206) | 93.0 % | 83.2 % (1248/1500) | 88 |
-| Tarifas | 100.0 % | 18.8 % | 100.0 % (15/15) | 100.0 % | 34.0 % (172/506) | 16 |
+| Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.1 % (321/377) | 11 |
+| Elementos del tributo | 100.0 % | 0.6 % | 96.2 % | 97.6 % (201/206) | 93.0 % | 83.2 % (1248/1500) | 88 |
+| Tarifas | 100.0 % | 3.0 % | 18.8 % | 100.0 % (15/15) | 100.0 % | 34.0 % (172/506) | 16 |
 
 ### Los 10 bloques con peor acierto
 
-| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 8.3 % (1/12) | 2 |
-| tarifas.tarifas_actividades_economicas | 100.0 % | 10.3 % | 100.0 % (14/14) | 100.0 % | 34.6 % (171/494) | 14 |
-| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 92.9 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
-| elementos_del_tributo.anticipo | 100.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 73.7 % (14/19) | 2 |
-| elementos_del_tributo.base_presunta_minima | 100.0 % | 40.0 % | 100.0 % (2/2) | 100.0 % | 75.0 % (9/12) | 8 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 92.6 % | 94.7 % (18/19) | 88.9 % | 75.8 % (72/95) | 7 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 96.6 % | 100.0 % (15/15) | 93.3 % | 76.2 % (183/240) | 8 |
-| elementos_del_tributo.base_gravable | 100.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 80.9 % (182/225) | 1 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
+| Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 8.3 % (1/12) | 2 |
+| tarifas.tarifas_actividades_economicas | 100.0 % | 3.3 % | 10.3 % | 100.0 % (14/14) | 100.0 % | 34.6 % (171/494) | 14 |
+| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.9 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
+| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 73.7 % (14/19) | 2 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 40.0 % | 100.0 % (2/2) | 100.0 % | 75.0 % (9/12) | 8 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 92.6 % | 94.7 % (18/19) | 88.9 % | 75.8 % (72/95) | 7 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 96.6 % | 100.0 % (15/15) | 93.3 % | 76.2 % (183/240) | 8 |
+| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 80.9 % (182/225) | 1 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
 
 ### Los 10 bloques con mejor acierto
 
-| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| elementos_del_tributo.hecho_imponible | 100.0 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 20 |
-| elementos_del_tributo.periodo_gravable | 100.0 % | 93.3 % | 100.0 % (20/20) | 90.0 % | 95.8 % (136/142) | 6 |
-| elementos_del_tributo.sujeto_activo | 100.0 % | 100.0 % | 100.0 % (20/20) | 90.0 % | 95.0 % (19/20) | 9 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 100.0 % | 100.0 % (19/19) | 100.0 % | 86.7 % (313/361) | 6 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 86.1 % (93/108) | 6 |
-| elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 2 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 100.0 % | 100.0 % (24/24) | 83.3 % | 85.7 % (432/504) | 4 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 80.9 % (182/225) | 1 |
-| elementos_del_tributo.base_gravable | 100.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
+| Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| elementos_del_tributo.hecho_imponible | 100.0 % | 3.3 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 20 |
+| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 93.3 % | 100.0 % (20/20) | 90.0 % | 95.8 % (136/142) | 6 |
+| elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 100.0 % | 100.0 % (20/20) | 90.0 % | 95.0 % (19/20) | 9 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 100.0 % | 86.7 % (313/361) | 6 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 86.1 % (93/108) | 6 |
+| elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 2 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 100.0 % | 100.0 % (24/24) | 83.3 % | 85.7 % (432/504) | 4 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 80.9 % (182/225) | 1 |
+| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
 
 ### Señales secundarias
 
 - Campos de texto libre (parecido >= 90): 15/39.
 - Referencias `revisar` (no entran al acierto): 319/393 coinciden.
 - Hallazgos sin referencia (no cuentan como error): 115.
-- Costo y tiempo: 0.01 USD por documento (0.24 USD en 30 documentos), 17.4 s por documento.
+- Costo y tiempo: 0.09 USD por documento (2.85 USD en 30 documentos), 61.1 s por documento.
 
 ### Ejemplos de desacuerdo
 
@@ -141,54 +143,54 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 
 ### Total
 
-| Corrida | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| total | 100.0 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 70.5 % (1680/2383) | 104 |
+| Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 70.5 % (1680/2383) | 104 |
 
 ### Por hoja
 
-| Hoja | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 97.7 % | 88.9 % (24/27) | 91.7 % | 79.3 % (299/377) | 12 |
-| Elementos del tributo | 100.0 % | 98.0 % | 95.1 % (196/206) | 92.3 % | 83.3 % (1249/1500) | 77 |
-| Tarifas | 100.0 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 26.1 % (132/506) | 15 |
+| Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 88.9 % (24/27) | 91.7 % | 79.3 % (299/377) | 12 |
+| Elementos del tributo | 100.0 % | 0.0 % | 98.0 % | 95.1 % (196/206) | 92.3 % | 83.3 % (1249/1500) | 77 |
+| Tarifas | 100.0 % | 3.3 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 26.1 % (132/506) | 15 |
 
 ### Los 10 bloques con peor acierto
 
-| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/12) | 2 |
-| tarifas.tarifas_actividades_economicas | 100.0 % | 3.7 % | 92.9 % (13/14) | 92.3 % | 26.7 % (132/494) | 13 |
-| elementos_del_tributo.base_presunta_minima | 100.0 % | 42.9 % | 50.0 % (1/2) | 100.0 % | 41.7 % (5/12) | 6 |
-| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 93.3 % | 75.0 % (6/8) | 66.7 % | 50.0 % (8/16) | 6 |
-| elementos_del_tributo.anticipo | 100.0 % | 100.0 % | 77.8 % (7/9) | 100.0 % | 63.2 % (12/19) | 0 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 96.4 % | 93.3 % (14/15) | 92.9 % | 71.2 % (171/240) | 8 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 77.9 % (74/95) | 7 |
-| elementos_del_tributo.base_gravable | 100.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 78.7 % (85/108) | 3 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 80.6 % (291/361) | 6 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.0 % (189/225) | 2 |
+| Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/12) | 2 |
+| tarifas.tarifas_actividades_economicas | 100.0 % | 3.6 % | 3.7 % | 92.9 % (13/14) | 92.3 % | 26.7 % (132/494) | 13 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 42.9 % | 50.0 % (1/2) | 100.0 % | 41.7 % (5/12) | 6 |
+| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 93.3 % | 75.0 % (6/8) | 66.7 % | 50.0 % (8/16) | 6 |
+| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 77.8 % (7/9) | 100.0 % | 63.2 % (12/19) | 0 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 96.4 % | 93.3 % (14/15) | 92.9 % | 71.2 % (171/240) | 8 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 77.9 % (74/95) | 7 |
+| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 78.7 % (85/108) | 3 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 80.6 % (291/361) | 6 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.0 % (189/225) | 2 |
 
 ### Los 10 bloques con mejor acierto
 
-| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| elementos_del_tributo.hecho_imponible | 100.0 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 21 |
-| elementos_del_tributo.periodo_gravable | 100.0 % | 100.0 % | 100.0 % (20/20) | 80.0 % | 95.8 % (136/142) | 4 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 96.7 % | 100.0 % (24/24) | 87.5 % | 88.1 % (444/504) | 4 |
-| elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 3 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 85.2 % (92/108) | 6 |
-| elementos_del_tributo.sujeto_activo | 100.0 % | 100.0 % | 85.0 % (17/20) | 82.4 % | 85.0 % (17/20) | 5 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 100.0 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 8 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.0 % (189/225) | 2 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 80.6 % (291/361) | 6 |
-| elementos_del_tributo.base_gravable | 100.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 78.7 % (85/108) | 3 |
+| Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| elementos_del_tributo.hecho_imponible | 100.0 % | 0.0 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 21 |
+| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (20/20) | 80.0 % | 95.8 % (136/142) | 4 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 96.7 % | 100.0 % (24/24) | 87.5 % | 88.1 % (444/504) | 4 |
+| elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 3 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 85.2 % (92/108) | 6 |
+| elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 100.0 % | 85.0 % (17/20) | 82.4 % | 85.0 % (17/20) | 5 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 100.0 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 8 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.0 % (189/225) | 2 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 80.6 % (291/361) | 6 |
+| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 78.7 % (85/108) | 3 |
 
 ### Señales secundarias
 
 - Campos de texto libre (parecido >= 90): 17/39.
 - Referencias `revisar` (no entran al acierto): 306/393 coinciden.
 - Hallazgos sin referencia (no cuentan como error): 104.
-- Costo y tiempo: 0.03 USD por documento (1.02 USD en 30 documentos), 58.2 s por documento.
+- Costo y tiempo: 0.04 USD por documento (1.19 USD en 30 documentos), 69.5 s por documento.
 
 ### Ejemplos de desacuerdo
 
@@ -252,16 +254,17 @@ la Ley 2010 de 2019, las normas que lo modifiquen o adicionen.
 
 ### Grupo ajuste
 
-| Estrategia | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
-|---|---|---|---|---|---|---|
-| localizada | 100.0 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 70.5 % (1680/2383) | 104 |
-| completa | 100.0 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 73.1 % (1741/2383) | 115 |
+| Estrategia | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|---|
+| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 70.5 % (1680/2383) | 104 |
+| completa | 100.0 % | 0.8 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 73.1 % (1741/2383) | 115 |
 
 Estrategia elegida: **completa** (gana la de mejores citas reales y, a igualdad, la de mejor acierto; si empatan, `localizada` por costo y velocidad).
 
 ## Limitaciones
 
 - Claves excluidas por valores en conflicto entre filas de la matriz: 0.
+- Documentos que fallaron y se omitieron, por corrida: `ajuste_completa`: 0, `ajuste_localizada`: 0, `prueba_completa`: 0.
 - Bloques sin ejemplos en el grupo de ajuste (el pedido va sin ejemplos): ninguno.
 
 ## Criterios definidos por el equipo de desarrollo
