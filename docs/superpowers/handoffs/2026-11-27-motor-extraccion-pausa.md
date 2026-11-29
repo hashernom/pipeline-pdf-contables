@@ -1,10 +1,10 @@
-# Handoff: motor de extracción (hito 1), piloto medido
+# Handoff: motor de extracción (hito 1), cerrado
 
-Fecha: 27 nov 2026. Pausado por falta de saldo en DeepSeek (HTTP 402).
+Fecha: 27 nov 2026; actualizado el 29 nov 2026. Estado: cerrado. Ya no está pausado: el saldo de DeepSeek se repuso, la corrida `todos` está hecha y la rama está mergeada en `main`.
 
 ## Dónde está
 
-- **Rama:** `feat/motor-extraccion`, pusheada a GitHub. **No está mergeada en `main`.**
+- **Rama:** `feat/motor-extraccion`, ya mergeada en `main` (se conserva la historia de abajo).
 - **Worktree local:** `D:\pipeline-pdf-contables\.claude\worktrees\motor-extraccion`. Dentro, `datos/` es una *junction* a `D:\pipeline-pdf-contables\datos`.
 - **Diseño:** [specs/2026-11-26-motor-extraccion-design.md](../specs/2026-11-26-motor-extraccion-design.md). La sección 6.8 recoge las decisiones tomadas tras la revisión.
 - **Plan:** [plans/2026-11-26-motor-extraccion.md](../plans/2026-11-26-motor-extraccion.md).
@@ -18,15 +18,17 @@ Fecha: 27 nov 2026. Pausado por falta de saldo en DeepSeek (HTTP 402).
 | 8b: tolerancia a fallos por documento, `localizar-eval`, tablas largas de Tarifas | ✅ hecha y revisada |
 | 8c: el `0` de la matriz no cuenta como referencia | ✅ hecha y revisada |
 | 8: corrida real del piloto, documentación y estrategia elegida (`completa`) | ✅ hecha, incluida la corrida `--grupo todos` (229 documentos, 0 fallidos) |
-| Revisión final de la rama | ✅ hecha; arreglos aplicados (caché, costos del resumen, citas rechazadas, clave). Falta decidir el merge |
+| Revisión final de la rama | ✅ hecha; arreglos aplicados (caché, costos del resumen, citas rechazadas, clave); rama mergeada en `main` |
 
-Pruebas: `cd motor && uv run pytest -m "not datos" -q` → 157 passed.
+Pruebas: `cd motor && uv run pytest -m "not datos" -q` → 185 passed, 11 deseleccionadas (`datos`).
 
 ## Resultados
 
-Medición final (grupo `prueba`, 104/104 documentos, 0 fallidos, estrategia `completa`): citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 %, acierto en valores 79,8 % (5.847/7.325). Por hoja: Actividades No Sujetas 85,2 %, Elementos del tributo 85,3 %, Tarifas 46,8 % (citas en verde 15,1 %). Costo real unos 3,7 USD; unos 25 s por documento.
+Medición original, sin exclusión y con el pedido anterior de Tarifas (grupo `prueba`, 104/104 documentos, 0 fallidos, estrategia `completa`): citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 %, acierto en valores 79,8 % (5.847/7.325). Por hoja: Actividades No Sujetas 85,2 %, Elementos del tributo 85,3 %, Tarifas 46,8 % (citas en verde 15,1 %). Gasto real por saldo unos 3,7 USD; unos 25 s por documento.
 
-**Pedido nuevo de Tarifas (29 nov 2026):** el bloque `tarifas_actividades_economicas` ahora pide una tarifa única por categoría. La métrica excluye las referencias de Tarifas planas (el mismo valor en 3 o más secciones del documento; `claves_tarifa_no_informativas` en `evaluacion.py`): 316 valores en `prueba` y 214 en `ajuste`. No se excluyen los rangos con mínimo = máximo en todas las secciones, porque un acuerdo con tarifa única por actividad los tiene legítimamente. Con el pedido nuevo, `prueba`/`completa` pasa de 79,8 % de acierto total y 46,8 % en Tarifas (sin exclusión) a 83,2 % (5.829/7.009) y 64,9 % (465/717); con la exclusión y el pedido viejo eran 82,8 % y 60,8 %. Citas en verde de Tarifas 15,0 %, cobertura de Tarifas 97,2 % (35/36), citas rechazadas de Tarifas 0,0 %. En `ajuste`/`completa`: total 79,9 % (1.733/2.169) y Tarifas 56,2 % (164/292), frente a 79,8 % y 55,1 % con el pedido viejo. Gasto real de la re-extracción de Tarifas: 0,158 USD en 30 documentos de ajuste y 0,559 USD en los 104 de `prueba` (unos 0,0053 USD por documento, solo el bloque nuevo; el saldo mostrado por DeepSeek se actualiza con retraso). El grupo `todos` quedó con el pedido viejo de Tarifas; re-correrlo costaría unos 95 × 0,0053 ≈ 0,5 USD. El comando `evaluar` ahora prefiere la corrida propia de cada grupo sobre la del grupo `todos` (antes esta última sobrescribía a `prueba` y `ajuste` en el informe).
+**Medición vigente (29 nov 2026, pedido nuevo de Tarifas y exclusión plana):** el bloque `tarifas_actividades_economicas` ahora pide una tarifa única por categoría y la métrica excluye las referencias de Tarifas planas: documentos con 3 o más secciones con valor numérico, todos iguales (el 0 cuenta como valor; `claves_tarifa_no_informativas` en `evaluacion.py`). Son 13 documentos (8 de `prueba` y 5 de `ajuste`), que equivalen a 304 valores en `prueba` y 190 en `ajuste`. Un documento con 5 en unas categorías y 0 en las demás (Chinavita) no es plano, y tampoco el que trae todo en 0. No se excluyen los rangos con mínimo = máximo, porque un acuerdo con tarifa única por actividad los tiene legítimamente. En `prueba`/`completa`: citas reales 100 %, citas en verde 87,9 %, cobertura 97,0 % (802/827), página correcta 93,6 %, acierto total 83,2 % (5.841/7.021) y Tarifas 65,4 % (477/729), con citas en verde de Tarifas 15,0 %, cobertura de Tarifas 97,2 % (35/36) y citas rechazadas de Tarifas 0,0 %. En `ajuste`/`completa`: total 80,1 % (1.757/2.193) y Tarifas 59,5 % (188/316). Costo de la re-extracción de Tarifas a tarifa pico (tope): 0,16 USD ajuste + 0,56 USD prueba; el gasto real por saldo no se pudo medir por el retraso de la API de saldo (DeepSeek pasó de 3,80 a 3,53 USD en toda la sesión de re-extracción). Re-correr `todos` con el pedido nuevo costaría unos 0,4 a 0,5 USD a tarifa pico si la caché de prefijos de DeepSeek sigue caliente, y hasta unos 3,8 USD a tarifa pico si está fría. El comando `evaluar` prefiere la corrida propia de cada grupo sobre la del grupo `todos`.
+
+Nota de transparencia: la regla (b) "colapsada" (mínimo = máximo en todas las secciones) se quitó después de que ya se había generado un informe con resultados del grupo `prueba` a la vista. El motivo (hay acuerdos con tarifa única por actividad, verificado en Sucre de ajuste) viene del grupo ajuste, no de `prueba`.
 
 ## Resultados del grupo de ajuste (referencia, anteriores a la medición final)
 
@@ -39,7 +41,7 @@ Están en [informes/extraccion-piloto.md](../../informes/extraccion-piloto.md), 
 
 La corrida `localizada` es anterior a la extensión de tablas de Tarifas; hay que repetirla.
 
-Costo del piloto a tarifa pico (suma del uso original guardado en la caché): prueba/completa 10,14 USD (0,10 por documento), ajuste/completa 2,85 USD, ajuste/localizada 1,19 USD. La tarifa pico es un techo conservador: el gasto real de la corrida de `prueba`, medido por el saldo de DeepSeek (4,18 → 0,50 USD), fue unos 3,7 USD; el grupo `prueba` no se había corrido antes, así que no hubo caché previa. Tasa de citas rechazadas: prueba/completa 1,0 %, ajuste/completa 0,8 %, ajuste/localizada 0,3 %.
+Costo del piloto a tarifa pico (suma del uso original guardado en la caché): prueba/completa 10,14 USD (0,10 por documento; el informe vigente da unos 9,81 USD al reemplazar el bloque de Tarifas: 10,14 − 0,889 + 0,559; el costo no cambia al repetir una corrida desde la caché, pero sí al reemplazar un bloque), ajuste/completa 2,85 USD, ajuste/localizada 1,19 USD. La tarifa pico es un techo conservador: el gasto real de la corrida de `prueba`, medido por el saldo de DeepSeek (4,18 → 0,50 USD), fue unos 3,7 USD; el grupo `prueba` no se había corrido antes, así que no hubo caché previa. Tasa de citas rechazadas: prueba/completa 1,0 %, ajuste/completa 0,8 %, ajuste/localizada 0,3 %.
 
 ## Hallazgo importante: Tarifas
 
@@ -52,11 +54,11 @@ El acierto de Tarifas contra la matriz es bajo (27 % en `completa`). Probablemen
 ## Pendientes
 
 - **Corrida `--grupo todos`:** hecha el 29 nov 2026. 229 de 229 documentos, 0 fallidos, 3.893 bloques (38.472 filas de campo); 2.721 ENCONTRADO y 1.172 NO_ENCONTRADO. Semáforo por bloque del grupo `todos`: verde 2.415 (62,0 %), amarillo 306 (7,9 %), rojo 1.172 (30,1 %). Gasto real medido por saldo de DeepSeek en los 95 documentos nuevos: 2,66 USD (5,04 a 2,38 USD), unos 0,028 USD por documento nuevo; a tarifa pico la corrida costó 5,61 USD. El grupo `todos` casi no tiene referencias en la matriz, así que no se mide acierto en él; la medición final sigue siendo la del grupo `prueba`. Saldo final: 2,38 USD.
-- **Tarifas:** la validación manual del ajuste está en `docs/informes/validacion-tarifas.md`; falta decidir si se re-corre el grupo `todos` con el pedido nuevo.
+- **Tarifas:** la validación manual está hecha ([validacion-tarifas.md](../../informes/validacion-tarifas.md)). Falta decidir si se re-corre el grupo `todos` con el pedido nuevo (0,4 a 0,5 USD a tarifa pico con la caché de prefijos caliente; hasta 3,8 USD si está fría).
 - **Experimento posible:** pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`), con el texto plano para el verificador.
-- **Revisión final de la rama** y repaso de los hallazgos menores diferidos. Preguntar al usuario antes de mergear a `main`.
+- **Revisión final de la rama:** hecha; la rama ya está mergeada en `main`. Quedan los hallazgos menores diferidos de abajo.
 
-## Cómo retomar (cuando haya saldo), referencia de los pasos originales
+## Cómo se corrió el piloto (referencia histórica de los pasos originales)
 
 Desde `motor/`:
 
