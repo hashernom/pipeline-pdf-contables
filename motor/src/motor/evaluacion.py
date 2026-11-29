@@ -123,9 +123,12 @@ def claves_tarifa_no_informativas(refs: dict[Clave, Referencia]) -> set[Clave]:
 
     La validación manual del grupo de ajuste mostró que la matriz suele repetir un valor
     plano en todas las secciones (informe `docs/informes/validacion-tarifas.md`). Se miran solo
-    referencias `confiable` con valor numérico distinto de cero, por documento (sha256). Se
-    excluyen todas las tarifas del documento si tienen el mismo valor en al menos
-    `MIN_SECCIONES_TARIFA_PLANA` secciones (referencia plana).
+    referencias `confiable` con valor numérico (el 0 cuenta como valor), por documento
+    (sha256). Se excluyen todas las tarifas del documento si hay al menos
+    `MIN_SECCIONES_TARIFA_PLANA` secciones con valor y todos son iguales (referencia plana).
+    Un documento con 5 en unas secciones y 0 en otras (p. ej. Chinavita) no es plano: su matriz
+    se validó como correcta. Tampoco se excluye el documento con todos los valores en 0, porque
+    el 0 se trata como "no aplica" en la comparación y de todos modos no se compara.
 
     No se excluyen los rangos con mínimo = máximo en todas las secciones: un acuerdo que fija
     una tarifa única por actividad los tiene legítimamente y no se verificó contra el PDF.
@@ -137,14 +140,14 @@ def claves_tarifa_no_informativas(refs: dict[Clave, Referencia]) -> set[Clave]:
             continue
         se = _seccion_y_extremo(campo)
         v = _a_float(valor_canonico(r.valor))
-        if se is None or v is None or v == 0:
+        if se is None or v is None:
             continue
         por_doc.setdefault(sha, {}).setdefault(se[0], {})[se[1]] = v
     excluidas: set[Clave] = set()
     for sha, secciones in por_doc.items():
         valores = {v for ext in secciones.values() for v in ext.values()}
         if not (len(secciones) >= MIN_SECCIONES_TARIFA_PLANA
-                and max(valores) - min(valores) <= TOLERANCIA):
+                and max(valores) - min(valores) <= TOLERANCIA and max(valores) != 0):
             continue
         for seccion, ext in secciones.items():
             excluidas |= {(sha, HOJA_TARIFAS, f"{seccion}_{e}") for e in ext}
@@ -227,7 +230,7 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
             # §6.5: el 0 de la matriz es "no aplica" y no sirve de dato de referencia
             if tipo == "numero" and _a_float(valor_canonico(ref.valor)) == 0:
                 continue
-            # referencia plana o colapsada de Tarifas: no mide al motor (ver la función)
+            # referencia plana de Tarifas: no mide al motor (ver la función)
             if ref.veredicto == "confiable" and (sha, hoja, f["campo_key"]) in no_informativas:
                 for m in nivel + acum(f"campo:{f['campo_key']}"):
                     m.valores_excluidos_tarifas += 1

@@ -381,9 +381,22 @@ def test_minimo_igual_maximo_con_valores_distintos_no_se_excluye(tmp_path, cat):
     assert m.valores_comparables == 8 and m.valores_excluidos_tarifas == 0
 
 
-def test_exclusion_es_por_documento_y_el_cero_no_cuenta(tmp_path, cat):
+def test_tarifa_tipo_chinavita_con_ceros_no_se_excluye(tmp_path, cat):
+    # 5 por mil en las categorías con tarifa y 0 en las demás: matriz correcta, no plana
+    chinavita = {"industrias": (5, 5), "comercio": (5, 5), "servicios": (0, 0),
+                 "financieras": (0, 0)}
+    m = _evaluar_tarifas(tmp_path, cat, d1=chinavita)["total"]
+    assert m.valores_excluidos_tarifas == 0 and m.valores_comparables == 8
+
+
+def test_tarifa_toda_en_cero_no_se_excluye(tmp_path, cat):
+    m = _evaluar_tarifas(tmp_path, cat, d1={s: (0, 0) for s in SECCIONES})["total"]
+    assert m.valores_excluidos_tarifas == 0
+
+
+def test_exclusion_es_por_documento_y_el_cero_cuenta_como_valor(tmp_path, cat):
     plana = {s: (8, 8) for s in SECCIONES}
-    # d2 no es plana (valores distintos); el cero de d3 no cuenta como sección con valor
+    # d2 no es plana (valores distintos); d3 mezcla 5 y 0, tampoco es plana
     variada = {"industrias": (5, 7), "comercio": (5, 5)}
     ceros = {"industrias": (5, 5), "comercio": (5, 5), "servicios": (0, 0), "financieras": (0, 0)}
     m = _evaluar_tarifas(tmp_path, cat, d1=plana, d2=variada, d3=ceros)["total"]
