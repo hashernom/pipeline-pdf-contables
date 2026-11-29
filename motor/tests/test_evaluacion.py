@@ -39,11 +39,12 @@ def ref(bloque, campo, valor, pag="5", pe="5", veredicto="confiable", sha="s1", 
 
 
 def fila(bloque, campo, valor, estado="ENCONTRADO", semaforo="verde", pagina="5", pe="5",
-         sha="s1", hoja=H, rol="campo", grupo="prueba", cita="cita motor"):
+         sha="s1", hoja=H, rol="campo", grupo="prueba", cita="cita motor",
+         detalle=""):
     return {"sha256": sha, "grupo": grupo, "hoja": hoja, "bloque_key": bloque,
             "campo_key": campo, "rol": rol, "estado": estado, "pagina": pagina,
             "pagina_encontrada": pe, "cita": cita, "valor": valor, "semaforo": semaforo,
-            "check_cita": "pasa"}
+            "check_cita": "pasa", "detalle_cita": detalle}
 
 
 @pytest.fixture
@@ -84,6 +85,25 @@ def test_metricas_basicas(tmp_path, cat):
     assert r["bloque:" + B1].acierto == pytest.approx(1.0)
     assert r["hoja:" + H].valores_ok == 4
     assert r["campo:" + B1 + ".tasa"].valores_ok == 1
+
+
+def test_tasa_de_citas_rechazadas(tmp_path, cat):
+    oro = oro_csv(tmp_path / "oro.csv", [ref(B1, B1 + ".pres", "si")])
+    rojo = dict(estado="NO_ENCONTRADO", semaforo="rojo", pagina="", pe="", rol="presencia")
+    ext = ext_csv(tmp_path / "ext.csv", [
+        fila(B1, B1 + ".pres", "si", rol="presencia"),
+        # el modelo dio cita y el verificador la rechazó: cuenta
+        fila(B2, B2 + ".pres", "", cita="inventada", detalle="La cita no aparece en el documento", **rojo),
+        # el modelo dijo que no estaba, sin cita; con cita pero declarando no encontrado; sin respuesta
+        fila(B3, B3 + ".pres", "", cita="", detalle="El modelo no encontró el bloque", **rojo),
+        fila(B4, B4 + ".pres", "", cita="algo", detalle="El modelo no encontró el bloque", **rojo),
+        fila(B4, B4 + ".x", "", sha="s2", cita="", detalle="El modelo no devolvió una respuesta válida", **rojo),
+        fila(B4, B4 + ".y", "", sha="s3", cita="", detalle="El documento no tiene páginas con texto", **rojo)])
+    m = evaluar(ext, oro, None)["total"]
+    assert m.citas_rechazadas == 1 and m.bloques_encontrados == 1
+    assert m.tasa_citas_rechazadas == pytest.approx(0.5)
+    assert m.citas_reales == pytest.approx(1.0)  # siempre 100 %: lo rechazado no entra
+    assert Metricas().tasa_citas_rechazadas is None
 
 
 def test_citas_reales_dos_de_tres(tmp_path, cat):
@@ -206,7 +226,15 @@ def test_informe_determinista(tmp_path, cat):
     t = a.decode("utf-8")
     assert "Criterios definidos por el equipo de desarrollo" in t and "la tarifa" in t
     assert "0.10 USD" in t
+    assert "Citas rechazadas" in t and "garantía del sistema" in t
+    assert "Documentos que fallaron" in t and "`prueba_localizada`: 0" in t
     assert "cita motor" in t  # ejemplo de desacuerdo con su cita
+    nuevo = {"prueba_localizada": {"documentos": 4, "costo_usd_real": 0.0, "costo_usd_piloto": 1.0,
+                                   "segundos_total": 1.0, "segundos_piloto": 20.0,
+                                   "documentos_fallidos": [{"sha256": "x", "error": "e"}] * 2}}
+    t2 = escribir(r, nuevo, crit, tmp_path / "d.md").read_text(encoding="utf-8")
+    assert "0.25 USD por documento (1.00 USD en 4 documentos), 5.0 s por documento" in t2
+    assert "`prueba_localizada`: 2" in t2
     sin = escribir(r, {}, crit, tmp_path / "c.md").read_text(encoding="utf-8")
     assert "sin datos de costo" in sin
 

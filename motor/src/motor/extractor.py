@@ -18,6 +18,7 @@ from motor.verificacion import verificar_cita, verificar_valor_en_pagina
 
 SIN_RESPUESTA = "El modelo no devolvió una respuesta válida"
 SIN_TEXTO = "El documento no tiene páginas con texto"
+MODELO_NO_ENCONTRO = "El modelo no encontró el bloque"
 _SI_NO = ["si", "no", "no_aplica"]
 # Estados en que la cita sí se encontró en el documento (con página hallada).
 _ENCONTRADA = {"pasa", "pagina_ambigua", "pagina_desplazada"}
@@ -240,7 +241,7 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
                 continue
             return rojo(SIN_RESPUESTA, "falla", intentos, nums)
         if resp.estado == "NO_ENCONTRADO":
-            return rojo("El modelo no encontró el bloque", "no_aplica", intentos, nums, resp)
+            return rojo(MODELO_NO_ENCONTRO, "no_aplica", intentos, nums, resp)
         pag = "" if resp.pagina is None else str(resp.pagina)
         ver = verificar_cita(resp.cita, pag, paginas)
         hallada = ver.pagina_encontrada is not None and ver.estado in (

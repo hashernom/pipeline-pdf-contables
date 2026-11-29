@@ -30,14 +30,16 @@ def _frac(a: int, b: int) -> str:
 
 def _fila(nombre: str, m: Metricas) -> str:
     pag = m.pagina_correcta / m.pagina_comparable if m.pagina_comparable else None
-    return (f"| {nombre} | {_pct(m.citas_reales)} | {_pct(m.citas_verdes_tasa)} "
+    return (f"| {nombre} | {_pct(m.citas_reales)} | {_pct(m.tasa_citas_rechazadas)} "
+            f"| {_pct(m.citas_verdes_tasa)} "
             f"| {_pct(m.cobertura)} ({_frac(m.bloques_ref_encontrados, m.bloques_ref)}) "
             f"| {_pct(pag)} | {_pct(m.acierto)} ({_frac(m.valores_ok, m.valores_comparables)}) "
             f"| {m.hallazgos_sin_referencia} |")
 
 
-_ENCABEZADO = ("| {} | Citas reales | Citas en verde | Cobertura | Página correcta "
-               "| Acierto en valores | Hallazgos sin referencia |\n|---|---|---|---|---|---|---|")
+_ENCABEZADO = ("| {} | Citas reales | Citas rechazadas | Citas en verde | Cobertura "
+               "| Página correcta | Acierto en valores | Hallazgos sin referencia |\n"
+               "|---|---|---|---|---|---|---|---|")
 
 
 def _tabla(primera: str, filas: Sequence[tuple[str, Metricas]]) -> list[str]:
@@ -59,9 +61,11 @@ def _costo(costo: dict, nombre: str) -> str:
     if not c or not c.get("documentos"):
         return SIN_COSTO
     n = c["documentos"]
-    return (f"{c['costo_usd_real'] / n:.2f} USD por documento "
-            f"({c['costo_usd_real']:.2f} USD en {n} documentos), "
-            f"{c['segundos_total'] / n:.1f} s por documento")
+    # costo y tiempo originales del piloto (los resúmenes viejos solo tienen lo de la corrida)
+    usd = c.get("costo_usd_piloto", c["costo_usd_real"])
+    seg = c.get("segundos_piloto", c["segundos_total"])
+    return (f"{usd / n:.2f} USD por documento ({usd:.2f} USD en {n} documentos), "
+            f"{seg / n:.1f} s por documento")
 
 
 def _comparaciones(resultados: dict[str, dict[str, Metricas]]) -> list[str]:
@@ -86,7 +90,11 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
         "Citas reales mide alucinación: de los bloques `ENCONTRADO`, cuántos tienen una cita "
         "que aparece en el documento (verde o amarillo). La cobertura se lee siempre junto a "
         "las citas reales: de los bloques confiables del set de oro, cuántos encontró el "
-        "motor. El acierto en valores usa solo referencias `confiable`.", ""]
+        "motor. El acierto en valores usa solo referencias `confiable`.", "",
+        "El 100 % de citas reales es una garantía del sistema, no una medida del modelo: el "
+        "verificador descarta toda cita que no aparece en el documento y deja ese bloque en "
+        "rojo. Lo que mide al modelo es la tasa de citas rechazadas: de las citas que "
+        "devolvió, qué parte inventó o copió mal y fue descartada.", ""]
     # la medición final es el grupo de prueba; el de ajuste va aparte, como referencia
     for nombre in sorted(resultados, key=lambda n: (not n.startswith("prueba"), n)):
         res = resultados[nombre]
@@ -114,8 +122,12 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
         L.append("")
     L += ["## Comparación de estrategias", "", *_comparaciones(resultados)]
     excluidas = max((r["total"].claves_excluidas for r in resultados.values()), default=0)
+    fallidos = [f"`{n}`: {len(c.get('documentos_fallidos') or [])}"
+                for n, c in sorted(costo.items())]
     L += ["## Limitaciones", "",
           f"- Claves excluidas por valores en conflicto entre filas de la matriz: {excluidas}.",
+          "- Documentos que fallaron y se omitieron, por corrida: "
+          + (", ".join(fallidos) if fallidos else "sin datos") + ".",
           "- Bloques sin ejemplos en el grupo de ajuste (el pedido va sin ejemplos): "
           + (", ".join(f"`{b}`" for b in sorted(sin_ejemplos)) if sin_ejemplos else "ninguno") + ".",
           "", "## Criterios definidos por el equipo de desarrollo", "",

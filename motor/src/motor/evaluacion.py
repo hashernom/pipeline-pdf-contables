@@ -9,6 +9,7 @@ from rapidfuzz import fuzz
 
 from motor import config
 from motor.catalogo import Catalogo, cargar_yaml
+from motor.extractor import MODELO_NO_ENCONTRO, SIN_RESPUESTA, SIN_TEXTO
 from motor.muestras import Referencia, referencias
 from motor.normalizar import texto_busqueda, valor_canonico
 
@@ -27,6 +28,8 @@ class Metricas:
     citas_verdes: int = 0
     citas_amarillas: int = 0
     citas_rojas: int = 0
+    # bloques en rojo cuyo modelo sí devolvió una cita y el verificador la rechazó
+    citas_rechazadas: int = 0
     pagina_correcta: int = 0
     pagina_comparable: int = 0
     valores_ok: int = 0
@@ -48,6 +51,12 @@ class Metricas:
     @property
     def citas_reales(self) -> float | None:
         return self._razon(self.citas_verdes + self.citas_amarillas, self.bloques_encontrados)
+
+    @property
+    def tasa_citas_rechazadas(self) -> float | None:
+        """Citas que el modelo dio y el verificador descartó, sobre todas las que dio."""
+        return self._razon(self.citas_rechazadas,
+                           self.bloques_encontrados + self.citas_rechazadas)
 
     @property
     def citas_verdes_tasa(self) -> float | None:
@@ -141,6 +150,9 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
             for m in nivel:
                 m.bloques_ref += 1
                 m.bloques_ref_encontrados += encontrado
+        if not encontrado and (filas[0].get("cita") or "").strip() and                 filas[0].get("detalle_cita") not in (MODELO_NO_ENCONTRO, SIN_RESPUESTA, SIN_TEXTO):
+            for m in nivel:
+                m.citas_rechazadas += 1
         if encontrado:
             semaforo = filas[0]["semaforo"]
             pag_motor = (_entero(filas[0]["pagina_encontrada"])
