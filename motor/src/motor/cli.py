@@ -122,6 +122,8 @@ def _evaluar() -> None:
         for g in ("prueba", "ajuste"):
             if grupo_corrida not in (g, "todos"):
                 continue
+            if grupo_corrida == "todos" and f"{g}_{estrategia}" in resultados:
+                continue  # la corrida propia del grupo manda sobre la del grupo "todos"
             res = evaluacion.evaluar(ruta, csv_oro, g, cat)
             if res["total"].bloques_encontrados or res["total"].bloques_ref:
                 resultados[f"{g}_{estrategia}"] = res
