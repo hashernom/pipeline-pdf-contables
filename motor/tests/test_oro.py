@@ -1,14 +1,9 @@
-import csv
-import hashlib
-
-import openpyxl
-import pymupdf
 import pytest
 
-from motor import config, corpus
+from motor import config
 from motor.informe import escribir
 from motor.oro import construir
-from fixtures import CITA, INVENTADA, entorno_corpus as entorno, leer
+from fixtures import entorno_corpus as entorno, leer
 
 def test_extremo_a_extremo(entorno):
     ruta = construir(entorno / "out", documentos_csv=entorno / "documentos.csv")

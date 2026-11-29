@@ -37,7 +37,7 @@ def documentos_objetivo(grupo: str, part: dict[str, str]) -> list[str]:
     return sorted(shas)
 
 
-def _particion() -> dict[str, str]:
+def particion() -> dict[str, str]:
     ruta = config.EXTRACCION / "particion.csv"
     if ruta.exists():
         return muestras.leer_particion(ruta)
@@ -46,7 +46,7 @@ def _particion() -> dict[str, str]:
     return part
 
 
-def _ejemplos_y_citas(refs, part, bloque_key: str, sha: str):
+def ejemplos_y_citas(refs, part, bloque_key: str, sha: str):
     excluir = sha if part.get(sha) == "ajuste" else None
     return (muestras.ejemplos(refs, part, bloque_key, excluir=excluir),
             muestras.citas_referencia(refs, part, bloque_key, excluir=excluir))
@@ -71,7 +71,7 @@ def estimar_detalle(shas: list[str], cat: Catalogo, estrategia: str,
     """
     cliente = cliente or llm.Cliente(config.EXTRACCION / "cache")
     p = config.PRECIO_USD_MTOK
-    part = _particion()
+    part = particion()
     refs, _ = muestras.referencias(config.ORO / "set_de_oro.csv")
     est = Estimacion(0.0, 0, 0, len(shas), 0)
     for sha in shas:
@@ -82,7 +82,7 @@ def estimar_detalle(shas: list[str], cat: Catalogo, estrategia: str,
             if not any(t and t.strip() for t in paginas.values()):
                 est.bloques_cache += 1  # sin texto no se llama al modelo
                 continue
-            ejemplos, citas = _ejemplos_y_citas(refs, part, b.key, sha)
+            ejemplos, citas = ejemplos_y_citas(refs, part, b.key, sha)
             nums = ESTRATEGIAS[estrategia](paginas, citas, b.palabras_clave, b.key)
             ctx = {n: paginas[n] for n in nums if paginas.get(n)}
             msgs = armar_mensajes(b, ctx, ejemplos, estrategia)
@@ -143,7 +143,7 @@ def _describir_error(exc: Exception) -> str:
 def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente,
            destino: Path) -> Path:
     cat = cargar_yaml(config.CATALOGO)
-    part = _particion()
+    part = particion()
     refs, _ = muestras.referencias(config.ORO / "set_de_oro.csv")
     shas = documentos_objetivo(grupo, part)
     if limite is not None:
@@ -158,7 +158,7 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
         gr = part.get(sha, "corpus")
         filas, piloto, seg_piloto = [], 0.0, 0.0
         for b in cat.bloques:
-            ejemplos, citas = _ejemplos_y_citas(refs, part, b.key, sha)
+            ejemplos, citas = ejemplos_y_citas(refs, part, b.key, sha)
             e = extraer_bloque(b, paginas, cliente, ejemplos, citas, estrategia, sha)
             piloto += e.uso.costo_usd()
             seg_piloto += e.uso.segundos

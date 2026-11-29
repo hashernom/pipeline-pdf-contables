@@ -5,7 +5,7 @@ import csv
 from pathlib import Path
 
 from motor import config, corpus, muestras
-from motor.corrida import _ejemplos_y_citas, _particion
+from motor.corrida import ejemplos_y_citas, particion
 from motor.catalogo import cargar_yaml
 from motor.localizar import ESTRATEGIAS
 from motor.muestras import Referencia
@@ -25,7 +25,7 @@ def pagina_oro(r: Referencia) -> int | None:
 def evaluar_localizacion(destino: Path, estrategia: str = "localizada") -> list[dict]:
     """Filas por (documento de ajuste, bloque, página de oro); escribe localizacion_ajuste.csv."""
     cat = cargar_yaml(config.CATALOGO)
-    part = _particion()
+    part = particion()
     refs, _ = muestras.referencias(config.ORO / "set_de_oro.csv")
     bloques = {b.key: b for b in cat.bloques}
     oro: dict[tuple[str, str, str], set[int]] = {}
@@ -40,7 +40,7 @@ def evaluar_localizacion(destino: Path, estrategia: str = "localizada") -> list[
         (p,) = pags
         if sha not in paginas_doc:
             paginas_doc[sha] = corpus.paginas_con_texto(sha)
-        _, citas = _ejemplos_y_citas(refs, part, bk, sha)
+        _, citas = ejemplos_y_citas(refs, part, bk, sha)
         nums = ESTRATEGIAS[estrategia](paginas_doc[sha], citas, bloques[bk].palabras_clave, bk)
         acierta = "exacto" if p in nums else "cerca" if {p - 1, p + 1} & set(nums) else "no"
         filas.append({"sha256": sha, "hoja": hoja, "bloque_key": bk, "pagina_oro": p,
