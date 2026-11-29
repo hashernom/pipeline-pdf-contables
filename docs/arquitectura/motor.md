@@ -110,6 +110,12 @@ Todos son CSV en UTF-8 con BOM, para que Excel los abra bien. La relación entre
 
 **`uv run motor localizar-eval`:** mide, sin llamar al modelo y solo en el grupo de ajuste, qué tan seguido las páginas elegidas incluyen la página del set de oro.
 
+## Resultados del piloto
+
+La estrategia elegida en el ajuste es `completa` (`ESTRATEGIA_ELEGIDA` en `config.py`): entrega al modelo todas las páginas con texto del documento. En el grupo `prueba` (104 documentos, 0 fallidos) dio citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 %, página correcta 93,6 % y acierto en valores 79,8 %. Tarifas queda en 46,8 % de acierto, y ese número probablemente no mide bien al motor: la matriz repite valores entre secciones y `confiable` solo garantiza que la cita existe. Los números completos están en `docs/informes/extraccion-piloto.md`.
+
+Pendientes: la corrida `--grupo todos` (falta recargar saldo), validar a mano unos 5 documentos de Tarifas contra el PDF, y probar el contexto de Tarifas en Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`), manteniendo el texto plano para el verificador.
+
 ## Pruebas
 
 ```powershell

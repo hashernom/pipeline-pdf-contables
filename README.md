@@ -13,12 +13,21 @@ Responsables: Santiago Afanador Aguello y Mariana Acero.
 | Hito | Qué es | Estado |
 |---|---|---|
 | 0. Base y set de oro | Corpus de 638 PDFs, matriz normalizada, catálogo borrador y verificación de citas (`motor/`) | **Hecho** |
-| 1. Motor de extracción | Extraer los campos del catálogo con su cita en los PDFs digitales y medirlo contra el set de oro | **Siguiente** |
+| 1. Motor de extracción | Extraer los campos del catálogo con su cita en los PDFs digitales y medirlo contra el set de oro | **Piloto medido**, con pendientes |
 | 2. Frontend del dominio | Adaptar `web/` (hoy simula estados financieros) para revisar acuerdos tributarios | Pendiente |
 | OCR (hito aparte) | Sacar texto de los PDFs escaneados y volver a verificar | Pendiente |
 | Backend y despliegue | API, cola, base de datos | Pendiente |
 
 **Resultado del hito 0:** de unos 77.000 datos de la matriz, 10.305 quedaron `confiable` (la cita está en la página anotada). Detalle en [docs/informes/set-de-oro-resumen.md](docs/informes/set-de-oro-resumen.md).
+
+**Resultados del piloto (grupo `prueba`, 104 documentos, estrategia `completa`):** citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 % y acierto en valores 79,8 % (5.847/7.325). Por hoja, el acierto es 85,2 % en Actividades No Sujetas, 85,3 % en Elementos del tributo y 46,8 % en Tarifas (citas en verde 15,1 %). Costo real en DeepSeek de la corrida: unos 3,7 USD (0,02 a 0,044 USD por documento nuevo), y unos 25 s por documento. Detalle en [docs/informes/extraccion-piloto.md](docs/informes/extraccion-piloto.md).
+
+**Pendientes del hito 1:**
+
+- La corrida `--grupo todos` no se hizo: el saldo en DeepSeek quedó en 0,50 USD y requiere recarga.
+- Tarifas: el acierto bajo probablemente no mide bien al motor, porque la matriz repite valores entre secciones y `confiable` solo garantiza que la cita existe. Falta validar a mano unos 5 documentos contra el PDF.
+- Experimento posible: pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`) para que las tablas lleguen con estructura, y dejar el texto plano para el verificador.
+- Revisión final de la rama antes de mergear a `main`.
 
 ## Estructura
 
@@ -74,6 +83,6 @@ npm run dev
 Empieza por [docs/README.md](docs/README.md). Lo principal:
 
 - [Visión general](docs/arquitectura/vision-general.md): qué piezas hay y cómo encajan.
-- [Motor](docs/arquitectura/motor.md): los seis pasos, los archivos que produce y las reglas de veredicto.
+- [Motor](docs/arquitectura/motor.md): los pasos del motor (incluida la extracción), los archivos que produce y las reglas de veredicto.
 - [Diagramas UML](docs/arquitectura/uml.md), en Mermaid.
 - [Glosario](docs/glosario.md): ICA, DANE, folio, bloque, set de oro...

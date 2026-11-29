@@ -15,7 +15,7 @@ Todos los diagramas están en [Mermaid](https://mermaid.js.org/). GitHub y VS Co
 
 ## 1. Componentes del sistema
 
-Las cajas punteadas todavía no existen. El extractor ya existe desde el hito 1.
+Las cajas punteadas todavía no existen. El extractor ya existe desde el hito 1 (piloto medido; ver [motor.md](motor.md#resultados-del-piloto)).
 
 ```mermaid
 flowchart TB

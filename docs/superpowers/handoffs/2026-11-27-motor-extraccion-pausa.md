@@ -1,4 +1,4 @@
-# Handoff: motor de extracción (hito 1), en pausa
+# Handoff: motor de extracción (hito 1), piloto medido
 
 Fecha: 27 nov 2026. Pausado por falta de saldo en DeepSeek (HTTP 402).
 
@@ -17,12 +17,16 @@ Fecha: 27 nov 2026. Pausado por falta de saldo en DeepSeek (HTTP 402).
 | 1 a 7: partición, cliente DeepSeek, localización, catálogo, extractor, `extraer`, `evaluar` | ✅ hechas y revisadas |
 | 8b: tolerancia a fallos por documento, `localizar-eval`, tablas largas de Tarifas | ✅ hecha y revisada |
 | 8c: el `0` de la matriz no cuenta como referencia | ✅ hecha y revisada |
-| 8: corrida real del piloto | ⏸ **a medias, falta saldo** |
+| 8: corrida real del piloto, documentación y estrategia elegida (`completa`) | ✅ hecha, salvo la corrida `--grupo todos` (falta saldo) |
 | Revisión final de la rama | pendiente |
 
 Pruebas: `cd motor && uv run pytest -m "not datos" -q` → 157 passed.
 
-## Resultados preliminares (grupo de ajuste, no es la medición final)
+## Resultados
+
+Medición final (grupo `prueba`, 104/104 documentos, 0 fallidos, estrategia `completa`): citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 %, acierto en valores 79,8 % (5.847/7.325). Por hoja: Actividades No Sujetas 85,2 %, Elementos del tributo 85,3 %, Tarifas 46,8 % (citas en verde 15,1 %). Costo real unos 3,7 USD; unos 25 s por documento.
+
+## Resultados del grupo de ajuste (referencia, anteriores a la medición final)
 
 Están en [informes/extraccion-piloto.md](../../informes/extraccion-piloto.md), generado con `motor evaluar`.
 
@@ -43,7 +47,14 @@ El acierto de Tarifas contra la matriz es bajo (27 % en `completa`). Probablemen
 
 **Siguiente paso recomendado:** validar a mano unos 5 documentos de Tarifas contra el PDF antes de sacar conclusiones.
 
-## Cómo retomar (cuando haya saldo)
+## Pendientes
+
+- **Corrida `--grupo todos`:** no se hizo. El saldo quedó en 0,50 USD y requiere recarga.
+- **Tarifas:** validar a mano unos 5 documentos contra el PDF (ver el hallazgo de arriba).
+- **Experimento posible:** pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`), con el texto plano para el verificador.
+- **Revisión final de la rama** y repaso de los hallazgos menores diferidos. Preguntar al usuario antes de mergear a `main`.
+
+## Cómo retomar (cuando haya saldo), referencia de los pasos originales
 
 Desde `motor/`:
 
