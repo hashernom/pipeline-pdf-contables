@@ -122,19 +122,13 @@ def claves_tarifa_no_informativas(refs: dict[Clave, Referencia]) -> set[Clave]:
     """Referencias de Tarifas (bloque de secciones) que no sirven para medir al motor.
 
     La validación manual del grupo de ajuste mostró que la matriz suele repetir un valor
-    plano en todas las secciones o colapsar un rango a un solo número (informe
-    `docs/informes/validacion-tarifas.md`). Se miran solo referencias `confiable` con valor
-    numérico distinto de cero, por documento (sha256). Se excluyen:
+    plano en todas las secciones (informe `docs/informes/validacion-tarifas.md`). Se miran solo
+    referencias `confiable` con valor numérico distinto de cero, por documento (sha256). Se
+    excluyen todas las tarifas del documento si tienen el mismo valor en al menos
+    `MIN_SECCIONES_TARIFA_PLANA` secciones (referencia plana).
 
-    (a) todas las tarifas del documento si tienen el mismo valor en al menos
-        `MIN_SECCIONES_TARIFA_PLANA` secciones (referencia plana);
-    (b) todos los pares mínimo/máximo del documento si, con al menos
-        `MIN_SECCIONES_TARIFA_PLANA` secciones con ambos extremos, en todas mínimo = máximo.
-
-    (b) se evalúa por documento y no por sección: una sección con mínimo = máximo es legítima
-    cuando el acuerdo fija una tarifa única (en la validación, salud 6 y 6 o construcción 10 y
-    10 coincidían con el PDF), y solo es sospechosa cuando todas las secciones se comportan
-    así. Es la lectura conservadora de la recomendación del informe: excluye de menos.
+    No se excluyen los rangos con mínimo = máximo en todas las secciones: un acuerdo que fija
+    una tarifa única por actividad los tiene legítimamente y no se verificó contra el PDF.
     """
     por_doc: dict[str, dict[str, dict[str, float]]] = {}
     for (sha, hoja, campo), r in refs.items():
@@ -149,16 +143,11 @@ def claves_tarifa_no_informativas(refs: dict[Clave, Referencia]) -> set[Clave]:
     excluidas: set[Clave] = set()
     for sha, secciones in por_doc.items():
         valores = {v for ext in secciones.values() for v in ext.values()}
-        pares = [e for e in secciones.values() if len(e) == 2]
-        plana = (len(secciones) >= MIN_SECCIONES_TARIFA_PLANA
-                 and max(valores) - min(valores) <= TOLERANCIA)
-        colapsada = (len(pares) >= MIN_SECCIONES_TARIFA_PLANA
-                     and all(abs(e["minimo"] - e["maximo"]) <= TOLERANCIA for e in pares))
-        if not (plana or colapsada):
+        if not (len(secciones) >= MIN_SECCIONES_TARIFA_PLANA
+                and max(valores) - min(valores) <= TOLERANCIA):
             continue
         for seccion, ext in secciones.items():
-            if plana or len(ext) == 2:
-                excluidas |= {(sha, HOJA_TARIFAS, f"{seccion}_{e}") for e in ext}
+            excluidas |= {(sha, HOJA_TARIFAS, f"{seccion}_{e}") for e in ext}
     return excluidas
 
 

@@ -332,7 +332,7 @@ def test_informe_lista_bloques_sin_ejemplos(tmp_path, cat, monkeypatch):
     assert f"`{B2}`" in limitaciones and f"`{B1}`" not in limitaciones
 
 
-# --- Tarifas: referencias planas o colapsadas no entran al acierto ---------------------------
+# --- Tarifas: referencias planas no entran al acierto ---------------------------
 BT = config.BLOQUES_TABLA[0]
 SECCIONES = ["industrias", "comercio", "servicios", "financieras"]
 
@@ -374,11 +374,11 @@ def test_tarifa_plana_necesita_minimo_de_secciones(tmp_path, cat):
     assert m.valores_comparables == 4 and m.valores_excluidos_tarifas == 0
 
 
-def test_rango_colapsado_en_todas_las_secciones_se_excluye(tmp_path, cat):
+def test_minimo_igual_maximo_con_valores_distintos_no_se_excluye(tmp_path, cat):
     colapsada = {"industrias": (5, 5), "comercio": (7, 7), "servicios": (6, 6),
                  "financieras": (10, 10)}
     m = _evaluar_tarifas(tmp_path, cat, d1=colapsada)["total"]
-    assert m.valores_comparables == 0 and m.valores_excluidos_tarifas == 8
+    assert m.valores_comparables == 8 and m.valores_excluidos_tarifas == 0
 
 
 def test_exclusion_es_por_documento_y_el_cero_no_cuenta(tmp_path, cat):
