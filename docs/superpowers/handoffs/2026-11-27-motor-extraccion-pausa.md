@@ -37,7 +37,7 @@ Están en [informes/extraccion-piloto.md](../../informes/extraccion-piloto.md), 
 
 La corrida `localizada` es anterior a la extensión de tablas de Tarifas; hay que repetirla.
 
-Costo del piloto a tarifa pico (suma del uso original guardado en la caché): prueba/completa 10,14 USD (0,10 por documento), ajuste/completa 2,85 USD, ajuste/localizada 1,19 USD. La cifra anterior de unos 3,3 USD era solo lo pagado en la última corrida; el resto salió de la caché de intentos previos. Tasa de citas rechazadas: prueba/completa 1,0 %, ajuste/completa 0,8 %, ajuste/localizada 0,3 %.
+Costo del piloto a tarifa pico (suma del uso original guardado en la caché): prueba/completa 10,14 USD (0,10 por documento), ajuste/completa 2,85 USD, ajuste/localizada 1,19 USD. La tarifa pico es un techo conservador: el gasto real de la corrida de `prueba`, medido por el saldo de DeepSeek (4,18 → 0,50 USD), fue unos 3,7 USD; el grupo `prueba` no se había corrido antes, así que no hubo caché previa. Tasa de citas rechazadas: prueba/completa 1,0 %, ajuste/completa 0,8 %, ajuste/localizada 0,3 %.
 
 ## Hallazgo importante: Tarifas
 
