@@ -20,14 +20,14 @@ Responsables: Santiago Afanador Aguello y Mariana Acero.
 
 **Resultado del hito 0:** de unos 77.000 datos de la matriz, 10.305 quedaron `confiable` (la cita está en la página anotada). Detalle en [docs/informes/set-de-oro-resumen.md](docs/informes/set-de-oro-resumen.md).
 
-**Resultados del piloto (grupo `prueba`, 104 documentos, estrategia `completa`):** citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 % y acierto en valores 79,8 % (5.847/7.325). Por hoja, el acierto es 85,2 % en Actividades No Sujetas, 85,3 % en Elementos del tributo y 46,8 % en Tarifas (citas en verde 15,1 %). Costo real en DeepSeek de la corrida: unos 3,7 USD (0,02 a 0,044 USD por documento nuevo), y unos 25 s por documento. Detalle en [docs/informes/extraccion-piloto.md](docs/informes/extraccion-piloto.md).
+**Resultados del piloto (grupo `prueba`, 104 documentos, estrategia `completa`):** citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 % y acierto en valores 79,8 % (5.847/7.325). Por hoja, el acierto es 85,2 % en Actividades No Sujetas, 85,3 % en Elementos del tributo y 46,8 % en Tarifas (citas en verde 15,1 %). Costo del piloto a tarifa pico: 10,14 USD en 104 documentos (0,10 USD por documento) y unos 55 s de espera del modelo por documento; es la suma del uso original de cada respuesta y no cambia aunque la corrida salga de la caché. La tasa de citas rechazadas por el verificador es 1,0 %: el 100 % de citas reales es una garantía del sistema y esa tasa es la que mide al modelo. Detalle en [docs/informes/extraccion-piloto.md](docs/informes/extraccion-piloto.md).
 
 **Pendientes del hito 1:**
 
 - La corrida `--grupo todos` no se hizo: el saldo en DeepSeek quedó en 0,50 USD y requiere recarga.
 - Tarifas: el acierto bajo probablemente no mide bien al motor, porque la matriz repite valores entre secciones y `confiable` solo garantiza que la cita existe. Falta validar a mano unos 5 documentos contra el PDF.
 - Experimento posible: pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`) para que las tablas lleguen con estructura, y dejar el texto plano para el verificador.
-- Revisión final de la rama antes de mergear a `main`.
+- Revisión final de la rama: hecha (arreglos aplicados); falta decidir el merge a `main` con el usuario.
 
 ## Estructura
 

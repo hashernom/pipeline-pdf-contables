@@ -18,7 +18,7 @@ Fecha: 27 nov 2026. Pausado por falta de saldo en DeepSeek (HTTP 402).
 | 8b: tolerancia a fallos por documento, `localizar-eval`, tablas largas de Tarifas | ✅ hecha y revisada |
 | 8c: el `0` de la matriz no cuenta como referencia | ✅ hecha y revisada |
 | 8: corrida real del piloto, documentación y estrategia elegida (`completa`) | ✅ hecha, salvo la corrida `--grupo todos` (falta saldo) |
-| Revisión final de la rama | pendiente |
+| Revisión final de la rama | ✅ hecha; arreglos aplicados (caché, costos del resumen, citas rechazadas, clave). Falta decidir el merge |
 
 Pruebas: `cd motor && uv run pytest -m "not datos" -q` → 157 passed.
 
@@ -37,7 +37,7 @@ Están en [informes/extraccion-piloto.md](../../informes/extraccion-piloto.md), 
 
 La corrida `localizada` es anterior a la extensión de tablas de Tarifas; hay que repetirla.
 
-Gasto en DeepSeek hasta ahora: unos 2,9 USD (tarifa pico), incluido el enriquecimiento del catálogo.
+Costo del piloto a tarifa pico (suma del uso original guardado en la caché): prueba/completa 10,14 USD (0,10 por documento), ajuste/completa 2,85 USD, ajuste/localizada 1,19 USD. La cifra anterior de unos 3,3 USD era solo lo pagado en la última corrida; el resto salió de la caché de intentos previos. Tasa de citas rechazadas: prueba/completa 1,0 %, ajuste/completa 0,8 %, ajuste/localizada 0,3 %.
 
 ## Hallazgo importante: Tarifas
 
@@ -68,11 +68,11 @@ Desde `motor/`:
 
 ## Hallazgos menores diferidos (los más relevantes)
 
-- **Caché:** un archivo corrupto lanza una excepción, y el `.tmp` tiene un nombre fijo por clave.
-- **`corrida.py`:** atrapa `except Exception` de forma amplia (oculta errores de programación) y no suma el costo de un documento que falla a mitad de camino.
+- **Caché:** resuelto (entradas corruptas se ignoran y el temporal es único).
+- **`corrida.py`:** atrapa `except Exception` de forma amplia (oculta errores de programación) (el costo de un documento que falla a medias ya se suma).
 - **Medición de páginas de tabla en Tarifas:** es en parte circular. El efecto real se ve solo en una corrida `localizada` pagada.
 - **Catálogo:** los campos `cual`/`cual_2` de `base_gravable_especial` quedaron como `si_no`, aunque por su nombre parecen texto.
-- **Limpieza:** hay imports sin uso en `test_oro.py` y funciones privadas de `corrida.py` que se usan desde otros módulos.
+- **Limpieza:** resuelta.
 
 ## Decisiones vigentes
 

@@ -98,11 +98,11 @@ Todos son CSV en UTF-8 con BOM, para que Excel los abra bien. La relación entre
 | `oro/set_de_oro.csv` | Celda `campo` o `presencia` con dato | `fila` + `hoja` + `campo_key` |
 | `extraccion/particion.csv` | Documento con set de oro: grupo `ajuste` (30) o `prueba` (104), semilla fija | `sha256` |
 | `extraccion/extracciones_<grupo>_<estrategia>.csv` | Documento, bloque y campo extraído | `sha256` + `hoja` + `campo_key` |
-| `extraccion/resumen_<grupo>_<estrategia>.json` | Una corrida: documentos terminados, `documentos_fallidos`, `costo_usd_real`, `segundos_total` | — |
+| `extraccion/resumen_<grupo>_<estrategia>.json` | Una corrida: documentos terminados, `documentos_fallidos`, `costo_usd_real` (lo pagado en esa corrida), `costo_usd_piloto` y `segundos_piloto` (uso original de los documentos terminados, estables entre corridas), `segundos_total` | — |
 | `extraccion/localizacion_ajuste.csv` | Bloque de ajuste con página de oro: ¿la localización la incluyó? | `sha256` + `bloque_key` |
 | `extraccion/cache/` | Respuestas del modelo, una por pedido (clave sha256 del pedido) | — |
 
-**Costo:** las columnas `tokens_*` del CSV de extracciones cuentan también las respuestas que salieron de la caché. El costo real de una corrida, sin lo servido desde la caché, está en `resumen_*.json`.
+**Costo:** las columnas `tokens_*` del CSV de extracciones cuentan también las respuestas que salieron de la caché. El costo pagado en una corrida, sin lo servido desde la caché ni el de otros intentos, está en `costo_usd_real` de `resumen_*.json` (incluye lo gastado en documentos que fallan a medias); el informe usa `costo_usd_piloto`, que suma el uso original guardado en la caché. En el piloto, grupo `prueba`: 10,14 USD a tarifa pico. El informe también muestra la tasa de citas rechazadas (1,0 % en `prueba`) y los documentos fallidos por corrida. La caché ignora entradas corruptas, y `extraer` exige `DEEPSEEK_API_KEY`.
 
 **Fallos por documento:** si un documento falla (por ejemplo, sin saldo en DeepSeek, HTTP 402), la corrida sigue con los demás y lo anota en `documentos_fallidos`. Volver a correr solo paga los que faltan.
 
@@ -112,7 +112,7 @@ Todos son CSV en UTF-8 con BOM, para que Excel los abra bien. La relación entre
 
 ## Resultados del piloto
 
-La estrategia elegida en el ajuste es `completa` (`ESTRATEGIA_ELEGIDA` en `config.py`): entrega al modelo todas las páginas con texto del documento. En el grupo `prueba` (104 documentos, 0 fallidos) dio citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 %, página correcta 93,6 % y acierto en valores 79,8 %. Tarifas queda en 46,8 % de acierto, y ese número probablemente no mide bien al motor: la matriz repite valores entre secciones y `confiable` solo garantiza que la cita existe. Los números completos están en `docs/informes/extraccion-piloto.md`.
+La estrategia elegida en el ajuste es `completa` (`ESTRATEGIA_ELEGIDA` en `config.py`): entrega al modelo todas las páginas con texto del documento. En el grupo `prueba` (104 documentos, 0 fallidos) dio citas reales 100 % (garantía del sistema; la tasa de citas rechazadas, 1,0 %, es la que mide al modelo), citas en verde 88,0 %, cobertura 97,0 %, página correcta 93,6 % y acierto en valores 79,8 %. Tarifas queda en 46,8 % de acierto, y ese número probablemente no mide bien al motor: la matriz repite valores entre secciones y `confiable` solo garantiza que la cita existe. Los números completos están en `docs/informes/extraccion-piloto.md`.
 
 Pendientes: la corrida `--grupo todos` (falta recargar saldo), validar a mano unos 5 documentos de Tarifas contra el PDF, y probar el contexto de Tarifas en Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`), manteniendo el texto plano para el verificador.
 
