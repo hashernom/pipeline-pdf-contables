@@ -6,6 +6,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
 from motor import config, corpus, llm, muestras
@@ -51,27 +52,60 @@ def _ejemplos_y_citas(refs, part, bloque_key: str, sha: str):
             muestras.citas_referencia(refs, part, bloque_key, excluir=excluir))
 
 
-def estimar_costo(shas: list[str], cat: Catalogo, estrategia: str) -> float:
-    """USD estimados con el mismo contexto y mensajes que se mandarían al modelo."""
+@dataclass
+class Estimacion:
+    costo_usd: float  # solo lo que no está en la caché
+    bloques: int
+    bloques_cache: int
+    documentos: int
+    documentos_cache: int  # documentos cuyos bloques salen todos de la caché
+
+
+def estimar_detalle(shas: list[str], cat: Catalogo, estrategia: str,
+                    cliente: llm.Cliente | None = None) -> Estimacion:
+    """Estima con los mismos mensajes que mandaría `extraer_bloque` en su primer pedido.
+
+    Un bloque cuyo primer pedido ya está en la caché en disco cuesta 0 (el reintento de
+    citas manda otros mensajes y no se mira). Los bloques que sí se pagan siguen contando
+    el documento como caché desde el segundo bloque en la estrategia `completa`.
+    """
+    cliente = cliente or llm.Cliente(config.EXTRACCION / "cache")
     p = config.PRECIO_USD_MTOK
     part = _particion()
     refs, _ = muestras.referencias(config.ORO / "set_de_oro.csv")
-    total = 0.0
+    est = Estimacion(0.0, 0, 0, len(shas), 0)
     for sha in shas:
         paginas = corpus.paginas_con_texto(sha)
+        todos_cache = True
         for i, b in enumerate(cat.bloques):
+            est.bloques += 1
+            if not any(t and t.strip() for t in paginas.values()):
+                est.bloques_cache += 1  # sin texto no se llama al modelo
+                continue
             ejemplos, citas = _ejemplos_y_citas(refs, part, b.key, sha)
             nums = ESTRATEGIAS[estrategia](paginas, citas, b.palabras_clave, b.key)
             ctx = {n: paginas[n] for n in nums if paginas.get(n)}
             msgs = armar_mensajes(b, ctx, ejemplos, estrategia)
+            if cliente.en_cache(msgs):
+                est.bloques_cache += 1
+                continue
+            todos_cache = False
             tokens = [llm.estimar_tokens(m["content"]) for m in msgs]
             if estrategia == "completa":
                 doc, resto = tokens[1], tokens[0] + tokens[2]
-                total += (doc * (p["cache"] if i else p["entrada"]) + resto * p["entrada"]) / 1e6
+                est.costo_usd += (doc * (p["cache"] if i else p["entrada"])
+                                  + resto * p["entrada"]) / 1e6
             else:
-                total += sum(tokens) * p["entrada"] / 1e6
-            total += SALIDA_ESTIMADA_TOKENS * p["salida"] / 1e6
-    return total
+                est.costo_usd += sum(tokens) * p["entrada"] / 1e6
+            est.costo_usd += SALIDA_ESTIMADA_TOKENS * p["salida"] / 1e6
+        est.documentos_cache += todos_cache
+    return est
+
+
+def estimar_costo(shas: list[str], cat: Catalogo, estrategia: str,
+                  cliente: llm.Cliente | None = None) -> float:
+    """USD estimados de lo que realmente se pagaría (lo que está en caché cuesta 0)."""
+    return estimar_detalle(shas, cat, estrategia, cliente).costo_usd
 
 
 def _filas(e: Extraccion, archivo: str, grupo: str) -> list[dict]:

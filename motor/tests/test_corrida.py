@@ -1,3 +1,4 @@
+import copy
 import json
 
 import pytest
@@ -7,7 +8,7 @@ from motor import catalogo, config, llm, muestras
 from motor.catalogo import Bloque, Campo, Catalogo
 from motor.cli import main
 from motor.corrida import (COLUMNAS_EXTRACCION, correr, documentos_objetivo,
-                           estimar_costo)
+                           estimar_costo, estimar_detalle)
 from motor.oro import construir
 
 BK = "tarifas.tarifas_actividades_economicas"
@@ -90,6 +91,47 @@ def test_estimar_costo_completa_cuenta_cache_desde_el_segundo_bloque(entorno):
     dos = Catalogo(version="t", fuente="t", bloques=CAT.bloques * 2)
     assert uno > 0 and uno < estimar_costo([sha], dos, "completa") < 2 * uno
     assert estimar_costo([sha], CAT, "localizada") > 0
+
+
+@pytest.mark.parametrize("estrategia", ["localizada", "completa"])
+def test_estimacion_de_corrida_repetida_es_cero(entorno, estrategia):
+    cli = cliente(entorno)
+    correr("ajuste", estrategia, None, cli, entorno / "a")
+    part = muestras.leer_particion(entorno / "extraccion" / "particion.csv")
+    shas = documentos_objetivo("ajuste", part)
+    assert estimar_costo(shas, CAT, estrategia, llm.Cliente(entorno / "otra_cache")) > 0
+    d = estimar_detalle(shas, CAT, estrategia, cli)
+    assert d.costo_usd == 0.0
+    assert d.bloques_cache == d.bloques == len(shas) * len(CAT.bloques)
+    assert d.documentos_cache == d.documentos == len(shas)
+    assert estimar_costo(shas, CAT, estrategia, cli) == 0.0
+
+
+def test_estimacion_con_cache_parcial_es_menor(entorno):
+    cli = cliente(entorno)
+    correr("ajuste", "completa", None, cli, entorno / "a")  # solo el primer bloque queda en caché
+    part = muestras.leer_particion(entorno / "extraccion" / "particion.csv")
+    shas = documentos_objetivo("ajuste", part)
+    otro = copy.copy(CAT.bloques[0])
+    otro.key, otro.nombre = "tarifas.otro_bloque", "Otro bloque"
+    dos = Catalogo(version="t", fuente="t", bloques=[CAT.bloques[0], otro])
+    sin = estimar_detalle(shas, dos, "completa", llm.Cliente(entorno / "otra_cache"))
+    con = estimar_detalle(shas, dos, "completa", cli)
+    assert sin.bloques_cache == 0 and sin.costo_usd > 0
+    assert 0 < con.bloques_cache < con.bloques == sin.bloques
+    assert con.documentos_cache < con.documentos
+    assert 0 < con.costo_usd < sin.costo_usd
+
+
+def test_cli_muestra_lo_que_sale_de_cache(monkeypatch, entorno, capsys):
+    falso = cliente(entorno)
+    monkeypatch.setattr(llm, "Cliente", lambda cache_dir: falso)
+    assert main(["extraer", "--grupo", "ajuste", "--estrategia", "completa", "--si"]) == 0
+    capsys.readouterr()
+    monkeypatch.setattr("builtins.input", lambda *_: "n")
+    assert main(["extraer", "--grupo", "ajuste", "--estrategia", "completa"]) == 1
+    out = capsys.readouterr().out
+    assert "De caché" in out and "0.00 USD" in out
 
 
 def test_tope_de_costo_detiene(monkeypatch, entorno, capsys):

@@ -86,12 +86,23 @@ class Cliente:
         canon = json.dumps(base, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
-    def completar(self, mensajes: list[dict], max_tokens: int = 4000) -> Respuesta:
-        req = {"model": config.DEEPSEEK_MODELO, "messages": mensajes,
-               "max_tokens": max_tokens, "temperature": 0,
-               "response_format": _FORMATO, "extra_body": _PENSAR}
+    @staticmethod
+    def _pedido(mensajes: list[dict], max_tokens: int) -> dict:
+        return {"model": config.DEEPSEEK_MODELO, "messages": mensajes,
+                "max_tokens": max_tokens, "temperature": 0,
+                "response_format": _FORMATO, "extra_body": _PENSAR}
+
+    def _ruta(self, req: dict) -> Path:
         clave = self._clave(req)
-        ruta = self.cache_dir / clave[:2] / f"{clave}.json"
+        return self.cache_dir / clave[:2] / f"{clave}.json"
+
+    def en_cache(self, mensajes: list[dict], max_tokens: int = 4000) -> bool:
+        """True si `completar` con estos argumentos se resolvería desde la caché en disco."""
+        return self._ruta(self._pedido(mensajes, max_tokens)).exists()
+
+    def completar(self, mensajes: list[dict], max_tokens: int = 4000) -> Respuesta:
+        req = self._pedido(mensajes, max_tokens)
+        ruta = self._ruta(req)
         if ruta.exists():
             d = json.loads(ruta.read_text(encoding="utf-8"))
             return Respuesta(d["texto"], d["finish_reason"],

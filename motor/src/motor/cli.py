@@ -81,8 +81,12 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
     shas = corrida.documentos_objetivo(grupo, part)
     if limite is not None:
         shas = shas[:limite]
-    estimado = corrida.estimar_costo(shas, catalogo.cargar_yaml(config.CATALOGO), estrategia)
-    print(f"Documentos: {len(shas)}. Costo estimado: {estimado:.2f} USD.")
+    cliente = llm.Cliente(config.EXTRACCION / "cache")
+    est = corrida.estimar_detalle(shas, catalogo.cargar_yaml(config.CATALOGO), estrategia, cliente)
+    estimado = est.costo_usd
+    print(f"Documentos: {est.documentos}. De caché: {est.documentos_cache} documentos "
+          f"completos ({est.bloques_cache} de {est.bloques} bloques). "
+          f"Costo estimado de lo nuevo: {estimado:.2f} USD.")
     if estimado > config.TOPE_USD_CORRIDA:
         print(f"El costo estimado ({estimado:.2f} USD) supera el tope de "
               f"{config.TOPE_USD_CORRIDA:.2f} USD por corrida. No se ejecutó nada.",
@@ -92,8 +96,7 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
         print("Corrida cancelada.")
         return 1
     try:
-        corrida.correr(grupo, estrategia, limite, llm.Cliente(config.EXTRACCION / "cache"),
-                       config.EXTRACCION)
+        corrida.correr(grupo, estrategia, limite, cliente, config.EXTRACCION)
     except corrida.CorridaFallida as exc:
         print(f"{exc} No se escribió el CSV.", file=sys.stderr)
         return 3
