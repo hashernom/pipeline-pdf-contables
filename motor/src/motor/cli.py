@@ -13,6 +13,9 @@ SUBCOMANDOS = {
     "matriz": "Procesa la matriz de investigación.",
     "identidad": "Resuelve la identidad de municipios y departamentos.",
     "catalogo": "Valida el catálogo de variables.",
+    "extraer": "Extrae los bloques de la matriz con el modelo.",
+    "localizar-eval": "Mide sin modelo si la localización incluye la página de oro (ajuste).",
+    "evaluar": "Evalúa las extracciones contra el set de oro y escribe el informe.",
     "verificar": "Verifica citas y valores contra la fuente.",
     "todo": "Ejecuta el pipeline completo.",
 }
@@ -42,16 +45,105 @@ def _identidad() -> None:
     identidad.escribir_documentos(config.ORO)
 
 
-def _catalogo() -> None:
+def _catalogo(enriquecer: bool = False) -> None:
     import openpyxl
 
-    from motor import catalogo
+    from motor import catalogo, llm, muestras
 
     wb = openpyxl.load_workbook(config.MATRIZ, data_only=True)
     cat = catalogo.generar(wb, config.HOJAS_ALCANCE)
+    if config.CATALOGO.exists():
+        cat = catalogo.fusionar(cat, catalogo.cargar_yaml(config.CATALOGO))
+    if enriquecer:
+        csv_oro = config.ORO / "set_de_oro.csv"
+        ruta_part = config.EXTRACCION / "particion.csv"
+        if ruta_part.exists():
+            part = muestras.leer_particion(ruta_part)
+        else:
+            part = muestras.particion(csv_oro)
+            muestras.escribir_particion(part, ruta_part)
+        refs, _ = muestras.referencias(csv_oro)
+        cat = catalogo.enriquecer(cat, refs, part, llm.Cliente(config.EXTRACCION / "cache"))
     catalogo.guardar_yaml(cat, config.CATALOGO)
     catalogo.cargar_yaml(config.CATALOGO)
     catalogo.exportar_excel(cat, config.INFORMES / "catalogo-borrador.xlsx")
+
+
+def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
+    import os
+    import sys
+
+    from motor import catalogo, corrida, llm, muestras
+
+    if not os.environ.get("DEEPSEEK_API_KEY"):
+        print("Falta la variable de entorno DEEPSEEK_API_KEY. Defínela antes de extraer; "
+              "no se estimó ni se corrió nada.", file=sys.stderr)
+        return 4
+    ruta_part = config.EXTRACCION / "particion.csv"
+    if not ruta_part.exists():
+        muestras.escribir_particion(muestras.particion(config.ORO / "set_de_oro.csv"), ruta_part)
+    part = muestras.leer_particion(ruta_part)
+    shas = corrida.documentos_objetivo(grupo, part)
+    if limite is not None:
+        shas = shas[:limite]
+    cliente = llm.Cliente(config.EXTRACCION / "cache")
+    est = corrida.estimar_detalle(shas, catalogo.cargar_yaml(config.CATALOGO), estrategia, cliente)
+    estimado = est.costo_usd
+    print(f"Documentos: {est.documentos}. De caché: {est.documentos_cache} documentos "
+          f"completos ({est.bloques_cache} de {est.bloques} bloques). "
+          f"Costo estimado de lo nuevo: {estimado:.2f} USD.")
+    if estimado > config.TOPE_USD_CORRIDA:
+        print(f"El costo estimado ({estimado:.2f} USD) supera el tope de "
+              f"{config.TOPE_USD_CORRIDA:.2f} USD por corrida. No se ejecutó nada.",
+              file=sys.stderr)
+        return 2
+    if not si and input("¿Continuar? [s/N] ").strip().lower() not in ("s", "si", "sí"):
+        print("Corrida cancelada.")
+        return 1
+    try:
+        corrida.correr(grupo, estrategia, limite, cliente, config.EXTRACCION)
+    except corrida.CorridaFallida as exc:
+        print(f"{exc} No se escribió el CSV.", file=sys.stderr)
+        return 3
+    return 0
+
+
+def _evaluar() -> None:
+    import json
+
+    from motor import catalogo, evaluacion, informe_extraccion, muestras
+
+    cat = catalogo.cargar_yaml(config.CATALOGO)
+    csv_oro = config.ORO / "set_de_oro.csv"
+    resultados, costo = {}, {}
+    for ruta in sorted(config.EXTRACCION.glob("extracciones_*.csv")):
+        nombre = ruta.stem.removeprefix("extracciones_")
+        grupo_corrida, _, estrategia = nombre.partition("_")
+        for g in ("prueba", "ajuste"):
+            if grupo_corrida not in (g, "todos"):
+                continue
+            res = evaluacion.evaluar(ruta, csv_oro, g, cat)
+            if res["total"].bloques_encontrados or res["total"].bloques_ref:
+                resultados[f"{g}_{estrategia}"] = res
+            resumen = config.EXTRACCION / f"resumen_{nombre}.json"
+            if g == grupo_corrida and resumen.exists():
+                costo[f"{g}_{estrategia}"] = json.loads(resumen.read_text(encoding="utf-8"))
+    ruta_part = config.EXTRACCION / "particion.csv"
+    sin_ejemplos: list[str] = []
+    if ruta_part.exists():
+        part = muestras.leer_particion(ruta_part)
+        refs, _ = muestras.referencias(csv_oro)
+        sin_ejemplos = [b.key for b in cat.bloques if not muestras.ejemplos(refs, part, b.key)]
+    destino = informe_extraccion.escribir(
+        resultados, costo, informe_extraccion.criterios_catalogo(cat),
+        config.INFORMES / "extraccion-piloto.md", sin_ejemplos)
+    print(f"Informe: {destino}")
+
+
+def _localizar_eval() -> None:
+    from motor import eval_localizar
+
+    eval_localizar.imprimir(eval_localizar.evaluar_localizacion(config.EXTRACCION))
 
 
 def _verificar() -> None:
@@ -75,11 +167,27 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="motor", description="Motor del set de oro.")
     sub = parser.add_subparsers(dest="comando", required=True, metavar="COMANDO")
     for nombre, ayuda in SUBCOMANDOS.items():
-        sub.add_parser(nombre, help=ayuda)
+        p = sub.add_parser(nombre, help=ayuda)
+        if nombre == "catalogo":
+            p.add_argument("--enriquecer", action="store_true",
+                           help="Además genera palabras clave y criterios con el modelo.")
+        if nombre == "extraer":
+            p.add_argument("--grupo", choices=["ajuste", "prueba", "todos"], required=True)
+            p.add_argument("--estrategia", choices=["localizada", "completa"], required=True)
+            p.add_argument("--limite", type=int, default=None, help="Máximo de documentos.")
+            p.add_argument("--si", action="store_true", help="No pedir confirmación.")
     args = parser.parse_args(argv)
     if args.comando == "todo":
         for paso in PASOS.values():
             paso()
+    elif args.comando == "extraer":
+        return _extraer(args.grupo, args.estrategia, args.limite, args.si)
+    elif args.comando == "localizar-eval":
+        _localizar_eval()
+    elif args.comando == "evaluar":
+        _evaluar()
+    elif args.comando == "catalogo":
+        _catalogo(enriquecer=args.enriquecer)
     else:
         PASOS[args.comando]()
     return 0

@@ -18,7 +18,7 @@ Un pipeline que lee cada acuerdo, extrae los campos del catálogo **con su cita 
 
 | Pieza | Carpeta | Tecnología | Estado |
 |---|---|---|---|
-| Motor | `motor/` | Python 3.12, uv, PyMuPDF, RapidFuzz, openpyxl, Pydantic | Hito 0 hecho: set de oro |
+| Motor | `motor/` | Python 3.12, uv, PyMuPDF, RapidFuzz, openpyxl, Pydantic | Hito 0 hecho: set de oro. Hito 1: piloto medido |
 | Interfaz de revisión | `web/` | Next.js 16, React 19, Tailwind 4, PDF.js | Construida con datos simulados de estados financieros |
 | Datos | `datos/` (fuera de git) | PDFs, Excel, CSV | Corpus y set de oro generados |
 | Referencias | `referencias/` | Excel y Word del equipo | DIVIPOLA y material de trabajo |
@@ -59,7 +59,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     H0[Hito 0<br/>Base y set de oro<br/>HECHO]:::hecho
-    H1[Hito 1<br/>Motor de extracción<br/>en PDFs digitales]:::siguiente
+    H1[Hito 1<br/>Motor de extracción<br/>piloto medido]:::siguiente
     H2[Hito 2<br/>Frontend del dominio]
     OCR[Hito OCR<br/>aparte]
     BE[Backend y despliegue]
@@ -72,6 +72,15 @@ flowchart LR
 
 - **Hito 0, base y set de oro (hecho).** Ver [motor.md](motor.md).
 - **Hito 1, motor de extracción.** Recibe un PDF digital y devuelve los campos del catálogo, cada uno con artículo, página y cita. Se mide contra los datos `confiable` del set de oro, y el verificador revisa sus citas.
+
+  **Resultados del piloto (grupo `prueba`, 104 documentos, estrategia `completa`):** citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 % y acierto en valores 79,8 % (5.847/7.325). Por hoja, el acierto es 85,2 % en Actividades No Sujetas, 85,3 % en Elementos del tributo y 46,8 % en Tarifas (citas en verde 15,1 %). Costo del piloto a tarifa pico: 10,14 USD en 104 documentos (0,10 USD por documento) y unos 55 s de espera del modelo por documento; es la suma del uso original de cada respuesta y no cambia aunque la corrida salga de la caché. El gasto real descontado del saldo de DeepSeek fue unos 3,7 USD (0,035 USD por documento): la tarifa pico es a propósito el techo y la facturación real salió más baja. La tasa de citas rechazadas por el verificador es 1,0 %: el 100 % de citas reales es una garantía del sistema y esa tasa es la que mide al modelo. Detalle en [docs/informes/extraccion-piloto.md](../informes/extraccion-piloto.md).
+
+    **Pendientes del hito 1:**
+
+    - La corrida `--grupo todos` no se hizo: el saldo en DeepSeek quedó en 0,50 USD y requiere recarga.
+  - Tarifas: el acierto bajo probablemente no mide bien al motor, porque la matriz repite valores entre secciones y `confiable` solo garantiza que la cita existe. Falta validar a mano unos 5 documentos contra el PDF.
+  - Experimento posible: pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`) para que las tablas lleguen con estructura, y dejar el texto plano para el verificador.
+  - Revisión final de la rama: hecha (arreglos aplicados); falta decidir el merge a `main` con el usuario.
 - **Hito 2, frontend del dominio.** Adaptar `web/` a acuerdos tributarios, con la cita y su página a la vista para aprobar o corregir.
 - **Hito OCR, aparte.** El extractor recibe texto página por página sin importar de dónde sale, así que el OCR se conecta después sin cambiar nada más.
 
