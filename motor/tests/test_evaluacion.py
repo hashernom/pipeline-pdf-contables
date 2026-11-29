@@ -419,3 +419,30 @@ def test_informe_muestra_exclusiones_de_tarifas(tmp_path, cat):
     assert a == escribir(r, {}, [], tmp_path / "b.md").read_bytes()
     t = a.decode("utf-8")
     assert "excluidas de la métrica" in t and "`prueba_completa`: 8" in t
+
+
+def test_evaluar_prefiere_la_corrida_propia_del_grupo(tmp_path, cat, monkeypatch):
+    oro_dir = tmp_path / "oro"
+    oro_dir.mkdir()
+    oro_csv(oro_dir / "set_de_oro.csv", [ref(B1, B1 + ".pres", "si")])
+    exdir = tmp_path / "extraccion"
+    exdir.mkdir()
+    # la corrida propia acierta (si) y la del grupo "todos" falla (no) para el mismo documento
+    ext_csv(exdir / "extracciones_prueba_completa.csv",
+            [fila(B1, B1 + ".pres", "si", rol="presencia")])
+    ext_csv(exdir / "extracciones_todos_completa.csv",
+            [fila(B1, B1 + ".pres", "no", rol="presencia", grupo="todos")])
+    monkeypatch.setattr(config, "ORO", oro_dir)
+    monkeypatch.setattr(config, "EXTRACCION", exdir)
+    monkeypatch.setattr(config, "INFORMES", tmp_path / "informes")
+    capturado = {}
+    real = __import__("motor.informe_extraccion", fromlist=["escribir"]).escribir
+
+    def espia(resultados, *a, **k):
+        capturado.update(resultados)
+        return real(resultados, *a, **k)
+
+    monkeypatch.setattr("motor.informe_extraccion.escribir", espia)
+    assert main(["evaluar"]) == 0
+    m = capturado["prueba_completa"]["total"]
+    assert m.valores_comparables == 1 and m.valores_ok == 1
