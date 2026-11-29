@@ -6,6 +6,7 @@ import json
 import math
 import os
 import tempfile
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -96,6 +97,8 @@ class Cliente:
     def __init__(self, cache_dir: Path, transporte: Transporte | None = None):
         self.cache_dir = Path(cache_dir)
         self._transporte = transporte
+        self._candado = threading.Lock()
+        self.gastado_usd = 0.0  # USD pagados por este cliente (las respuestas de caché no suman)
 
     def _enviar(self, req: dict) -> dict:
         if self._transporte is None:
@@ -137,6 +140,8 @@ class Cliente:
         u = d["uso"]
         uso = Uso(u["entrada"], u["cache"], u["salida"], time.monotonic() - t0)
         resp = Respuesta(d["texto"], d["finish_reason"], uso, desde_cache=False)
+        with self._candado:
+            self.gastado_usd += uso.costo_usd()
         if resp.finish_reason == "stop":
             _guardar_cache(ruta, {
                 "texto": resp.texto, "finish_reason": resp.finish_reason,

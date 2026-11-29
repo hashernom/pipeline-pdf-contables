@@ -150,17 +150,20 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
         shas = shas[:limite]
     archivos = {r["sha256"]: r["archivo_estandar"] for r in _leer(config.CORPUS / "corpus.csv")}
 
+    gasto_inicial = cliente.gastado_usd  # lo pagado cuenta aunque un documento falle a medias
+
     def procesar(sha: str):
         t0 = time.monotonic()
         paginas = corpus.paginas_con_texto(sha)
         gr = part.get(sha, "corpus")
-        filas, costo = [], 0.0
+        filas, piloto, seg_piloto = [], 0.0, 0.0
         for b in cat.bloques:
             ejemplos, citas = _ejemplos_y_citas(refs, part, b.key, sha)
             e = extraer_bloque(b, paginas, cliente, ejemplos, citas, estrategia, sha)
-            costo += (e.uso_real or llm.Uso(0, 0, 0, 0.0)).costo_usd()
+            piloto += e.uso.costo_usd()
+            seg_piloto += e.uso.segundos
             filas += _filas(e, archivos.get(sha, ""), gr)
-        return sha, filas, costo, time.monotonic() - t0
+        return sha, filas, piloto, seg_piloto, time.monotonic() - t0
 
     def seguro(sha: str):
         try:
@@ -168,7 +171,7 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
         except Exception as exc:  # un documento fallido no detiene la corrida
             return sha, exc
 
-    filas, costo, segundos = [], 0.0, 0.0
+    filas, costo, segundos, seg_piloto = [], 0.0, 0.0, 0.0
     fallidos: list[dict] = []
     terminados = 0
     with ThreadPoolExecutor(config.CONCURRENCIA) as pool:
@@ -178,9 +181,10 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
                 fallidos.append({"sha256": sha, "error": _describir_error(exc)})
                 print(f"{sha[:12]}: FALLÓ ({fallidos[-1]['error']})")
                 continue
-            sha, fs, c, seg = res
+            sha, fs, c, sp, seg = res
             filas += fs
             costo += c
+            seg_piloto += sp
             segundos += seg
             terminados += 1
             print(f"{sha[:12]}: {seg:.1f} s")
@@ -199,9 +203,16 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
         w = csv.DictWriter(fh, fieldnames=COLUMNAS_EXTRACCION)
         w.writeheader()
         w.writerows(filas)
+    real = cliente.gastado_usd - gasto_inicial
     resumen = {"documentos": terminados, "documentos_fallidos": fallidos,
-               "costo_usd_real": round(costo, 6), "segundos_total": round(segundos, 1)}
+               # costo de ESTA corrida: lo servido desde la caché no suma
+               "costo_usd_real": round(real, 6),
+               # costo y tiempo originales de los documentos terminados (la caché los
+               # conserva), estables entre corridas: son los que usa el informe
+               "costo_usd_piloto": round(costo, 6), "segundos_piloto": round(seg_piloto, 1),
+               "segundos_total": round(segundos, 1)}
     (destino / f"resumen_{grupo}_{estrategia}.json").write_text(
         json.dumps(resumen, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"costo real: {costo:.4f} USD ({terminados} documentos) -> {ruta}")
+    print(f"costo real: {real:.4f} USD (de esta corrida); costo del piloto: {costo:.4f} USD "
+          f"({terminados} documentos) -> {ruta}")
     return ruta

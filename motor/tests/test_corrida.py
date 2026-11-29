@@ -29,6 +29,7 @@ def entorno(entorno_corpus, monkeypatch):
     monkeypatch.setattr(config, "ORO", t / "oro")
     monkeypatch.setattr(config, "EXTRACCION", t / "extraccion")
     monkeypatch.setattr(config, "CATALOGO", t / "variables.yaml")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "clave-de-prueba")
     return t
 
 
@@ -155,9 +156,43 @@ def test_cli_corre_con_confirmacion(monkeypatch, entorno):
 def test_corrida_escribe_resumen_de_costo(entorno):
     correr("ajuste", "localizada", None, cliente(entorno), entorno / "a")
     resumen = json.loads((entorno / "a" / "resumen_ajuste_localizada.json").read_text(encoding="utf-8"))
-    assert set(resumen) == {"documentos", "documentos_fallidos", "costo_usd_real", "segundos_total"}
+    assert set(resumen) == {"documentos", "documentos_fallidos", "costo_usd_real",
+                            "costo_usd_piloto", "segundos_total", "segundos_piloto"}
     assert resumen["documentos"] >= 1 and resumen["costo_usd_real"] > 0
-    assert resumen["segundos_total"] >= 0
+    assert resumen["segundos_total"] >= 0 and resumen["segundos_piloto"] >= 0
+
+
+def test_resumen_conserva_costo_del_piloto_si_sale_de_cache(entorno):
+    cl = cliente(entorno)
+    correr("ajuste", "localizada", None, cl, entorno / "a")
+    correr("ajuste", "localizada", None, cl, entorno / "b")  # todo desde la caché
+    a, b = (json.loads((entorno / d / "resumen_ajuste_localizada.json").read_text(encoding="utf-8"))
+            for d in "ab")
+    assert a["costo_usd_real"] > 0 and b["costo_usd_real"] == 0
+    assert b["costo_usd_piloto"] == a["costo_usd_piloto"] > 0
+    assert b["segundos_piloto"] == pytest.approx(a["segundos_piloto"], abs=1e-3)
+
+
+def test_costo_de_documento_fallido_a_mitad_se_cuenta_en_lo_real(entorno, monkeypatch):
+    from motor import corpus, corrida
+    sha = next(iter(leer(entorno / "corpus" / "corpus.csv")))["sha256"]
+    malo = "f" * 64
+    monkeypatch.setattr(corrida, "documentos_objetivo", lambda g, p: [sha, malo])
+    real = corrida.extraer_bloque
+
+    def extraer(b, paginas, cl, ej, citas, est, s):
+        if s == malo:
+            cl.completar([{"role": "user", "content": "otro JSON"}])  # paga y luego falla
+            raise Error402("Insufficient Balance")
+        return real(b, paginas, cl, ej, citas, est, s)
+    monkeypatch.setattr(corrida, "extraer_bloque", extraer)
+    paginas = corpus.paginas_con_texto(sha)
+    monkeypatch.setattr(corrida.corpus, "paginas_con_texto", lambda s: paginas)
+    correr("ajuste", "localizada", None, cliente(entorno), entorno / "a")
+    r = json.loads((entorno / "a" / "resumen_ajuste_localizada.json").read_text(encoding="utf-8"))
+    uno = llm.Uso(100, 20, 30, 0).costo_usd()
+    assert r["costo_usd_piloto"] == pytest.approx(uno, abs=1e-6)
+    assert r["costo_usd_real"] == pytest.approx(2 * uno, abs=1e-6)
 
 
 class Error402(Exception):
