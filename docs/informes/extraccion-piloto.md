@@ -2,6 +2,72 @@
 
 Citas reales mide alucinación: de los bloques `ENCONTRADO`, cuántos tienen una cita que aparece en el documento (verde o amarillo). La cobertura se lee siempre junto a las citas reales: de los bloques confiables del set de oro, cuántos encontró el motor. El acierto en valores usa solo referencias `confiable`.
 
+## Corrida prueba_completa
+
+### Total
+
+| Corrida | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|
+| total | 100.0 % | 88.0 % | 97.0 % (802/827) | 93.6 % | 79.8 % (5847/7325) | 387 |
+
+### Por hoja
+
+| Hoja | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|
+| Actividades No Sujetas | 100.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 85.2 % (1035/1215) | 40 |
+| Elementos del tributo | 100.0 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.3 % (4329/5077) | 288 |
+| Tarifas | 100.0 % | 15.1 % | 97.2 % (35/36) | 97.1 % | 46.8 % (483/1033) | 59 |
+
+### Los 10 bloques con peor acierto
+
+| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|
+| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/3) | 4 |
+| tarifas.tarifas_actividades_economicas | 100.0 % | 11.8 % | 100.0 % (35/35) | 97.1 % | 46.9 % (483/1030) | 55 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 31.8 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 15 |
+| elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 100.0 % | 55.6 % (5/9) | 100.0 % | 55.6 % (5/9) | 13 |
+| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 92.3 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 72.2 % (252/349) | 19 |
+| elementos_del_tributo.base_gravable | 100.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 76.9 % (249/324) | 13 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
+| elementos_del_tributo.anticipo | 100.0 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
+
+### Los 10 bloques con mejor acierto
+
+| Bloque | Citas reales | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
+|---|---|---|---|---|---|---|
+| elementos_del_tributo.hecho_imponible | 100.0 % | 95.1 % | 100.0 % (35/35) | 100.0 % | 100.0 % (35/35) | 65 |
+| elementos_del_tributo.sujeto_activo | 100.0 % | 98.0 % | 98.7 % (77/78) | 90.9 % | 97.4 % (76/78) | 18 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 95.6 % | 97.8 % (44/45) | 90.9 % | 93.3 % (42/45) | 39 |
+| elementos_del_tributo.periodo_gravable | 100.0 % | 97.9 % | 96.1 % (74/77) | 90.5 % | 92.7 % (508/548) | 13 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 95.1 % | 98.9 % (87/88) | 96.6 % | 90.2 % (714/792) | 3 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 93.3 % | 100.0 % (83/83) | 89.2 % | 88.8 % (1547/1742) | 7 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.8 % (995/1159) | 24 |
+| elementos_del_tributo.anticipo | 100.0 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
+
+### Señales secundarias
+
+- Campos de texto libre (parecido >= 90): 74/165.
+- Referencias `revisar` (no entran al acierto): 1354/1855 coinciden.
+- Hallazgos sin referencia (no cuentan como error): 387.
+- Costo y tiempo: 0.03 USD por documento (3.34 USD en 104 documentos), 25.3 s por documento.
+
+### Ejemplos de desacuerdo
+
+- `01d114da5b9e` elementos_del_tributo.hecho_generador.con_establecimiento: la matriz dice `si` y el motor `no`.
+  Cita del motor: El hecho generador del Impuesto de Industria y Comercio está constituido por el ejercicio o realización directa o indirecta de cualquier actividad industrial, comercial o de servicios en la jurisdicción del Municipio de Buenavista.
+- `01d114da5b9e` elementos_del_tributo.hecho_generador.de_forma_ocasional: la matriz dice `si` y el motor `no`.
+  Cita del motor: El hecho generador del Impuesto de Industria y Comercio está constituido por el ejercicio o realización directa o indirecta de cualquier actividad industrial, comercial o de servicios en la jurisdicción del Municipio de Buenavista.
+- `01d114da5b9e` elementos_del_tributo.hecho_generador.de_forma_permanente: la matriz dice `si` y el motor `no`.
+  Cita del motor: El hecho generador del Impuesto de Industria y Comercio está constituido por el ejercicio o realización directa o indirecta de cualquier actividad industrial, comercial o de servicios en la jurisdicción del Municipio de Buenavista.
+- `01d114da5b9e` elementos_del_tributo.hecho_generador.sin_establecimiento: la matriz dice `si` y el motor `no`.
+  Cita del motor: El hecho generador del Impuesto de Industria y Comercio está constituido por el ejercicio o realización directa o indirecta de cualquier actividad industrial, comercial o de servicios en la jurisdicción del Municipio de Buenavista.
+- `01d114da5b9e` elementos_del_tributo.sujeto_pasivos.departamento: la matriz dice `si` y el motor `no`.
+  Cita del motor: Es sujeto pasivo del Impuesto de Industria y Comercio la persona natural o jurídica, o la sociedad de hecho, que realice el hecho generador de la obligación tributaria.
+
 ## Corrida ajuste_completa (referencia de ajuste, no es la medición final)
 
 ### Total
