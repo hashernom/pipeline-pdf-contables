@@ -56,3 +56,37 @@ def test_deepseek_responde(tmp_path):
     r = Cliente(tmp_path).completar(
         [{"role": "user", "content": 'Responde en JSON: {"ok": true}'}], max_tokens=50)
     assert r.uso.salida > 0 and r.texto.strip().startswith("{")
+
+
+def test_cache_corrupta_se_ignora_y_se_sobrescribe(tmp_path):
+    llamadas = []
+    c = Cliente(tmp_path, transporte=_t(llamadas))
+    ruta = c._ruta(c._pedido(MSG, 4000))
+    ruta.parent.mkdir(parents=True)
+    ruta.write_text("esto no es json {{{", encoding="utf-8")
+    assert c.en_cache(MSG) is False
+    r = c.completar(MSG)
+    assert len(llamadas) == 1 and not r.desde_cache
+    assert c.en_cache(MSG) is True and c.completar(MSG).desde_cache
+
+
+@pytest.mark.parametrize("contenido", ['{"texto": "x"}', '[1, 2]', '{"texto": "x", "finish_reason": "stop", "uso": 5}'])
+def test_cache_incompleta_se_ignora(tmp_path, contenido):
+    llamadas = []
+    c = Cliente(tmp_path, transporte=_t(llamadas))
+    ruta = c._ruta(c._pedido(MSG, 4000))
+    ruta.parent.mkdir(parents=True)
+    ruta.write_text(contenido, encoding="utf-8")
+    assert c.en_cache(MSG) is False
+    c.completar(MSG)
+    assert len(llamadas) == 1
+
+
+def test_escritura_concurrente_no_deja_temporales(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    c = Cliente(tmp_path, transporte=_t([]))
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(lambda _: c.completar(MSG), range(16)))
+    assert not list(tmp_path.rglob("*.tmp")) and not list(tmp_path.rglob("tmp*"))
+    assert c.completar(MSG).desde_cache

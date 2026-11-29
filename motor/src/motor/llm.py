@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import os
+import tempfile
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -67,6 +68,30 @@ def _transporte_real() -> Transporte:
     return enviar
 
 
+def _leer_cache(ruta: Path) -> dict | None:
+    """Entrada de caché válida o None (archivo ausente, corrupto o incompleto)."""
+    try:
+        d = json.loads(ruta.read_text(encoding="utf-8"))
+        Uso(**d["uso"])
+        d["texto"], d["finish_reason"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return d
+
+
+def _guardar_cache(ruta: Path, datos: dict) -> None:
+    """Escritura atómica con un temporal único por llamada (varios hilos escriben a la vez)."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=ruta.parent, suffix=".tmp",
+                                     delete=False) as fh:
+        tmp = Path(fh.name)
+        json.dump(datos, fh, ensure_ascii=False)
+    try:
+        os.replace(tmp, ruta)
+    except OSError:  # en Windows falla si otro hilo la está leyendo; ya hay una entrada igual
+        tmp.unlink(missing_ok=True)
+
+
 class Cliente:
     def __init__(self, cache_dir: Path, transporte: Transporte | None = None):
         self.cache_dir = Path(cache_dir)
@@ -98,13 +123,13 @@ class Cliente:
 
     def en_cache(self, mensajes: list[dict], max_tokens: int = 4000) -> bool:
         """True si `completar` con estos argumentos se resolvería desde la caché en disco."""
-        return self._ruta(self._pedido(mensajes, max_tokens)).exists()
+        return _leer_cache(self._ruta(self._pedido(mensajes, max_tokens))) is not None
 
     def completar(self, mensajes: list[dict], max_tokens: int = 4000) -> Respuesta:
         req = self._pedido(mensajes, max_tokens)
         ruta = self._ruta(req)
-        if ruta.exists():
-            d = json.loads(ruta.read_text(encoding="utf-8"))
+        d = _leer_cache(ruta)
+        if d is not None:
             return Respuesta(d["texto"], d["finish_reason"],
                              Uso(**d["uso"]), desde_cache=True)
         t0 = time.monotonic()
@@ -113,12 +138,8 @@ class Cliente:
         uso = Uso(u["entrada"], u["cache"], u["salida"], time.monotonic() - t0)
         resp = Respuesta(d["texto"], d["finish_reason"], uso, desde_cache=False)
         if resp.finish_reason == "stop":
-            ruta.parent.mkdir(parents=True, exist_ok=True)
-            tmp = ruta.with_suffix(".tmp")
-            tmp.write_text(json.dumps(
-                {"texto": resp.texto, "finish_reason": resp.finish_reason,
-                 "uso": {"entrada": uso.entrada, "cache": uso.cache,
-                         "salida": uso.salida, "segundos": uso.segundos}},
-                ensure_ascii=False), encoding="utf-8")
-            os.replace(tmp, ruta)
+            _guardar_cache(ruta, {
+                "texto": resp.texto, "finish_reason": resp.finish_reason,
+                "uso": {"entrada": uso.entrada, "cache": uso.cache,
+                        "salida": uso.salida, "segundos": uso.segundos}})
         return resp
