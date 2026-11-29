@@ -24,7 +24,7 @@ Responsables: Santiago Afanador Aguello y Mariana Acero.
 
 **Pendientes del hito 1:**
 
-- La corrida `--grupo todos` no se hizo: el saldo en DeepSeek quedó en 0,50 USD y requiere recarga.
+- La corrida `--grupo todos` está hecha (estrategia `completa`): 229 de 229 documentos, 0 fallidos, 38.472 bloques; 30.276 ENCONTRADO y 8.196 NO_ENCONTRADO. Semáforo del grupo `todos`: verde 22.073 (57,4 %), amarillo 8.203 (21,3 %), rojo 8.196 (21,3 %). Gasto real medido por saldo de DeepSeek en los 95 documentos nuevos: 2,66 USD (5,04 a 2,38 USD), unos 0,028 USD por documento nuevo; a tarifa pico la corrida costó 5,61 USD. El grupo `todos` casi no tiene referencias en la matriz, así que no se mide acierto en él; la medición final sigue siendo la del grupo `prueba`.
 - Tarifas: el acierto bajo probablemente no mide bien al motor, porque la matriz repite valores entre secciones y `confiable` solo garantiza que la cita existe. Falta validar a mano unos 5 documentos contra el PDF.
 - Experimento posible: pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`) para que las tablas lleguen con estructura, y dejar el texto plano para el verificador.
 - Revisión final de la rama: hecha (arreglos aplicados); falta decidir el merge a `main` con el usuario.

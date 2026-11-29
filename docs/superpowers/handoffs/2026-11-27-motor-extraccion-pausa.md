@@ -17,7 +17,7 @@ Fecha: 27 nov 2026. Pausado por falta de saldo en DeepSeek (HTTP 402).
 | 1 a 7: partición, cliente DeepSeek, localización, catálogo, extractor, `extraer`, `evaluar` | ✅ hechas y revisadas |
 | 8b: tolerancia a fallos por documento, `localizar-eval`, tablas largas de Tarifas | ✅ hecha y revisada |
 | 8c: el `0` de la matriz no cuenta como referencia | ✅ hecha y revisada |
-| 8: corrida real del piloto, documentación y estrategia elegida (`completa`) | ✅ hecha, salvo la corrida `--grupo todos` (falta saldo) |
+| 8: corrida real del piloto, documentación y estrategia elegida (`completa`) | ✅ hecha, incluida la corrida `--grupo todos` (229 documentos, 0 fallidos) |
 | Revisión final de la rama | ✅ hecha; arreglos aplicados (caché, costos del resumen, citas rechazadas, clave). Falta decidir el merge |
 
 Pruebas: `cd motor && uv run pytest -m "not datos" -q` → 157 passed.
@@ -49,7 +49,7 @@ El acierto de Tarifas contra la matriz es bajo (27 % en `completa`). Probablemen
 
 ## Pendientes
 
-- **Corrida `--grupo todos`:** no se hizo. El saldo quedó en 0,50 USD y requiere recarga.
+- **Corrida `--grupo todos`:** hecha el 29 nov 2026. 229 de 229 documentos, 0 fallidos, 38.472 bloques; 30.276 ENCONTRADO y 8.196 NO_ENCONTRADO. Semáforo del grupo `todos`: verde 22.073 (57,4 %), amarillo 8.203 (21,3 %), rojo 8.196 (21,3 %). Gasto real medido por saldo de DeepSeek en los 95 documentos nuevos: 2,66 USD (5,04 a 2,38 USD), unos 0,028 USD por documento nuevo; a tarifa pico la corrida costó 5,61 USD. El grupo `todos` casi no tiene referencias en la matriz, así que no se mide acierto en él; la medición final sigue siendo la del grupo `prueba`. Saldo final: 2,38 USD.
 - **Tarifas:** validar a mano unos 5 documentos contra el PDF (ver el hallazgo de arriba).
 - **Experimento posible:** pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`), con el texto plano para el verificador.
 - **Revisión final de la rama** y repaso de los hallazgos menores diferidos. Preguntar al usuario antes de mergear a `main`.
