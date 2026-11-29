@@ -166,7 +166,7 @@ def _verificaciones_elementos(wb):
 
 
 @pytest.mark.datos
-def test_tasa_elementos_digitales(wb):
+def test_tasa_elementos_digitales(wb, tmp_path):
     """Población de referencia: Pág. con un solo entero dentro del documento."""
     import json
     import re
@@ -197,7 +197,7 @@ def test_tasa_elementos_digitales(wb):
             {"fila": f, "bloque": b, "score": round(r.score, 1), "cita": c[:120].replace("\n", " ")}
             for f, b, c, _, r in noenc[:3]],
     }
-    salida = cfg.RAIZ / ".superpowers/sdd/2026-11-26-base-set-de-oro/task-7-calibracion.json"
+    salida = tmp_path / "task-7-calibracion.json"
     salida.write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
     assert 0.80 <= tasa <= 0.95
