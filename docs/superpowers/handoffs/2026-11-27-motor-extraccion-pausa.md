@@ -26,6 +26,8 @@ Pruebas: `cd motor && uv run pytest -m "not datos" -q` → 157 passed.
 
 Medición final (grupo `prueba`, 104/104 documentos, 0 fallidos, estrategia `completa`): citas reales 100 %, citas en verde 88,0 %, cobertura 97,0 % (802/827), página correcta 93,6 %, acierto en valores 79,8 % (5.847/7.325). Por hoja: Actividades No Sujetas 85,2 %, Elementos del tributo 85,3 %, Tarifas 46,8 % (citas en verde 15,1 %). Costo real unos 3,7 USD; unos 25 s por documento.
 
+**Pedido nuevo de Tarifas (29 nov 2026):** el bloque `tarifas_actividades_economicas` ahora pide una tarifa única por categoría. La métrica excluye las referencias de Tarifas planas (el mismo valor en 3 o más secciones del documento; `claves_tarifa_no_informativas` en `evaluacion.py`): 316 valores en `prueba` y 214 en `ajuste`. No se excluyen los rangos con mínimo = máximo en todas las secciones, porque un acuerdo con tarifa única por actividad los tiene legítimamente. Con el pedido nuevo, `prueba`/`completa` pasa de 79,8 % de acierto total y 46,8 % en Tarifas (sin exclusión) a 83,2 % (5.829/7.009) y 64,9 % (465/717); con la exclusión y el pedido viejo eran 82,8 % y 60,8 %. Citas en verde de Tarifas 15,0 %, cobertura de Tarifas 97,2 % (35/36), citas rechazadas de Tarifas 0,0 %. En `ajuste`/`completa`: total 79,9 % (1.733/2.169) y Tarifas 56,2 % (164/292), frente a 79,8 % y 55,1 % con el pedido viejo. Gasto real de la re-extracción de Tarifas: 0,158 USD en 30 documentos de ajuste y 0,559 USD en los 104 de `prueba` (unos 0,0053 USD por documento, solo el bloque nuevo; el saldo mostrado por DeepSeek se actualiza con retraso). El grupo `todos` quedó con el pedido viejo de Tarifas; re-correrlo costaría unos 95 × 0,0053 ≈ 0,5 USD. El comando `evaluar` ahora prefiere la corrida propia de cada grupo sobre la del grupo `todos` (antes esta última sobrescribía a `prueba` y `ajuste` en el informe).
+
 ## Resultados del grupo de ajuste (referencia, anteriores a la medición final)
 
 Están en [informes/extraccion-piloto.md](../../informes/extraccion-piloto.md), generado con `motor evaluar`.
@@ -50,7 +52,7 @@ El acierto de Tarifas contra la matriz es bajo (27 % en `completa`). Probablemen
 ## Pendientes
 
 - **Corrida `--grupo todos`:** hecha el 29 nov 2026. 229 de 229 documentos, 0 fallidos, 3.893 bloques (38.472 filas de campo); 2.721 ENCONTRADO y 1.172 NO_ENCONTRADO. Semáforo por bloque del grupo `todos`: verde 2.415 (62,0 %), amarillo 306 (7,9 %), rojo 1.172 (30,1 %). Gasto real medido por saldo de DeepSeek en los 95 documentos nuevos: 2,66 USD (5,04 a 2,38 USD), unos 0,028 USD por documento nuevo; a tarifa pico la corrida costó 5,61 USD. El grupo `todos` casi no tiene referencias en la matriz, así que no se mide acierto en él; la medición final sigue siendo la del grupo `prueba`. Saldo final: 2,38 USD.
-- **Tarifas:** validar a mano unos 5 documentos contra el PDF (ver el hallazgo de arriba).
+- **Tarifas:** la validación manual del ajuste está en `docs/informes/validacion-tarifas.md`; falta decidir si se re-corre el grupo `todos` con el pedido nuevo.
 - **Experimento posible:** pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`), con el texto plano para el verificador.
 - **Revisión final de la rama** y repaso de los hallazgos menores diferidos. Preguntar al usuario antes de mergear a `main`.
 
