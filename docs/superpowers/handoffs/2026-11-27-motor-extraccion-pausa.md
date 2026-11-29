@@ -49,7 +49,7 @@ El acierto de Tarifas contra la matriz es bajo (27 % en `completa`). Probablemen
 
 ## Pendientes
 
-- **Corrida `--grupo todos`:** hecha el 29 nov 2026. 229 de 229 documentos, 0 fallidos, 38.472 bloques; 30.276 ENCONTRADO y 8.196 NO_ENCONTRADO. Semáforo del grupo `todos`: verde 22.073 (57,4 %), amarillo 8.203 (21,3 %), rojo 8.196 (21,3 %). Gasto real medido por saldo de DeepSeek en los 95 documentos nuevos: 2,66 USD (5,04 a 2,38 USD), unos 0,028 USD por documento nuevo; a tarifa pico la corrida costó 5,61 USD. El grupo `todos` casi no tiene referencias en la matriz, así que no se mide acierto en él; la medición final sigue siendo la del grupo `prueba`. Saldo final: 2,38 USD.
+- **Corrida `--grupo todos`:** hecha el 29 nov 2026. 229 de 229 documentos, 0 fallidos, 3.893 bloques (38.472 filas de campo); 2.721 ENCONTRADO y 1.172 NO_ENCONTRADO. Semáforo por bloque del grupo `todos`: verde 2.415 (62,0 %), amarillo 306 (7,9 %), rojo 1.172 (30,1 %). Gasto real medido por saldo de DeepSeek en los 95 documentos nuevos: 2,66 USD (5,04 a 2,38 USD), unos 0,028 USD por documento nuevo; a tarifa pico la corrida costó 5,61 USD. El grupo `todos` casi no tiene referencias en la matriz, así que no se mide acierto en él; la medición final sigue siendo la del grupo `prueba`. Saldo final: 2,38 USD.
 - **Tarifas:** validar a mano unos 5 documentos contra el PDF (ver el hallazgo de arriba).
 - **Experimento posible:** pasar el contexto de Tarifas como Markdown por página con PyMuPDF4LLM (`to_markdown(page_chunks=True)`), con el texto plano para el verificador.
 - **Revisión final de la rama** y repaso de los hallazgos menores diferidos. Preguntar al usuario antes de mergear a `main`.
