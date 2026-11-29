@@ -201,3 +201,11 @@ def test_extraer_bloque_pasa_la_clave_del_bloque_a_la_estrategia(monkeypatch):
     with pytest.raises(RuntimeError):
         extractor.extraer_bloque(bloque, {1: "texto"}, Nada(), [], [], "localizada", "s")
     assert vistos == ["b.k"]
+
+
+def test_campos_y_unidades_nulos_no_rompen(tmp_path):
+    texto = json.dumps({"estado": "ENCONTRADO", "articulo": "5", "pagina": 2, "cita": CITA_OK,
+                        "campos": None, "unidades": None})
+    e = extraer_bloque(bloque_sp, P, cli(tmp_path, texto), [], [])
+    assert e.estado == "ENCONTRADO" and e.intentos == 1
+    assert all(c.valor is None for c in e.campos)

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
 from motor import llm
 from motor.catalogo import Bloque, Campo
@@ -47,8 +47,14 @@ class RespuestaModelo(BaseModel):
     articulo: str | None = None
     pagina: int | None = None
     cita: str | None = None
-    campos: dict[str, str | None] = {}
-    unidades: dict[str, str] = {}
+    campos: dict[str, str | None] | None = None
+    unidades: dict[str, str] | None = None
+
+    @model_validator(mode="after")
+    def _sin_nulos(self):
+        self.campos = self.campos or {}
+        self.unidades = self.unidades or {}
+        return self
 
 
 @dataclass
