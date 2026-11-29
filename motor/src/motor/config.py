@@ -49,3 +49,6 @@ BLOQUES_TABLA: tuple[str, ...] = (
 )
 N_EJEMPLOS: int = 3
 CONCURRENCIA: int = 8
+# Estrategia elegida por `motor evaluar` en el grupo de ajuste: citas reales 100 % en ambas y
+# mayor acierto (73,1 % contra 70,5 % de `localizada`).
+ESTRATEGIA_ELEGIDA: str = "completa"
