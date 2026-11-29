@@ -10,7 +10,7 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 1.0 % | 88.0 % | 97.0 % (802/827) | 93.6 % | 79.8 % (5847/7325) | 387 |
+| total | 100.0 % | 1.0 % | 88.0 % | 97.0 % (802/827) | 93.6 % | 82.9 % (5725/6905) | 387 |
 
 ### Por hoja
 
@@ -18,16 +18,16 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 |---|---|---|---|---|---|---|---|
 | Actividades No Sujetas | 100.0 % | 0.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 85.2 % (1035/1215) | 40 |
 | Elementos del tributo | 100.0 % | 1.2 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.3 % (4329/5077) | 288 |
-| Tarifas | 100.0 % | 0.9 % | 15.1 % | 97.2 % (35/36) | 97.1 % | 46.8 % (483/1033) | 59 |
+| Tarifas | 100.0 % | 0.9 % | 15.1 % | 97.2 % (35/36) | 97.1 % | 58.9 % (361/613) | 59 |
 
 ### Los 10 bloques con peor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/3) | 4 |
-| tarifas.tarifas_actividades_economicas | 100.0 % | 1.0 % | 11.8 % | 100.0 % (35/35) | 97.1 % | 46.9 % (483/1030) | 55 |
 | elementos_del_tributo.base_presunta_minima | 100.0 % | 4.3 % | 31.8 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 15 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 55.6 % (5/9) | 100.0 % | 55.6 % (5/9) | 13 |
+| tarifas.tarifas_actividades_economicas | 100.0 % | 1.0 % | 11.8 % | 100.0 % (35/35) | 97.1 % | 59.2 % (361/610) | 55 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.3 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
 | elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 72.2 % (252/349) | 19 |
 | elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 76.9 % (249/324) | 13 |
@@ -76,7 +76,7 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.8 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 73.1 % (1741/2383) | 115 |
+| total | 100.0 % | 0.8 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 81.1 % (1712/2111) | 115 |
 
 ### Por hoja
 
@@ -84,15 +84,15 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 |---|---|---|---|---|---|---|---|
 | Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.1 % (321/377) | 11 |
 | Elementos del tributo | 100.0 % | 0.6 % | 96.2 % | 97.6 % (201/206) | 93.0 % | 83.2 % (1248/1500) | 88 |
-| Tarifas | 100.0 % | 3.0 % | 18.8 % | 100.0 % (15/15) | 100.0 % | 34.0 % (172/506) | 16 |
+| Tarifas | 100.0 % | 3.0 % | 18.8 % | 100.0 % (15/15) | 100.0 % | 61.1 % (143/234) | 16 |
 
 ### Los 10 bloques con peor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 8.3 % (1/12) | 2 |
-| tarifas.tarifas_actividades_economicas | 100.0 % | 3.3 % | 10.3 % | 100.0 % (14/14) | 100.0 % | 34.6 % (171/494) | 14 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.9 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
+| tarifas.tarifas_actividades_economicas | 100.0 % | 3.3 % | 10.3 % | 100.0 % (14/14) | 100.0 % | 64.0 % (142/222) | 14 |
 | elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 73.7 % (14/19) | 2 |
 | elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 40.0 % | 100.0 % (2/2) | 100.0 % | 75.0 % (9/12) | 8 |
 | elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 92.6 % | 94.7 % (18/19) | 88.9 % | 75.8 % (72/95) | 7 |
@@ -145,7 +145,7 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 70.5 % (1680/2383) | 104 |
+| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 78.4 % (1655/2111) | 104 |
 
 ### Por hoja
 
@@ -153,15 +153,15 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 |---|---|---|---|---|---|---|---|
 | Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 88.9 % (24/27) | 91.7 % | 79.3 % (299/377) | 12 |
 | Elementos del tributo | 100.0 % | 0.0 % | 98.0 % | 95.1 % (196/206) | 92.3 % | 83.3 % (1249/1500) | 77 |
-| Tarifas | 100.0 % | 3.3 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 26.1 % (132/506) | 15 |
+| Tarifas | 100.0 % | 3.3 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 45.7 % (107/234) | 15 |
 
 ### Los 10 bloques con peor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/12) | 2 |
-| tarifas.tarifas_actividades_economicas | 100.0 % | 3.6 % | 3.7 % | 92.9 % (13/14) | 92.3 % | 26.7 % (132/494) | 13 |
 | elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 42.9 % | 50.0 % (1/2) | 100.0 % | 41.7 % (5/12) | 6 |
+| tarifas.tarifas_actividades_economicas | 100.0 % | 3.6 % | 3.7 % | 92.9 % (13/14) | 92.3 % | 48.2 % (107/222) | 13 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 93.3 % | 75.0 % (6/8) | 66.7 % | 50.0 % (8/16) | 6 |
 | elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 77.8 % (7/9) | 100.0 % | 63.2 % (12/19) | 0 |
 | elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 96.4 % | 93.3 % (14/15) | 92.9 % | 71.2 % (171/240) | 8 |
@@ -256,13 +256,14 @@ la Ley 2010 de 2019, las normas que lo modifiquen o adicionen.
 
 | Estrategia | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 70.5 % (1680/2383) | 104 |
-| completa | 100.0 % | 0.8 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 73.1 % (1741/2383) | 115 |
+| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 78.4 % (1655/2111) | 104 |
+| completa | 100.0 % | 0.8 % | 90.0 % | 97.2 % (241/248) | 93.8 % | 81.1 % (1712/2111) | 115 |
 
 Estrategia elegida: **completa** (gana la de mejores citas reales y, a igualdad, la de mejor acierto; si empatan, `localizada` por costo y velocidad).
 
 ## Limitaciones
 
+- Referencias de Tarifas excluidas de la métrica porque no son informativas (la matriz repite un mismo valor en todas las secciones del documento, o mínimo y máximo coinciden en todas; regla en `claves_tarifa_no_informativas`), por corrida: `ajuste_completa`: 272, `ajuste_localizada`: 272, `prueba_completa`: 420.
 - Claves excluidas por valores en conflicto entre filas de la matriz: 0.
 - Documentos que fallaron y se omitieron, por corrida: `ajuste_completa`: 0, `ajuste_localizada`: 0, `prueba_completa`: 0.
 - Bloques sin ejemplos en el grupo de ajuste (el pedido va sin ejemplos): ninguno.
