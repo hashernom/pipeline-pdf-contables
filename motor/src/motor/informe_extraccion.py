@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from motor.catalogo import Catalogo
-from motor.evaluacion import Metricas, comparar_estrategias, precision_por_color
+from motor.evaluacion import COLORES, Metricas, comparar_estrategias, precision_por_color
 from motor.rojos import ReporteRojos, lineas_informe
 
 N_EXTREMOS = 10
@@ -83,6 +83,50 @@ def _lineas_color(res: dict[str, Metricas]) -> list[str]:
     return L
 
 
+def _par(a: Metricas, b: Metricas) -> str:
+    return (f"{_pct(a.acierto)} ({_frac(a.valores_ok, a.valores_comparables)}) "
+            f"| {_pct(b.acierto)} ({_frac(b.valores_ok, b.valores_comparables)})")
+
+
+def _lineas_corregido(orig: dict[str, Metricas], corr: dict[str, Metricas]) -> list[str]:
+    """Acierto con el oro original frente al corregido (overlay `oro_correcciones.csv`)."""
+    L = ["### Oro original frente a oro corregido", "",
+         "La cifra de arriba usa el oro original de la matriz. Esta sección repite el acierto "
+         "principal con las correcciones de `motor/catalogo/oro_correcciones.csv` (reglas de "
+         "`docs/informes/criterios-oro.md`); el original no se edita. El evaluador es el mismo, "
+         "con la misma comparación por presencia en e-commerce.", "",
+         "| Corte | Oro original | Oro corregido |", "|---|---|---|",
+         f"| Total | {_par(orig['total'], corr['total'])} |"]
+    for k in sorted(orig):
+        if k.startswith("hoja:") and k in corr:
+            L.append(f"| {k[5:]} | {_par(orig[k], corr[k])} |")
+    co, cc = ({c: m for c, h, m in precision_por_color(r) if h is None} for r in (orig, corr))
+    for color in COLORES:
+        if color in co and color in cc:
+            L.append(f"| Semáforo {color} | {_par(co[color], cc[color])} |")
+    L += ["", "| Semáforo | Bloques correctos, oro original | Bloques correctos, oro corregido |",
+          "|---|---|---|"]
+    for color in COLORES:
+        if color in co and color in cc:
+            f = lambda m: (f"{_pct(m.bloques_todo_ok / m.bloques_con_valor if m.bloques_con_valor else None)} "
+                           f"({_frac(m.bloques_todo_ok, m.bloques_con_valor)})")
+            L.append(f"| {color} | {f(co[color])} | {f(cc[color])} |")
+    c = corr["total"].correcciones
+    reglas = sorted({r for r, _ in c})
+    L += ["", "Correcciones evaluadas por regla; \"desacuerdo\" es un valor en que el modelo "
+          "discrepaba del oro original y \"acuerdo\" uno en que coincidía (la corrección lo "
+          "vuelve discrepante):", "",
+          "| Regla | En desacuerdo | En acuerdo | Total |", "|---|---|---|---|"]
+    for r in reglas:
+        d, a = c.get((r, "desacuerdo"), 0), c.get((r, "acuerdo"), 0)
+        L.append(f"| {r} | {d} | {a} | {d + a} |")
+    D = sum(v for (r, t), v in c.items() if t == "desacuerdo")
+    A = sum(v for (r, t), v in c.items() if t == "acuerdo")
+    L += [f"| Total | {D} | {A} | {D + A} |" if reglas else "| Sin correcciones evaluadas | | | |",
+          ""]
+    return L
+
+
 def _costo(costo: dict, nombre: str) -> str:
     c = costo.get(nombre)
     if not c or not c.get("documentos"):
@@ -111,8 +155,13 @@ def _comparaciones(resultados: dict[str, dict[str, Metricas]]) -> list[str]:
 def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
              criterios: list[tuple[str, str]], destino: Path,
              sin_ejemplos: Sequence[str] = (),
-             rojos: tuple[str, ReporteRojos] | None = None) -> Path:
-    """Escribe el informe. `resultados` va por corrida (`<grupo>_<estrategia>`)."""
+             rojos: tuple[str, ReporteRojos] | None = None,
+             corregidos: dict[str, dict[str, Metricas]] | None = None) -> Path:
+    """Escribe el informe. `resultados` va por corrida (`<grupo>_<estrategia>`).
+
+    `corregidos` trae, por corrida, las métricas con el oro corregido; `resultados` sigue siendo
+    el oro original (la cifra principal).
+    """
     L: list[str] = [
         "# Informe del piloto de extracción", "",
         "Citas reales mide alucinación: de los bloques `ENCONTRADO`, cuántos tienen una cita "
@@ -130,6 +179,9 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
                     " (referencia de ajuste, no es la medición final)")
         L += [f"## Corrida {nombre}{etiqueta}", "", "### Total", "",
               *_tabla("Corrida", [("total", res["total"])]), "",
+              *(["Cifras con el oro original de la matriz.", "",
+                 *_lineas_corregido(res, corregidos[nombre])] if nombre in (corregidos or {})
+                else []),
               "### Por hoja", "", *_tabla("Hoja", _por_prefijo(res, "hoja:")), ""]
         peores, mejores = _extremos(res)
         L += ["### Los 10 bloques con peor acierto", "", *_tabla("Bloque", peores), "",

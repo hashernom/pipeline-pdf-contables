@@ -11,6 +11,7 @@ from motor import config
 from motor.catalogo import HOJA_TARIFAS, Catalogo, Campo, cargar_yaml
 from motor.extractor import MODELO_NO_ENCONTRO, SIN_RESPUESTA, SIN_TEXTO
 from motor.muestras import Clave, Referencia, referencias
+from motor.oro_correcciones import Correccion, PaginasDe, aplicar
 from motor.normalizar import (numeros_canonicos, texto_busqueda, texto_libre_canonico,
                               texto_libre_dice_no_aplica, texto_libre_es_no_aplica, valor_canonico)
 
@@ -66,6 +67,9 @@ class Metricas:
     bloques_todo_ok: int = 0
     # (sha256, bloque_key, campo_key, esperado, extraído, cita); solo en "total"
     desacuerdos: list[tuple[str, str, str, str, str, str]] = field(default_factory=list)
+    # solo en "total" y con oro corregido: valores corregidos que se evaluaron, por
+    # (regla, "desacuerdo" | "acuerdo"): si el modelo discrepaba o coincidía con el oro ORIGINAL
+    correcciones: dict[tuple[str, str], int] = field(default_factory=dict)
 
     @staticmethod
     def _razon(a: int, b: int) -> float | None:
@@ -246,9 +250,20 @@ def _texto_libre_comparable(esperado: object, extraido: object, encontrado: bool
                            or not texto_libre_es_no_aplica(extraido))
 
 
-def _igual(tipo: str, esperado: str, extraido: str) -> bool:
+def _presencia_tarifa(extraido: str) -> str:
+    """e-commerce (R09): "si" si el motor devolvió una tarifa distinta de 0, si no "no"."""
+    mot = valor_canonico(extraido)
+    if mot in ("si", "no"):
+        return mot
+    n = _a_float(mot)
+    return "si" if n is not None and n != 0 else "no"
+
+
+def _igual(tipo: str, esperado: str, extraido: str, por_presencia: bool = False) -> bool:
     ref = valor_canonico(esperado)
     mot = valor_canonico(extraido)
+    if por_presencia:  # R09: el oro del e-commerce es si/no y el motor devuelve la tarifa
+        return ref == _presencia_tarifa(extraido)
     if tipo == "texto_libre":
         return _texto_libre_igual(esperado, extraido)
     ref, mot = _cero_es_no_aplica(ref), _cero_es_no_aplica(mot)
@@ -260,14 +275,25 @@ def _igual(tipo: str, esperado: str, extraido: str) -> bool:
 
 
 def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
-            cat: Catalogo | None = None) -> dict[str, Metricas]:
-    """Métricas "total", "hoja:<h>", "bloque:<b>" y "campo:<c>" de un CSV de extracción."""
+            cat: Catalogo | None = None, correcciones: list[Correccion] | None = None,
+            paginas_de: PaginasDe | None = None,
+            registro: list[dict] | None = None) -> dict[str, Metricas]:
+    """Métricas "total", "hoja:<h>", "bloque:<b>" y "campo:<c>" de un CSV de extracción.
+
+    `correcciones` es el overlay del oro (`oro_correcciones.py`): sustituye el valor de las
+    celdas indicadas antes de evaluar; el original nunca se edita. `registro`, si se pasa,
+    recibe un dict por cada valor evaluado del acierto principal (para armar listas de revisión).
+    """
     cat = cat or cargar_yaml(config.CATALOGO)
     tipos = {c.key: c.tipo for b in cat.bloques for c in b.campos}
     campos = {c.key: c for b in cat.bloques for c in b.campos}
     refs, excluidas = referencias(set_csv)
+    corregidas: dict[Clave, Correccion] = {}
+    if correcciones:
+        refs, corregidas = aplicar(refs, correcciones, paginas_de)
     no_informativas = claves_tarifa_no_informativas(refs)
-    contradictorias = claves_referencia_contradictoria(refs, campos)
+    # una celda corregida por el revisor no se excluye por contradecir la cita original
+    contradictorias = claves_referencia_contradictoria(refs, campos) - set(corregidas)
     refs_bloque: dict[tuple[str, str, str], list[Referencia]] = {}
     for clave in sorted(refs):
         r = refs[clave]
@@ -343,7 +369,9 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
             if tipo == "texto_libre" and not _texto_libre_comparable(ref.valor, extraido,
                                                                        encontrado):
                 continue
-            ok = _igual(tipo, ref.valor, extraido)
+            presencia = (f["bloque_key"] == config.BLOQUE_ECOMMERCE and tipo == "numero"
+                         and valor_canonico(ref.valor) in ("si", "no"))
+            ok = _igual(tipo, ref.valor, extraido, presencia)
             for m in nivel + acum(f"campo:{f['campo_key']}"):
                 if ref.veredicto == "revisar":
                     m.revisar_comparables += 1
@@ -355,6 +383,15 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
                     m.valores_comparables += 1
                     m.valores_ok += ok
             if ref.veredicto == "confiable" and tipo != "texto_libre":
+                corr = corregidas.get((sha, hoja, f["campo_key"]))
+                if corr is not None:
+                    previo = _igual(tipo, corr.oro_original, extraido, presencia)
+                    k = (corr.regla, "acuerdo" if previo else "desacuerdo")
+                    res["total"].correcciones[k] = res["total"].correcciones.get(k, 0) + 1
+                if registro is not None:
+                    registro.append({"sha256": sha, "hoja": hoja, "bloque": f["bloque_key"],
+                                     "campo": f["campo_key"], "tipo": tipo, "oro": ref.valor,
+                                     "modelo": extraido, "ok": ok, "color": color})
                 ev_bloque += 1
                 ok_bloque += ok
                 for m in nivel_color:

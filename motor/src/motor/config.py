@@ -19,6 +19,8 @@ POSIBLES_BORRADORES: Path = (
 )
 INFORMES: Path = RAIZ / "docs/informes"
 CATALOGO: Path = RAIZ / "motor/catalogo/variables.yaml"
+CORRECCIONES_ORO: Path = RAIZ / "motor/catalogo/oro_correcciones.csv"
+CRITERIOS_ORO: Path = RAIZ / "docs/informes/criterios-oro.md"
 
 HOJAS_ALCANCE: tuple[str, ...] = (
     "Elementos del tributo",
@@ -47,6 +49,7 @@ BLOQUES_TABLA: tuple[str, ...] = (
     "tarifas.tarifas_actividades_economicas",
     "tarifas.tarifas_de_ica_e_commerce",
 )
+BLOQUE_ECOMMERCE: str = BLOQUES_TABLA[1]
 # Tarifas por sección: categorías del acuerdo y secciones del catálogo (por el inicio del nombre del
 # campo, sin el sufijo _minimo/_maximo). `servicios` es el resto, salvo las secciones sin categoría.
 CATEGORIAS_TARIFA_SECCIONES: dict[str, tuple[str, ...]] = {

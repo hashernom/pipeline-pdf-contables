@@ -126,11 +126,15 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool,
 def _evaluar() -> None:
     import json
 
-    from motor import catalogo, evaluacion, informe_extraccion, muestras, rojos
+    from motor import catalogo, evaluacion, informe_extraccion, muestras, oro_correcciones, rojos
 
     cat = catalogo.cargar_yaml(config.CATALOGO)
     csv_oro = config.ORO / "set_de_oro.csv"
-    resultados, costo = {}, {}
+    correcciones = (oro_correcciones.cargar(config.CORRECCIONES_ORO,
+                                            oro_correcciones.reglas_de_criterios())
+                    if config.CORRECCIONES_ORO.exists() else [])
+    shas_corregidos = {c.sha256 for c in correcciones}
+    resultados, costo, corregidos = {}, {}, {}
     for ruta in sorted(config.EXTRACCION.glob("extracciones_*.csv")):
         nombre = ruta.stem.removeprefix("extracciones_")
         grupo_corrida, _, estrategia = nombre.partition("_")
@@ -142,6 +146,10 @@ def _evaluar() -> None:
             res = evaluacion.evaluar(ruta, csv_oro, g, cat)
             if res["total"].bloques_encontrados or res["total"].bloques_ref:
                 resultados[f"{g}_{estrategia}"] = res
+                grupo_shas = {f["sha256"] for f in evaluacion._leer(ruta) if f["grupo"] == g}
+                if shas_corregidos & grupo_shas:  # solo los grupos que tienen correcciones
+                    corregidos[f"{g}_{estrategia}"] = evaluacion.evaluar(
+                        ruta, csv_oro, g, cat, correcciones)
             resumen = config.EXTRACCION / f"resumen_{nombre}.json"
             if g == grupo_corrida and resumen.exists():
                 costo[f"{g}_{estrategia}"] = json.loads(resumen.read_text(encoding="utf-8"))
@@ -160,7 +168,7 @@ def _evaluar() -> None:
         reporte_rojos = ("todos_completa", reporte)
     destino = informe_extraccion.escribir(
         resultados, costo, informe_extraccion.criterios_catalogo(cat),
-        config.INFORMES / "extraccion-piloto.md", sin_ejemplos, reporte_rojos)
+        config.INFORMES / "extraccion-piloto.md", sin_ejemplos, reporte_rojos, corregidos)
     print(f"Informe: {destino}")
 
 
