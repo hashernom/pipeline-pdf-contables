@@ -24,6 +24,10 @@ _SUFIJOS_TARIFA = ("_minimo", "_maximo")
 # Campos "otra/otros/cuál" no se miran contra su cita: su nombre es una palabra común.
 _CAMPOS_GENERICOS = ("otra", "otros", "cual", "cual_2", "cual_3", "cuales")
 MIN_PALABRAS_NOMBRE_EN_CITA = 2
+# Negación cerca del nombre del campo en la cita: la cita dice que ese elemento NO es sujeto,
+# así que `no` es una respuesta legítima y la referencia no se excluye.
+VENTANA_NEGACION = 8
+_NEGACIONES = {"no", "ni", "excepto", "salvo", "exceptuan", "exceptua", "exceptuados", "exceptuadas"}
 
 
 @dataclass
@@ -160,13 +164,27 @@ def claves_tarifa_no_informativas(refs: dict[Clave, Referencia]) -> set[Clave]:
     return excluidas
 
 
+def _nombrado_sin_negacion(nombre: str, cita: str) -> bool:
+    """True si `nombre` aparece en la cita (ya normalizada) y NINGUNA aparición tiene una
+    negación en las `VENTANA_NEGACION` palabras de antes o de después ("no son sujeto pasivo",
+    "salvo ..."). Una sola aparición negada basta para no excluir (criterio conservador)."""
+    palabras, np = cita.split(), nombre.split()
+    apariciones = [i for i in range(len(palabras) - len(np) + 1) if palabras[i:i + len(np)] == np]
+    for i in apariciones:
+        cerca = palabras[max(0, i - VENTANA_NEGACION):i] + palabras[i + len(np):
+                                                                    i + len(np) + VENTANA_NEGACION]
+        if _NEGACIONES.intersection(cerca):
+            return False
+    return bool(apariciones)
+
+
 def claves_referencia_contradictoria(refs: dict[Clave, Referencia],
                                      campos: dict[str, Campo]) -> set[Clave]:
     """Referencias `no` de campos Sí/No que contradicen su propia cita (sin respuesta única).
 
     Regla determinista: la referencia es `confiable` y vale `no`, el campo es `si_no` y no es
     genérico (otra, otros, cuál), y el nombre del campo, de al menos dos palabras, aparece
-    completo y literal en la cita de la propia referencia (por ejemplo "Uniones Temporales" en
+    completo y literal en la cita de la propia referencia, sin una negación cerca ("no son", "salvo") (por ejemplo "Uniones Temporales" en
     una cita que enumera "consorcios, uniones temporales y patrimonios autónomos"). Si el
     elemento está nombrado en la cita que la matriz da como evidencia, `no` no es una
     respuesta que el motor deba reproducir. La regla se calibró con el grupo de ajuste; no
@@ -183,7 +201,7 @@ def claves_referencia_contradictoria(refs: dict[Clave, Referencia],
         nombre = texto_busqueda(campo.nombre)
         if len(nombre.split()) < MIN_PALABRAS_NOMBRE_EN_CITA:
             continue
-        if f" {nombre} " in f" {texto_busqueda(r.cita or '')} ":
+        if _nombrado_sin_negacion(nombre, texto_busqueda(r.cita or "")):
             salida.add(clave)
     return salida
 

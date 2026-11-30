@@ -504,6 +504,27 @@ def test_nombre_literal_exige_palabra_completa(tmp_path, cat_si_no):
     assert evaluar(ext, oro, None, cat_si_no)["total"].valores_excluidos_cita_contradice == 0
 
 
+@pytest.mark.parametrize("cita,excluye", [
+    ("los consorcios y las uniones temporales no son sujeto pasivo del impuesto", False),
+    ("no serán sujetos pasivos los consorcios y uniones temporales", False),
+    ("no tendrán la calidad de sujeto pasivo las uniones temporales", False),
+    ("salvo las uniones temporales, todos son sujetos pasivos", False),
+    ("excepto los consorcios y las uniones temporales", False),
+    # una aparición negada basta, aunque otra no lo esté
+    ("las uniones temporales no son sujeto pasivo; los miembros de uniones temporales deducen", False),
+    # la negación está lejos del nombre (más de 8 palabras): no cuenta
+    ("no es sujeto pasivo la persona natural que ejerza actividades gravadas en el municipio "
+     "de Chima pero también son sujetos pasivos las uniones temporales", True),
+    ("a través de consorcios, uniones temporales y patrimonios autónomos", True),
+])
+def test_exclusion_por_cita_respeta_la_negacion(tmp_path, cat_si_no, cita, excluye):
+    oro = oro_csv(tmp_path / "o.csv", [_oro_cita("uniones_temporales", "no", cita)])
+    ext = ext_csv(tmp_path / "e.csv", [fila(BC, f"{BC}.uniones_temporales", "si", hoja=HC)])
+    m = evaluar(ext, oro, None, cat_si_no)["total"]
+    assert m.valores_excluidos_cita_contradice == int(excluye)
+    assert m.valores_comparables == int(not excluye)
+
+
 def test_informe_muestra_exclusion_por_cita_contradictoria(tmp_path, cat_si_no):
     oro = oro_csv(tmp_path / "o.csv", [_oro_cita("uniones_temporales", "no", "uniones temporales")])
     ext = ext_csv(tmp_path / "e.csv", [fila(BC, f"{BC}.uniones_temporales", "si", hoja=HC)])
