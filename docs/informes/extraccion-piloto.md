@@ -253,33 +253,33 @@ la Ley 2010 de 2019, las normas que lo modifiquen o adicionen.
 
 ## Rojos de la corrida todos_completa, por causa
 
-Bloques `NO_ENCONTRADO`: 1171 de 3893 bloques de 229 archivos (30.1 %). Un rojo no siempre es un fallo del motor: se separan los de documentos sin texto útil (menos del 25 % de las páginas es digital o tiene capa OCR), los de archivos de modificación o partes de un acuerdo partido, y los de documentos normales. Solo los últimos son candidatos a mejora del motor.
+Bloques `NO_ENCONTRADO`: 1172 de 3893 bloques de 229 archivos (30.1 %). Un rojo no siempre es un fallo del motor: se separan los de documentos sin texto útil (menos del 25 % de las páginas es digital o tiene capa OCR), los de archivos de modificación o partes de un acuerdo partido, y los de documentos normales. Solo los últimos son candidatos a mejora del motor.
 
 | Causa | Rojos (archivo-bloque) | % de los rojos |
 |---|---|---|
 | Documento sin texto útil | 98 | 8.4 % |
 | Archivo de modificación | 80 | 6.8 % |
 | Parte de un acuerdo partido | 51 | 4.4 % |
-| Documento normal | 942 | 80.4 % |
+| Documento normal | 943 | 80.5 % |
 
 Por hoja:
 
 | Hoja | Documento sin texto útil | Archivo de modificación | Parte de un acuerdo partido | Documento normal |
 |---|---|---|---|---|
-| Actividades No Sujetas | 12 | 10 | 6 | 116 |
-| Elementos del tributo | 76 | 63 | 38 | 621 |
+| Actividades No Sujetas | 12 | 10 | 6 | 115 |
+| Elementos del tributo | 76 | 63 | 38 | 623 |
 | Tarifas | 10 | 7 | 7 | 205 |
 
 ### Consolidado por acuerdo
 
-De 226 acuerdos, 1 viene partido en varios archivos (`_ParteN`). Un bloque se da por encontrado si aparece en al menos una de las partes: 35 rojos de archivo se recuperan así. Tras consolidar quedan 1124 rojos de 3842 bloques por acuerdo (29.3 %).
+De 226 acuerdos, 1 viene partido en varios archivos (`_ParteN`). Un bloque se da por encontrado si aparece en al menos una de las partes: 35 rojos de archivo se recuperan así. Tras consolidar quedan 1125 rojos de 3842 bloques por acuerdo (29.3 %).
 
 | Causa (acuerdo-bloque) | Rojos | % de los rojos |
 |---|---|---|
 | Documento sin texto útil | 98 | 8.7 % |
 | Archivo de modificación | 80 | 7.1 % |
 | Parte de un acuerdo partido | 4 | 0.4 % |
-| Documento normal | 942 | 83.8 % |
+| Documento normal | 943 | 83.8 % |
 
 ## Comparación de estrategias
 
