@@ -1,0 +1,505 @@
+﻿item_id,decision,oro_corregido,regla,pagina,evidencia,revisor_nota
+P0001,sin_cambio,,,,,
+P0060,sin_cambio,,,,,
+P0145,sin_cambio,,,,,
+P0208,sin_cambio,,,,,
+P0370,corregir,10,R10,51,3311 Mantenimiento y reparación especializado de productos elaborados en metal. 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 3311)
+P0499,sin_cambio,,,,,
+P0633,sin_cambio,,,,,
+P0957,corregir,6,R10,54,4721 Comercio al por menor de productos agrícolas para el consumo en establecimientos especializados. 6,tabla CIIU por division; minimo de la seccion = 6 (codigo 4721)
+P1012,sin_cambio,,,,,
+P1271,sin_cambio,,,,,
+P1279,sin_cambio,,,,,
+P1321,duda,,,,,Tabla CIIU (folios 46-60) sin filas de la seccion O (division 84); el oro 10 no se puede comprobar
+P1419,sin_cambio,,,,,
+P1613,sin_cambio,,,,,
+P1634,corregir,10,R10,56,5911 Actividades de exhibición de películas cinematográficas y videos. 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 5911)
+P1794,sin_cambio,,,,,
+P1863,sin_cambio,,,,,
+P1874,sin_cambio,,,,,
+P1901,corregir,10,R10,47,0990 Actividades de apoyo para otras actividades de explotación de minas y canteras. 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 0990)
+P1927,sin_cambio,,,,,
+P2017,sin_cambio,,,,,
+P2038,sin_cambio,,,,,
+P2099,sin_cambio,,,,,
+P2156,sin_cambio,,,,,
+P2166,sin_cambio,,,,,
+P2247,duda,,,,,Tabla CIIU (folios 46-60) sin filas de la seccion O (division 84); el oro 10 no se puede comprobar
+P0002,sin_cambio,,,,,
+P0026,sin_cambio,,,,,
+P0071,sin_cambio,,,,,
+P0114,sin_cambio,,,,,
+P0136,sin_cambio,,,,,
+P0304,corregir,3.5,R10,46,"1610 Aserrado, acepillado e impregnación de la madera 3.5",tabla CIIU por division; minimo de la seccion = 3.5 (codigo 1610)
+P0335,corregir,6,R10,50,4631 Comercio al por mayor de productos alimenticios 6.0,tabla CIIU por division; minimo de la seccion = 6 (codigo 4631)
+P0430,sin_cambio,,,,,
+P0525,sin_cambio,,,,,
+P0689,corregir,3,R10,57,9319 Otras actividades deportivas 3.0,tabla CIIU por division; minimo de la seccion = 3 (codigo 9319)
+P0694,sin_cambio,,,,,
+P0733,corregir,10,R10,55,6910 Actividades jurídicas. 10.0,tabla CIIU por division; maximo de la seccion = 10 (codigo 6910)
+P0778,corregir,7,R10,49,3511 Generación de energía eléctrica 7.0,tabla CIIU por division; minimo de la seccion = 7 (codigo 3511)
+P0908,corregir,7.5,R10,55,7710 Alquiler y arrendamiento de vehículos automotores 7.5,tabla CIIU por division; minimo de la seccion = 7.5 (codigo 7710)
+P0952,corregir,5,R10,55,7210 Investigaciones y desarrollo experimental en el campo de las ciencias naturales y la ingeniería 5.0,tabla CIIU por division; minimo de la seccion = 5 (codigo 7210)
+P0968,sin_cambio,,,,,
+P1067,corregir,10,R10,49,4511 Comercio de vehículos automotores nuevos 10.0,tabla CIIU por division; maximo de la seccion = 10 (codigo 4511)
+P1344,corregir,5,R10,49,3900 Actividades de saneamiento ambiental y otros servicios de gestión de desechos 5.0,tabla CIIU por division; minimo de la seccion = 5 (codigo 3900)
+P1655,corregir,10,R10,57,9499 Actividades de otras asociaciones n.c.p. 10.0,tabla CIIU por division; maximo de la seccion = 10 (codigo 9499)
+P1776,corregir,7,R10,57,9511 Mantenimiento y reparación de computadoras y de equipo periférico 7.0,tabla CIIU por division; minimo de la seccion = 7 (codigo 9511)
+P1882,corregir,10,R10,57,9321 Actividades de parques de atracciones y parques temáticos 10.0,tabla CIIU por division; maximo de la seccion = 10 (codigo 9321)
+P2105,sin_cambio,,,,,
+P2145,sin_cambio,,,,,
+P2154,corregir,10,R10,52,3312 Mantenimiento y reparación especializado de maquinaria y equipo 10.0,tabla CIIU por division; maximo de la seccion = 10 (codigo 3312)
+P1343,corregir,6.5,R10,52,Pesca y acuicultura 031 0311 Pesca marítima 6.5,tabla CIIU por division; maximo de la seccion = 6.5 (codigo 0311)
+P0006,sin_cambio,,,,,
+P0162,sin_cambio,,,,,
+P0166,sin_cambio,,,,,
+P0167,sin_cambio,,,,,
+P0193,sin_cambio,,,,,
+P0386,sin_cambio,,,,,
+P0411,sin_cambio,,,,,
+P0429,sin_cambio,,,,,
+P0521,sin_cambio,,,,,
+P0539,sin_cambio,,,,,
+P0562,sin_cambio,,,,,
+P0642,sin_cambio,,,,,
+P0646,sin_cambio,,,,,
+P0819,corregir,7,R10,42,"Transporte de carga por carretera 7,5 4930 Transporte por tuberías 7,0",tabla CIIU por division; minimo de la seccion = 7 (codigo 4930)
+P0869,sin_cambio,,,,,
+P0985,sin_cambio,,,,,
+P1173,sin_cambio,,,,,
+P1263,sin_cambio,,,,,
+P1439,sin_cambio,,,,,
+P1598,sin_cambio,,,,,
+P1678,sin_cambio,,,,,
+P1763,sin_cambio,,,,,
+P1941,sin_cambio,,,,,
+P2036,sin_cambio,,,,,
+P2104,corregir,6,R10,48,"Actividades de apoyo a la educación 4,0 8610 Actividades de hospitales y clínicas, con internación 6,0",tabla CIIU por division; maximo de la seccion = 6 (codigo 8610)
+P2125,sin_cambio,,,,,
+P2238,sin_cambio,,,,,
+P0116,sin_cambio,,,,,
+P0199,sin_cambio,,,,,
+P0481,corregir,8,R10,41,0910 Actividades de apoyo para la extracción de petróleo y de gas natural. 8,tabla CIIU por division; maximo de la seccion = 8 (codigo 0910)
+P0515,sin_cambio,,,,,
+P0538,sin_cambio,,,,,
+P0933,sin_cambio,,,,,
+P1301,sin_cambio,,,,,
+P1412,sin_cambio,,,,,
+P1469,sin_cambio,,,,,
+P1563,sin_cambio,,,,,
+P1612,sin_cambio,,,,,
+P1740,sin_cambio,,,,,
+P1802,sin_cambio,,,,,
+P1922,sin_cambio,,,,,
+P1971,sin_cambio,,,,,
+P2034,sin_cambio,,,,,
+P2039,sin_cambio,,,,,
+P2081,sin_cambio,,,,,
+P2157,sin_cambio,,,,,
+P2206,corregir,5,R10,41,forestales). 2 0161 Actividades de apoyo a la agricultura. 5,tabla CIIU por division; maximo de la seccion = 5 (codigo 0161)
+P2231,sin_cambio,,,,,
+P0117,corregir,6,R10,50,"9102 Actividades y funcionamiento de museos, conservación de edificios y sitios históricos. 6",tabla CIIU por division; minimo de la seccion = 6 (codigo 9102)
+P0174,corregir,9,R10,48,Otros tipos de alojamientos para visitantes 6.5 5530 Servicios por horas 9,tabla CIIU por division; maximo de la seccion = 9 (codigo 5530)
+P0233,sin_cambio,,,,,
+P0496,sin_cambio,,,,,
+P0520,sin_cambio,,,,,
+P0643,sin_cambio,,,,,
+P0690,sin_cambio,,,,,
+P0801,sin_cambio,,,,,
+P0927,corregir,5,R10,42,Elaboración de productos lácteos. 5.5 1051 Elaboración de productos de molinería. 5,tabla CIIU por division; minimo de la seccion = 5 (codigo 1051)
+P0959,sin_cambio,,,,,
+P1139,sin_cambio,,,,,
+P1383,sin_cambio,,,,,
+P1431,sin_cambio,,,,,
+P1475,sin_cambio,,,,,
+P1526,sin_cambio,,,,,
+P1547,corregir,5.5,R10,51,textiles y de piel. 7 9602 Peluquería y otros tratamientos de belleza. 5.5,tabla CIIU por division; minimo de la seccion = 5.5 (codigo 9602)
+P1637,sin_cambio,,,,,
+P1805,corregir,8,R10,49,por contrata 8 6910 Actividades jurídicas. 8,tabla CIIU por division; maximo de la seccion = 8 (codigo 6910)
+P1858,corregir,7,R10,50,"Actividades de hospitales y clínicas, con internación. 8 8621 Actividades de la práctica médica, sin internación. 7",tabla CIIU por division; minimo de la seccion = 7 (codigo 8621)
+P1887,sin_cambio,,,,,
+P1888,corregir,10,R10,45,Comercio al por mayor de otros productos N.C.P. 8 4690 Comercio al por mayor no especializado. 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 4690)
+P1976,corregir,10,R10,50,"edificios y sitios históricos. 6 9103 Actividades de jardines botánicos, zoológicos y reservas 10",tabla CIIU por division; maximo de la seccion = 10 (codigo 9103)
+P2134,corregir,5,R10,51,TARIFA POR MIL 6411 Banco Central 5,tabla CIIU por division; minimo de la seccion = 5 (codigo 6411)
+P2205,corregir,5.5,R10,45,"4711 Comercio al por menor en establecimientos no especializados con surtido compuesto principalmente por alimentos, bebidas o tabaco. 5.5",tabla CIIU por division; minimo de la seccion = 5.5 (codigo 4711)
+P0196,sin_cambio,,,,,
+P0231,duda,,,,,Campo de e-commerce: el acuerdo no tiene tarifa expresa para comercio electronico (sin coincidencia en el texto); el oro 7 no coincide con ninguna fila (6311 hosting = 10). R09 no resuelve el caso con oro numerico; no se corrige.
+P0276,sin_cambio,,,,,
+P0358,sin_cambio,,,,,
+P0399,sin_cambio,,,,,
+P0535,sin_cambio,,,,,
+P0540,duda,,,,,"Campo de e-commerce: no hay tarifa expresa de comercio electronico; solo la fila CIIU 6311 'Procesamiento de datos, alojamiento (hosting)' = 10 (folio 77), coincide con el oro pero no es tarifa de comercio electronico. R12."
+P0552,sin_cambio,,,,,
+P0571,sin_cambio,,,,,
+P0621,sin_cambio,,,,,
+P0897,sin_cambio,,,,,
+P0916,sin_cambio,,,,,
+P0929,sin_cambio,,,,,
+P1053,sin_cambio,,,,,
+P1072,sin_cambio,,,,,
+P1080,sin_cambio,,,,,
+P1172,sin_cambio,,,,,
+P1217,sin_cambio,,,,,
+P1522,sin_cambio,,,,,
+P1808,sin_cambio,,,,,
+P1862,duda,,,,,Campo de presencia e-commerce: no se encontro articulo ni tarifa de comercio electronico (busqueda de electronico/internet/virtual/digital). El texto de R09 sobre la direccion de la correccion (si/no) es ambiguo; no se corrige.
+P2183,sin_cambio,,,,,
+P0287,sin_cambio,,,,,
+P0290,sin_cambio,,,,,
+P0313,sin_cambio,,,,,
+P0336,sin_cambio,,,,,
+P0596,sin_cambio,,,,,
+P0616,corregir,10,R10,37,de desechos 10 4111 Construcción de edificios residenciales 10,tabla CIIU por division; minimo de la seccion = 10 (codigo 4111)
+P0674,sin_cambio,,,,,
+P0708,sin_cambio,,,,,
+P0803,sin_cambio,,,,,
+P0830,sin_cambio,,,,,
+P0864,sin_cambio,,,,,
+P0876,sin_cambio,,,,,
+P1073,sin_cambio,,,,,
+P1307,sin_cambio,,,,,
+P1315,duda,,,,,Las filas CIIU 33xx (tarifa 10) estan bajo el encabezado ACTIVIDAD DE SERVICIOS del acuerdo (folio 37) aunque pertenecen a la seccion C de la CIIU; sin ellas el maximo de manufactura es 7 (igual al oro). Dos lecturas razonables; R12.
+P1370,sin_cambio,,,,,
+P1390,sin_cambio,,,,,
+P1474,sin_cambio,,,,,
+P1492,corregir,10,R10,37,"Suministro de vapor y aire acondicionado 10 3600 Captación, tratamiento y distribución de agua 10",tabla CIIU por division; minimo de la seccion = 10 (codigo 3600)
+P1580,sin_cambio,,,,,
+P1697,sin_cambio,,,,,
+P1724,sin_cambio,,,,,
+P1842,sin_cambio,,,,,
+P1871,corregir,10,R10,37,de desechos 10 4111 Construcción de edificios residenciales 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 4111)
+P1982,sin_cambio,,,,,
+P2043,corregir,10,R10,37,"Suministro de vapor y aire acondicionado 10 3600 Captación, tratamiento y distribución de agua 10",tabla CIIU por division; maximo de la seccion = 10 (codigo 3600)
+P2112,sin_cambio,,,,,
+P2219,sin_cambio,,,,,
+P0055,corregir,2,R10,32,establecimiento 10 5811 edición de libros 2,tabla CIIU por division; minimo de la seccion = 2 (codigo 5811)
+P0146,sin_cambio,,,,,
+P0161,sin_cambio,,,,,
+P0332,duda,,,,,"Todas las filas CIIU de la seccion S valen 7, pero hay una fila generica 'OTRAS ACTIVIDADES DE SERVICIOS' (301) con 10 (folio 35); el maximo es 7 o 10 segun se cuente esa fila. En cualquier caso el oro 5 no coincide; R12."
+P0343,corregir,7,R10,35,9511 Mantenimiento y reparación de computadores y de equipo periférico. 7,tabla CIIU por division; minimo de la seccion = 7 (codigo 9511)
+P0424,sin_cambio,,,,,
+P0450,corregir,4,R10,26,Elaboración de aceites y grasas de origen vegetal y animal. 7 1040 Elaboración de productos lácteos. 4,tabla CIIU por division; minimo de la seccion = 4 (codigo 1040)
+P0550,corregir,4,R10,33,Actividades veterinarias. 5 7710 Alquiler y arrendamiento de vehículos automotores. 4,tabla CIIU por division; minimo de la seccion = 4 (codigo 7710)
+P0624,sin_cambio,,,,,
+P0666,sin_cambio,,,,,
+P0736,sin_cambio,,,,,
+P0822,sin_cambio,,,,,
+P0833,corregir,5,R10,35,ACTIVIDAD TARIFA 6412 Bancos comerciales. 5,tabla CIIU por division; minimo de la seccion = 5 (codigo 6412)
+P0886,sin_cambio,,,,,
+P1071,sin_cambio,,,,,
+P1171,sin_cambio,,,,,
+P1255,sin_cambio,,,,,
+P1290,sin_cambio,,,,,
+P1355,corregir,7,R10,34,8414 Actividades reguladoras y facilitadoras de la actividad económica 7,tabla CIIU por division; maximo de la seccion = 7 (codigo 8414)
+P1540,corregir,3,R10,30,4620 Comercio al por mayor de materias primas agropecuarias; animales vivos. 3,tabla CIIU por division; minimo de la seccion = 3 (codigo 4620)
+P1541,sin_cambio,,,,,
+P1550,sin_cambio,,,,,
+P1693,corregir,10,R10,32,Transporte de carga por carretera 4 4930 transporte por tuberías 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 4930)
+P1729,corregir,2,R10,33,7210 Investigaciones y desarrollo experimental en el campo de las ciencias naturales y la ingeniería. 2,tabla CIIU por division; minimo de la seccion = 2 (codigo 7210)
+P1868,corregir,10,R10,34,de apoyo a oficina. 7 8220 Actividades de centros de llamadas (Call center). 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 8220)
+P1973,corregir,7,R10,34,8414 Actividades reguladoras y facilitadoras de la actividad económica 7,tabla CIIU por division; minimo de la seccion = 7 (codigo 8414)
+P2082,sin_cambio,,,,,
+P2142,sin_cambio,,,,,
+P0321,corregir,8,R10,36,nacionales. 301 7911 Actividades de las agencias de viaje 8,tabla CIIU por division; maximo de la seccion = 8 (codigo 7911)
+P0367,corregir,6,R10,32,6 113 3511 Generación de energía eléctrica 6,tabla CIIU por division; minimo de la seccion = 6 (codigo 3511)
+P0507,sin_cambio,,,,,
+P0542,corregir,4,R10,40,317-SERVICIOS SOCIALES DE SALUD 317 8610 Actividades de hospitales y clínicas con internación diferente 4,tabla CIIU por division; maximo de la seccion = 4 (codigo 8610)
+P0651,duda,,,,,La tabla CIIU por grupos (folios 28-41) no tiene filas de la seccion O (division 84); el oro 4 no se puede comprobar. R12.
+P0711,sin_cambio,,,,,
+P0768,corregir,10,R10,38,10 309 6110 Actividades de telecomunicación alámbricas 10,tabla CIIU por division; maximo de la seccion = 10 (codigo 6110)
+P0841,corregir,4,R10,28,"ALIMENTICIOS 101 1011 Producción, transformación y conservación de carne y 4",tabla CIIU por division; minimo de la seccion = 4 (codigo 1011)
+P0852,corregir,10,R10,40,"PETROLERA 316 0910 Actividades de servicios, comercio e industrial relacionadas 10",tabla CIIU por division; maximo de la seccion = 10 (codigo 0910)
+P0861,sin_cambio,,,,,
+P0880,corregir,7,R10,31,"7 110 1921 Fabricación de productos de la refinación del petróleo, 7",tabla CIIU por division; maximo de la seccion = 7 (codigo 1921)
+P0928,corregir,4,R10,40,317-SERVICIOS SOCIALES DE SALUD 317 8610 Actividades de hospitales y clínicas con internación diferente 4,tabla CIIU por division; minimo de la seccion = 4 (codigo 8610)
+P1025,sin_cambio,,,,,
+P1062,sin_cambio,,,,,
+P1133,sin_cambio,,,,,
+P1151,sin_cambio,,,,,
+P1223,corregir,10,R10,39,"BARES, BILLARES ETC. 314 5630 Expendio de bebidas alcohólicas para el consumo dentro del 10",tabla CIIU por division; maximo de la seccion = 10 (codigo 5630)
+P1226,sin_cambio,,,,,
+P1236,corregir,6,R10,41,6 319 7830 Actividades de suministro de recurso humano 6,tabla CIIU por division; minimo de la seccion = 6 (codigo 7830)
+P1254,corregir,6,R10,33,"por tubería 113 3811 Reciclaje de desperdicios y de desechos metálicos, no 6",tabla CIIU por division; minimo de la seccion = 6 (codigo 3811)
+P1352,sin_cambio,,,,,
+P1591,corregir,5,R10,34,prendas de vestir y artículos elaborados en piel. 204 4643 Comercio al por mayor de calzado. 5,tabla CIIU por division; minimo de la seccion = 5 (codigo 4643)
+P1646,corregir,6,R10,31,NCP 113 0210 Silvicultura y explotación de la madera. 6,tabla CIIU por division; maximo de la seccion = 6 (codigo 0210)
+P1674,corregir,8,R10,33,"establecimientos especializados. 201 4729 Comercio al por menor de otros productos alimenticios NCP, 8",tabla CIIU por division; maximo de la seccion = 8 (codigo 4729)
+P2019,duda,,,,,La tabla CIIU por grupos (folios 28-41) no tiene filas de la seccion O (division 84); el oro 4 no se puede comprobar. R12.
+P2181,sin_cambio,,,,,
+P2232,corregir,5,R10,40,INTERNET 318 6209 Actividades de tecnologías de información y actividades de 5,tabla CIIU por division; minimo de la seccion = 5 (codigo 6209)
+P2248,corregir,7,R10,30,EXTRACIÓN DE MINERALES 110 0510 Extracción y aglomeración de hulla (carbón de piedra). 7,tabla CIIU por division; minimo de la seccion = 7 (codigo 0510)
+P0462,corregir,8,R10,31,6 104 3120 Fabricación de colchones y somieres. 8,tabla CIIU por division; maximo de la seccion = 8 (codigo 3120)
+P0049,sin_cambio,,,,,
+P0198,sin_cambio,,,,,
+P0300,corregir,2,R10,33,"4752 Venta al por menor de artículos de ferretería, pinturas y productos de vidrio en comercios especializados 2",tabla CIIU por division; minimo de la seccion = 2 (codigo 4752)
+P0416,corregir,4,R10,36,Otras actividades de esparcimiento y recreativas 6 9511 Reparación de ordenadores y equipo periférico 4,tabla CIIU por division; minimo de la seccion = 4 (codigo 9511)
+P0447,sin_cambio,,,,,
+P0479,sin_cambio,,,,,
+P0588,corregir,2,R10,36,Otros tipos de enseñanza 2 9101 Actividades de librerías y archivos 2,tabla CIIU por division; minimo de la seccion = 2 (codigo 9101)
+P0687,sin_cambio,,,,,
+P0939,duda,,,,,La tabla CIIU del acuerdo (folios 31-36) es parcial y no trae filas de esta seccion; el oro no se puede comprobar. R12.
+P1076,sin_cambio,,,,,
+P1161,duda,,,,,La tabla CIIU del acuerdo (folios 31-36) es parcial y no trae filas de esta seccion; el oro no se puede comprobar. R12.
+P1191,duda,,,,,La tabla CIIU del acuerdo (folios 31-36) es parcial y no trae filas de esta seccion; el oro no se puede comprobar. R12.
+P1294,corregir,6,R10,36,Actividades de librerías y archivos 2 9321 Actividades de parques de atracciones y parques temáticos 6,tabla CIIU por division; maximo de la seccion = 6 (codigo 9321)
+P1365,duda,,,,,La tabla CIIU del acuerdo (folios 31-36) es parcial y no trae filas de esta seccion; el oro no se puede comprobar. R12.
+P1446,duda,,,,,La tabla CIIU del acuerdo (folios 31-36) es parcial y no trae filas de esta seccion; el oro no se puede comprobar. R12.
+P1502,sin_cambio,,,,,
+P1535,duda,,,,,La tabla CIIU del acuerdo (folios 31-36) es parcial y no trae filas de esta seccion; el oro no se puede comprobar. R12.
+P1567,sin_cambio,,,,,
+P1686,sin_cambio,,,,,
+P1814,sin_cambio,,,,,
+P2057,sin_cambio,,,,,
+P2120,sin_cambio,,,,,
+P2130,corregir,5,R10,34,Actividades de mensajería 5 5510 Actividades de alojamiento para estancias cortas 5,tabla CIIU por division; maximo de la seccion = 5 (codigo 5510)
+P2204,corregir,4,R10,36,Otras actividades de esparcimiento y recreativas 6 9511 Reparación de ordenadores y equipo periférico 4,tabla CIIU por division; maximo de la seccion = 4 (codigo 9511)
+P2239,sin_cambio,,,,,
+P0028,sin_cambio,,,,,
+P0280,sin_cambio,,,,,
+P0309,sin_cambio,,,,,
+P0923,sin_cambio,,,,,
+P0455,sin_cambio,,,,,
+P1615,sin_cambio,,,,,
+P0719,sin_cambio,,,,,
+P1628,sin_cambio,,,,,
+P1385,sin_cambio,,,,,
+P1413,sin_cambio,,,,,
+P1774,sin_cambio,,,,,
+P2119,sin_cambio,,,,,
+P2182,sin_cambio,,,,,
+P0168,duda,,,,,"San Eduardo (folios 35-39): las tarifas estan por categorias propias del municipio y por regimen, no por seccion CIIU; no se puede leer sin ambiguedad el minimo o maximo de esta seccion (R10, R12)."
+P0480,duda,,,,,"San Eduardo (folios 35-39): las tarifas estan por categorias propias del municipio y por regimen, no por seccion CIIU; no se puede leer sin ambiguedad el minimo o maximo de esta seccion (R10, R12)."
+P1358,duda,,,,,"San Eduardo (folios 35-39): las tarifas estan por categorias propias del municipio y por regimen, no por seccion CIIU; no se puede leer sin ambiguedad el minimo o maximo de esta seccion (R10, R12)."
+P1377,duda,,,,,"San Eduardo (folios 35-39): las tarifas estan por categorias propias del municipio y por regimen, no por seccion CIIU; no se puede leer sin ambiguedad el minimo o maximo de esta seccion (R10, R12)."
+P1909,duda,,,,,"San Eduardo (folios 35-39): las tarifas estan por categorias propias del municipio y por regimen, no por seccion CIIU; no se puede leer sin ambiguedad el minimo o maximo de esta seccion (R10, R12)."
+P0271,duda,,,,,San Eduardo (folios 35-39): no hay categoria de administracion publica y defensa en la tabla de tarifas; el oro no se puede comprobar (R12).
+P0945,duda,,,,,San Eduardo (folios 35-39): no hay categoria de administracion publica y defensa en la tabla de tarifas; el oro no se puede comprobar (R12).
+P0056,corregir,5,R10,29,"104 Fabricación papel, productos de papel y derivados 5.0",Tabla de actividades industriales (art. 59): minimo 5.0 (codigo 104)
+P1206,corregir,7,R10,29,108 Fabricación bebidas alcohólicas 7.0,Tabla de actividades industriales (art. 59): maximo 7.0
+P2093,corregir,5,R10,30,"302 Alimentos para todo tipo de animales, productos de uso agropecuario, venta de flores. 5.0",Tabla de actividades comerciales (art. 59): minimo 5.0
+P0849,corregir,10,R10,30,"308 Estaciones de servicio, venta de gas propano y derivados del petróleo. 10.0",Tabla de actividades comerciales (art. 59): maximo 10.0
+P0905,corregir,5,R10,31,501 Educación privada 5.0 X 1000,Unica fila de educacion en la tabla de servicios: 5.0 por mil (minimo=maximo)
+P1788,corregir,5,R10,31,501 Educación privada 5.0 X 1000,Unica fila de educacion en la tabla de servicios: 5.0 por mil (minimo=maximo)
+P0069,corregir,10,R10,31,(se incluyen los ingresos provenientes de la construcción y venta de inmuebles). 10 10 x 1000,"Fila de contratistas de construccion, constructores y urbanizadores (art. 59 servicios): 10 por mil"
+P0137,corregir,10,R10,31,(se incluyen los ingresos provenientes de la construcción y venta de inmuebles). 10 10 x 1000,"Fila de contratistas de construccion, constructores y urbanizadores (art. 59 servicios): 10 por mil"
+P0668,corregir,8,R10,31,"salones de té, charcuterías, cafeterías (sin venta de licor). 8 X 1000",Fila de restaurantes y cafeterias sin licor: 8 por mil (menor valor de alojamiento y comidas; hoteles 10)
+P1256,corregir,10,R10,31,"Servicios profesionales, servicios prestados por contratistas de construcción, constructores y urbanizadores (se incluyen los ingresos provenientes de la construcción y venta de inmuebles). 10 10 x 1000",Fila 504 de servicios profesionales: 10 por mil (maximo del acuerdo para servicios)
+P0138,sin_cambio,,,,,
+P0389,sin_cambio,,,,,
+P1457,sin_cambio,,,,,
+P1647,sin_cambio,,,,,
+P0832,sin_cambio,,,,,
+P2027,sin_cambio,,,,,
+P0133,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P1532,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P0140,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P2263,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P0473,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P1101,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P0475,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P1399,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P0530,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P1326,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P0601,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P1164,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P1725,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P2131,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P1952,duda,,,,,"Fonseca (folios 28-32): la tabla es por categorias propias (codigos internos), no por seccion CIIU; no hay fila inequivoca para esta seccion o hay filas mezcladas/generica 'otras actividades de servicios'. No se corrige (R10, R12)."
+P0182,corregir,10,R10,31,"servicios básicos de telecomunicaciones en general, internet, datos, telefonía celular, televisión por cable, satélite o similar, programación de televisión y cine. 10.0 x 1000",Fila 505 de telecomunicaciones: 10.0 por mil (maximo de la seccion J)
+P0192,corregir,5,R10,41,"318 Sucursales, agencias y oficinas del sector financiero 5X1000",Unica fila del sector financiero: 5 por mil (minimo=maximo)
+P1939,corregir,8,R10,41,303 Centrales de llamadas telefónicas. 8X1000,"Filas de servicios de apoyo (vigilancia 10, centrales de llamadas 8); minimo 8. El oro no_aplica contradice las filas de la seccion N"
+P1994,corregir,10,R10,41,302 Servicios de vigilancia. 10X1000,"Filas de servicios de apoyo (vigilancia 10, centrales de llamadas 8); maximo 10. El oro no_aplica contradice las filas de la seccion N"
+P0074,sin_cambio,,,,,
+P0179,sin_cambio,,,,,
+P0181,sin_cambio,,,,,
+P0954,sin_cambio,,,,,
+P1059,sin_cambio,,,,,
+P1308,sin_cambio,,,,,
+P1366,sin_cambio,,,,,
+P1468,sin_cambio,,,,,
+P1571,sin_cambio,,,,,
+P1786,sin_cambio,,,,,
+P1924,sin_cambio,,,,,
+P2141,sin_cambio,,,,,
+P0103,sin_cambio,,,,,
+P0381,sin_cambio,,,,,
+P0848,sin_cambio,,,,,
+P0874,sin_cambio,,,,,
+P1186,sin_cambio,,,,,
+P1518,sin_cambio,,,,,
+P1741,sin_cambio,,,,,
+P1859,sin_cambio,,,,,
+P1987,sin_cambio,,,,,
+P1993,sin_cambio,,,,,
+P1336,duda,,,,,"Amalfi (folio 41): solo la fila 308 'diversion y esparcimiento con venta de bebidas alcoholicas (incluye casas de juego), moteles y residencias con licor' (10 por mil) podria corresponder a la seccion R, y mezcla otras actividades; no se corrige (R12)."
+P2228,duda,,,,,"Amalfi (folio 41): solo la fila 308 'diversion y esparcimiento con venta de bebidas alcoholicas (incluye casas de juego), moteles y residencias con licor' (10 por mil) podria corresponder a la seccion R, y mezcla otras actividades; no se corrige (R12)."
+P0052,corregir,6,R10,64,"326 Constructores y Urbanizadores (descontando el valor neto de operación) 6,0","Unica fila de constructores y urbanizadores: 6,0 por mil (minimo=maximo)"
+P0919,corregir,6,R10,64,"326 Constructores y Urbanizadores (descontando el valor neto de operación) 6,0","Unica fila de constructores y urbanizadores: 6,0 por mil (minimo=maximo)"
+P0840,corregir,4.5,R10,64,"318 Entidades educativas no oficiales. 4,5","Filas de educacion: 4,5 (318) y 4,0 (335); maximo 4,5"
+P0782,corregir,9.5,R10,64,"servicios de telecomunicaciones relacionados 9,5","Fila 331 procesamiento de informacion y telecomunicaciones: 9,5 (maximo de la seccion J)"
+P2108,corregir,3.5,R10,63,"expendio de alimentos crudos en establecimientos especializados 3,5","Fila 201 de comercio: 3,5 (minimo de la tabla comercial)"
+P1330,corregir,6,R10,65,"áreas de la salud mediante la modalidad de contrato 6,0","Fila 339 servicios profesionales en salud: 6,0; fila 329 EPS/IPS 5,0; maximo 6"
+P1389,corregir,12,R10,64,"Servicios de Consultoría y servicios profesionales prestados mediante la modalidad de contrato 12,0","Fila 327 consultoria y servicios profesionales: 12,0 (maximo de la seccion M)"
+P1785,corregir,3.5,R10,64,"Cuenta chistes, Solistas, Conciertos, etc. 3,5","Fila 336 servicios artisticos: 3,5 (minimo de la seccion R)"
+P2167,corregir,9,R10,64,"permanente, juegos permitidos y de chance. 9,0","Fila 325 apuestas, juegos permitidos y chance (division 92): 9,0 (maximo de la seccion R)"
+P0015,sin_cambio,,,,,
+P0884,sin_cambio,,,,,
+P0301,sin_cambio,,,,,
+P1361,sin_cambio,,,,,
+P1478,sin_cambio,,,,,
+P1880,sin_cambio,,,,,
+P0812,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P0440,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P0745,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P1006,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P1111,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P1562,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P1176,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P1649,duda,,,,,"Busbanzá (folios 62-65): tabla por categorias propias; hay filas genericas (demas actividades industriales 8,0, otras actividades de servicio 1,0) o filas que mezclan secciones, y dos lecturas razonables dan valores distintos o falta fila de la seccion (R10, R12)."
+P0790,sin_cambio,,,,,
+P0856,sin_cambio,,,,,
+P1676,sin_cambio,,,,,
+P1160,sin_cambio,,,,,
+P0021,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0439,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0468,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0500,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0627,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0656,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0794,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0838,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0973,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0996,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1009,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1222,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1410,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1450,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1606,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1633,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1675,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1815,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1837,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1856,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P1903,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P2090,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P2138,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P2140,duda,,,,,"Bogota (folios 23-24, art. 53): tarifas por categorias propias y con dos columnas (2002 y 2003 en adelante) que el oro mezcla; no se mapea sin ambiguedad a la seccion CIIU ni a una columna (R10, R12)."
+P0101,sin_cambio,,,,,
+P0352,sin_cambio,,,,,
+P0746,sin_cambio,,,,,
+P1034,sin_cambio,,,,,
+P1232,sin_cambio,,,,,
+P1691,sin_cambio,,,,,
+P1908,sin_cambio,,,,,
+P1963,sin_cambio,,,,,
+P0118,sin_cambio,,,,,
+P0312,sin_cambio,,,,,
+P0394,sin_cambio,,,,,
+P0598,sin_cambio,,,,,
+P0761,sin_cambio,,,,,
+P0779,sin_cambio,,,,,
+P0907,sin_cambio,,,,,
+P1028,sin_cambio,,,,,
+P1749,sin_cambio,,,,,
+P1790,sin_cambio,,,,,
+P1830,sin_cambio,,,,,
+P1831,sin_cambio,,,,,
+P1905,sin_cambio,,,,,
+P1928,sin_cambio,,,,,
+P2037,sin_cambio,,,,,
+P2044,sin_cambio,,,,,
+P0121,corregir,10,R10,32,Comercialización de energía eléctrica. 206 10,Comercializacion de energia electrica (206) = 10 por mil; el oro 7 no aparece en filas de la seccion D
+P0368,corregir,10,R10,32,Comercialización de energía eléctrica. 206 10,Comercializacion de energia electrica (206) = 10 por mil; el oro 7 no aparece en filas de la seccion D
+P0256,corregir,10,R10,32,Transporte por tuberías. 302 10,Fila 302 de transporte (incluido el alquiler y transporte por tuberias) = 10 por mil (minimo=maximo)
+P1017,corregir,10,R10,32,Transporte por tuberías. 302 10,Fila 302 de transporte (incluido el alquiler y transporte por tuberias) = 10 por mil (minimo=maximo)
+P0278,corregir,10,R10,32,"Prestación de servicios públicos domiciliarios, actividades complementarias y Servicios de aseo y limpieza 307 10",Fila 307 servicios publicos domiciliarios y aseo = 10 por mil; fila 302 eliminacion de desperdicios y aguas residuales tambien 10
+P1544,corregir,10,R10,32,"Prestación de servicios públicos domiciliarios, actividades complementarias y Servicios de aseo y limpieza 307 10",Fila 307 servicios publicos domiciliarios y aseo = 10 por mil; fila 302 eliminacion de desperdicios y aguas residuales tambien 10
+P0360,corregir,9,R10,32,Arrendamiento de bienes inmuebles rurales para uso industrial. 308 9,Unica fila de arrendamiento de inmuebles (division 68): 9 por mil (minimo=maximo)
+P0926,corregir,9,R10,32,Arrendamiento de bienes inmuebles rurales para uso industrial. 308 9,Unica fila de arrendamiento de inmuebles (division 68): 9 por mil (minimo=maximo)
+P0577,corregir,10,R10,32,"Servicios prestados por contratistas de construcción, constructores y urbanizadores. Actividades de investigación y seguridad. Eliminación de desperdicios y aguas residuales saneamiento y actividades similares. Alquiler de equipo agropecuario, Transporte por tuberías. 302 10","Fila 302 incluye contratistas de construccion, constructores y urbanizadores = 10 por mil"
+P1503,corregir,10,R10,32,"Servicios prestados por contratistas de construcción, constructores y urbanizadores. Actividades de investigación y seguridad. Eliminación de desperdicios y aguas residuales saneamiento y actividades similares. Alquiler de equipo agropecuario, Transporte por tuberías. 302 10","Fila 302 incluye contratistas de construccion, constructores y urbanizadores = 10 por mil"
+P1824,corregir,7,R10,32,"peluquería y otros tratamientos de belleza, modistería. 305 7",Fila 305 peluqueria (division 96) = 7 por mil: minimo de la seccion S (la fila generica 'demas actividades de servicio' es 10)
+P1273,corregir,8,R10,32,"Servicio de restaurante, cafetería, bar, grill, discotecas y similares. 306 8",Fila 306 restaurantes = 8 por mil; hoteles 7; maximo 8
+P1158,corregir,6,R10,31,"Papelerías y venta de materiales y artículos de papelería, escritorio y Venta de impresos, libros, periódicos. 204 6",Fila 204 de comercio = 6 por mil: minimo de la tabla comercial
+P0434,corregir,10,R10,31,"Venta de materiales para construcción, ferretería y vidrio. 10","Filas comerciales 10 por mil (202, 205, 206, 207): maximo de la tabla comercial"
+P0177,sin_cambio,,,,,
+P0260,sin_cambio,,,,,
+P0428,sin_cambio,,,,,
+P2127,sin_cambio,,,,,
+P0512,sin_cambio,,,,,
+P1269,sin_cambio,,,,,
+P1440,sin_cambio,,,,,
+P0427,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P0444,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P1499,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P0522,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P2107,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P0677,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P1304,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P0881,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P1461,duda,,,,,"San Juan del Cesar (folios 31-32, art. 80): tabla por categorias propias de actividad; no hay fila de la seccion, o la fila mezcla secciones/es generica (R10, R12)."
+P1264,corregir,6,R10,77,"laboratorios, servicios veterinarios, actividades de apoyo terapéutico. 6.0",Unica fila de servicios de salud (348): 6.0 por mil (minimo=maximo)
+P1983,corregir,4,R10,75,313 Compañías de vigilancia privada 4.0,Filas de la seccion N: vigilancia 4.0 (313) y alquiler de maquinaria 8.0 (344); minimo 4
+P0625,corregir,8,R10,76,"344 Alquiler de maquinaria, equipo y bienes tangibles. 8.0",Filas de la seccion N: vigilancia 4.0 (313) y alquiler de maquinaria 8.0 (344); maximo 8
+P1459,corregir,5,R10,77,346 Estudios fotográficos y artísticos y comerciales. 5.0,"Fila 346 fotografia (division 74) 5.0; consultoria 10, publicidad 8; minimo 5"
+P1998,corregir,5,R10,76,339 Establecimientos educativos privados. 5.0,Unica fila de educacion (339): 5.0 por mil (minimo=maximo)
+P2100,corregir,6,R10,75,321 Agencias de arrendamiento y administración de bienes. 6.0,Unica fila de actividades inmobiliarias (321): 6.0 por mil (minimo=maximo)
+P0896,sin_cambio,,,,,
+P1130,sin_cambio,,,,,
+P0183,sin_cambio,,,,,
+P0311,sin_cambio,,,,,
+P0446,sin_cambio,,,,,
+P0603,sin_cambio,,,,,
+P0567,sin_cambio,,,,,
+P0675,sin_cambio,,,,,
+P0766,sin_cambio,,,,,
+P0829,sin_cambio,,,,,
+P1091,sin_cambio,,,,,
+P0964,sin_cambio,,,,,
+P2020,sin_cambio,,,,,
+P1458,sin_cambio,,,,,
+P1990,sin_cambio,,,,,
+P1690,sin_cambio,,,,,
+P1907,sin_cambio,,,,,
+P1849,sin_cambio,,,,,
+P2203,sin_cambio,,,,,
+P0600,duda,,,,,"La Virginia (folios 71-78, art. 75): tabla por categorias propias; no hay fila de la seccion (minas, administracion publica) y el oro 10 coincide solo con filas genericas; no se puede comprobar (R10, R12)."
+P1100,duda,,,,,"La Virginia (folios 71-78, art. 75): tabla por categorias propias; no hay fila de la seccion (minas, administracion publica) y el oro 10 coincide solo con filas genericas; no se puede comprobar (R10, R12)."
+P1601,duda,,,,,"La Virginia (folios 71-78, art. 75): tabla por categorias propias; no hay fila de la seccion (minas, administracion publica) y el oro 10 coincide solo con filas genericas; no se puede comprobar (R10, R12)."
+P1923,duda,,,,,"La Virginia (folios 71-78, art. 75): tabla por categorias propias; no hay fila de la seccion (minas, administracion publica) y el oro 10 coincide solo con filas genericas; no se puede comprobar (R10, R12)."
+P0716,corregir,3,R10,54,Servicios de restaurante y cafetería 3.0,Fila 301 incluye restaurantes y cafeterias = 3.0 por mil (minimo de la seccion I; hoteles 4.0)
+P0785,corregir,4,R10,54,"contratistas de construcción, constructores y urbanizadores, Pavimentadores, plantas de Asfalto, interventorias y la Educación Privada 4.0",Fila 302 incluye contratistas de construccion y constructores = 4.0 por mil (minimo=maximo)
+P0789,corregir,4,R10,54,"contratistas de construcción, constructores y urbanizadores, Pavimentadores, plantas de Asfalto, interventorias y la Educación Privada 4.0",Fila 302 incluye contratistas de construccion y constructores = 4.0 por mil (minimo=maximo)
+P0213,sin_cambio,,,,,
+P1505,sin_cambio,,,,,
+P0325,sin_cambio,,,,,
+P1919,sin_cambio,,,,,
+P0715,sin_cambio,,,,,
+P1142,sin_cambio,,,,,
+P0809,duda,,,,,"Turmeque (folios 53-55, art. 100): tabla por categorias propias; no hay fila de actividades artisticas (solo cine 3.0 y bares/discotecas 4.0); no se corrige (R12)."
+P0982,duda,,,,,"Turmeque (folios 53-55, art. 100): tabla por categorias propias; no hay fila de actividades artisticas (solo cine 3.0 y bares/discotecas 4.0); no se corrige (R12)."
+P2178,corregir,3.5,R10,32,"Salas de cine, video y audio, peluquería y zapatería 3.5x1000",Fila 302 incluye peluqueria y zapateria (division 95-96) = 3.5 por mil: minimo de la seccion S (funerarios 10)
+P0299,sin_cambio,,,,,
+P1962,sin_cambio,,,,,
+P0307,sin_cambio,,,,,
+P1653,sin_cambio,,,,,
+P1703,sin_cambio,,,,,
+P1682,sin_cambio,,,,,
+P0775,duda,,,,,"Pisba (folios 30-32, art. 54): tabla por categorias propias; no hay fila especifica de la seccion (minas solo aparece con canteras 7 y contratos de petroleo 10 en filas mezcladas; artisticas solo con cine 3.5); no se corrige (R10, R12)."
+P1664,duda,,,,,"Pisba (folios 30-32, art. 54): tabla por categorias propias; no hay fila especifica de la seccion (minas solo aparece con canteras 7 y contratos de petroleo 10 en filas mezcladas; artisticas solo con cine 3.5); no se corrige (R10, R12)."
+P1056,duda,,,,,"Pisba (folios 30-32, art. 54): tabla por categorias propias; no hay fila especifica de la seccion (minas solo aparece con canteras 7 y contratos de petroleo 10 en filas mezcladas; artisticas solo con cine 3.5); no se corrige (R10, R12)."
+P1421,duda,,,,,"Pisba (folios 30-32, art. 54): tabla por categorias propias; no hay fila especifica de la seccion (minas solo aparece con canteras 7 y contratos de petroleo 10 en filas mezcladas; artisticas solo con cine 3.5); no se corrige (R10, R12)."
+P1556,corregir,7,R10,20,"Fabricación de bebidas alcohólicas y derivados, gaseosas, jugos y aguas tratadas. 7x1000",Filas industriales: 6x1000 y 7x1000; maximo 7
+P1753,corregir,6,R10,20,Servicios de bares y discotecas. 6x1000,"Bares (expendio de bebidas, seccion I) 6x1000 > restaurantes 4x1000; maximo 6"
+P0647,sin_cambio,,,,,
+P1140,sin_cambio,,,,,
+P0772,duda,,,,,"Sotaquira (folio 20, art. 81): la unica fila relacionada con obras es 'Contratos de suministro, prestacion de servicios, consultoria y obras' 5x1000, fila mezclada; el oro 6 no coincide pero no se mapea sin ambiguedad a construccion (R12)."
+P1623,duda,,,,,"Sotaquira (folio 20, art. 81): la unica fila relacionada con obras es 'Contratos de suministro, prestacion de servicios, consultoria y obras' 5x1000, fila mezclada; el oro 6 no coincide pero no se mapea sin ambiguedad a construccion (R12)."
+P0314,corregir,7,R10,36,"Aserraderos; fabricación y reparación de muebles, puertas, ventanas, artículos para uso industrial de madera; fabricación de productos maderables 7.0 x 1.000",Todas las filas industriales (101-108) valen 7.0 por mil: minimo=maximo=7
+P1619,corregir,7,R10,36,"Aserraderos; fabricación y reparación de muebles, puertas, ventanas, artículos para uso industrial de madera; fabricación de productos maderables 7.0 x 1.000",Todas las filas industriales (101-108) valen 7.0 por mil: minimo=maximo=7
+P0222,corregir,7,R10,22,Elaboración de bebidas alcohólicas y no alcohólicas 7,Todas las filas industriales (101-110) valen 7 por mil: minimo=maximo=7
+P0418,corregir,7,R10,22,Elaboración de bebidas alcohólicas y no alcohólicas 7,Todas las filas industriales (101-110) valen 7 por mil: minimo=maximo=7
+P0375,corregir,7,R10,43,Demás actividades industriales 7 por mil,"Filas industriales: 3, 4 y 7 por mil (104 demas actividades industriales); maximo 7"
+P1493,corregir,3,R10,42,Producción de alimentos 3 por mil,Filas industriales: minimo 3 por mil (101 y 103)
+P0769,corregir,3,R10,27,"Tipografías y artes graficas, periódicos 3x 1.000","Filas industriales: 3x1000 (102, 107, 108), 4x1000 y 5x1000 (106); minimo 3"
+P0791,sin_cambio,,,,,

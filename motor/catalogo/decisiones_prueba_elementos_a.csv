@@ -1,0 +1,695 @@
+item_id,decision,oro_corregido,regla,pagina,evidencia,revisor_nota
+P0054,sin_cambio,,,,,
+P0217,sin_cambio,,,,,
+P0288,sin_cambio,,,,,
+P0388,corregir,no,R02,,,"Buscado ""unipersonal"" en todo el documento: sin resultados; art. 42 enumera persona natural o juridica y sociedad de hecho."
+P0727,corregir,no,R02,,,"Art. 42 no menciona departamentos; las menciones son de vehiculos (Ley 488), publicidad exterior y otros tributos (A1)."
+P0814,corregir,no,R02,,,"Art. 42 no menciona establecimientos publicos; solo aparece en juegos permitidos art. 112 (otro tributo, A1)."
+P1599,sin_cambio,,,,,
+P1757,sin_cambio,,,,,
+P1884,sin_cambio,,,,,
+P0099,sin_cambio,,,,,
+P0915,sin_cambio,,,,,
+P1617,sin_cambio,,,,,
+P1860,sin_cambio,,,,,
+P0339,sin_cambio,,,,,
+P0961,sin_cambio,,,,,
+P1019,sin_cambio,,,,,
+P1020,sin_cambio,,,,,
+P0180,corregir,no,R07,,,"Art. 42 (sujeto pasivo ICA, F52) solo dice ""demas entidades de derecho publico o privado"" (generico); EICE solo aparece en el predial (F48)."
+P0328,sin_cambio,,,,,
+P0474,sin_cambio,,,,,
+P0565,sin_cambio,,,,,
+P0582,sin_cambio,,,,,
+P0962,sin_cambio,,,,,
+P1489,duda,,R12,,,"Solo la regla de territorialidad (par. 2 art. 43, F53) grava el comercio por medios electronicos/internet; sin modalidad TIC en hecho generador (A9)."
+P0175,corregir,si,R01,23,en inmuebles determinados como establecimientos de comercio o sin ellos,Art. 72 hecho generador; A10.
+P0293,sin_cambio,,,,,
+P0466,sin_cambio,,,,,
+P0639,sin_cambio,,,,,
+P1055,sin_cambio,,,,,
+P1128,duda,,R12,,,Art. 82 num. 5 (empresas de servicios publicos: valor promedio mensual facturado) y num. 6 (entidades sin animo de lucro) podrian ser bases especiales adicionales; ambiguo (A6).
+P1181,corregir,no,R04,,,Art. 73: causacion desde la fecha de iniciacion de las actividades; no fija primer ingreso (R04). Sin hits de primer ingreso/primera venta.
+P1364,corregir,no,R02,,,Buscado propano/gas licuado/GLP en todo el documento: sin resultados.
+P1426,corregir,si,R01,25,Para distribuidores minoristas por la diferencia entre el precio de compra al distribuidor mayorista,Art. 82 num. 3.2.
+P1428,corregir,si,R01,23,en inmuebles determinados como establecimientos de comercio o sin ellos,Art. 72 hecho generador; A10.
+P1429,corregir,si,R01,25,"Las agencias de publicidad, administradoras y corredoras de bienes inmuebles y corredores de seguro",Art. 82 num. 7.
+P1432,corregir,si,R01,25,"Para distribuidores mayoristas, por la diferencia entre el precio de compra al productor o importador",Art. 82 num. 3.1.
+P1434,sin_cambio,,,,,
+P1479,corregir,si,R01,23,ya sea que se cumplan en forma permanente u ocasional,Art. 72 hecho generador; A10.
+P1558,sin_cambio,,,,,
+P1589,sin_cambio,,,,,
+P1942,corregir,si,R01,23,ya sea que se cumplan en forma permanente u ocasional,Art. 72 hecho generador; A10.
+P1959,corregir,si,R01,23,"en el Municipio de Cogua, directa o indirectamente, por personas naturales",Art. 72 hecho generador; A10.
+P2089,sin_cambio,,,,,
+P2113,sin_cambio,,,,,
+P2201,sin_cambio,,,,,
+P2210,corregir,si,R04,23,comenzará a causarse desde la fecha de iniciación de las actividades,Art. 73 causacion.
+P2237,sin_cambio,,,,,
+P2256,corregir,si,R01,23,"en el Municipio de Cogua, directa o indirectamente, por personas naturales",Art. 72 hecho generador; A10.
+P0420,sin_cambio,,,,,
+P0501,sin_cambio,,,,,
+P0508,sin_cambio,,,,,
+P0750,sin_cambio,,,,,
+P0854,duda,,R12,,,"Art. 65 incluye ""las empresas prestadoras de servicios"": generico, no claro si es sujeto adicional concreto (R08)."
+P0898,sin_cambio,,,,,
+P2170,sin_cambio,,,,,
+P0018,sin_cambio,,,,,
+P0211,sin_cambio,,,,,
+P0578,sin_cambio,,,,,
+P0632,corregir,si,R04,36,se causa desde el inicio de la actividad gravada,"Art. 56; R04 aclara que ""siempre que confluyan los elementos esenciales"" no cambia el momento de inicio."
+P0641,sin_cambio,,,,,
+P0748,sin_cambio,,,,,
+P0823,duda,,R12,,,"Art. 56: ""elementos esenciales"" no es un momento de causacion adicional; A6 lo deja en duda."
+P1180,sin_cambio,,,,,
+P1388,sin_cambio,,,,,
+P1688,sin_cambio,,,,,
+P1745,sin_cambio,,,,,
+P0034,duda,,R12,,,"Art. 45: ""elementos esenciales"" no es un momento de causacion adicional; A6 lo deja en duda."
+P0249,sin_cambio,,,,,
+P0461,sin_cambio,,,,,
+P0638,sin_cambio,,,,,
+P0805,sin_cambio,,,,,
+P1318,sin_cambio,,,,,
+P1346,sin_cambio,,,,,
+P1508,sin_cambio,,,,,
+P1548,sin_cambio,,,,,
+P1689,corregir,si,R04,30,se causa desde el inicio de la actividad gravada,Art. 45 causacion; R04.
+P2161,sin_cambio,,,,,
+P2266,duda,,R12,,,Art. 44: periodo unico 1 enero a 31 diciembre; oro no_aplica pero el texto regula el periodo (A9).
+P0408,sin_cambio,,,,,
+P0696,sin_cambio,,,,,
+P0901,sin_cambio,,,,,
+P1196,sin_cambio,,,,,
+P1276,corregir,si,R01,26,Para el propietario del vehículo la parte que le corresponda en la negociación,Art. 47 base especial transporte.
+P1287,sin_cambio,,,,,
+P1328,corregir,si,R01,25,"para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador",Base especial combustibles.
+P1542,sin_cambio,,,,,
+P2066,sin_cambio,,,,,
+P2220,corregir,si,R01,25,"Para el distribuidor minorista, se entiende por margen bruto de comercialización",Base especial combustibles.
+P0371,sin_cambio,,,,,
+P0492,corregir,si,R07,20,"las empresas industriales y comerciales del Estado del orden nacional, Departamental y municipal",Art. 38 sujeto pasivo; A5.
+P0511,sin_cambio,,,,,
+P0853,corregir,si,R08,34,Para el año 2020 el anticipo corresponderá al 20% del monto del impuesto,"Art. 58: porcentajes de anticipo por año (30%, 20% en 2020, 10% en 2021); A6."
+P0931,sin_cambio,,,,,
+P0943,sin_cambio,,,,,
+P0993,corregir,no,R04,,,Art. 37: causacion desde la fecha de iniciacion de las actividades; no hay primer ingreso/primera venta (R04).
+P1333,corregir,si,R07,20,"las empresas industriales y comerciales del Estado del orden nacional, Departamental y municipal",Art. 38 sujeto pasivo; A5.
+P1402,sin_cambio,,,,,
+P1575,sin_cambio,,,,,
+P1708,sin_cambio,,,,,
+P1931,corregir,si,R04,20,comenzará a causarse desde la fecha de iniciación de las actividades,Art. 37 causacion.
+P2031,corregir,no,R02,,,"Art. 38 sujeto pasivo ICA no menciona establecimientos publicos; solo aparecen en estampilla/contribuciones (F87), otros tributos (A1)."
+P0097,sin_cambio,,,,,
+P0215,corregir,no,R04,,,Art. 64: causacion desde la fecha de iniciacion de las actividades; no hay primer ingreso (R04).
+P0465,sin_cambio,,,,,
+P0634,sin_cambio,,,,,
+P0966,duda,,R12,,,"Art. 65 incluye ""las empresas prestadoras de servicios"": generico, no claro si es sujeto adicional concreto (R08)."
+P1131,corregir,si,R04,24,comenzará a causarse desde la fecha de iniciación de las actividades,Art. 64 causacion.
+P1604,sin_cambio,,,,,
+P1707,corregir,no,R03,,,"Acuerdo 021/2008 anterior a la Ley 1819 de 2016; busqueda de ""1819"" sin resultados."
+P1727,sin_cambio,,,,,
+P1867,sin_cambio,,,,,
+P0543,sin_cambio,,,,,
+P1023,sin_cambio,,,,,
+P1048,sin_cambio,,,,,
+P1252,corregir,no,R05,,,Art. 83 base gravable (F45-50) no cita la Ley 14 de 1983 ni el Decreto 1333; solo el art. 74 de autorizacion legal.
+P1500,sin_cambio,,,,,
+P1720,sin_cambio,,,,,
+P1744,sin_cambio,,,,,
+P0437,corregir,si,R07,23,"las Empresas Industriales y Comerciales del Estado del orden Nacional, Departamental y Municipal",Art. 64 sujeto pasivo; A5.
+P0463,sin_cambio,,,,,
+P0472,sin_cambio,,,,,
+P0502,duda,,R12,,,"Art. 64 num. 2 y 3 (concesion o arrendamiento de espacios, centros comerciales) podrian ser sujetos adicionales concretos; ambiguo (R08)."
+P1242,corregir,si,R07,23,"las Empresas Industriales y Comerciales del Estado del orden Nacional, Departamental y Municipal",Art. 64 sujeto pasivo; A5.
+P1555,sin_cambio,,,,,
+P1578,sin_cambio,,,,,
+P2114,duda,,R12,,,"Ley 14 de 1983 citada en art. 55 (autorizacion) y art. 70 (base sector financiero), no en las bases generales art. 60/67 (A4)."
+P0170,sin_cambio,,,,,
+P0176,sin_cambio,,,,,
+P0315,sin_cambio,,,,,
+P0353,duda,,R12,,,Art. 96: periodo anual con parag. 1 para actividades iniciadas en el ano; oro no_aplica pero el texto regula el periodo (A9).
+P0635,sin_cambio,,,,,
+P1438,corregir,no,R03,,,Acuerdo 2021: Ley 1819 solo en art. 92 (autorizacion legal) y sistema preferencial; art. 101 base gravable no la cita ni cita art. 28 ET (A7).
+P1611,sin_cambio,,,,,
+P1795,corregir,no,R04,,,"Art. 95: causacion desde iniciacion de actividades; no hay momento adicional (la clausula ""sin perjuicio de otros impuestos"" no es un momento)."
+P1852,sin_cambio,,,,,
+P1876,corregir,si,R04,44,comenzará a causarse desde la fecha de iniciación de las actividades objeto del gravamen,Art. 92/95 causacion desde iniciacion de actividades.
+P1913,sin_cambio,,,,,
+P2007,sin_cambio,,,,,
+P0075,sin_cambio,,,,,
+P0163,corregir,si,R04,27,Pueden existir períodos menores (fracción de año) en el año de inicio o de terminación de actividades,Art. de elementos del impuesto (periodo de causacion); R04: periodos menores por fraccion de ano.
+P0178,sin_cambio,,,,,
+P0348,sin_cambio,,,,,
+P0788,sin_cambio,,,,,
+P0863,sin_cambio,,,,,
+P0883,sin_cambio,,,,,
+P0885,sin_cambio,,,,,
+P0976,sin_cambio,,,,,
+P1082,sin_cambio,,,,,
+P1125,sin_cambio,,,,,
+P1657,sin_cambio,,,,,
+P1772,sin_cambio,,,,,
+P1929,sin_cambio,,,,,
+P0337,corregir,no,R04,,,Art. 145: causacion con periodicidad anual; sin primer ingreso/primera venta (0 hallazgos).
+P0483,corregir,no,R02,,,"Buscado ""unidades administrativas"" en todo el documento: sin resultados; art. 144 sujetos pasivos no las menciona."
+P0614,sin_cambio,,,,,
+P0710,sin_cambio,,,,,
+P0955,sin_cambio,,,,,
+P1214,sin_cambio,,,,,
+P1351,sin_cambio,,,,,
+P1442,sin_cambio,,,,,
+P1496,corregir,si,R01,50,"en forma periódica, ocasional o transitoria",Art. 138 par. 1 regula actividades ocasionales o transitorias del ICA.
+P1597,sin_cambio,,,,,
+P1866,corregir,no,R05,,,Art. 152 base gravable no cita Ley 14 de 1983 ni Decreto 1333; solo el art. 137 (autorizacion).
+P2091,sin_cambio,,,,,
+P0012,sin_cambio,,,,,
+P0051,corregir,no,R02,,,Art. 56 sujetos pasivos ICA no menciona sucesiones iliquidas; solo aparece en predial (F34) (A1).
+P0131,sin_cambio,,,,,
+P0159,sin_cambio,,,,,
+P0214,sin_cambio,,,,,
+P0274,corregir,si,R08,73,"CONTRATOS DE CONCESIÓN PARA LA CONSTRUCCIÓN DE OBRAS DE INFRAESTRUCTURA, la base gravable la constituye los ingresos del contratista",Art. 62.3.1: base especial adicional sin campo propio (A6).
+P0409,sin_cambio,,,,,
+P0615,corregir,si,R01,74,"para el distribuidor mayorista, entendido como la diferencia entre el precio de compra al productor o al importador",Art. 62.3.7
+P0732,corregir,si,R01,73,ACTIVIDAD DE COMPRAVENTA DE MEDIOS DE PAGO DE LOS SERVICIOS DE TELECOMUNICACIONES,Art. 62.3.4 base especial.
+P1182,corregir,si,R01,74,Para et propietario del vehículo la parte que te,Art. 62.3.6
+P1466,corregir,no,R02,,,"Art. 56 sujetos pasivos ICA no menciona comunidades organizadas; solo aparece en art. de retencion/ESAL (F86), otro articulo."
+P1734,corregir,si,R01,68,La generación de energía eléctrica y sus actividades complementarias,Art. 61.x servicios publicos: remite al art. 7 de la Ley 56 de 1981.
+P1737,corregir,si,R04,66,comenzarán a causarse desde la fecha de iniciación de las actividades objeto del gravamen,Art. 60 causacion.
+P1767,corregir,si,R01,90,"Las actividades ocasionales, transitorias o de temporada que se realicen en jurisdicción del Municipio de Moñitos",Parag. I regula actividades ocasionales.
+P1779,corregir,si,R01,74,"para el distinguidor minorista, la diferencia entre el precio de compra al distinguidor mayorista","Art. 62.3.7 (el texto dice ""distinguidor"")."
+P1799,corregir,si,R01,72,"BASE PRESUNTIVA MÍNIMA PARA CIERTAS ACTIVIDADES: En el caso de las actividades desarrolladas en moteles, residencias, hostales",Art. 62.2: tabla de base minima expresada en UVT.
+P1806,corregir,si,R01,66,comenzarán a causarse desde la fecha de iniciación de las actividades,Art. 60 regula la causacion del ICA.
+P1829,sin_cambio,,,,,
+P1911,sin_cambio,,,,,
+P2012,corregir,si,R07,63,En los contratos de cuentas en participación el responsable del cumplimiento de la obligación de declarar es el socio gestor,Art. 56 lit. c sujetos pasivos.
+P2059,sin_cambio,,,,,
+P2075,corregir,no,R02,,,"Buscado ""unipersonal"" en todo el documento: sin resultados."
+P2200,corregir,si,R01,72,BASE PRESUNTIVA MÍNIMA PARA CIERTAS ACTIVIDADES,"Art. 62.2: base presuntiva minima en UVT para moteles, bares, etc."
+P2235,sin_cambio,,,,,
+P0019,corregir,no,R02,,,Art. 56 sujetos pasivos ICA no menciona sucesiones iliquidas; solo en predial (A1).
+P0032,corregir,no,R02,,,Art. 56 sujetos pasivos ICA no menciona comunidades organizadas; solo en art. de retencion/ESAL (F86).
+P0345,sin_cambio,,,,,
+P0534,sin_cambio,,,,,
+P0559,sin_cambio,,,,,
+P0585,corregir,si,R01,74,ACTIVIDAD DE COMPRAVENTA DE MEDIOS DE PAGO DE LOS SERVICIOS DE TELECOMUNICACIONES,Art. 62.3.4.
+P0645,corregir,si,R04,66,comenzarán a causarse desde la fecha de iniciación de las actividades objeto del gravamen,Art. 60 causacion.
+P0712,corregir,no,R04,,,Art. 60: causacion desde iniciacion de actividades; no primer ingreso (0 hallazgos).
+P0902,sin_cambio,,,,,
+P1026,sin_cambio,,,,,
+P1145,sin_cambio,,,,,
+P1397,sin_cambio,,,,,
+P1480,corregir,si,R08,73,"CONTRATOS DE CONCESIÓN PARA LA CONSTRUCCIÓN DE OBRAS DE INFRAESTRUCTURA, la base gravable la constituye los ingresos del contratista",Art. 62.3.1: base especial adicional sin campo propio (A6).
+P1483,corregir,si,R01,73,cooperativas y pre cooperativas de trabajo asociado en cuanto a mano de obra se refiere,Art. 62.3.3.
+P1545,sin_cambio,,,,,
+P1600,corregir,si,R01,74,TRANSPORTE TERRESTRE AUTOMOTOR. Cuando este servicio se preste a través de vehículos de propiedad de terceros,Art. 62.3.6.
+P1616,corregir,si,R07,63,En los contratos de cuentas en participación el responsable del cumplimiento de la obligación de declarar es el socio gestor,Art. 56 lit. c.
+P1709,corregir,no,R05,,,Art. 62 base gravable (F70-F74) no cita la Ley 14 de 1983 ni el Decreto 1333; solo el art. 55 de autorizacion.
+P1721,sin_cambio,,,,,
+P1773,corregir,no,R02,,,"Buscado ""unipersonal"" en todo el documento: sin resultados."
+P2022,sin_cambio,,,,,
+P2193,sin_cambio,,,,,
+P2216,sin_cambio,,,,,
+P0113,corregir,si,R01,27,"pagaran el impuesto sobre el promedio mensual de los ingresos brutos, entendiendo como tales, el valor de los honorarios","Art. 72 par. 3: base especial para agencias de publicidad, corredores; art. 77 distribuidores de derivados del petroleo."
+P0207,sin_cambio,,,,,
+P0510,sin_cambio,,,,,
+P0584,sin_cambio,,,,,
+P0743,sin_cambio,,,,,
+P0940,sin_cambio,,,,,
+P0977,duda,,R12,,,Art. 72 base general no cita Ley 14; la citan art. 55 (autorizacion) y art. 74-75 (sector financiero) (A4).
+P1035,sin_cambio,,,,,
+P1792,sin_cambio,,,,,
+P1937,sin_cambio,,,,,
+P2117,corregir,no,R02,,,Buscado propano/gas licuado en todo el documento: sin resultados.
+P2179,corregir,si,R01,27,"pagaran el impuesto sobre el promedio mensual de los ingresos brutos, entendiendo como tales, el valor de los honorarios",Art. 72 par. 3.
+P0591,sin_cambio,,,,,
+P0659,sin_cambio,,,,,
+P0685,corregir,no,R03,,,"Acuerdo 017/2014 anterior a la Ley 1819 de 2016; busqueda de ""1819"" sin resultados."
+P0740,sin_cambio,,,,,
+P0751,corregir,si,R01,60,"actividades de intermediación tales como agencias de publicidad, administradoras y corredoras de finca raíz, corredores de seguros",Art. 119 num. 2 bases gravables especiales.
+P0862,sin_cambio,,,,,
+P0888,sin_cambio,,,,,
+P1198,sin_cambio,,,,,
+P1213,sin_cambio,,,,,
+P1424,sin_cambio,,,,,
+P1565,sin_cambio,,,,,
+P2103,sin_cambio,,,,,
+P2264,sin_cambio,,,,,
+P0228,sin_cambio,,,,,
+P0252,sin_cambio,,,,,
+P0302,sin_cambio,,,,,
+P0382,sin_cambio,,,,,
+P0422,corregir,si,R01,66,cooperativas y precooperativas de trabajo asociado en cuanto a mano de obra se refiere,Art. base gravable empresas de servicios integrales de aseo/vigilancia y cooperativas.
+P0631,duda,,R12,,,"Art. 63 base gravable solo trae una nota al pie ""Artículo 342 de la Ley 819 de 2003"" (probable errata de Ley 1819); la Ley 1819 se cita en el art. de autorizacion."
+P0835,sin_cambio,,,,,
+P0868,corregir,si,R01,55,Para el distribuidor mayorista: la diferencia entre el precio de compra al productor o al importador,Art. 65 base gravable derivados del petroleo.
+P0899,sin_cambio,,,,,
+P0913,corregir,si,R01,55,Para el distribuidor minorista: la diferencia entre el precio de compra al distribuidor mayorista o al intermediario distribuidor,Art. 65.
+P1089,sin_cambio,,,,,
+P1332,sin_cambio,,,,,
+P1560,sin_cambio,,,,,
+P1638,corregir,si,R04,53,Pueden existir períodos menores (fracción de año),Art. de causacion/periodo (F53-54); R04: periodos menores por fraccion de ano.
+P2226,sin_cambio,,,,,
+P0102,sin_cambio,,,,,
+P0142,corregir,si,R04,39,Pueden existir períodos menores (fracción de año),Art. 49 elementos/periodo: periodos menores por fraccion de ano (R04).
+P0402,corregir,si,R01,42,Para el distribuidor mayorista: la diferencia entre el precio de compra al productor o al,Art. 52 base gravable derivados del petroleo.
+P0442,sin_cambio,,,,,
+P0467,sin_cambio,,,,,
+P0527,sin_cambio,,,,,
+P0541,sin_cambio,,,,,
+P0828,corregir,si,R01,42,Para el distribuidor minorista: la diferencia entre el precio de compra al distribuidor mayorista,Art. 52.
+P1002,sin_cambio,,,,,
+P1692,sin_cambio,,,,,
+P1783,corregir,si,R01,52,cooperativas y precooperativas de trabajo asociado en cuanto a mano de obra se refiere,Art. base gravable aseo/vigilancia y cooperativas.
+P1832,sin_cambio,,,,,
+P1833,corregir,no,R02,,,"Buscado ""medios de pago"", prepago, tarjetas, minutos en todo el documento: sin resultados."
+P1850,sin_cambio,,,,,
+P1975,sin_cambio,,,,,
+P0010,corregir,si,R07,32,"en los consorcios, socios o participes de los consorcios, uniones temporales, lo será el representante de la forma contractual",Art. 33 par. 2 sujetos pasivos.
+P0080,duda,,R12,,,Parag. del art. de base gravable (F41): solo son gravables los recursos que EPS/IPS captan por primas de sobreaseguramiento; no queda claro si es base especial para EPS/IPS.
+P0100,corregir,si,R01,40,"En la actividad del transporte de gas combustible, se causa en puerta de ciudad",Art. servicios publicos domiciliarios: causacion transporte de gas.
+P0111,sin_cambio,,,,,
+P0234,sin_cambio,,,,,
+P0329,sin_cambio,,,,,
+P0351,sin_cambio,,,,,
+P0398,corregir,si,R04,35,Pueden existir períodos menores (fracción de año) en el año de inicio o de terminación de actividades,Art. elementos: R04.
+P0407,sin_cambio,,,,,
+P0451,sin_cambio,,,,,
+P0622,corregir,no,R03,,,Acuerdo 2021: Ley 1819 solo en art. 30 de autorizacion y art. de territorialidad; art. 36 base gravable no la cita ni cita art. 28 ET (A7).
+P0730,sin_cambio,,,,,
+P0762,sin_cambio,,,,,
+P0843,sin_cambio,,,,,
+P0974,sin_cambio,,,,,
+P1052,sin_cambio,,,,,
+P1107,corregir,si,R01,39,"para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador",Base gravable distribuidores de combustibles.
+P1768,corregir,si,R01,40,"Base gravable en las cooperativas de trabajo asociado. Para las Cooperativas de Trabajo Asociado, la base gravable corresponderá",Art. servicios publicos/bases especiales.
+P1879,corregir,si,R07,32,"en los consorcios, socios o participes de los consorcios, uniones temporales, lo será el representante de la forma contractual",Art. 33 par. 2 sujetos pasivos.
+P2064,sin_cambio,,,,,
+P2077,sin_cambio,,,,,
+P2149,sin_cambio,,,,,
+P2169,sin_cambio,,,,,
+P2227,sin_cambio,,,,,
+P0292,sin_cambio,,,,,
+P0318,sin_cambio,,,,,
+P0617,sin_cambio,,,,,
+P0781,corregir,no,R05,,,Arts. 31 y 39 base gravable no citan la Ley 14 de 1983 ni el Decreto 1333; solo el art. 25 de autorizacion.
+P0950,sin_cambio,,,,,
+P1135,sin_cambio,,,,,
+P1350,sin_cambio,,,,,
+P1899,sin_cambio,,,,,
+P0654,corregir,no,R02,,,"Art. 76 sujeto pasivo ICA no menciona fiducias/patrimonios autonomos; solo aparece en la regla de territorialidad (F36), otro articulo."
+P1039,sin_cambio,,,,,
+P1810,corregir,no,R02,,,Art. 76 sujeto pasivo ICA no menciona consorcios; la mencion de F56 es de otro tributo (A1).
+P1841,corregir,no,R02,,,"Buscado ""cuenta(s) de/en participacion"" en todo el documento: sin resultados."
+P1845,corregir,no,R02,,,Art. 76 sujeto pasivo ICA no menciona uniones temporales; la mencion de F56 es de otro tributo (A1).
+P0003,corregir,no,R02,,,"Buscado ""unipersonal"" en todo el documento: sin resultados."
+P0020,sin_cambio,,,,,
+P0108,sin_cambio,,,,,
+P0195,sin_cambio,,,,,
+P0380,corregir,si,R04,26,comenzará a causarse desde la fecha de iniciación de las actividades objeto del tributo,Art. causacion.
+P0529,sin_cambio,,,,,
+P0826,sin_cambio,,,,,
+P0965,corregir,no,R02,,,Art. 95 sujetos pasivos no menciona sucesiones iliquidas; solo en fechas de cierre de ano (F68).
+P1170,corregir,si,R08,26,Los transportadores afiliados o vinculados a las empresas de transporte municipal son contribuyentes del impuesto de industria y comercio,Art. 95 par. 3: sujeto adicional concreto sin campo propio.
+P1415,corregir,si,R01,58,"para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador y el precio de venta al público",Base especial derivados del petroleo.
+P1521,duda,,R12,,,Parag. (F63): solo son gravables los recursos que EPS/IPS captan por primas de sobreaseguramiento; no queda claro si es base especial para EPS/IPS.
+P1694,sin_cambio,,,,,
+P1702,sin_cambio,,,,,
+P1726,corregir,no,R02,,,Art. 95 sujetos pasivos no menciona comunidades organizadas; solo en fechas de cierre de ano (F68).
+P1932,sin_cambio,,,,,
+P1940,sin_cambio,,,,,
+P1964,corregir,si,R01,58,"Para el distribuidor minorista, se entiende por margen bruto de comercialización, la diferencia entre el precio de compra al distribuidor mayorista",Base especial derivados del petroleo.
+P1997,corregir,no,R04,,,"Causacion desde la fecha de iniciacion de las actividades; no primer ingreso (la mencion de primera factura de venta es del registro, F83)."
+P2006,sin_cambio,,,,,
+P0123,sin_cambio,,,,,
+P0395,sin_cambio,,,,,
+P0725,sin_cambio,,,,,
+P0890,sin_cambio,,,,,
+P0987,sin_cambio,,,,,
+P1112,sin_cambio,,,,,
+P1449,corregir,si,R01,32,"Para el distribuidor minorista, se entiende por margen bruto de comercialización, la diferencia entre el precio de compra al distribuidor mayorista",Base especial derivados del petroleo.
+P1465,sin_cambio,,,,,
+P1620,sin_cambio,,,,,
+P1801,sin_cambio,,,,,
+P1877,corregir,no,R03,,,"Acuerdo 2020: Ley 1819 solo en el sistema preferencial (art. 346, F40-41); el art. de base gravable no la cita ni cita art. 28 ET (A7)."
+P1889,corregir,si,R01,24,"consorcios, uniones temporales, patrimonios autónomos en quienes se figure el hecho generador del impuesto",Art. sujeto pasivo ICA.
+P2023,corregir,si,R01,32,"para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador y el precio de venta al público",Base especial derivados del petroleo.
+P2102,duda,,R12,,,Parag. (F33): solo son gravables los recursos que EPS/IPS captan por primas de sobreaseguramiento; no queda claro si es base especial para EPS/IPS.
+P2118,sin_cambio,,,,,
+P2147,sin_cambio,,,,,
+P2150,sin_cambio,,,,,
+P2249,sin_cambio,,,,,
+P0024,sin_cambio,,,,,
+P0053,sin_cambio,,,,,
+P0148,corregir,no,R11,22,"las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos políticos",F22 menciona las ESAL en actividades no sujetas; el art. de sujeto pasivo ICA (F24) no las incluye.
+P0236,sin_cambio,,,,,
+P0453,duda,,R12,,,"Art. 57: margen bruto fijado por el Gobierno ""para los respectivos distribuidores"", sin distinguir mayorista/minorista; convencion no cubierta, queda en duda."
+P0593,sin_cambio,,,,,
+P0663,sin_cambio,,,,,
+P0664,sin_cambio,,,,,
+P0845,sin_cambio,,,,,
+P0892,corregir,no,R02,,,"Buscado ""comunidades organizadas"" en todo el documento: sin resultados."
+P1134,corregir,si,R01,25,La base gravable de la compra venta de medios de pago en la prestación de servicios de telefonía móvil,Art. 56 par. 5 base especial.
+P1155,sin_cambio,,,,,
+P1569,sin_cambio,,,,,
+P1670,corregir,no,R02,,,Buscado primer ingreso/primera venta en todo el documento: sin resultados.
+P1683,sin_cambio,,,,,
+P1735,sin_cambio,,,,,
+P1869,sin_cambio,,,,,
+P1950,sin_cambio,,,,,
+P1995,sin_cambio,,,,,
+P2143,corregir,no,R02,,,"Art. sujeto pasivo ICA no menciona fiducias; solo aparece en el sujeto pasivo de delineacion urbana (F54), otro tributo (A1)."
+P2196,corregir,no,R03,,,"Acuerdo 015/2016 anterior a la Ley 1819 de 2016; busqueda de ""1819"" sin resultados."
+P0200,sin_cambio,,,,,
+P0220,sin_cambio,,,,,
+P0221,corregir,si,R01,41,Para el distribuidor minorista: la diferencia entre el precio de compra al distribuidor mayorista o al intermediario distribuidor,Art. 52 base gravable derivados del petroleo.
+P0331,corregir,si,R04,39,Pueden existir períodos menores (fracción de año),Art. 49 periodo de causacion: R04.
+P0438,sin_cambio,,,,,
+P0796,sin_cambio,,,,,
+P1239,sin_cambio,,,,,
+P1392,sin_cambio,,,,,
+P1443,sin_cambio,,,,,
+P1534,sin_cambio,,,,,
+P1764,corregir,si,R03,39,"La ley 1819 del 29 de diciembre de 2016, en su artículo 342 modificó este concepto",Art. 50 base gravable remite expresamente a la Ley 1819 art. 342.
+P1865,corregir,si,R01,41,Para el distribuidor mayorista: la diferencia entre el precio de compra al productor o al importador,Art. 52.
+P1965,sin_cambio,,,,,
+P1974,sin_cambio,,,,,
+P2050,sin_cambio,,,,,
+P2062,corregir,si,R01,51,cooperativas y precooperativas de trabajo asociado en cuanto a mano de obra se refiere,Art. base gravable aseo/vigilancia y cooperativas.
+P2194,sin_cambio,,,,,
+P0342,corregir,no,R03,,,Acuerdo 2021: Ley 1819 solo en art. 68 (autorizacion) y sistema preferencial; art. 80 base gravable no la cita ni cita art. 28 ET (A7).
+P0557,sin_cambio,,,,,
+P0649,corregir,si,R01,15,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 69 objeto imponible/hecho generador; A10.
+P1157,sin_cambio,,,,,
+P1177,corregir,si,R01,15,"directa o indirectamente, por personas naturales, jurídicas",Art. 69; A10.
+P1295,sin_cambio,,,,,
+P1299,sin_cambio,,,,,
+P1309,corregir,si,R01,15,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 69; A10.
+P1375,corregir,si,R01,15,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 69; A10.
+P1414,sin_cambio,,,,,
+P1750,sin_cambio,,,,,
+P1969,sin_cambio,,,,,
+P2088,sin_cambio,,,,,
+P2184,corregir,si,R01,15,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 69; A10.
+P2250,corregir,si,R01,15,"directa o indirectamente, por personas naturales, jurídicas",Art. 69; A10.
+P2251,sin_cambio,,,,,
+P0851,sin_cambio,,,,,
+P1781,sin_cambio,,,,,
+P2175,duda,,R12,,,Periodo anual unico; oro no_aplica pero el texto regula el periodo (A9).
+P0547,sin_cambio,,,,,
+P0979,sin_cambio,,,,,
+P1416,sin_cambio,,,,,
+P1680,corregir,no,R03,,,"Acuerdo 2021: Ley 1819 solo en autorizacion (art. 47) y en la tabla de tarifas (art. 342, F37); el art. de base gravable (F23) no la cita ni cita art. 28 ET (A7)."
+P1765,corregir,si,R04,21,El periodo gravable es anual o fracción de año,Art. 48 periodo gravable.
+P0435,sin_cambio,,,,,
+P0482,sin_cambio,,,,,
+P0831,sin_cambio,,,,,
+P1003,sin_cambio,,,,,
+P1284,corregir,no,R02,,,Buscado EPS/IPS/ARL/ARS en todo el documento: sin resultados.
+P1363,sin_cambio,,,,,
+P1382,corregir,no,R04,,,Causacion desde la fecha de iniciacion de las actividades; sin primer ingreso/primera venta (0 hallazgos).
+P1951,sin_cambio,,,,,
+P2061,corregir,si,R04,16,comenzará a causarse desde la fecha de iniciación de las actividades objeto del gravamen,Art. causacion.
+P2095,sin_cambio,,,,,
+P2234,sin_cambio,,,,,
+P0013,corregir,si,R01,37,servicios temporales prestados por empresas autorizadas por el Ministerio del Trabajo,"Art. 72 par. 7 base especial aseo, cafeteria, vigilancia y temporales."
+P0081,sin_cambio,,,,,
+P0243,sin_cambio,,,,,
+P0330,corregir,no,R04,,,Art. 71: causacion al ultimo dia del año o periodo gravable; sin primer ingreso/primera venta (0 hallazgos).
+P0357,sin_cambio,,,,,
+P0678,corregir,si,R04,35,Pueden existir períodos menores (Fracción de año) en el año de iniciación,Art. periodo gravable: R04.
+P0963,sin_cambio,,,,,
+P1031,sin_cambio,,,,,
+P1103,sin_cambio,,,,,
+P1124,sin_cambio,,,,,
+P1258,sin_cambio,,,,,
+P1380,sin_cambio,,,,,
+P1813,sin_cambio,,,,,
+P1828,sin_cambio,,,,,
+P2244,sin_cambio,,,,,
+P0147,sin_cambio,,,,,
+P0284,duda,,R12,,,"Parag. 2 art. base especial: ""margen bruto de comercialización definida para los distribuidores de derivados del petroleo"" sin distinguir mayorista/minorista; convencion no cubierta."
+P0722,sin_cambio,,,,,
+P0948,sin_cambio,,,,,
+P1329,sin_cambio,,,,,
+P1367,duda,,R12,,,Oro no_aplica; el texto regula el periodo gravable con periodos menores en inicio/terminacion (A9).
+P1405,sin_cambio,,,,,
+P1444,sin_cambio,,,,,
+P1513,sin_cambio,,,,,
+P1667,sin_cambio,,,,,
+P1826,sin_cambio,,,,,
+P1918,duda,,R12,,,"Parag. 2 art. base especial: ""margen bruto de comercialización definida para los distribuidores de derivados del petroleo"" sin distinguir mayorista/minorista; convencion no cubierta."
+P1956,sin_cambio,,,,,
+P2000,sin_cambio,,,,,
+P2121,sin_cambio,,,,,
+P2174,sin_cambio,,,,,
+P0035,sin_cambio,,,,,
+P0201,sin_cambio,,,,,
+P0291,sin_cambio,,,,,
+P0397,sin_cambio,,,,,
+P0495,sin_cambio,,,,,
+P0620,sin_cambio,,,,,
+P0684,sin_cambio,,,,,
+P0697,sin_cambio,,,,,
+P0709,sin_cambio,,,,,
+P0981,sin_cambio,,,,,
+P1000,corregir,si,R07,16,las Empresas Industriales y Comerciales del Estado del orden Nacional o Departamental,Art. 40 sujeto pasivo; A5.
+P1022,sin_cambio,,,,,
+P1105,sin_cambio,,,,,
+P1167,corregir,no,R05,,,Art. de base gravable no cita la Ley 14 de 1983 ni el Decreto 1333; solo el art. 35 de autorizacion (F15).
+P1553,corregir,si,R04,15,se causa a partir de la fecha de iniciación de las actividades objeto del gravamen,Art. causacion.
+P1645,corregir,si,R07,16,las Empresas Industriales y Comerciales del Estado del orden Nacional o Departamental,Art. 40 sujeto pasivo; A5.
+P1718,sin_cambio,,,,,
+P1809,sin_cambio,,,,,
+P2013,sin_cambio,,,,,
+P2041,corregir,no,R07,,,"Art. 40 solo dice ""Entidades de Derecho Publico"" (generico); establecimientos publicos aparece solo en las no sujeciones (F17)."
+P0037,corregir,no,R03,,,Ley 1819 solo aparece en F18 (otro tema); el art. 45 base gravable no la cita ni cita art. 28 ET (A7).
+P0039,corregir,no,R02,,,Buscado TIC/comercio electronico/plataformas en el hecho generador y todo el documento: sin resultados.
+P0124,sin_cambio,,,,,
+P0164,sin_cambio,,,,,
+P0283,corregir,no,R02,,,Buscado energia no generadoras/usuario final en el art. de servicios publicos: sin regla; solo se mantiene la Ley 383 de 1997.
+P0305,sin_cambio,,,,,
+P0364,corregir,no,R02,,,Buscado transmision/conexion de energia: sin regla en el articulo de servicios publicos.
+P0396,sin_cambio,,,,,
+P0464,corregir,si,R01,26,"uniones temporales, patrimonios autónomos, entidades sin ánimo de lucro",Art. sujeto pasivo ICA.
+P0605,sin_cambio,,,,,
+P0934,corregir,no,R02,,,Buscado Ley 56 de 1981 y generacion de energia en todo el documento: sin resultados.
+P1016,duda,,R12,,,"Oro 32.500.000 (=25 SMMLV de otra vigencia); el texto solo dice 25 SMMLV, el equivalente depende de la vigencia (A9)."
+P1069,sin_cambio,,,,,
+P1310,sin_cambio,,,,,
+P1314,sin_cambio,,,,,
+P1317,sin_cambio,,,,,
+P1408,sin_cambio,,,,,
+P1454,corregir,si,R01,27,La base gravable anual mínima será de Veinticinco (25) salarios mínimos mensuales legales vigente,Art. 71 par. 2: base gravable minima en SMMLV.
+P1467,sin_cambio,,,,,
+P1602,corregir,no,R02,,,Buscado articulo 28 del Estatuto Tributario: sin resultados en el ICA.
+P1607,corregir,no,R02,,,Buscado gas combustible/puerta de ciudad en todo el documento: sin resultados.
+P1713,sin_cambio,,,,,
+P2065,sin_cambio,,,,,
+P2197,sin_cambio,,,,,
+P2233,corregir,no,R04,,,"El art. de causacion solo mantiene ""las reglas especiales ... de servicios publicos domiciliarios previstas en la Ley 383 de 1997""; sin regla adicional concreta."
+P0061,sin_cambio,,,,,
+P0362,sin_cambio,,,,,
+P0417,sin_cambio,,,,,
+P0827,sin_cambio,,,,,
+P1008,sin_cambio,,,,,
+P1060,sin_cambio,,,,,
+P1253,corregir,no,R04,,,Causacion del ICA: desde el inicio de la actividad gravada; la primera factura citada (F91) es del impuesto de alumbrado.
+P1335,sin_cambio,,,,,
+P1515,sin_cambio,,,,,
+P1760,corregir,si,R01,26,cooperativas y precooperativas de trabajo asociado en cuanto a mano de obra se refiere,Art. 45 num. aseo/vigilancia y cooperativas.
+P1796,corregir,si,R01,27,Cuando el transporte terrestre automotor se preste a través de vehículos de propiedad de terceros,Art. 45 num. 6.
+P1843,corregir,si,R04,51,se causa desde el inicio de la actividad gravada,Art. causacion; R04.
+P2025,sin_cambio,,,,,
+P2029,sin_cambio,,,,,
+P2068,sin_cambio,,,,,
+P2155,sin_cambio,,,,,
+P0129,sin_cambio,,,,,
+P0158,sin_cambio,,,,,
+P0333,sin_cambio,,,,,
+P0423,sin_cambio,,,,,
+P0505,corregir,si,R01,28,"para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador y el precio de venta al público",Art. 119 num. 1.
+P0602,sin_cambio,,,,,
+P0618,sin_cambio,,,,,
+P0698,corregir,no,R02,,,Busqueda de semestral/semestre en el ICA: solo aparece en el predial (F75).
+P0760,corregir,si,R01,28,"Para el distribuidor minorista, se entiende por margen bruto de comercialización, la diferencia entre el precio de compra al distribuidor mayorista",Art. 119 num. 1.
+P0873,sin_cambio,,,,,
+P0922,sin_cambio,,,,,
+P1322,corregir,no,R02,,,Buscado trimestral/trimestre en todo el documento: sin resultados.
+P1463,sin_cambio,,,,,
+P1536,sin_cambio,,,,,
+P1552,sin_cambio,,,,,
+P1576,sin_cambio,,,,,
+P1714,sin_cambio,,,,,
+P1803,corregir,no,R02,,,Buscado transporte terrestre / propietario del vehiculo en todo el documento: sin resultados.
+P2030,sin_cambio,,,,,
+P2191,sin_cambio,,,,,
+P2207,sin_cambio,,,,,
+P0297,sin_cambio,,,,,
+P0458,sin_cambio,,,,,
+P0470,sin_cambio,,,,,
+P1081,sin_cambio,,,,,
+P1088,sin_cambio,,,,,
+P1148,sin_cambio,,,,,
+P1150,sin_cambio,,,,,
+P1904,sin_cambio,,,,,
+P1996,sin_cambio,,,,,
+P0092,sin_cambio,,,,,
+P0246,sin_cambio,,,,,
+P0344,sin_cambio,,,,,
+P0628,corregir,si,R07,21,"la sociedad de hecho, consorcio o unión temporal, que realice el hecho",Art. sujeto pasivo ICA.
+P0825,corregir,si,R07,21,"la sociedad de hecho, consorcio o unión temporal, que realice el hecho",Art. sujeto pasivo ICA (y par. 1: consorcios y uniones temporales gravados en cabeza de quienes los integran).
+P1049,sin_cambio,,,,,
+P1104,sin_cambio,,,,,
+P1357,sin_cambio,,,,,
+P1581,sin_cambio,,,,,
+P1665,corregir,si,R01,21,"que se cumplan en forma permanente, u ocasional, en inmuebles determinados",Art. hecho generador/imponible; A10.
+P2115,corregir,no,R03,,,"Acuerdo 012/2014 anterior a la Ley 1819 de 2016; busqueda de ""1819"" sin resultados."
+P2267,sin_cambio,,,,,
+P0186,sin_cambio,,,,,
+P0264,sin_cambio,,,,,
+P0349,sin_cambio,,,,,
+P0503,corregir,no,R04,,,Sin hallazgos de primer ingreso/primera venta en todo el documento (0 hits).
+P0662,corregir,si,R07,51,"las empresas industriales y comerciales del Estado del orden Nacional, Departamental y Municipal",Art. sujeto pasivo ICA; A5.
+P0763,sin_cambio,,,,,
+P0777,sin_cambio,,,,,
+P0821,sin_cambio,,,,,
+P0894,sin_cambio,,,,,
+P1110,sin_cambio,,,,,
+P1250,corregir,si,R01,52,"Las agencias de publicidad, administradoras y corredoras de bienes inmuebles",Art. base gravable par. 3.
+P1292,sin_cambio,,,,,
+P1425,sin_cambio,,,,,
+P1433,sin_cambio,,,,,
+P1660,duda,,R12,,,Ley 14 de 1983 citada solo en no sujeciones (art. 39) y complementario; no verifico cita en el art. de base gravable (A4).
+P1722,sin_cambio,,,,,
+P1977,sin_cambio,,,,,
+P2010,sin_cambio,,,,,
+P2060,sin_cambio,,,,,
+P0212,sin_cambio,,,,,
+P0308,sin_cambio,,,,,
+P0560,sin_cambio,,,,,
+P0714,corregir,si,R04,28,corresponde al año o fracción de año calendario inmediatamente anterior,Art. año gravable: fraccion de año (R04).
+P0904,corregir,si,R01,32,"Se causa el impuesto de Industria y Comercio para las actividades de transmisión y conexión de energía eléctrica en el Municipio, cuando se encuentre ubicada la subestación",Art. 1.2.2.2.14 par. 1.
+P0978,sin_cambio,,,,,
+P0989,sin_cambio,,,,,
+P1033,corregir,si,R01,32,para las actividades de compraventa de energía eléctrica realizada por empresas no generadoras y cuyos destinatarios no sean usuarios finales,Art. 1.2.2.2.14 par. 3.
+P1050,corregir,si,R01,32,Se causa el impuesto de Industria y Comercio para las actividades de transporte de gas combustible en Municipio,Art. 1.2.2.2.14 par. 2.
+P1230,sin_cambio,,,,,
+P1283,sin_cambio,,,,,
+P1349,sin_cambio,,,,,
+P1696,corregir,no,R02,,,"Buscado ""empresas industriales y comerciales del Estado"" en todo el documento: sin resultados en el sujeto pasivo ICA."
+P0036,duda,,R12,,,Parag. (F17): solo son gravables los recursos que EPS/IPS captan por primas de sobreaseguramiento; no queda claro si es base especial para EPS/IPS.
+P0286,sin_cambio,,,,,
+P0572,sin_cambio,,,,,
+P0787,corregir,no,R04,,,Art. de causacion: desde la fecha de iniciacion de las actividades; sin primer ingreso/primera venta (0 hallazgos).
+P0906,sin_cambio,,,,,
+P1114,sin_cambio,,,,,
+P1266,sin_cambio,,,,,
+P1624,sin_cambio,,,,,
+P1782,sin_cambio,,,,,
+P1784,sin_cambio,,,,,
+P1846,corregir,si,R04,14,comenzará a causarse desde la fecha de iniciación de las actividades objeto del gravamen,Art. causacion.
+P1992,sin_cambio,,,,,
+P2067,sin_cambio,,,,,
+P2187,sin_cambio,,,,,
+P0029,sin_cambio,,,,,
+P0067,sin_cambio,,,,,
+P0077,sin_cambio,,,,,
+P0132,corregir,si,R01,19,"empresas unipersonales, patrimonios autónomos, y demás entidades de derecho público o privado",Art. 56 sujeto pasivo.
+P0135,sin_cambio,,,,,
+P0144,sin_cambio,,,,,
+P0392,sin_cambio,,,,,
+P0406,corregir,no,R02,,,"Art. 56 sujeto pasivo ICA no menciona consorcios; solo aparece en la contribucion de obra publica (F47), otro tributo (A1)."
+P0855,sin_cambio,,,,,
+P1084,sin_cambio,,,,,
+P1165,corregir,no,R03,,,"Acuerdo 021/2009 anterior a la Ley 1819 de 2016; busqueda de ""1819"" sin resultados."
+P1453,corregir,no,R02,,,"Buscado ""comunidades organizadas"" en todo el documento: sin resultados."
+P1456,sin_cambio,,,,,
+P1626,sin_cambio,,,,,
+P1706,sin_cambio,,,,,
+P2011,sin_cambio,,,,,
+P2190,sin_cambio,,,,,
+P0087,sin_cambio,,,,,
+P0203,sin_cambio,,,,,
+P0327,sin_cambio,,,,,
+P0421,sin_cambio,,,,,
+P0611,sin_cambio,,,,,
+P0718,sin_cambio,,,,,
+P1032,sin_cambio,,,,,
+P1473,sin_cambio,,,,,
+P1661,sin_cambio,,,,,
+P2188,corregir,no,R05,,,Art. 45 base gravable no cita la Ley 14 de 1983 ni el Decreto 1333; solo el art. de autorizacion (F20).
+P2218,sin_cambio,,,,,
+P0188,sin_cambio,,,,,
+P0815,sin_cambio,,,,,
+P1045,sin_cambio,,,,,
+P1175,sin_cambio,,,,,
+P1187,corregir,si,R01,65,"las uniones temporales, patrimonios autónomos, establecimientos públicos y empresas industriales y comerciales",Art. sujeto pasivo ICA.
+P1728,corregir,si,R07,65,"las uniones temporales, patrimonios autónomos, establecimientos públicos y empresas industriales y comerciales","Art. sujeto pasivo ICA: empresas industriales y comerciales del orden Nacional, Departamental y Municipal."
+P1758,sin_cambio,,,,,
+P1935,sin_cambio,,,,,
+P0254,sin_cambio,,,,,
+P0326,corregir,si,R04,22,"es decir, en el año de iniciación y en el año de terminación de actividad",Art. elementos: periodos menores en inicio y terminacion (R04).
+P0810,sin_cambio,,,,,
+P0865,sin_cambio,,,,,
+P1024,sin_cambio,,,,,
+P1551,sin_cambio,,,,,
+P2101,sin_cambio,,,,,
+P2172,sin_cambio,,,,,
+P0128,corregir,no,R04,,,Art. de causacion: desde la fecha de iniciacion de las actividades; sin primer ingreso/primera venta (0 hallazgos).
+P0160,sin_cambio,,,,,
+P0250,sin_cambio,,,,,
+P0268,sin_cambio,,,,,
+P0320,corregir,si,R04,25,comenzará a causarse desde la fecha de iniciación de las actividades objeto del gravamen,Art. causacion.
+P0699,sin_cambio,,,,,
+P0738,sin_cambio,,,,,
+P0847,sin_cambio,,,,,
+P0893,sin_cambio,,,,,
+P0932,sin_cambio,,,,,
+P0967,sin_cambio,,,,,
+P1037,sin_cambio,,,,,
+P1149,sin_cambio,,,,,
+P1277,sin_cambio,,,,,
+P1406,sin_cambio,,,,,
+P1587,sin_cambio,,,,,
+P1627,sin_cambio,,,,,
+P1945,sin_cambio,,,,,
+P1979,sin_cambio,,,,,
+P2245,sin_cambio,,,,,
+P0009,corregir,si,R04,22,corresponde al año o fracción de año calendario inmediatamente anterior,Art. año gravable: fraccion de ano (R04).
+P0031,sin_cambio,,,,,
+P0126,sin_cambio,,,,,
+P0251,sin_cambio,,,,,
+P0454,sin_cambio,,,,,
+P0558,sin_cambio,,,,,
+P0652,sin_cambio,,,,,
+P0672,sin_cambio,,,,,
+P0705,corregir,si,R01,26,Se causa el impuesto de Industria y Comercio para las actividades de transporte de gas combustible en Municipio,Art. otras bases y causaciones par. 2.
+P1007,sin_cambio,,,,,
+P1058,corregir,si,R01,25,Se causa el impuesto de Industria y Comercio para las actividades de transmisión y conexión de energía eléctrica en el Municipio,Art. otras bases y causaciones par. 1.
+P1097,sin_cambio,,,,,
+P1162,sin_cambio,,,,,
+P1163,sin_cambio,,,,,
+P1302,sin_cambio,,,,,
+P1663,sin_cambio,,,,,
+P2240,corregir,si,R01,26,"compraventa de energía eléctrica realizada por empresas no generadoras y cuyos destinatarios no sean usuarios finales, cuando este",Art. otras bases y causaciones par. 3.
+P0050,corregir,no,R05,,,Ley 14 de 1983 solo en el preambulo (F1); el art. 41 base gravable ordinaria no la cita ni cita el Decreto 1333.
+P0062,sin_cambio,,,,,
+P0085,sin_cambio,,,,,
+P0115,sin_cambio,,,,,
+P0533,sin_cambio,,,,,
+P0537,sin_cambio,,,,,
+P0587,sin_cambio,,,,,
+P0771,sin_cambio,,,,,
+P1013,sin_cambio,,,,,
+P1099,sin_cambio,,,,,
+P1188,sin_cambio,,,,,
+P1260,corregir,si,R01,16,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados",Art. hecho generador; A10.
+P1717,sin_cambio,,,,,
+P1780,sin_cambio,,,,,
+P1789,sin_cambio,,,,,
+P1883,corregir,si,R01,16,en inmuebles determinados como establecimientos de comercio o,Art. hecho generador; A10.
+P1954,corregir,si,R07,17,"orden nacional, departamental y municipal y las empresas prestadoras de servicios",Art. 40 sujeto pasivo ICA (continua en el folio siguiente); A5.
+P2110,sin_cambio,,,,,
+P2153,corregir,si,R01,16,establecimientos de comercio o sin ellos,Art. hecho generador; A10.
+P2163,corregir,si,R01,16,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados",Art. hecho generador; A10.

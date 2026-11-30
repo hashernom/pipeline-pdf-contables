@@ -1,0 +1,341 @@
+item_id,decision,oro_corregido,regla,pagina,evidencia,revisor_nota
+P0004,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0104,sin_cambio,,,,,El parágrafo del art. 69 dice que las no sujetas no están obligadas a declarar ni pagar
+P0151,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0489,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0561,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0983,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1014,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1109,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1247,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1319,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1347,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1387,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1448,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1652,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1861,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1906,sin_cambio,,,,,
+P1916,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1925,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P2221,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 69) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0007,sin_cambio,,,,,
+P0263,sin_cambio,,,,,
+P1197,sin_cambio,,,,,
+P1561,sin_cambio,,,,,
+P0008,sin_cambio,,,,,
+P0586,sin_cambio,,,,,
+P0011,sin_cambio,,,,,
+P0298,sin_cambio,,,,,
+P0729,sin_cambio,,,,,
+P1241,sin_cambio,,,,,
+P1592,sin_cambio,,,,,
+P2124,sin_cambio,,,,,
+P0038,sin_cambio,,,,,
+P0230,sin_cambio,,,,,
+P0285,sin_cambio,,,,,
+P0374,sin_cambio,,,,,
+P0493,sin_cambio,,,,,
+P0800,sin_cambio,,,,,
+P0879,sin_cambio,,,,,
+P0969,corregir,no,R08,,,"Documento sin artículo de actividades no sujetas del ICA (busqué no sujet*, excluid*, no se gravan, prohibido gravamen, art. 39 Ley 14 en todos los folios). El oro cita el art. 72 (operaciones no sujetas a retención), cláusula genérica sin elemento concreto adicional."
+P1143,sin_cambio,,,,,
+P1204,sin_cambio,,,,,
+P1205,sin_cambio,,,,,
+P1609,sin_cambio,,,,,
+P1668,sin_cambio,,,,,
+P2058,sin_cambio,,,,,
+P2106,sin_cambio,,,,,
+P2186,sin_cambio,,,,,
+P0041,sin_cambio,,,,,
+P1650,duda,,,,,"El numeral 8 excluye ""los recursos de las entidades integrantes del Sistema General de Seguridad Social en Salud""; no nombra hospitales adscritos o vinculados al Sistema Nacional de Salud. Dos lecturas razonables."
+P0046,corregir,no,R11,26,"no estarán obligados a registrarse, ni a presentar declaración del impuesto de Industria y Comercio",Parágrafo del art. 68: quienes solo realizan actividades no sujetas no están obligados a registrarse ni a declarar (A3).
+P0150,sin_cambio,,,,,
+P1282,corregir,si,R08,26,aquellas actividades derivadas de obligaciones contraídas por el Gobierno Nacional en virtud de tratados o convenios internacionales,Elemento adicional concreto sin campo propio en el bloque (A6).
+P1642,corregir,no,R02,,,"Busqué cantera*, minas, regalías en todo el documento: solo aparecen como sección CIIU, retención y regalías de hidrocarburos; el art. 68 no las lista como no sujetas."
+P2015,duda,,,,,"El art. 68 no lista exportaciones como no sujeta, pero los folios 20-21 dicen que las exportaciones no hacen parte del hecho generador ni de la base. Dos lecturas razonables."
+P2215,corregir,no,R11,26,"no estarán obligados a registrarse, ni a presentar declaración del impuesto de Industria y Comercio",Parágrafo del art. 68: no están obligados a registrarse (A3).
+P0057,sin_cambio,,,,,
+P0130,sin_cambio,,,,,
+P0391,sin_cambio,,,,,
+P0839,corregir,si,R01,19,"La explotación de canteras y minas diferentes de sal, esmeraldas y metales preciosos","Art. 47 literal c, exclusiones (no serán sujetos), nombra la actividad afirmativamente."
+P1211,sin_cambio,,,,,
+P0058,corregir,si,R08,72,El ejercicio de profesiones liberales no estará sujeto a este impuesto,Art. 79 literal f: actividad no sujeta concreta sin campo propio en el bloque (A6).
+P0257,corregir,no,R02,,,"Art. 79 (f. 71-72) no lista tránsito de mercancías; busqué tránsito, 1904, mercancía en todo el documento: solo aparece la Ley 26 de 1904 como autorización legal del impuesto (f. 23)."
+P0532,corregir,no,R02,,,"Art. 79 no lista juegos de suerte y azar; busqué suerte, azar, 643 en todo el documento: aparecen como actividad con tarifa CIIU 9200 (f. 62) y en el impuesto de azar y espectáculos (f. 91+), nunca como no sujeta (A1)."
+P0816,corregir,no,R02,,,"Art. 79 no lista IPS/EPS por ingresos del POS; busqué POS, IPS, EPS, Plan Obligatorio: solo el art. 73 trae base gravable para EPS, IPS, EPSS y ARL (gravadas), sin exclusión del POS."
+P1122,sin_cambio,,,,,
+P1298,sin_cambio,,,,,
+P1356,corregir,no,R02,,,"Art. 79 no lista propiedad horizontal; busqué horizontal y 675 en todo el documento: solo avisos sobre predios en régimen de propiedad horizontal (f. 9, 107)."
+P0066,sin_cambio,,,,,
+P0553,sin_cambio,,,,,
+P0604,sin_cambio,,,,,
+P1027,sin_cambio,,,,,
+P1274,sin_cambio,,,,,
+P1897,sin_cambio,,,,,
+P0082,sin_cambio,,,,,
+P0120,corregir,no,R02,,,"Art. 128 (f. 86) no lista producción primaria agrícola, ganadera y avícola; busqué primaria, agrícola, ganader* en todo el documento: solo avisos predial, CIIU y otros usos. El numeral 3 (primera etapa de transformación) es otro campo."
+P1117,corregir,si,R08,86,El ejercicio individual de las profesiones liberales,"Art. 128 num. 10 (también num. 1, 7 y 9): elementos concretos sin campo propio (A6)."
+P0086,duda,,,,,"El art. 74 es ""ACTIVIDADES EXENTAS"" y lista la propiedad horizontal como exenta, con parágrafo que obliga a registrarse y declarar; no hay artículo de actividades no sujetas del ICA. Exenta vs no sujeta: convención no cubierta."
+P1129,sin_cambio,,,,,
+P2128,sin_cambio,,,,,
+P0096,corregir,si,R01,21,Las de tránsito de los artículos de cualquier género que atraviesen por el territorio del Municipio de Cucaita,Art. 38 num. 5 lista el tránsito de mercancías (Ley 26 de 1904).
+P0817,sin_cambio,,,,,
+P0930,sin_cambio,,,,,
+P0975,sin_cambio,,,,,
+P1520,sin_cambio,,,,,
+P1666,sin_cambio,,,,,
+P1759,corregir,si,R01,21,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación con las actividades propias de su objeto social",Art. 38 num. 7 lista la propiedad horizontal como no sujeta.
+P0112,sin_cambio,,,,,
+P1658,sin_cambio,,,,,
+P0119,corregir,si,R01,70,los hospitales adscritos o vinculados al Sistema Nacional de Salud,Art. 49 num. 5 (No se gravan) nombra los hospitales adscritos o vinculados al Sistema Nacional de Salud.
+P1113,duda,,,,,El art. 72 obliga a declarar a quienes realizan actividades gravadas o exentas; no dice que las no sujetas deban declarar ni que no deban. Oro si no se sustenta expresamente.
+P1445,sin_cambio,,,,,
+P2002,corregir,si,R08,70,"Las actividades artesanales, entendidas como aquellas realizadas por personas naturales",Art. 49 num. 7 (también num. 1 y las iglesias del num. 5): elementos concretos sin campo propio (A6).
+P2151,sin_cambio,,,,,
+P0127,corregir,no,R02,,,"Art. 106 no nombra hospitales adscritos o vinculados al Sistema Nacional de Salud; solo ""instituciones prestadoras de salud en lo pertinente a los planes obligatorios"". Busqué hospital en todo el documento: solo predial y CIIU. R01 no admite inferencias."
+P1231,sin_cambio,,,,,
+P1341,corregir,no,R11,57,"no estarán obligados a registrarse, ni a presentar declaración del impuesto de industria y comercio",Parágrafo 2 del art. 106 (A3).
+P1481,corregir,si,R01,56,las instituciones prestadoras de salud en lo pertinente a los planes obligatorios de salud,Art. 106 num. 3.
+P1881,corregir,si,R01,56,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación con las actividades propias de su objeto social",Art. 106 num. 6.
+P2173,corregir,no,R11,57,"no estarán obligados a registrarse, ni a presentar declaración del impuesto de industria y comercio",Parágrafo 2 del art. 106 (A3).
+P0152,sin_cambio,,,,,
+P0219,sin_cambio,,,,,
+P0563,sin_cambio,,,,,
+P0728,sin_cambio,,,,,
+P0756,corregir,si,R01,56,Las mercancías de cualquier género que crucen por la jurisdicción,"Art. 51 literal b, tránsito de mercancías conforme a la Ley 26 de 1904."
+P0802,corregir,si,R01,56,los hospitales adscritos o vinculados al Sistema Nacional de Salud,Art. 51 literal e los nombra afirmativamente (condicionados a su objeto social).
+P1583,corregir,no,R02,,,"Art. 51 no menciona IPS/EPS ni POS; busqué IPS, EPS, prestadoras, plan obligatorio, POS en todo el documento: solo entidades prestadoras de servicios públicos (retención, f. 69)."
+P1892,sin_cambio,,,,,
+P2208,sin_cambio,,,,,
+P0165,sin_cambio,,,,,
+P0403,sin_cambio,,,,,
+P1462,sin_cambio,,,,,
+P1825,sin_cambio,,,,,
+P1921,sin_cambio,,,,,
+P0169,duda,,,,,"Art. 98 num. 4 dice ""las asociaciones de profesionales gremiales"" sin ""sin ánimo de lucro""; redacción fusionada ambigua para gremiales."
+P0606,duda,,,,,"Art. 98 num. 3 nombra ""las culturales, las recreativas"" pero no deportivas; busqué deportiv* en todo el documento sin encontrar exclusión. Recreativas vs deportivas: convención no cubierta."
+P1761,corregir,si,R08,43,las cajas de compensación familia,"Art. 98 num. 4: elemento concreto sin campo propio (también la enajenación directa de frutos por agricultores, num. 2) (A6)."
+P2262,duda,,,,,"Art. 98 num. 4 dice ""las asociaciones de profesionales gremiales"" sin ""sin ánimo de lucro""; redacción fusionada ambigua."
+P0171,sin_cambio,,,,,
+P0247,sin_cambio,,,,,
+P0713,duda,,,,,"El art. 62 num. 3 nombra prestadores de servicios de salud adscritos al SNS, no ingresos del POS; el f. 20-21 grava ""servicios de salud diferentes de los prestados con motivo del POS"", lo que sugiere pero no afirma la no sujeción."
+P1966,corregir,no,R02,,,"Art. 62 (f. 21-22) no lista canteras y minas; busqué cantera, regalías en todo el documento: solo el parágrafo 6 de bases especiales (canteras con transformación se gravan como industria, f. 26)."
+P2018,sin_cambio,,,,,
+P0173,sin_cambio,,,,,
+P0229,sin_cambio,,,,,
+P0377,sin_cambio,,,,,
+P0721,sin_cambio,,,,,
+P0723,sin_cambio,,,,,
+P0972,sin_cambio,,,,,
+P1057,sin_cambio,,,,,
+P1118,sin_cambio,,,,,
+P1338,sin_cambio,,,,,
+P1596,sin_cambio,,,,,
+P1639,sin_cambio,,,,,
+P1800,sin_cambio,,,,,
+P1817,sin_cambio,,,,,
+P2069,sin_cambio,,,,,
+P2078,sin_cambio,,,,,
+P0189,corregir,no,R02,,,"No hay artículo de actividades no sujetas del ICA; el art. 73 (f. 25) es ""ACTIVIDADES EXENTAS""; busqué tránsito de, Ley 26 de 1904 en todo el documento: solo impuesto de circulación y tránsito de vehículos."
+P1001,duda,,,,,"Los f. 28-29 limitan la base gravable de EPS/IPS a recursos por fuera del POS, pero no es el artículo de actividades no sujetas (que tampoco existe). Dos lecturas razonables."
+P1042,corregir,no,R02,,,"No hay artículo de actividades no sujetas del ICA; el art. 73 (f. 25) es ""ACTIVIDADES EXENTAS""; la lista (num. 1 a 6) no incluye la primera etapa de transformación de predios rurales; busqué primera etapa en todo el documento sin resultados."
+P1275,duda,,,,,"Beneficencia aparece en el art. 73 ""ACTIVIDADES EXENTAS"" (num. 4), con parágrafo que obliga a registrarse y declarar; exenta vs no sujeta: convención no cubierta."
+P1807,duda,,,,,"El parágrafo del art. 71 dice que el cuerpo voluntario de bomberos no será sujeto pasivo, y el art. 73 num. 6 exime profesiones liberales; no hay artículo de no sujetas, ambigüedad de si cuentan como otra."
+P2192,corregir,no,R02,,,"No hay artículo de actividades no sujetas del ICA; el art. 73 (f. 25) es ""ACTIVIDADES EXENTAS""; busqué juegos, azar, suerte: solo el impuesto de juegos de azar y rifas (cap. XI) y la tarifa CIIU; nunca como no sujeta (A1)."
+P0190,sin_cambio,,,,,
+P0296,sin_cambio,,,,,
+P0514,sin_cambio,,,,,
+P0793,corregir,no,R02,,,"Art. 57 (f. 45-46) no menciona IPS/EPS ni POS; busqué IPS, POS, plan obligatorio en todo el documento sin resultados relevantes."
+P1494,corregir,no,R02,,,"Art. 57 no lista juegos de suerte y azar; busqué suerte y azar, 643: solo el impuesto de juegos de suerte y azar (f. 189+), nunca como no sujeta (A1)."
+P1531,sin_cambio,,,,,
+P1614,sin_cambio,,,,,
+P1970,corregir,si,R08,46,El ejercicio de las profesiones Liberales en cuanto no constituya servicio de consultoría,Art. 57 num. 8: actividad no sujeta concreta sin campo propio (A6).
+P2009,sin_cambio,,,,,
+P0194,sin_cambio,,,,,
+P0242,sin_cambio,,,,,
+P0303,sin_cambio,,,,,
+P1079,sin_cambio,,,,,
+P1331,sin_cambio,,,,,
+P1949,sin_cambio,,,,,
+P0218,sin_cambio,,,,,
+P0859,corregir,no,R02,,,"Art. 41 (f. 12) no menciona IPS/EPS ni POS; busqué IPS, POS, plan obligatorio en todo el documento sin resultados."
+P0941,duda,,,,,El art. 42 obliga a registrarse a quienes ejercen actividades gravables y extiende a las exentas; no dice nada de las no sujetas. Oro si no se sustenta ni se niega expresamente.
+P1199,duda,,,,,Ningún artículo dice que quienes realizan actividades no sujetas deban o no deban declarar; el oro si no tiene soporte expreso.
+P1621,corregir,no,R02,,,"Art. 41 no lista propiedad horizontal; busqué horizontal, 675: solo notificaciones (f. 29)."
+P1953,corregir,no,R02,,,"Art. 41 no lista tránsito de mercancías; busqué tránsito de, 1904, Ley 26: sin resultados relevantes (el 1904 del f. 9 es el decreto 1023)."
+P0227,corregir,no,R02,,,"Art. 82 (f. 36) no lista tránsito de mercancías; busqué tránsito de, 1904: solo impuesto de circulación y tránsito de vehículos."
+P1711,corregir,si,R01,36,"La explotación de canteras y minas diferentes de sal, esmeraldas y metales",Art. 82 num. 3 nombra la actividad afirmativamente.
+P2109,sin_cambio,,,,,
+P2136,corregir,no,R02,,,Art. 82 no lista propiedad horizontal; busqué horizontal en todo el documento: solo notificaciones (f. 56).
+P0241,corregir,no,R02,,,"Art. 91 (f. 61-62, a a j) no lista tránsito de mercancías; busqué tránsito de, 1904 en todo el documento: solo la Ley 26 de 1904 como autorización legal (f. 46)."
+P1339,sin_cambio,,,,,
+P1733,sin_cambio,,,,,
+P1736,corregir,no,R02,,,"Art. 91 no lista juegos de suerte y azar; busqué suerte y azar, 643: solo rifas (f. 92), nunca como no sujeta (A1)."
+P0265,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0306,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0566,corregir,si,R01,51,"están obligados a registrarse, pero no a presentar declaración del impuesto de",Parágrafo del art. 91: quienes realizan actividades no sujetas están obligados a registrarse.
+P0608,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0691,sin_cambio,,,,,
+P0737,sin_cambio,,,,,
+P1030,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1147,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1195,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1246,sin_cambio,,,,,
+P1430,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1752,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1835,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1900,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1915,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P1958,sin_cambio,,,,,
+P2236,duda,,,,,"Remisión genérica al art. 39 Ley 14/1983 (art. 91) sin nombrar el concepto; R01 exige nombrarlo; convención no cubierta, no se corrige."
+P0294,sin_cambio,,,,,
+P0405,sin_cambio,,,,,
+P0944,sin_cambio,,,,,
+P1512,sin_cambio,,,,,
+P1577,sin_cambio,,,,,
+P2028,sin_cambio,,,,,
+P0319,sin_cambio,,,,,
+P0390,duda,,,,,Ningún artículo (74 y 75) dice si quienes realizan actividades no sujetas deben o no declarar; el oro si no tiene soporte expreso.
+P0526,sin_cambio,,,,,
+P1270,duda,,,,,Ningún artículo (74 y 75) dice si quienes realizan actividades no sujetas deben o no registrarse; el oro si no tiene soporte expreso.
+P1834,sin_cambio,,,,,
+P0341,sin_cambio,,,,,
+P0556,sin_cambio,,,,,
+P0686,sin_cambio,,,,,
+P1570,sin_cambio,,,,,
+P1643,corregir,si,R01,55,"La explotación de canteras y minas diferentes de sal, esmeraldas y metales","Art. 82 num. 3 (texto original del Acuerdo 041/2007, no modificado; solo se modificó el num. 1)."
+P1755,corregir,no,R02,,,"Art. 82 no lista tránsito de mercancías; busqué tránsito de, 1904: solo impuesto de circulación y tránsito de vehículos y tránsito de legislación."
+P1961,sin_cambio,,,,,
+P0347,sin_cambio,,,,,
+P0917,sin_cambio,,,,,
+P0999,corregir,no,R02,,,"Art. 44 (f. 32-33) no lista tránsito de mercancías; busqué tránsito de, 1904, mercanc*: solo impuesto de circulación y tránsito de vehículos y tránsito de legislación."
+P1127,corregir,no,R02,,,"Art. 44 no lista propiedad horizontal como no sujeta; busqué horizontal: solo avisos predial, trámites de planeación y administración de propiedad horizontal como servicio (f. 24)."
+P2133,sin_cambio,,,,,
+P0355,sin_cambio,,,,,
+P0834,sin_cambio,,,,,
+P0365,sin_cambio,,,,,
+P0373,sin_cambio,,,,,
+P0900,corregir,si,R08,61,Las obligaciones contraídas por el Gobierno en virtud de tratados o convenios,Art. 72 num. 6: elemento concreto sin campo propio (A6).
+P1855,corregir,no,R02,,,"Art. 72 no menciona IPS/EPS ni POS; busqué IPS, POS, plan obligatorio: solo la base gravable de EPS, IPS, ARL y ARS (f. 69), que las grava."
+P0414,sin_cambio,,,,,
+P0448,sin_cambio,,,,,
+P0653,sin_cambio,,,,,
+P0875,sin_cambio,,,,,
+P1359,corregir,si,R01,52,"los establecimientos educativos públicos, las entidades de beneficencia, las entidades culturales y deportivas",Art. 52 num. 3 nombra las entidades de beneficencia.
+P1590,sin_cambio,,,,,
+P1746,sin_cambio,,,,,
+P0476,sin_cambio,,,,,
+P0488,sin_cambio,,,,,
+P0767,corregir,si,R08,66,Los proyectos energéticos que presenten las entidades territoriales de las zonas no interconectadas,Art. 130: elemento concreto sin campo propio (también obligaciones del Gobierno por tratados) (A6).
+P0970,sin_cambio,,,,,
+P1527,sin_cambio,,,,,
+P1687,corregir,si,R01,66,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación con las actividades propias de su objeto social",Art. 130 lista la propiedad horizontal.
+P0487,sin_cambio,,,,,
+P0753,corregir,no,R02,,,"Art. 95 (f. 39-40) no menciona IPS/EPS ni POS; busqué IPS, POS, plan obligatorio en todo el documento sin resultados."
+P1144,corregir,si,R08,40,El ejercicio de profesiones liberales no estará sujeto a este impuesto,Art. 95 num. 6: actividad no sujeta concreta sin campo propio (A6).
+P2003,corregir,no,R02,,,"Art. 95 no lista tránsito de mercancías; busqué tránsito de, 1904: solo la Ley 26 de 1904 como autorización legal del impuesto (f. 24)."
+P2052,corregir,no,R02,,,"Art. 95 no lista propiedad horizontal; busqué horizontal: solo tarifas de licencia y reconocimiento de propiedad horizontal (f. 66, 70)."
+P2202,corregir,no,R02,,,"Art. 95 no lista juegos de suerte y azar; busqué suerte y azar, 643: solo el impuesto de juegos de azar (f. 64), nunca como no sujeta (A1)."
+P0477,sin_cambio,,,,,
+P0872,sin_cambio,,,,,
+P1635,sin_cambio,,,,,
+P1669,corregir,no,R02,,,"Art. 121 (f. 52) no menciona IPS/EPS ni POS; busqué IPS, POS, plan obligatorio, prestadoras: solo empresas prestadoras de servicios públicos y de transporte."
+P2046,sin_cambio,,,,,
+P0491,corregir,si,R08,33,Las obligaciones contraídas por el Gobierno en virtud de tratados o,Art. 57 num. 1: elemento concreto sin campo propio (A6).
+P0494,sin_cambio,,,,,
+P1885,sin_cambio,,,,,
+P1946,sin_cambio,,,,,
+P2259,sin_cambio,,,,,
+P0517,sin_cambio,,,,,
+P0731,duda,,,,,"Art. 84 tiene numeración y redacción deformada (""Gravar los artículos de producción nacional formación...""); no se ve un elemento adicional concreto sin campo propio, pero el texto es ambiguo."
+P1044,sin_cambio,,,,,
+P2073,sin_cambio,,,,,
+P0518,corregir,no,R02,,,"Art. 45 no menciona IPS/EPS ni POS; busqué IPS, POS, plan obligatorio en todo el documento sin resultados."
+P0811,sin_cambio,,,,,
+P1546,duda,,,,,"El parágrafo 4 del art. 45 exime de declarar ""sin perjuicio de las obligaciones ... Ley 232 de 1995"" (registro mercantil); no dice expresamente si deben registrarse en el ICA."
+P2126,corregir,no,R11,56,no estarán obligados a presentar declaración privada de industria y comercio,Parágrafo 4 del art. 45 (A3).
+P0564,corregir,si,R01,66,"Las actividades culturales, siempre y cuando no realicen",Art. 50 num. 6 nombra las actividades culturales como no sujetas (con la salvedad habitual de actividades gravadas).
+P1220,sin_cambio,,,,,
+P1401,sin_cambio,,,,,
+P2152,sin_cambio,,,,,
+P2252,corregir,si,R08,65,Las obligaciones contraídas por el gobierno en virtud de tratados o convenios internacionales,Art. 50 num. 1 (también num. 9 servicios de salud): elemento concreto sin campo propio (A6).
+P0573,sin_cambio,,,,,
+P1203,sin_cambio,,,,,
+P1209,corregir,no,R02,,,Art. 117 (f. 37-38) no lista propiedad horizontal; busqué horizontal en todo el documento: solo definiciones prediales (f. 13-14).
+P1281,sin_cambio,,,,,
+P2035,sin_cambio,,,,,
+P2225,sin_cambio,,,,,
+P0580,sin_cambio,,,,,
+P0720,sin_cambio,,,,,
+P0998,corregir,no,R02,,,"Art. 130 (f. 62-63) no menciona IPS/EPS ni POS; busqué IPS, POS, plan obligatorio, prestadoras: solo prestadoras de servicios públicos (retención, f. 70)."
+P1046,sin_cambio,,,,,
+P1403,corregir,no,R02,,,"Art. 130 no lista la producción primaria agrícola, ganadera y avícola (solo la primera etapa de transformación, num. 3, que es otro campo); busqué producción primaria, ganader*: solo la sección CIIU A (f. 46)."
+P1441,sin_cambio,,,,,
+P1679,sin_cambio,,,,,
+P1731,sin_cambio,,,,,
+P0589,sin_cambio,,,,,
+P0655,corregir,si,R08,16,El ejercicio de las profesiones liberales no está grabado,Art. 74 num. 6 (también parágrafo 2 sobre la E.P.S.): actividad concreta sin campo propio (A6).
+P0903,sin_cambio,,,,,
+P1464,corregir,si,R01,16,"Se entiende por excluidas las actividades que no son sujetos pasivos, no están gravadas y no tienen que presentar declaraciones","Art. 74 ""ACTIVIDADES EXCLUIDAS"" enumera actividades no gravadas; criterio de presencia del bloque."
+P0610,sin_cambio,,,,,
+P1586,sin_cambio,,,,,
+P0626,corregir,si,R08,38,Los proyectos energéticos que presenten las entidades territoriales de las zonas no,Art. 94 num. 7: elemento concreto sin campo propio (A6).
+P0858,sin_cambio,,,,,
+P0878,corregir,si,R01,38,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación",Art. 94 num. 6.
+P0629,sin_cambio,,,,,
+P0994,sin_cambio,,,,,
+P1004,sin_cambio,,,,,
+P1373,sin_cambio,,,,,
+P0657,corregir,si,R08,47,El ejercicio de las profesiones Liberales en cuanto no constituya servicio de consultoría,Art. 57 num. 8: actividad concreta sin campo propio (A6).
+P1371,sin_cambio,,,,,
+P1625,sin_cambio,,,,,
+P1630,sin_cambio,,,,,
+P2123,sin_cambio,,,,,
+P0670,sin_cambio,,,,,
+P1716,sin_cambio,,,,,
+P2199,sin_cambio,,,,,
+P0735,corregir,si,R01,27,las asociaciones de profesionales y gremiales sin ánimo de lucro,Art. 62 nombra las asociaciones gremiales sin ánimo de lucro.
+P0946,sin_cambio,,,,,
+P0991,sin_cambio,,,,,
+P1917,corregir,si,R08,27,"Las actividades artesanales, entendidas como aquellas realizadas por",Art. 62: actividad concreta sin campo propio (A6).
+P2008,sin_cambio,,,,,
+P0706,corregir,no,R02,,,"Art. 68 (f. 30-31) no lista canteras y minas; busqué cantera, regalía en todo el documento: solo secciones CIIU, intangibles y regalías de hidrocarburos."
+P0918,duda,,,,,"El art. 68 no lista exportaciones como no sujeta, pero los f. 23-25 las excluyen de la base gravable y piden soportes. Dos lecturas razonables."
+P0921,sin_cambio,,,,,
+P1422,sin_cambio,,,,,
+P1451,sin_cambio,,,,,
+P1498,sin_cambio,,,,,
+P0911,sin_cambio,,,,,
+P1259,sin_cambio,,,,,
+P1933,sin_cambio,,,,,
+P2096,sin_cambio,,,,,
+P0942,corregir,si,R01,24,"producción primaria agrícola, ganadera y avícola, sin que se incluya en esta prohibición","Art. 66 literal a lista la producción primaria agrícola, ganadera y avícola."
+P1378,sin_cambio,,,,,
+P1005,sin_cambio,,,,,
+P1200,sin_cambio,,,,,
+P1516,sin_cambio,,,,,
+P1065,sin_cambio,,,,,
+P1119,corregir,no,R02,,,"Art. 61.6 (f. 69-70, a a j) no lista la producción primaria agrícola, ganadera y avícola (solo la primera etapa de transformación, otro campo); busqué producción primaria en todo el documento sin resultados."
+P1477,corregir,si,R08,70,El ejercicio individual de las profesiones liberales,"Art. 61.6 literal j (también a, g, i): elementos concretos sin campo propio (A6)."
+P2185,sin_cambio,,,,,
+P1152,corregir,si,R01,43,Los juegos de suerte y azar denominados juegos localizados,Art. 76 num. 8.
+P1192,corregir,si,R01,43,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación",Art. 76 num. 10.
+P1572,corregir,si,R08,43,"Las actividades artesanales, entendidas como aquellas","Art. 76 num. 9 (también 1, 11, 12 y 14): elementos concretos sin campo propio (A6)."
+P1610,sin_cambio,,,,,
+P1934,sin_cambio,,,,,
+P1537,sin_cambio,,,,,
+P1374,sin_cambio,,,,,
+P2162,sin_cambio,,,,,
+P1472,corregir,si,R08,31,El simple ejercicio de profesiones liberales,Art. 60 num. 7 (y la cláusula inicial de obligaciones del Gobierno por tratados): elemento concreto sin campo propio (A6).
+P1564,corregir,no,R02,,,"Art. 60 (f. 30-31) no lista canteras y minas; busqué cantera, regalía en todo el documento: solo secciones CIIU y regalías de hidrocarburos."
+P1827,corregir,no,R02,,,"Art. 65 (f. 20-21) no menciona IPS/EPS ni POS; busqué IPS, EPS, POS, plan obligatorio en todo el documento sin ningún resultado."
+P1902,sin_cambio,,,,,
+P2032,sin_cambio,,,,,
+P2080,sin_cambio,,,,,
+P2139,sin_cambio,,,,,
+P2214,duda,,,,,"El art. 65 dice que las actividades excluidas ""no tienen que presentar declaraciones"" pero no dice nada sobre registrarse; oro si sin soporte expreso."
+P0850,corregir,si,R01,54,Los ingresos provenientes de la exportación de bienes y servicios con su correspondiente,Art. 87 num. 5.
+P1066,sin_cambio,,,,,
+P1504,corregir,si,R08,54,"Las actividades artesanales, entendidas como aquellas, las realizadas por personas","Art. 87 num. 9 (también 1, 11, 12 y 14): elementos concretos sin campo propio (A6)."
+P1818,corregir,si,R01,55,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación",Art. 87 num. 10.
+P2040,sin_cambio,,,,,

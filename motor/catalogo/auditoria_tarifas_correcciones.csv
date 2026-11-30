@@ -1,0 +1,77 @@
+item_id,doc,campo,oro_original,oro_corregido,veredicto,valor_auditor,nota
+P0192,05031 021/2020 Amalfi,actividades_financieras_y_de_seguros_maximo,10,5,confirmar,5,318 sucursales del sector financiero 5; unica fila financiera
+P1939,05031 021/2020 Amalfi,actividades_de_servicios_administrativos_y_de_apoyo_minimo,no_aplica,8,confirmar,8,302 vigilancia 10 y 303 centrales de llamadas 8; min 8
+P1994,05031 021/2020 Amalfi,actividades_de_servicios_administrativos_y_de_apoyo_maximo,no_aplica,10,confirmar,10,302 vigilancia 10 y 303 centrales de llamadas 8; max 10
+P0052,15114 011/2014 Busbanzá,construccion_minimo,3.5,6,confirmar,6,"326 constructores y urbanizadores 6,0 unica fila de construccion"
+P0782,15114 011/2014 Busbanzá,informacion_y_comunicaciones_maximo,9,9.5,confirmar,9.5,"331 procesamiento de informacion y telecom 9,5; 323/324 telefonia 9"
+P0840,15114 011/2014 Busbanzá,educacion_maximo,4,4.5,confirmar,4.5,"318 entidades educativas 4,5; 335 educativos 4,0"
+P0919,15114 011/2014 Busbanzá,construccion_maximo,5,6,confirmar,6,"326 constructores y urbanizadores 6,0 unica fila de construccion"
+P1330,15114 011/2014 Busbanzá,actividades_de_atencion_de_la_salud_humana_y_de_asistencia_social_maximo,5,6,confirmar,6,"339 salud por contrato 6,0; 329 EPS/IPS 5,0"
+P1389,15114 011/2014 Busbanzá,actividades_profesionales_cientificas_y_tecnicas_maximo,4,12,confirmar,12,"327 consultoria y servicios profesionales 12,0"
+P1785,15114 011/2014 Busbanzá,actividades_artisticas_de_entretenimiento_y_recreacion_minimo,5,3.5,confirmar,3.5,"336 servicios artisticos 3,5"
+P2108,15114 011/2014 Busbanzá,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_minimo,5,3.5,confirmar,3.5,"comercio: 201/202/203/216/218 todas 3,5"
+P2167,15114 011/2014 Busbanzá,actividades_artisticas_de_entretenimiento_y_recreacion_maximo,6,9,confirmar,9,"325 apuestas/chance 9,0 (R9200); 322 juegos 6"
+P2178,15550 014/2020 Pisba,otras_actividades_de_servicios_minimo,10,3.5,confirmar,3.5,"302 cine, video, audio, peluqueria y zapateria 3.5; fila mezcla R y S pero peluqueria/zapateria son S; demas filas S 10"
+P1556,15763 021/2008 Sotaquira,industrias_manufactureras_maximo,6,7,confirmar,7,"industriales: 6, 7 y 7; max 7"
+P1753,15763 021/2008 Sotaquira,alojamiento_y_servicios_de_comida_maximo,4,6,confirmar,6,bares y discotecas 6x1000; restaurante 4
+P0769,15774 027/2016 SUSACON,industrias_manufactureras_minimo,5,3,confirmar,3,"industriales: 102, 107 y 108 en 3x1000; min 3"
+P0222,15776 028/2017 SUTAMARCHAN,industrias_manufactureras_minimo,5,7,confirmar,7,102 a 110 todas 7
+P0418,15776 028/2017 SUTAMARCHAN,industrias_manufactureras_maximo,5,7,confirmar,7,102 a 110 todas 7
+P0314,15810 049/2012 TIPACOQUE,industrias_manufactureras_maximo,5,7,confirmar,7,101 a 108 todas 7.0
+P1619,15810 049/2012 TIPACOQUE,industrias_manufactureras_minimo,5,7,confirmar,7,101 a 108 todas 7.0
+P0375,15814 020/2018 TOCA,industrias_manufactureras_maximo,5,7,confirmar,7,"101 3, 102 4, 103 3, 104 7; max 7"
+P1493,15814 020/2018 TOCA,industrias_manufactureras_minimo,5,3,confirmar,3,"101 3, 102 4, 103 3, 104 7; min 3"
+P0716,15835 034/2004 Turmequé,alojamiento_y_servicios_de_comida_minimo,4,3,confirmar,3,"301 transporte, publicacion, restaurante y cafeteria 3.0 (fila mixta pero nombra restaurante); 304 bares/hotel 4.0; min 3"
+P0785,15835 034/2004 Turmequé,construccion_maximo,3.5,4,confirmar,4,"302 contratistas, constructores y urbanizadores 4.0 (fila mixta con consultoria y educacion pero nombra constructores); unica fila de construccion"
+P0789,15835 034/2004 Turmequé,construccion_minimo,3.5,4,confirmar,4,"302 contratistas, constructores y urbanizadores 4.0 (fila mixta con consultoria y educacion pero nombra constructores); unica fila de construccion"
+P0056,44279 028/2017 Fonseca,industrias_manufactureras_minimo,6,5,confirmar,5,"101 5, 102 6, 103 7, 104 5, 105 5, 106-110 7; min 5"
+P0069,44279 028/2017 Fonseca,construccion_minimo,7,10,confirmar,10,504 constructores y urbanizadores 10 (fila mixta con servicios profesionales); unica fila de construccion
+P0137,44279 028/2017 Fonseca,construccion_maximo,7,10,confirmar,10,504 constructores y urbanizadores 10 (fila mixta con servicios profesionales); unica fila de construccion
+P0182,44279 028/2017 Fonseca,informacion_y_comunicaciones_maximo,8,10,confirmar,10,505 telecomunicaciones/internet 10
+P0668,44279 028/2017 Fonseca,alojamiento_y_servicios_de_comida_minimo,10,8,confirmar,8,502 restaurante/cafeteria sin licor 8; hoteles y bares 10; min 8
+P0849,44279 028/2017 Fonseca,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_maximo,8,10,confirmar,10,"307, 308, 317 y 318 en 10"
+P0905,44279 028/2017 Fonseca,educacion_maximo,7,5,confirmar,5,501 educacion privada 5.0 unica fila
+P1206,44279 028/2017 Fonseca,industrias_manufactureras_maximo,6,7,confirmar,7,"101 5, 102 6, 103-110 7; max 7"
+P1256,44279 028/2017 Fonseca,actividades_profesionales_cientificas_y_tecnicas_maximo,7,10,confirmar,10,504 servicios profesionales 10 (fila mixta con construccion); 511 veterinarios 7; max 10
+P1788,44279 028/2017 Fonseca,educacion_minimo,7,5,confirmar,5,501 educacion privada 5.0 unica fila
+P2093,44279 028/2017 Fonseca,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_minimo,8,5,confirmar,5,"301, 302 y 303 en 5.0; min 5"
+P0121,44650 024/2020 San Juan del Cesar,suministro_de_electricidad_gas_vapor_y_aire_acondicionado_minimo,7,10,confirmar,10,206 comercializacion de energia 10 y 307 servicios publicos 10. Texto con codigo y tarifa en orden irregular pero cada fila legible
+P0256,44650 024/2020 San Juan del Cesar,transporte_y_almacenamiento_maximo,5,10,confirmar,10,"302 transporte, incluye tuberias, 10 (fila mixta); unica fila de H"
+P0278,44650 024/2020 San Juan del Cesar,distribucion_de_agua_evacuacion_y_tratamiento_de_aguas_residuales_gestion_de_desechos_y_actividades_maximo,7,10,confirmar,10,307 servicios publicos/aseo 10 y 302 eliminacion de desperdicios 10
+P0360,44650 024/2020 San Juan del Cesar,actividades_inmobiliarias_maximo,5,9,confirmar,9,308 arrendamiento de inmuebles rurales 9; unica fila de L
+P0368,44650 024/2020 San Juan del Cesar,suministro_de_electricidad_gas_vapor_y_aire_acondicionado_maximo,7,10,confirmar,10,206 comercializacion de energia 10 y 307 servicios publicos 10. Texto con codigo y tarifa en orden irregular pero cada fila legible
+P0434,44650 024/2020 San Juan del Cesar,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_maximo,8.5,10,confirmar,10,"comerciales: 7,10,8.5,6,10,10,10; max 10"
+P0577,44650 024/2020 San Juan del Cesar,construccion_maximo,7,10,confirmar,10,302 incluye contratistas de construccion 10 (fila mixta); unica fila de construccion
+P0926,44650 024/2020 San Juan del Cesar,actividades_inmobiliarias_minimo,5,9,confirmar,9,308 arrendamiento de inmuebles rurales 9; unica fila de L
+P1017,44650 024/2020 San Juan del Cesar,transporte_y_almacenamiento_minimo,5,10,confirmar,10,"302 transporte, incluye tuberias, 10 (fila mixta); unica fila de H"
+P1158,44650 024/2020 San Juan del Cesar,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_minimo,8.5,6,confirmar,6,"comerciales: 7,10,8.5,6,10,10,10; min 6 (204 papelerias)"
+P1273,44650 024/2020 San Juan del Cesar,alojamiento_y_servicios_de_comida_maximo,7,8,confirmar,8,305 hoteles 7 y 306 restaurante/bar/discoteca 8; max 8
+P1503,44650 024/2020 San Juan del Cesar,construccion_minimo,7,10,confirmar,10,302 incluye contratistas de construccion 10 (fila mixta); unica fila de construccion
+P1544,44650 024/2020 San Juan del Cesar,distribucion_de_agua_evacuacion_y_tratamiento_de_aguas_residuales_gestion_de_desechos_y_actividades_minimo,7,10,confirmar,10,307 servicios publicos/aseo 10 y 302 eliminacion de desperdicios 10
+P1824,44650 024/2020 San Juan del Cesar,otras_actividades_de_servicios_minimo,5,7,confirmar,7,305 peluqueria 7 (fila mixta con hoteles); 302 servicios personales 10; min 7
+P0625,66400 021/2021 La Virginia,actividades_de_servicios_administrativos_y_de_apoyo_maximo,10,8,a_duda,,"344 alquiler de maquinaria 8,0 pero 363 (servicios personales de apoyo a la gestion, 10) y 345/317 podrian caer en N; max depende del mapeo"
+P1264,66400 021/2021 La Virginia,actividades_de_atencion_de_la_salud_humana_y_de_asistencia_social_maximo,10,6,a_duda,,"348 servicios medicos 6,0 pero parag. 1 art. 363 incluye servicios medicos de personas juridicas a 10; dos lecturas"
+P1459,66400 021/2021 La Virginia,actividades_profesionales_cientificas_y_tecnicas_minimo,10,5,confirmar,5,"346 estudios fotograficos 5.0; M: publicidad 8, consultoria 10; nada menor"
+P1983,66400 021/2021 La Virginia,actividades_de_servicios_administrativos_y_de_apoyo_minimo,10,4,confirmar,4,313 vigilancia privada 4.0; nada menor en N (agencias de viaje 5)
+P1998,66400 021/2021 La Virginia,educacion_maximo,10,5,confirmar,5,339 establecimientos educativos privados 5.0 unica fila
+P2100,66400 021/2021 La Virginia,actividades_inmobiliarias_maximo,10,6,confirmar,6,"321 agencias de arrendamiento y administracion de bienes 6.0; comisionistas/consignatarios (10) son comercio, no L"
+P2104,05079 018/2021 Barbosa,actividades_de_atencion_de_la_salud_humana_y_de_asistencia_social_maximo,5,6,confirmar,6,8610 hospitales y clinicas 6; resto 86-88 en 4 o 5
+P1871,05873 003/2022 Vigia del fuerte,construccion_maximo,7,10,confirmar,10,4111-4390 todas 10
+P0550,25200 012/2016 Cogua,actividades_de_servicios_administrativos_y_de_apoyo_minimo,5,4,confirmar,4,"7710, 7721, 7729, 7730, 7740 en 4; min 4"
+P0833,25200 012/2016 Cogua,actividades_financieras_y_de_seguros_minimo,7,5,confirmar,5,tabla financiera 6412-6499 todas 5; seguros 7
+P1729,25200 012/2016 Cogua,actividades_profesionales_cientificas_y_tecnicas_minimo,6,2,confirmar,2,7210 y 7220 en 2; min 2
+P0174,25288 017/2020 Fúquene,alojamiento_y_servicios_de_comida_maximo,6.5,9,confirmar,9,5530 y 5590 en 9; max 9
+P0927,25288 017/2020 Fúquene,industrias_manufactureras_minimo,6,5,confirmar,5,1051 y 1052 en 5; min 5
+P1888,25288 017/2020 Fúquene,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_maximo,8,10,confirmar,10,"4690, 4791 y 4792 en 10"
+P0416,66594 017/2021 Quinchía,otras_actividades_de_servicios_minimo,7,4,confirmar,4,todas las filas S (9511-9609) en 4
+P2204,66594 017/2021 Quinchía,otras_actividades_de_servicios_maximo,10,4,confirmar,4,todas las filas S (9511-9609) en 4; el criterio habla del rango 2-10 pero R10 manda la tabla
+P0335,70221 012/2020 Coveñas,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_minimo,8,6,confirmar,6,4631 y 4761 en 6.0; min 6
+P0689,70221 012/2020 Coveñas,actividades_artisticas_de_entretenimiento_y_recreacion_minimo,4,3,confirmar,3,9319 en 3.0; 9001-9008 en 4.0; min 3
+P0908,70221 012/2020 Coveñas,actividades_de_servicios_administrativos_y_de_apoyo_minimo,10,7.5,confirmar,7.5,77xx 7.5 y 8130 7.5; min 7.5
+P1067,70221 012/2020 Coveñas,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_maximo,8,10,confirmar,10,muchas filas G en 10.0; max 10
+P0768,70429 015/2016 Majagual,informacion_y_comunicaciones_maximo,9,10,confirmar,10,"6110, 6130 y 6190 en 10"
+P0841,70429 015/2016 Majagual,industrias_manufactureras_minimo,5,4,confirmar,4,1011-1090 y 1104 en 4; min 4 (el texto del criterio sobre veladoras no aparece en este acuerdo)
+P1254,70429 015/2016 Majagual,distribucion_de_agua_evacuacion_y_tratamiento_de_aguas_residuales_gestion_de_desechos_y_actividades_minimo,10,6,confirmar,6,"3811 6, 3600 y 3700 10; min 6"
+P1646,70429 015/2016 Majagual,agricultura_ganaderia_caza_silvicultura_y_pesca_maximo,8,6,confirmar,6,"0161, 0210 y 0240 en 6; max 6"
+P1674,70429 015/2016 Majagual,comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas_maximo,7,8,confirmar,8,"4729, 4663 y 4752 en 8; max 8"
+P2248,70429 015/2016 Majagual,explotacion_de_minas_y_canteras_minimo,6,7,confirmar,7,0510-0899 todas 7 (0910 en 10); min 7

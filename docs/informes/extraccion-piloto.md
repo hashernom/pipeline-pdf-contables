@@ -12,6 +12,59 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 |---|---|---|---|---|---|---|---|
 | total | 100.0 % | 1.0 % | 87.8 % | 97.0 % (802/827) | 93.6 % | 83.7 % (5838/6972) | 382 |
 
+Cifras con el oro original de la matriz.
+
+### Oro original frente a oro corregido
+
+La cifra de arriba usa el oro original de la matriz. Esta sección repite el acierto principal con las correcciones de `motor/catalogo/oro_correcciones.csv` (reglas de `docs/informes/criterios-oro.md`); el original no se edita. El evaluador es el mismo, con la misma comparación por presencia en e-commerce.
+
+| Corte | Oro original | Oro corregido |
+|---|---|---|
+| Total | 83.7 % (5838/6972) | 90.7 % (6322/6972) |
+| Actividades No Sujetas | 86.0 % (1044/1214) | 92.3 % (1120/1214) |
+| Elementos del tributo | 85.8 % (4317/5029) | 92.2 % (4638/5029) |
+| Tarifas | 65.4 % (477/729) | 77.4 % (564/729) |
+| Semáforo verde | 87.3 % (5268/6031) | 93.6 % (5647/6031) |
+| Semáforo amarillo | 67.7 % (569/841) | 80.1 % (674/841) |
+| Semáforo sin extracción | 1.0 % (1/100) | 1.0 % (1/100) |
+
+| Semáforo | Bloques correctos, oro original | Bloques correctos, oro corregido |
+|---|---|---|
+| verde | 55.7 % (419/752) | 73.9 % (556/752) |
+| amarillo | 24.0 % (12/50) | 40.0 % (20/50) |
+| sin extracción | 0.0 % (0/25) | 0.0 % (0/25) |
+
+Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo discrepaba del oro original y "acuerdo" uno en que coincidía (la corrección lo vuelve discrepante):
+
+| Regla | En desacuerdo | En acuerdo | Total |
+|---|---|---|---|
+| R01 | 178 | 8 | 186 |
+| R02 | 102 | 2 | 104 |
+| R03 | 25 | 2 | 27 |
+| R04 | 57 | 5 | 62 |
+| R05 | 18 | 2 | 20 |
+| R07 | 32 | 5 | 37 |
+| R08 | 26 | 13 | 39 |
+| R10 | 102 | 8 | 110 |
+| R11 | 6 | 0 | 6 |
+| Total | 546 | 45 | 591 |
+
+### Acierto corregido ajustado
+
+Se revisaron todos los desacuerdos pero solo una muestra de los acuerdos. En esa muestra el oro estaba mal en 45 de 1134 acuerdos (p = 4.0 %, Wilson 95 % 3.0 % a 5.3 %). Los acuerdos sin revisar probablemente tienen la misma tasa de error, y corregirlos convertiría aciertos en fallos, así que el acierto corregido sobrestima. El ajustado resta `p` por cada acierto no revisado: (aciertos corregidos - p x aciertos no revisados) / valores evaluables. El intervalo solo propaga la incertidumbre de `p`; no incluye la variación de cuáles acuerdos quedaron sin revisar.
+
+Acierto corregido sin ajustar: 90.7 % (6322/6972); acuerdos sin revisar: 4704; errores esperados del oro entre ellos: 186.7.
+
+| Corte | Acierto corregido | Aciertos sin revisar | Acierto corregido ajustado (IC 95 %) |
+|---|---|---|---|
+| Total | 90.7 % (6322/6972) | 4704 | 88.0 % [87.1 % a 88.7 %] |
+| Actividades No Sujetas | 92.3 % (1120/1214) | 874 | 89.4 % [88.5 % a 90.1 %] |
+| Elementos del tributo | 92.2 % (4638/5029) | 3605 | 89.4 % [88.4 % a 90.1 %] |
+| Tarifas | 77.4 % (564/729) | 225 | 76.1 % [75.7 % a 76.4 %] |
+| Semáforo amarillo | 80.1 % (674/841) | 292 | 78.8 % [78.3 % a 79.1 %] |
+| Semáforo sin extracción | 1.0 % (1/100) | 0 | 1.0 % [1.0 % a 1.0 %] |
+| Semáforo verde | 93.6 % (5647/6031) | 4412 | 90.7 % [89.8 % a 91.5 %] |
+
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
