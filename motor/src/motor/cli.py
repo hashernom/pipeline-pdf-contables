@@ -103,8 +103,9 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool,
                 shas, catalogo.cargar_yaml(config.CATALOGO), estrategia,
                 config.EXTRACCION / f"extracciones_{grupo}_{estrategia}.csv")
             estimado += usd
-            print(f"Segundo intento para rojos: hasta {extra} llamadas extra (los bloques que el "
-                  f"modelo dio por no encontrados en la extracción vigente), techo de {usd:.2f} "
+            print(f"Segundo intento para rojos: hasta {extra} llamadas extra (2 por cada bloque que el "
+                  f"modelo dio por no encontrado en la extracción vigente: la re-pregunta y un "
+                  f"reintento de cita), techo de {usd:.2f} "
                   f"USD. Total estimado: {estimado:.2f} USD.")
     if estimado > config.TOPE_USD_CORRIDA:
         print(f"El costo estimado ({estimado:.2f} USD) supera el tope de "

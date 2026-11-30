@@ -104,6 +104,10 @@ def estimar_detalle(shas: list[str], cat: Catalogo, estrategia: str,
     return est
 
 
+# Por cada bloque rojo, el segundo intento hace como máximo la re-pregunta y un reintento de cita.
+LLAMADAS_SEGUNDO_INTENTO = 2
+
+
 def estimar_segundo_intento(shas: list[str], cat: Catalogo, estrategia: str,
                             previo_csv: Path) -> tuple[int, float]:
     """(llamadas extra, USD) del segundo intento para rojos, estimados con la corrida anterior.
@@ -111,7 +115,8 @@ def estimar_segundo_intento(shas: list[str], cat: Catalogo, estrategia: str,
     No se sabe de antemano qué bloques darán NO_ENCONTRADO: se usan los que el modelo dio por no
     encontrados en `previo_csv` (la extracción vigente del mismo grupo y estrategia). Es un
     techo: cada llamada se cobra con el documento a precio sin caché, el mensaje de la
-    re-pregunta y una salida típica. Sin CSV previo o con la estrategia `localizada` da 0.
+    re-pregunta y una salida típica, y se cuentan
+    2 llamadas por bloque (la re-pregunta y un reintento de cita). Sin CSV previo o con la estrategia `localizada` da 0.
     """
     if estrategia != "completa" or not Path(previo_csv).exists():
         return 0, 0.0
@@ -133,8 +138,10 @@ def estimar_segundo_intento(shas: list[str], cat: Catalogo, estrategia: str,
             msgs = armar_mensajes(b, ctx, ejemplos, estrategia)
             tokens = sum(llm.estimar_tokens(m["content"]) for m in msgs)
             tokens += llm.estimar_tokens(pedido_segundo_intento(b)) + 20
-            llamadas += 1
-            costo += (tokens * p["entrada"] + SALIDA_ESTIMADA_TOKENS * p["salida"]) / 1e6
+            # techo de 2 llamadas por bloque: la re-pregunta y un reintento de cita
+            llamadas += LLAMADAS_SEGUNDO_INTENTO
+            costo += LLAMADAS_SEGUNDO_INTENTO * (
+                tokens * p["entrada"] + SALIDA_ESTIMADA_TOKENS * p["salida"]) / 1e6
     return llamadas, costo
 
 

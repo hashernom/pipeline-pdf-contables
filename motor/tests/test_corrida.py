@@ -310,7 +310,7 @@ def test_estimar_segundo_intento_usa_los_rojos_de_la_corrida_previa(entorno):
     ruta = correr("ajuste", "completa", None,
                   cliente_rojo_luego_encuentra(entorno, []), entorno / "a")
     n, usd = estimar_segundo_intento([sha], cat, "completa", ruta)
-    assert n == 1 and usd > 0
+    assert n == 2 and usd > 0  # 1 bloque rojo = hasta 2 llamadas (re-pregunta y reintento de cita)
     assert estimar_segundo_intento([sha], cat, "localizada", ruta) == (0, 0.0)
 
 
@@ -323,7 +323,7 @@ def test_cli_segundo_intento_muestra_llamadas_extra(monkeypatch, entorno, capsys
     assert main(["extraer", "--grupo", "ajuste", "--estrategia", "completa",
                  "--segundo-intento-rojos"]) == 1
     out = capsys.readouterr().out
-    assert "Segundo intento para rojos: hasta 1 llamadas extra" in out
+    assert "Segundo intento para rojos: hasta 2 llamadas extra (2 por cada bloque" in out
     assert main(["extraer", "--grupo", "ajuste", "--estrategia", "localizada",
                  "--segundo-intento-rojos"]) == 1
     assert "solo aplica a la estrategia completa" in capsys.readouterr().out
