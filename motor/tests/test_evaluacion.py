@@ -434,6 +434,7 @@ def test_evaluar_prefiere_la_corrida_propia_del_grupo(tmp_path, cat, monkeypatch
             [fila(B1, B1 + ".pres", "no", rol="presencia", grupo="todos")])
     monkeypatch.setattr(config, "ORO", oro_dir)
     monkeypatch.setattr(config, "EXTRACCION", exdir)
+    monkeypatch.setattr(config, "CORPUS", tmp_path / "sin_corpus")  # sin corpus.csv: sin sección de rojos
     monkeypatch.setattr(config, "INFORMES", tmp_path / "informes")
     capturado = {}
     real = __import__("motor.informe_extraccion", fromlist=["escribir"]).escribir
