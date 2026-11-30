@@ -10,14 +10,14 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 1.0 % | 87.9 % | 97.0 % (802/827) | 93.6 % | 83.7 % (5831/6970) | 388 |
+| total | 100.0 % | 1.0 % | 87.9 % | 97.0 % (802/827) | 93.6 % | 83.5 % (5820/6970) | 382 |
 
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 85.3 % (1035/1214) | 40 |
-| Elementos del tributo | 100.0 % | 1.2 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.9 % (4319/5027) | 288 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 86.0 % (1044/1214) | 40 |
+| Elementos del tributo | 100.0 % | 1.3 % | 94.2 % | 97.0 % (681/702) | 93.1 % | 85.5 % (4299/5027) | 282 |
 | Tarifas | 100.0 % | 0.0 % | 15.0 % | 97.2 % (35/36) | 97.1 % | 65.4 % (477/729) | 60 |
 
 ### Los 10 bloques con peor acierto
@@ -25,15 +25,15 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/3) | 4 |
-| elementos_del_tributo.base_presunta_minima | 100.0 % | 4.3 % | 31.8 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 15 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 30.0 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 13 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 55.6 % (5/9) | 100.0 % | 55.6 % (5/9) | 13 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 0.0 % | 11.7 % | 100.0 % (35/35) | 97.1 % | 65.7 % (477/726) | 56 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.3 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 72.4 % (252/348) | 19 |
-| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 77.1 % (249/323) | 13 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.8 % (565/726) | 36 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 85.0 % (260/306) | 29 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.9 % (995/1158) | 24 |
+| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 98.1 % | 100.0 % (81/81) | 92.6 % | 72.1 % (233/323) | 13 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 2.2 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 74.1 % (258/348) | 19 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 87.3 % | 100.0 % (45/45) | 91.1 % | 76.9 % (558/726) | 36 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 86.3 % (264/306) | 29 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 86.7 % (1004/1158) | 24 |
 
 ### Los 10 bloques con mejor acierto
 
@@ -43,19 +43,19 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | elementos_del_tributo.sujeto_activo | 100.0 % | 1.9 % | 98.0 % | 98.7 % (77/78) | 90.9 % | 97.4 % (76/78) | 18 |
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 2.2 % | 95.6 % | 97.8 % (44/45) | 90.9 % | 93.3 % (42/45) | 39 |
 | elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 97.9 % | 96.1 % (74/77) | 90.5 % | 92.7 % (508/548) | 13 |
-| elementos_del_tributo.anticipo | 100.0 % | 2.2 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 90.6 % (48/53) | 18 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 1.9 % | 95.1 % | 98.9 % (87/88) | 96.6 % | 90.2 % (714/792) | 3 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 93.3 % | 100.0 % (83/83) | 89.2 % | 89.9 % (1537/1709) | 7 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.9 % (995/1158) | 24 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 85.0 % (260/306) | 29 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.8 % (565/726) | 36 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 92.3 % | 100.0 % (83/83) | 88.0 % | 90.2 % (1542/1709) | 7 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 1.9 % | 95.1 % | 98.9 % (87/88) | 96.6 % | 88.8 % (703/792) | 3 |
+| elementos_del_tributo.anticipo | 100.0 % | 2.4 % | 97.6 % | 96.4 % (27/28) | 100.0 % | 88.7 % (47/53) | 14 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 86.7 % (1004/1158) | 24 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 86.3 % (264/306) | 29 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 87.3 % | 100.0 % (45/45) | 91.1 % | 76.9 % (558/726) | 36 |
 
 ### Señales secundarias
 
-- Campos de texto libre (texto normalizado, parecido >= 90): 76/169.
-- Referencias `revisar` (no entran al acierto): 1358/1855 coinciden.
-- Hallazgos sin referencia (no cuentan como error): 388.
-- Costo y tiempo: 0.09 USD por documento (9.81 USD en 104 documentos), 56.9 s por documento.
+- Campos de texto libre (texto normalizado, parecido >= 90): 77/169.
+- Referencias `revisar` (no entran al acierto): 1368/1855 coinciden.
+- Hallazgos sin referencia (no cuentan como error): 382.
+- Costo y tiempo: 0.09 USD por documento (9.49 USD en 104 documentos), 62.0 s por documento.
 
 ### Ejemplos de desacuerdo
 
@@ -68,7 +68,8 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 - `01d114da5b9e` elementos_del_tributo.hecho_generador.sin_establecimiento: la matriz dice `si` y el motor `no`.
   Cita del motor: El hecho generador del Impuesto de Industria y Comercio está constituido por el ejercicio o realización directa o indirecta de cualquier actividad industrial, comercial o de servicios en la jurisdicción del Municipio de Buenavista.
 - `01d114da5b9e` elementos_del_tributo.sujeto_pasivos.departamento: la matriz dice `si` y el motor `no`.
-  Cita del motor: Es sujeto pasivo del Impuesto de Industria y Comercio la persona natural o jurídica, o la sociedad de hecho, que realice el hecho generador de la obligación tributaria.
+  Cita del motor: Es sujeto pasivo del Impuesto de Industria y Comercio la persona natural o jurídica, o la sociedad de hecho, que realice el hecho generador de la obligación tributaria. 
+Son contribuyentes del Impuesto de Industria y Comercio, las sociedades de economía mixta y las empresas industriales y comerciales del Estado.
 
 ## Corrida ajuste_completa (referencia de ajuste, no es la medición final)
 
@@ -76,14 +77,14 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.5 % | 89.8 % | 97.2 % (241/248) | 93.8 % | 80.6 % (1756/2179) | 116 |
+| total | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 80.6 % (1756/2179) | 115 |
 
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.6 % (321/375) | 11 |
-| Elementos del tributo | 100.0 % | 0.6 % | 96.2 % | 97.6 % (201/206) | 93.0 % | 83.8 % (1247/1488) | 88 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.1 % (319/375) | 11 |
+| Elementos del tributo | 100.0 % | 0.6 % | 95.5 % | 98.1 % (202/206) | 93.6 % | 83.9 % (1249/1488) | 87 |
 | Tarifas | 100.0 % | 0.0 % | 18.2 % | 100.0 % (15/15) | 100.0 % | 59.5 % (188/316) | 17 |
 
 ### Los 10 bloques con peor acierto
@@ -93,12 +94,12 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 8.3 % (1/12) | 2 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.9 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 0.0 % | 10.0 % | 100.0 % (14/14) | 100.0 % | 61.5 % (187/304) | 15 |
-| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 40.0 % | 100.0 % (2/2) | 100.0 % | 75.0 % (9/12) | 8 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 96.6 % | 100.0 % (15/15) | 93.3 % | 76.2 % (183/240) | 8 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 92.6 % | 94.7 % (18/19) | 88.9 % | 76.6 % (72/94) | 7 |
-| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 77.8 % (14/18) | 2 |
-| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 1 |
+| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 72.2 % (13/18) | 1 |
+| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 73.1 % (79/108) | 3 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 30.0 % | 100.0 % (2/2) | 100.0 % | 75.0 % (9/12) | 8 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 3.4 % | 96.4 % | 100.0 % (15/15) | 93.3 % | 77.1 % (185/240) | 8 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 88.9 % | 100.0 % (19/19) | 89.5 % | 80.9 % (76/94) | 6 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 2 |
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
 
 ### Los 10 bloques con mejor acierto
@@ -109,23 +110,33 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 93.3 % | 100.0 % (20/20) | 90.0 % | 95.8 % (136/142) | 6 |
 | elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 100.0 % | 100.0 % (20/20) | 90.0 % | 95.0 % (19/20) | 9 |
 | elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 87.7 % (93/106) | 6 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 100.0 % | 87.2 % (313/359) | 6 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 100.0 % | 100.0 % (24/24) | 83.3 % | 86.7 % (431/497) | 4 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 100.0 % | 100.0 % (24/24) | 87.5 % | 87.1 % (433/497) | 4 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 100.0 % | 86.6 % (311/359) | 6 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 2 |
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 1 |
-| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 77.8 % (14/18) | 2 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 2 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 88.9 % | 100.0 % (19/19) | 89.5 % | 80.9 % (76/94) | 6 |
 
 ### Señales secundarias
 
-- Campos de texto libre (texto normalizado, parecido >= 90): 17/40.
-- Referencias `revisar` (no entran al acierto): 320/393 coinciden.
-- Hallazgos sin referencia (no cuentan como error): 116.
-- Costo y tiempo: 0.09 USD por documento (2.75 USD en 30 documentos), 62.5 s por documento.
+- Campos de texto libre (texto normalizado, parecido >= 90): 18/40.
+- Referencias `revisar` (no entran al acierto): 310/393 coinciden.
+- Hallazgos sin referencia (no cuentan como error): 115.
+- Costo y tiempo: 0.09 USD por documento (2.66 USD en 30 documentos), 63.6 s por documento.
 
 ### Ejemplos de desacuerdo
 
-- `0d6c42df9cd1` elementos_del_tributo.base_gravable.cuales: la matriz dice `no_aplica` y el motor `Artículo 33: la base gravable está constituida por la totalidad de los ingresos ordinarios y extraordinarios percibidos en el periodo gravable por actividades industriales, comerciales o de servicios, incluidos rendimientos financieros, comisiones y en general todos los no exceptuados que provengan de actividad gravada; se restan las exclusiones, exenciones y no sujeciones (prohibido gravamen); se aplican las reglas del artículo 28 del Estatuto Tributario Nacional.`.
+- `0d6c42df9cd1` elementos_del_tributo.base_gravable.cuales: la matriz dice `no_aplica` y el motor `Artículo 33: la base gravable está constituida por la totalidad de los ingresos ordinarios y extraordinarios percibidos en el periodo gravable por actividades industriales, comerciales o de servicios, incluidos rendimientos financieros, comisiones y en general todos los no expresamente exceptuados, siempre que provengan de actividad gravada; se restan las exclusiones, exenciones y no sujeciones (prohibido gravamen).`.
+  Cita del motor: 4.- BASE GRAVABLE GENERAL  
+La base gravable del impuesto de Industria y Comercio está constituida por la totalidad de los ingresos ordinarios y extraordinarios percibidos en el periodo gravable por concepto de actividades industriales, comerciales o de servicios, incluidos los ingresos obtenidos por rendimientos financieros, comisiones y en general todos los que no estén expresamente exceptuados en el presente Estatuto, siempre y cuando provengan de la realización de una actividad gravada. 
+Para determinar la base gravable, se resta del total de ingresos ordinarios y extraordinarios, los percibidos por concepto de exclusiones, exenciones y no sujeciones (prohibido gravamen). 
+PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Nacional se aplicarán en lo pertinente para efectos de determinar los ingresos del impuesto de Industria y Comercio.
+- `0d6c42df9cd1` elementos_del_tributo.base_gravable.ley_1819_de_2016: la matriz dice `si` y el motor `no`.
+  Cita del motor: 4.- BASE GRAVABLE GENERAL  
+La base gravable del impuesto de Industria y Comercio está constituida por la totalidad de los ingresos ordinarios y extraordinarios percibidos en el periodo gravable por concepto de actividades industriales, comerciales o de servicios, incluidos los ingresos obtenidos por rendimientos financieros, comisiones y en general todos los que no estén expresamente exceptuados en el presente Estatuto, siempre y cuando provengan de la realización de una actividad gravada. 
+Para determinar la base gravable, se resta del total de ingresos ordinarios y extraordinarios, los percibidos por concepto de exclusiones, exenciones y no sujeciones (prohibido gravamen). 
+PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Nacional se aplicarán en lo pertinente para efectos de determinar los ingresos del impuesto de Industria y Comercio.
+- `0d6c42df9cd1` elementos_del_tributo.base_gravable.otros: la matriz dice `no` y el motor `si`.
   Cita del motor: 4.- BASE GRAVABLE GENERAL  
 La base gravable del impuesto de Industria y Comercio está constituida por la totalidad de los ingresos ordinarios y extraordinarios percibidos en el periodo gravable por concepto de actividades industriales, comerciales o de servicios, incluidos los ingresos obtenidos por rendimientos financieros, comisiones y en general todos los que no estén expresamente exceptuados en el presente Estatuto, siempre y cuando provengan de la realización de una actividad gravada. 
 Para determinar la base gravable, se resta del total de ingresos ordinarios y extraordinarios, los percibidos por concepto de exclusiones, exenciones y no sujeciones (prohibido gravamen). 
@@ -134,10 +145,6 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
   Cita del motor: El Impuesto de Industria y Comercio se causa desde el inicio de la actividad gravada siempre y cuando confluyan los elementos esenciales del gravamen.
 - `0d6c42df9cd1` elementos_del_tributo.causacion_del_ingreso_para_el_ica.otros: la matriz dice `si` y el motor `no`.
   Cita del motor: El Impuesto de Industria y Comercio se causa desde el inicio de la actividad gravada siempre y cuando confluyan los elementos esenciales del gravamen.
-- `0daa9849a906` actividades_no_sujetas.actividades_no_sujetas.otra: la matriz dice `no` y el motor `si`.
-  Cita del motor: ARTICULO 117. ACTIVIDADES NO SUJETAS: Las actividades desarrolladas en ejercicio de profesiones liberales de manera individual, no son gravadas con el impuesto de industria y comercio teniendo en cuenta el artículo 199 del Decreto 1333 de 1986 que compila el 36 de la Ley 14 de 1983).
-- `0daa9849a906` elementos_del_tributo.base_gravable.otros: la matriz dice `no` y el motor `si`.
-  Cita del motor: La base gravable del impuesto de industria y comercio, es definido por el Articulo 33 de la ley 14 de 1983, en concordancia con el Articulo 196 del Decreto 1333 de 1986, el cual se liquidará sobre el promedio de ingresos brutos del año inmediatamente anterior, expresados en moneda nacional y obtenido por las personas naturales y jurídicas y Sociedades de hecho indicadas en el Artículo 32 de la ley 14 de 1983 y el Artículo 195 del decreto 1333 de 1986, con exclusión de: las devoluciones, los ingresos provenientes de la venta de activos fijos, el recaudo de   impuestos de aquellos productos cuyo precio esté regulado por el Estado y la percepción de subsidios.
 
 ## Corrida ajuste_localizada (referencia de ajuste, no es la medición final)
 
@@ -287,7 +294,7 @@ De 226 acuerdos, 1 viene partido en varios archivos (`_ParteN`). Un bloque se da
 | Estrategia | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 76.9 % (1676/2179) | 104 |
-| completa | 100.0 % | 0.5 % | 89.8 % | 97.2 % (241/248) | 93.8 % | 80.6 % (1756/2179) | 116 |
+| completa | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 80.6 % (1756/2179) | 115 |
 
 Estrategia elegida: **completa** (gana la de mejores citas reales y, a igualdad, la de mejor acierto; si empatan, `localizada` por costo y velocidad).
 
