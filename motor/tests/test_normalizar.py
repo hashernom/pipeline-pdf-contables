@@ -1,3 +1,5 @@
+import pytest
+
 from motor.normalizar import (
     es_vacio,
     nombre_lugar,
@@ -43,3 +45,20 @@ def test_lugar():
 
 def test_slug():
     assert slug("Tarifa ICA - Año 2024") == "tarifa_ica_ano_2024"
+
+
+@pytest.mark.parametrize("a,b", [
+    ("No aplique", "no_aplica"), ("N/A", ""), (None, "No aplica"), ("NG", "no aplica"),
+    ("1UVT", "una (1) UVT"), ("tres (3,0) UVT", "3 UVT"), ("30 %", "treinta por ciento"),
+    ("3 x 1000", "tres por mil"), ("Artículo 33", "articulo 33."),
+])
+def test_texto_libre_canonico_equivalentes(a, b):
+    from motor.normalizar import texto_libre_canonico
+    assert texto_libre_canonico(a) == texto_libre_canonico(b)
+
+
+def test_texto_libre_canonico_distingue_lo_distinto():
+    from motor.normalizar import texto_libre_canonico
+    assert texto_libre_canonico("Presupuesto") != texto_libre_canonico("no_aplica")
+    assert texto_libre_canonico("30 %") != texto_libre_canonico("40 %")
+    assert texto_libre_canonico("no_aplica") == ""

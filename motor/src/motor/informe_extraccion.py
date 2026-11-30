@@ -108,7 +108,7 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
               "### Los 10 bloques con mejor acierto", "", *_tabla("Bloque", mejores), ""]
         t = res["total"]
         L += ["### Señales secundarias", "",
-              f"- Campos de texto libre (parecido >= 90): {_frac(t.texto_libre_ok, t.texto_libre_comparables)}.",
+              f"- Campos de texto libre (texto normalizado, parecido >= 90): {_frac(t.texto_libre_ok, t.texto_libre_comparables)}.",
               f"- Referencias `revisar` (no entran al acierto): {_frac(t.revisar_ok, t.revisar_comparables)} coinciden.",
               f"- Hallazgos sin referencia (no cuentan como error): {t.hallazgos_sin_referencia}.",
               f"- Costo y tiempo: {_costo(costo, nombre)}.", ""]
@@ -125,11 +125,17 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
     fallidos = [f"`{n}`: {len(c.get('documentos_fallidos') or [])}"
                 for n, c in sorted(costo.items())]
     excl = [f"`{n}`: {r['total'].valores_excluidos_tarifas}" for n, r in sorted(resultados.items())]
+    excl_cita = [f"`{n}`: {r['total'].valores_excluidos_cita_contradice}"
+                 for n, r in sorted(resultados.items())]
     L += ["## Limitaciones", "",
           "- Referencias de Tarifas excluidas de la métrica porque no son informativas (la matriz "
           "repite un mismo valor en todas las secciones del documento; regla en "
           "`claves_tarifa_no_informativas`), por corrida: "
           + ", ".join(excl) + ".",
+          "- Referencias `no` de campos Sí/No que se excluyen porque la matriz contradice su "
+          "propia cita (el nombre del campo, de dos palabras o más, aparece literal en la cita "
+          "de la referencia; regla en `claves_referencia_contradictoria`), por corrida: "
+          + ", ".join(excl_cita) + ".",
           f"- Claves excluidas por valores en conflicto entre filas de la matriz: {excluidas}.",
           "- Documentos que fallaron y se omitieron, por corrida: "
           + (", ".join(fallidos) if fallidos else "sin datos") + ".",

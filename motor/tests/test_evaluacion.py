@@ -446,3 +446,82 @@ def test_evaluar_prefiere_la_corrida_propia_del_grupo(tmp_path, cat, monkeypatch
     assert main(["evaluar"]) == 0
     m = capturado["prueba_completa"]["total"]
     assert m.valores_comparables == 1 and m.valores_ok == 1
+
+
+# --- referencia que contradice su propia cita ---
+BC = "elementos_del_tributo.sujeto_pasivos"
+HC = "Elementos del tributo"
+
+
+@pytest.fixture
+def cat_si_no(tmp_path, monkeypatch):
+    campos = [Campo(key=f"{BC}.{k}", nombre=n, columna="K", tipo="si_no", criterio="c")
+              for k, n in (("uniones_temporales", "Uniones Temporales"), ("nacion", "Nación"),
+                           ("otra", "¿Otra?"), ("persona", "Persona"))]
+    c = Catalogo(version="t", fuente="t", bloques=[Bloque(
+        key=BC, nombre="Sujetos", hoja=HC, columnas={"art": "G"}, presencia_key=BC + ".pres",
+        criterio_presencia="x", campos=campos)])
+    catalogo.guardar_yaml(c, tmp_path / "v.yaml")
+    monkeypatch.setattr(config, "CATALOGO", tmp_path / "v.yaml")
+    return c
+
+
+def _oro_cita(campo, valor, cita, veredicto="confiable"):
+    r = ref(BC, f"{BC}.{campo}", valor, hoja=HC, veredicto=veredicto)
+    r["cita"] = cita
+    return r
+
+
+def test_referencia_no_que_contradice_su_cita_se_excluye(tmp_path, cat_si_no):
+    cita = "a través de consorcios, uniones temporales y patrimonios; la Nación y otra más"
+    oro = oro_csv(tmp_path / "o.csv", [
+        _oro_cita("uniones_temporales", "no", cita),   # nombre literal de 2 palabras: se excluye
+        _oro_cita("nacion", "no", cita),               # una sola palabra: no se mira
+        _oro_cita("otra", "no", cita),                 # campo genérico: no se mira
+        _oro_cita("persona", "no", "las personas naturales")])  # nombre no está literal
+    ext = ext_csv(tmp_path / "e.csv", [fila(BC, f"{BC}.{k}", "si", hoja=HC)
+                                       for k in ("uniones_temporales", "nacion", "otra", "persona")])
+    m = evaluar(ext, oro, None, cat_si_no)["total"]
+    assert m.valores_excluidos_cita_contradice == 1
+    assert m.valores_comparables == 3 and m.valores_ok == 0
+
+
+def test_exclusion_por_cita_solo_con_referencia_no_y_confiable(tmp_path, cat_si_no):
+    cita = "consorcios y uniones temporales"
+    oro = oro_csv(tmp_path / "o.csv", [_oro_cita("uniones_temporales", "si", cita)])
+    ext = ext_csv(tmp_path / "e.csv", [fila(BC, f"{BC}.uniones_temporales", "si", hoja=HC)])
+    m = evaluar(ext, oro, None, cat_si_no)["total"]
+    assert m.valores_excluidos_cita_contradice == 0 and m.valores_ok == 1
+    oro = oro_csv(tmp_path / "o2.csv", [_oro_cita("uniones_temporales", "no", cita, "revisar")])
+    m = evaluar(ext, oro, None, cat_si_no)["total"]
+    assert m.valores_excluidos_cita_contradice == 0 and m.revisar_comparables == 1
+
+
+def test_nombre_literal_exige_palabra_completa(tmp_path, cat_si_no):
+    oro = oro_csv(tmp_path / "o.csv", [_oro_cita("uniones_temporales", "no", "desuniones temporalesx")])
+    ext = ext_csv(tmp_path / "e.csv", [fila(BC, f"{BC}.uniones_temporales", "si", hoja=HC)])
+    assert evaluar(ext, oro, None, cat_si_no)["total"].valores_excluidos_cita_contradice == 0
+
+
+def test_informe_muestra_exclusion_por_cita_contradictoria(tmp_path, cat_si_no):
+    oro = oro_csv(tmp_path / "o.csv", [_oro_cita("uniones_temporales", "no", "uniones temporales")])
+    ext = ext_csv(tmp_path / "e.csv", [fila(BC, f"{BC}.uniones_temporales", "si", hoja=HC)])
+    r = {"prueba_completa": evaluar(ext, oro, None, cat_si_no)}
+    t = escribir(r, {}, [], tmp_path / "a.md").read_text(encoding="utf-8")
+    assert "contradice su propia cita" in t and "`prueba_completa`: 1" in t
+
+
+# --- texto libre normalizado ---
+@pytest.mark.parametrize("ref_v,mot_v,ok", [
+    ("No aplique", "no_aplica", True),
+    ("no_aplica", "", True),
+    ("1UVT", "Impuesto mínimo de tres (3,0) UVT, una (1) UVT en el sector rural", True),
+    ("Presupuesto", "no_aplica", False),
+    ("Presupuesto", "", False),
+    ("proyectos energéticos", "las profesiones liberales", False),
+])
+def test_texto_libre_normalizado(tmp_path, cat, ref_v, mot_v, ok):
+    oro = oro_csv(tmp_path / "oro.csv", [ref(B1, B1 + ".nota", ref_v)])
+    ext = ext_csv(tmp_path / "ext.csv", [fila(B1, B1 + ".nota", mot_v)])
+    m = evaluar(ext, oro, None)["total"]
+    assert (m.texto_libre_comparables, m.texto_libre_ok) == (1, int(ok))

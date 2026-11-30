@@ -8,10 +8,10 @@ from pathlib import Path
 from rapidfuzz import fuzz
 
 from motor import config
-from motor.catalogo import HOJA_TARIFAS, Catalogo, cargar_yaml
+from motor.catalogo import HOJA_TARIFAS, Catalogo, Campo, cargar_yaml
 from motor.extractor import MODELO_NO_ENCONTRO, SIN_RESPUESTA, SIN_TEXTO
 from motor.muestras import Clave, Referencia, referencias
-from motor.normalizar import texto_busqueda, valor_canonico
+from motor.normalizar import texto_busqueda, texto_libre_canonico, valor_canonico
 
 TOLERANCIA = 1e-6
 UMBRAL_TEXTO_LIBRE = 90.0
@@ -20,6 +20,9 @@ _PAGINA = re.compile(r"\d+(?:\.0+)?")
 # Tarifas: mínimo de secciones con valor para juzgar si la referencia de un documento es plana.
 MIN_SECCIONES_TARIFA_PLANA = 3
 _SUFIJOS_TARIFA = ("_minimo", "_maximo")
+# Campos "otra/otros/cuál" no se miran contra su cita: su nombre es una palabra común.
+_CAMPOS_GENERICOS = ("otra", "otros", "cual", "cual_2", "cual_3", "cuales")
+MIN_PALABRAS_NOMBRE_EN_CITA = 2
 
 
 @dataclass
@@ -46,6 +49,8 @@ class Metricas:
     claves_excluidas: int = 0
     # referencias de Tarifas no informativas que salieron del denominador de `acierto`
     valores_excluidos_tarifas: int = 0
+    # referencias `no` de campos Sí/No cuya propia cita nombra el campo (la matriz se contradice)
+    valores_excluidos_cita_contradice: int = 0
     # (sha256, bloque_key, campo_key, esperado, extraído, cita); solo en "total"
     desacuerdos: list[tuple[str, str, str, str, str, str]] = field(default_factory=list)
 
@@ -154,11 +159,42 @@ def claves_tarifa_no_informativas(refs: dict[Clave, Referencia]) -> set[Clave]:
     return excluidas
 
 
+def claves_referencia_contradictoria(refs: dict[Clave, Referencia],
+                                     campos: dict[str, Campo]) -> set[Clave]:
+    """Referencias `no` de campos Sí/No que contradicen su propia cita (sin respuesta única).
+
+    Regla determinista: la referencia es `confiable` y vale `no`, el campo es `si_no` y no es
+    genérico (otra, otros, cuál), y el nombre del campo, de al menos dos palabras, aparece
+    completo y literal en la cita de la propia referencia (por ejemplo "Uniones Temporales" en
+    una cita que enumera "consorcios, uniones temporales y patrimonios autónomos"). Si el
+    elemento está nombrado en la cita que la matriz da como evidencia, `no` no es una
+    respuesta que el motor deba reproducir. La regla se calibró con el grupo de ajuste; no
+    atrapa variantes de plural o redacción ("sociedades de hecho" para "Sociedad de Hecho").
+    No corrige ni cambia ningún valor del set de oro: solo saca el par del denominador.
+    """
+    salida: set[Clave] = set()
+    for clave, r in refs.items():
+        campo = campos.get(r.campo_key)
+        if (campo is None or campo.tipo != "si_no" or r.veredicto != "confiable"
+                or valor_canonico(r.valor) != "no"
+                or r.campo_key.rsplit(".", 1)[-1] in _CAMPOS_GENERICOS):
+            continue
+        nombre = texto_busqueda(campo.nombre)
+        if len(nombre.split()) < MIN_PALABRAS_NOMBRE_EN_CITA:
+            continue
+        if f" {nombre} " in f" {texto_busqueda(r.cita or '')} ":
+            salida.add(clave)
+    return salida
+
+
 def _igual(tipo: str, esperado: str, extraido: str) -> bool:
     ref = valor_canonico(esperado)
     mot = valor_canonico(extraido)
     if tipo == "texto_libre":
-        a, b = texto_busqueda(ref or ""), texto_busqueda(mot or "")
+        # normalizado: "no aplica", "n/a" y vacío son lo mismo; números y unidades canónicos
+        a, b = texto_libre_canonico(esperado), texto_libre_canonico(extraido)
+        if not a and not b:
+            return True
         return bool(a and b) and fuzz.partial_ratio(a, b) >= UMBRAL_TEXTO_LIBRE
     ref, mot = _cero_es_no_aplica(ref), _cero_es_no_aplica(mot)
     if tipo == "numero":
@@ -173,8 +209,10 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
     """Métricas "total", "hoja:<h>", "bloque:<b>" y "campo:<c>" de un CSV de extracción."""
     cat = cat or cargar_yaml(config.CATALOGO)
     tipos = {c.key: c.tipo for b in cat.bloques for c in b.campos}
+    campos = {c.key: c for b in cat.bloques for c in b.campos}
     refs, excluidas = referencias(set_csv)
     no_informativas = claves_tarifa_no_informativas(refs)
+    contradictorias = claves_referencia_contradictoria(refs, campos)
     refs_bloque: dict[tuple[str, str, str], list[Referencia]] = {}
     for clave in sorted(refs):
         r = refs[clave]
@@ -234,6 +272,11 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
             if ref.veredicto == "confiable" and (sha, hoja, f["campo_key"]) in no_informativas:
                 for m in nivel + acum(f"campo:{f['campo_key']}"):
                     m.valores_excluidos_tarifas += 1
+                continue
+            # la referencia `no` contradice su propia cita: no hay respuesta única
+            if (sha, hoja, f["campo_key"]) in contradictorias:
+                for m in nivel + acum(f"campo:{f['campo_key']}"):
+                    m.valores_excluidos_cita_contradice += 1
                 continue
             # §6.8.3: un bloque de presencia que el motor no encontró cuenta como "no"
             extraido = "no" if f["rol"] == "presencia" and not encontrado else f["valor"]
