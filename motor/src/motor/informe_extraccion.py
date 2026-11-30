@@ -5,6 +5,7 @@ from pathlib import Path
 
 from motor.catalogo import Catalogo
 from motor.evaluacion import Metricas, comparar_estrategias
+from motor.rojos import ReporteRojos, lineas_informe
 
 N_EXTREMOS = 10
 N_EJEMPLOS = 5
@@ -83,7 +84,8 @@ def _comparaciones(resultados: dict[str, dict[str, Metricas]]) -> list[str]:
 
 def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
              criterios: list[tuple[str, str]], destino: Path,
-             sin_ejemplos: Sequence[str] = ()) -> Path:
+             sin_ejemplos: Sequence[str] = (),
+             rojos: tuple[str, ReporteRojos] | None = None) -> Path:
     """Escribe el informe. `resultados` va por corrida (`<grupo>_<estrategia>`)."""
     L: list[str] = [
         "# Informe del piloto de extracción", "",
@@ -120,6 +122,8 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
         else:
             L.append("Sin desacuerdos en los campos confiables.")
         L.append("")
+    if rojos is not None:
+        L += lineas_informe(rojos[1], rojos[0])
     L += ["## Comparación de estrategias", "", *_comparaciones(resultados)]
     excluidas = max((r["total"].claves_excluidas for r in resultados.values()), default=0)
     fallidos = [f"`{n}`: {len(c.get('documentos_fallidos') or [])}"

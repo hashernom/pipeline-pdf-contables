@@ -111,7 +111,7 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
 def _evaluar() -> None:
     import json
 
-    from motor import catalogo, evaluacion, informe_extraccion, muestras
+    from motor import catalogo, evaluacion, informe_extraccion, muestras, rojos
 
     cat = catalogo.cargar_yaml(config.CATALOGO)
     csv_oro = config.ORO / "set_de_oro.csv"
@@ -136,9 +136,16 @@ def _evaluar() -> None:
         part = muestras.leer_particion(ruta_part)
         refs, _ = muestras.referencias(csv_oro)
         sin_ejemplos = [b.key for b in cat.bloques if not muestras.ejemplos(refs, part, b.key)]
+    reporte_rojos = None
+    ruta_todos = config.EXTRACCION / "extracciones_todos_completa.csv"
+    ruta_corpus = config.CORPUS / "corpus.csv"
+    if ruta_todos.exists() and ruta_corpus.exists():
+        reporte = rojos.clasificar(ruta_todos, ruta_corpus)
+        rojos.escribir_csv(reporte, config.EXTRACCION / "rojos_todos_completa.csv")
+        reporte_rojos = ("todos_completa", reporte)
     destino = informe_extraccion.escribir(
         resultados, costo, informe_extraccion.criterios_catalogo(cat),
-        config.INFORMES / "extraccion-piloto.md", sin_ejemplos)
+        config.INFORMES / "extraccion-piloto.md", sin_ejemplos, reporte_rojos)
     print(f"Informe: {destino}")
 
 
