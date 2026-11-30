@@ -8,7 +8,7 @@ from motor import catalogo, config, llm, muestras
 from motor.catalogo import Bloque, Campo, Catalogo
 from motor.cli import main
 from motor.corrida import (COLUMNAS_EXTRACCION, correr, documentos_objetivo,
-                           estimar_costo, estimar_detalle)
+                           estimar_costo, estimar_detalle, estimar_segundo_intento)
 from motor.oro import construir
 
 BK = "tarifas.tarifas_actividades_economicas"
@@ -157,7 +157,9 @@ def test_corrida_escribe_resumen_de_costo(entorno):
     correr("ajuste", "localizada", None, cliente(entorno), entorno / "a")
     resumen = json.loads((entorno / "a" / "resumen_ajuste_localizada.json").read_text(encoding="utf-8"))
     assert set(resumen) == {"documentos", "documentos_fallidos", "costo_usd_real",
-                            "costo_usd_piloto", "segundos_total", "segundos_piloto"}
+                            "costo_usd_piloto", "segundos_total", "segundos_piloto",
+                            "segundo_intento_rojos"}
+    assert resumen["segundo_intento_rojos"] is False
     assert resumen["documentos"] >= 1 and resumen["costo_usd_real"] > 0
     assert resumen["segundos_total"] >= 0 and resumen["segundos_piloto"] >= 0
 
@@ -257,3 +259,71 @@ def test_cli_sin_clave_sale_con_mensaje(monkeypatch, entorno, capsys):
     err = capsys.readouterr().err
     assert "DEEPSEEK_API_KEY" in err
     assert not list((entorno / "extraccion").glob("extracciones_*"))
+
+
+# --- segundo intento para rojos ---
+def cliente_rojo_luego_encuentra(tmp_path, pedidos):
+    """Primer pedido (3 mensajes): NO_ENCONTRADO. Re-pregunta (5 mensajes): ENCONTRADO."""
+    bien = json.dumps({"estado": "ENCONTRADO", "articulo": "39", "pagina": 2, "cita": CITA,
+                       "campos": {PK: "si", CK: "4.5"}, "unidades": {CK: "por_mil"}})
+    nada = json.dumps({"estado": "NO_ENCONTRADO"})
+
+    def t(req):
+        pedidos.append(req)
+        texto = bien if len(req["messages"]) > 3 else nada
+        return {"texto": texto, "finish_reason": "stop",
+                "uso": {"entrada": 100, "cache": 20, "salida": 30}}
+    return llm.Cliente(tmp_path / "cache", transporte=t)
+
+
+def test_correr_sin_la_opcion_deja_el_rojo(entorno):
+    pedidos = []
+    ruta = correr("ajuste", "completa", None, cliente_rojo_luego_encuentra(entorno, pedidos),
+                  entorno / "a")
+    filas = leer(ruta)
+    assert {f["estado"] for f in filas} == {"NO_ENCONTRADO"} and len(pedidos) == 1
+    assert {f["segundo_intento"] for f in filas} == {"0"}
+
+
+def test_correr_con_segundo_intento_recupera_y_cuenta_el_costo(entorno):
+    pedidos = []
+    cl = cliente_rojo_luego_encuentra(entorno, pedidos)
+    ruta = correr("ajuste", "completa", None, cl, entorno / "a", segundo_intento=True)
+    filas = leer(ruta)
+    assert {f["estado"] for f in filas} == {"ENCONTRADO"} and len(pedidos) == 2
+    assert {f["segundo_intento"] for f in filas} == {"1"} and {f["intentos"] for f in filas} == {"2"}
+    primera = next(f for f in filas if f["tokens_entrada"] != "")
+    assert primera["tokens_salida"] == "60"  # las dos llamadas suman
+    assert cl.gastado_usd == pytest.approx(2 * llm.Uso(100, 20, 30, 0).costo_usd())
+    resumen = json.loads((entorno / "a" / "resumen_ajuste_completa.json").read_text(encoding="utf-8"))
+    assert resumen["segundo_intento_rojos"] is True
+    # la caché del primer intento sirve igual con la opción apagada
+    otro = []
+    correr("ajuste", "completa", None, cliente_rojo_luego_encuentra(entorno, otro), entorno / "b")
+    assert otro == []
+
+
+def test_estimar_segundo_intento_usa_los_rojos_de_la_corrida_previa(entorno):
+    cat = catalogo.cargar_yaml(config.CATALOGO)
+    sha = next(iter(leer(entorno / "corpus" / "corpus.csv")))["sha256"]
+    assert estimar_segundo_intento([sha], cat, "completa", entorno / "no_existe.csv") == (0, 0.0)
+    ruta = correr("ajuste", "completa", None,
+                  cliente_rojo_luego_encuentra(entorno, []), entorno / "a")
+    n, usd = estimar_segundo_intento([sha], cat, "completa", ruta)
+    assert n == 1 and usd > 0
+    assert estimar_segundo_intento([sha], cat, "localizada", ruta) == (0, 0.0)
+
+
+def test_cli_segundo_intento_muestra_llamadas_extra(monkeypatch, entorno, capsys):
+    falso = cliente_rojo_luego_encuentra(entorno, [])
+    monkeypatch.setattr(llm, "Cliente", lambda cache_dir: falso)
+    assert main(["extraer", "--grupo", "ajuste", "--estrategia", "completa", "--si"]) == 0
+    capsys.readouterr()
+    monkeypatch.setattr("builtins.input", lambda *_: "n")
+    assert main(["extraer", "--grupo", "ajuste", "--estrategia", "completa",
+                 "--segundo-intento-rojos"]) == 1
+    out = capsys.readouterr().out
+    assert "Segundo intento para rojos: hasta 1 llamadas extra" in out
+    assert main(["extraer", "--grupo", "ajuste", "--estrategia", "localizada",
+                 "--segundo-intento-rojos"]) == 1
+    assert "solo aplica a la estrategia completa" in capsys.readouterr().out

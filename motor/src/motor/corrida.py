@@ -12,14 +12,15 @@ from pathlib import Path
 
 from motor import config, corpus, llm, muestras
 from motor.catalogo import Catalogo, cargar_yaml
-from motor.extractor import Extraccion, armar_mensajes, extraer_bloque
+from motor.extractor import (MODELO_NO_ENCONTRO, Extraccion, armar_mensajes, extraer_bloque,
+                             pedido_segundo_intento)
 from motor.localizar import ESTRATEGIAS
 
 COLUMNAS_EXTRACCION = [
     "sha256", "archivo", "grupo", "hoja", "bloque_key", "campo_key", "rol", "estado",
     "articulo", "pagina", "cita", "valor", "unidad", "check_cita", "detalle_cita",
     "pagina_encontrada", "check_valor", "semaforo", "estrategia", "intentos",
-    "paginas_contexto", "tokens_entrada", "tokens_cache", "tokens_salida",
+    "paginas_contexto", "tokens_entrada", "tokens_cache", "tokens_salida", "segundo_intento",
 ]
 SALIDA_ESTIMADA_TOKENS = 1500
 
@@ -103,6 +104,40 @@ def estimar_detalle(shas: list[str], cat: Catalogo, estrategia: str,
     return est
 
 
+def estimar_segundo_intento(shas: list[str], cat: Catalogo, estrategia: str,
+                            previo_csv: Path) -> tuple[int, float]:
+    """(llamadas extra, USD) del segundo intento para rojos, estimados con la corrida anterior.
+
+    No se sabe de antemano qué bloques darán NO_ENCONTRADO: se usan los que el modelo dio por no
+    encontrados en `previo_csv` (la extracción vigente del mismo grupo y estrategia). Es un
+    techo: cada llamada se cobra con el documento a precio sin caché, el mensaje de la
+    re-pregunta y una salida típica. Sin CSV previo o con la estrategia `localizada` da 0.
+    """
+    if estrategia != "completa" or not Path(previo_csv).exists():
+        return 0, 0.0
+    rojos = {(f["sha256"], f["bloque_key"]) for f in _leer(previo_csv)
+             if f["estado"] == "NO_ENCONTRADO" and f["detalle_cita"] == MODELO_NO_ENCONTRO}
+    p = config.PRECIO_USD_MTOK
+    part = particion()
+    refs, _ = muestras.referencias(config.ORO / "set_de_oro.csv")
+    llamadas, costo = 0, 0.0
+    for sha in shas:
+        bloques = [b for b in cat.bloques if (sha, b.key) in rojos]
+        if not bloques:
+            continue
+        paginas = corpus.paginas_con_texto(sha)
+        for b in bloques:
+            ejemplos, citas = ejemplos_y_citas(refs, part, b.key, sha)
+            nums = ESTRATEGIAS[estrategia](paginas, citas, b.palabras_clave, b.key)
+            ctx = {n: paginas[n] for n in nums if paginas.get(n)}
+            msgs = armar_mensajes(b, ctx, ejemplos, estrategia)
+            tokens = sum(llm.estimar_tokens(m["content"]) for m in msgs)
+            tokens += llm.estimar_tokens(pedido_segundo_intento(b)) + 20
+            llamadas += 1
+            costo += (tokens * p["entrada"] + SALIDA_ESTIMADA_TOKENS * p["salida"]) / 1e6
+    return llamadas, costo
+
+
 def estimar_costo(shas: list[str], cat: Catalogo, estrategia: str,
                   cliente: llm.Cliente | None = None) -> float:
     """USD estimados de lo que realmente se pagaría (lo que está en caché cuesta 0)."""
@@ -126,6 +161,7 @@ def _filas(e: Extraccion, archivo: str, grupo: str) -> list[dict]:
             "tokens_entrada": e.uso.entrada if i == 0 else "",
             "tokens_cache": e.uso.cache if i == 0 else "",
             "tokens_salida": e.uso.salida if i == 0 else "",
+            "segundo_intento": int(e.segundo_intento),
         })
     return filas
 
@@ -146,7 +182,7 @@ def _describir_error(exc: Exception) -> str:
 
 
 def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente,
-           destino: Path) -> Path:
+           destino: Path, segundo_intento: bool = False) -> Path:
     cat = cargar_yaml(config.CATALOGO)
     part = particion()
     refs, _ = muestras.referencias(config.ORO / "set_de_oro.csv")
@@ -164,7 +200,8 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
         filas, piloto, seg_piloto = [], 0.0, 0.0
         for b in cat.bloques:
             ejemplos, citas = ejemplos_y_citas(refs, part, b.key, sha)
-            e = extraer_bloque(b, paginas, cliente, ejemplos, citas, estrategia, sha)
+            e = extraer_bloque(b, paginas, cliente, ejemplos, citas, estrategia, sha,
+                               **({"segundo_intento": True} if segundo_intento else {}))
             piloto += e.uso.costo_usd()
             seg_piloto += e.uso.segundos
             filas += _filas(e, archivos.get(sha, ""), gr)
@@ -209,7 +246,7 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
         w.writeheader()
         w.writerows(filas)
     real = cliente.gastado_usd - gasto_inicial
-    resumen = {"documentos": terminados, "documentos_fallidos": fallidos,
+    resumen = {"documentos": terminados, "segundo_intento_rojos": segundo_intento, "documentos_fallidos": fallidos,
                # costo de ESTA corrida: lo servido desde la caché no suma
                "costo_usd_real": round(real, 6),
                # costo y tiempo originales de los documentos terminados (la caché los

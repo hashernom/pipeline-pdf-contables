@@ -20,6 +20,7 @@ SIN_RESPUESTA = "El modelo no devolvió una respuesta válida"
 SIN_TEXTO = "El documento no tiene páginas con texto"
 MODELO_NO_ENCONTRO = "El modelo no encontró el bloque"
 _SI_NO = ["si", "no", "no_aplica"]
+MAX_PALABRAS_SEGUNDO_INTENTO = 12
 # Estados en que la cita sí se encontró en el documento (con página hallada).
 _ENCONTRADA = {"pasa", "pagina_ambigua", "pagina_desplazada"}
 
@@ -85,6 +86,7 @@ class Extraccion:
     campos: list[ResultadoCampo]
     uso: llm.Uso  # suma de los intentos, tal como se reportó (incluye respuestas de caché)
     uso_real: llm.Uso | None = None  # solo los intentos que fueron a la red (los que cuestan)
+    segundo_intento: bool = False  # se hizo la re-pregunta de bloques no encontrados
 
 
 def _permitidos(c: Campo) -> list[str] | None:
@@ -198,6 +200,21 @@ def a_por_mil(valor: str, unidad: str | None) -> str | None:
     return "0" if s in ("", "-0") else s
 
 
+def pedido_segundo_intento(bloque: Bloque) -> str:
+    """Mensaje de la re-pregunta para un bloque que el modelo dio por no encontrado."""
+    palabras = ", ".join(bloque.palabras_clave[:MAX_PALABRAS_SEGUNDO_INTENTO])
+    adicional = f" Palabras del bloque: {palabras}." if palabras else ""
+    return (
+        "Respondiste NO_ENCONTRADO. Antes de darlo por ausente, vuelve a buscar el bloque en "
+        "TODO el texto del documento, ahora también donde no es el artículo principal: "
+        "parágrafos de los artículos de tarifas, artículos de matrícula, registro o declaración, "
+        "artículos de autorización legal, disposiciones generales y transitorias. Amplía las "
+        "palabras clave con sinónimos y otras formas de decirlo." + adicional + " Si encuentras "
+        "el elemento, responde ENCONTRADO con la cita LITERAL del texto (se verifica igual que "
+        "siempre); si de verdad no está en ninguna parte del documento, responde NO_ENCONTRADO. "
+        "Responde en JSON.")
+
+
 def _sumar(a: llm.Uso, b: llm.Uso) -> llm.Uso:
     return llm.Uso(a.entrada + b.entrada, a.cache + b.cache, a.salida + b.salida,
                    a.segundos + b.segundos)
@@ -248,10 +265,16 @@ def _campo(key: str, rol: str, c: Campo | None, resp: RespuestaModelo,
 
 def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.Cliente,
                    ejemplos: list[Ejemplo], citas_ref: list[str],
-                   estrategia: str = "localizada", sha256: str = "") -> Extraccion:
+                   estrategia: str = "localizada", sha256: str = "",
+                   segundo_intento: bool = False) -> Extraccion:
+    """`segundo_intento` solo vale para la estrategia `completa`: si el modelo responde
+    NO_ENCONTRADO, se le re-pregunta con el documento ya en contexto (mensajes del primer
+    intento intactos, así su caché no cambia) y la cita se verifica igual."""
     uso = llm.Uso(0, 0, 0, 0.0)
     uso_real = llm.Uso(0, 0, 0, 0.0)
     claves = _claves(bloque)
+    segundo_intento = segundo_intento and estrategia == "completa"
+    hizo_segundo = False
 
     def rojo(detalle: str, check: str, intentos: int, ctx: list[int],
              resp: RespuestaModelo | None = None, enc: int | None = None) -> Extraccion:
@@ -261,7 +284,7 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
             resp.cita if resp else None, check, detalle, enc, "rojo", estrategia,
             intentos, ctx,
             [ResultadoCampo(k, rol, None, None, "no_aplica") for k, rol, _ in claves], uso,
-            uso_real)
+            uso_real, hizo_segundo)
 
     if not any(t and t.strip() for t in paginas.values()):
         return rojo(SIN_TEXTO, "no_aplica", 0, [])
@@ -273,7 +296,8 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
     resp: RespuestaModelo | None = None
     ver = None
     hallada = False
-    while intentos < 2 and not hallada:
+    limite = 2
+    while intentos < limite and not hallada:
         intentos += 1
         r = cliente.completar(mensajes)
         uso = _sumar(uso, r.uso)
@@ -281,19 +305,26 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
             uso_real = _sumar(uso_real, r.uso)
         resp = _interpretar(r)
         if resp is None:
-            if intentos == 1:
+            if intentos < limite:
                 mensajes = mensajes + [{"role": "user", "content": (
                     "Tu respuesta no fue un JSON válido o quedó cortada. Responde de nuevo "
                     "con un JSON válido y más corto, solo con la cita necesaria.")}]
                 continue
             return rojo(SIN_RESPUESTA, "falla", intentos, nums)
         if resp.estado == "NO_ENCONTRADO":
+            if segundo_intento and not hizo_segundo:
+                hizo_segundo = True
+                limite = intentos + 2  # la re-pregunta y un reintento de cita
+                mensajes = mensajes + [
+                    {"role": "assistant", "content": r.texto},
+                    {"role": "user", "content": pedido_segundo_intento(bloque)}]
+                continue
             return rojo(MODELO_NO_ENCONTRO, "no_aplica", intentos, nums, resp)
         pag = "" if resp.pagina is None else str(resp.pagina)
         ver = verificar_cita(resp.cita, pag, paginas)
         hallada = ver.pagina_encontrada is not None and ver.estado in (
             _ENCONTRADA | {"pagina_invalida"})
-        if not hallada and intentos == 1:
+        if not hallada and intentos < limite:
             mensajes = mensajes + [
                 {"role": "assistant", "content": r.texto},
                 {"role": "user", "content": f"La cita no aparece literal en la página {pag or 'indicada'}. "
@@ -313,4 +344,5 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
     return Extraccion(
         sha256, bloque.hoja, bloque.key, "ENCONTRADO", resp.articulo, resp.pagina, resp.cita,
         ver.check["resultado"], ver.check["detalle"], ver.pagina_encontrada,
-        "verde" if verde else "amarillo", estrategia, intentos, nums, campos, uso, uso_real)
+        "verde" if verde else "amarillo", estrategia, intentos, nums, campos, uso, uso_real,
+        hizo_segundo)

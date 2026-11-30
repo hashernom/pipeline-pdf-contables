@@ -69,7 +69,8 @@ def _catalogo(enriquecer: bool = False) -> None:
     catalogo.exportar_excel(cat, config.INFORMES / "catalogo-borrador.xlsx")
 
 
-def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
+def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool,
+             segundo_intento: bool = False) -> int:
     import os
     import sys
 
@@ -92,6 +93,19 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
     print(f"Documentos: {est.documentos}. De caché: {est.documentos_cache} documentos "
           f"completos ({est.bloques_cache} de {est.bloques} bloques). "
           f"Costo estimado de lo nuevo: {estimado:.2f} USD.")
+    if segundo_intento:
+        if estrategia != "completa":
+            print("El segundo intento para rojos solo aplica a la estrategia completa; "
+                  "se ignora.")
+            segundo_intento = False
+        else:
+            extra, usd = corrida.estimar_segundo_intento(
+                shas, catalogo.cargar_yaml(config.CATALOGO), estrategia,
+                config.EXTRACCION / f"extracciones_{grupo}_{estrategia}.csv")
+            estimado += usd
+            print(f"Segundo intento para rojos: hasta {extra} llamadas extra (los bloques que el "
+                  f"modelo dio por no encontrados en la extracción vigente), techo de {usd:.2f} "
+                  f"USD. Total estimado: {estimado:.2f} USD.")
     if estimado > config.TOPE_USD_CORRIDA:
         print(f"El costo estimado ({estimado:.2f} USD) supera el tope de "
               f"{config.TOPE_USD_CORRIDA:.2f} USD por corrida. No se ejecutó nada.",
@@ -101,7 +115,7 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool) -> int:
         print("Corrida cancelada.")
         return 1
     try:
-        corrida.correr(grupo, estrategia, limite, cliente, config.EXTRACCION)
+        corrida.correr(grupo, estrategia, limite, cliente, config.EXTRACCION, segundo_intento)
     except corrida.CorridaFallida as exc:
         print(f"{exc} No se escribió el CSV.", file=sys.stderr)
         return 3
@@ -185,12 +199,16 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--estrategia", choices=["localizada", "completa"], required=True)
             p.add_argument("--limite", type=int, default=None, help="Máximo de documentos.")
             p.add_argument("--si", action="store_true", help="No pedir confirmación.")
+            p.add_argument("--segundo-intento-rojos", action="store_true",
+                           help="Re-pregunta los bloques que el modelo dio por no encontrados "
+                                "(solo estrategia completa; cuesta llamadas extra).")
     args = parser.parse_args(argv)
     if args.comando == "todo":
         for paso in PASOS.values():
             paso()
     elif args.comando == "extraer":
-        return _extraer(args.grupo, args.estrategia, args.limite, args.si)
+        return _extraer(args.grupo, args.estrategia, args.limite, args.si,
+                        args.segundo_intento_rojos)
     elif args.comando == "localizar-eval":
         _localizar_eval()
     elif args.comando == "evaluar":

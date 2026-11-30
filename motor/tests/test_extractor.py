@@ -249,6 +249,80 @@ def test_pedido_de_otras_hojas_y_de_tarifas_sin_secciones_no_cambia():
     assert "TARIFA ÚNICA" not in armar_mensajes(bloque_sp, {1: "x"}, [], "localizada")[-1]["content"]
 
 
+# --- segundo intento para bloques que el modelo dio por no encontrados ---
+NO_ENC = json.dumps({"estado": "NO_ENCONTRADO"})
+
+
+def cli_seq(tmp_path, textos):
+    llamadas, it = [], iter(textos)
+
+    def t(req):
+        llamadas.append(req)
+        return {"texto": next(it), "finish_reason": "stop",
+                "uso": {"entrada": 10, "cache": 2, "salida": 5}}
+    c = Cliente(tmp_path, transporte=t)
+    c.llamadas = llamadas
+    return c
+
+
+def test_segundo_intento_apagado_por_defecto_no_cambia_nada(tmp_path):
+    c = cli_seq(tmp_path, [NO_ENC])
+    e = extraer_bloque(bloque_sp, P, c, [], [], "completa")
+    assert e.estado == "NO_ENCONTRADO" and e.intentos == 1 and not e.segundo_intento
+    assert len(c.llamadas) == 1
+
+
+def test_segundo_intento_no_altera_los_mensajes_del_primero(tmp_path):
+    a, b = cli_seq(tmp_path / "a", [NO_ENC]), cli_seq(tmp_path / "b", [NO_ENC, NO_ENC])
+    extraer_bloque(bloque_sp, P, a, [], [], "completa")
+    extraer_bloque(bloque_sp, P, b, [], [], "completa", segundo_intento=True)
+    assert a.llamadas[0]["messages"] == b.llamadas[0]["messages"]
+    assert Cliente._clave(a.llamadas[0]) == Cliente._clave(b.llamadas[0])  # misma caché
+
+
+def test_segundo_intento_encuentra_y_suma_el_uso(tmp_path):
+    c = cli_seq(tmp_path, [NO_ENC, ok_json()])
+    e = extraer_bloque(bloque_sp, P, c, [], [], "completa", segundo_intento=True)
+    assert e.estado == "ENCONTRADO" and e.semaforo == "verde"
+    assert e.intentos == 2 and e.segundo_intento and len(c.llamadas) == 2
+    assert e.uso.salida == 10 and e.uso_real.salida == 10  # el costo cuenta las dos llamadas
+    m1, m2 = c.llamadas[0]["messages"], c.llamadas[1]["messages"]
+    assert m2[:len(m1)] == m1
+    assert m2[-2] == {"role": "assistant", "content": NO_ENC}
+    assert m2[-1]["role"] == "user" and "parágrafos de los artículos de tarifas" in m2[-1]["content"]
+    assert "sujetos pasivos" in m2[-1]["content"]  # palabras clave del bloque
+
+
+def test_segundo_intento_sigue_verificando_la_cita(tmp_path):
+    inventada = ok_json(cita="El municipio exonera a todas las plataformas digitales del pago")
+    c = cli_seq(tmp_path, [NO_ENC, inventada, inventada])
+    e = extraer_bloque(bloque_sp, P, c, [], [], "completa", segundo_intento=True)
+    assert e.estado == "NO_ENCONTRADO" and e.semaforo == "rojo" and e.segundo_intento
+    assert e.intentos == 3 and len(c.llamadas) == 3
+    assert c.llamadas[2]["messages"][-1]["content"].startswith("La cita no aparece literal")
+    # una cita inventada no se acepta aunque venga del segundo intento
+    assert all(x.valor is None for x in e.campos)
+
+
+def test_segundo_intento_que_vuelve_a_no_encontrar_queda_rojo(tmp_path):
+    c = cli_seq(tmp_path, [NO_ENC, NO_ENC])
+    e = extraer_bloque(bloque_sp, P, c, [], [], "completa", segundo_intento=True)
+    assert e.estado == "NO_ENCONTRADO" and e.intentos == 2 and e.segundo_intento
+    assert e.detalle_cita == "El modelo no encontró el bloque" and len(c.llamadas) == 2
+
+
+def test_segundo_intento_solo_en_completa_y_con_texto(tmp_path):
+    c = cli_seq(tmp_path, [NO_ENC])
+    e = extraer_bloque(bloque_sp, P, c, [], [], "localizada", segundo_intento=True)
+    assert e.intentos == 1 and not e.segundo_intento and len(c.llamadas) == 1
+
+    def t(req):
+        raise AssertionError("no debe llamar")
+    e = extraer_bloque(bloque_sp, {1: None}, Cliente(tmp_path / "x", transporte=t), [], [],
+                       "completa", segundo_intento=True)
+    assert e.intentos == 0 and not e.segundo_intento
+
+
 # Huella por bloque de los mensajes de los bloques que NO son de Tarifas, calculada con el código
 # anterior al cambio: si cambia, la caché en disco de ese bloque se invalida y se paga de nuevo.
 # Estos bloques deben seguir idénticos.
