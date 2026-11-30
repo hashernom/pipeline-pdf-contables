@@ -11,7 +11,8 @@ from motor import config
 from motor.catalogo import HOJA_TARIFAS, Catalogo, Campo, cargar_yaml
 from motor.extractor import MODELO_NO_ENCONTRO, SIN_RESPUESTA, SIN_TEXTO
 from motor.muestras import Clave, Referencia, referencias
-from motor.normalizar import texto_busqueda, texto_libre_canonico, valor_canonico
+from motor.normalizar import (numeros_canonicos, texto_busqueda, texto_libre_canonico,
+                              texto_libre_dice_no_aplica, texto_libre_es_no_aplica, valor_canonico)
 
 TOLERANCIA = 1e-6
 UMBRAL_TEXTO_LIBRE = 90.0
@@ -187,15 +188,43 @@ def claves_referencia_contradictoria(refs: dict[Clave, Referencia],
     return salida
 
 
+def _texto_libre_igual(esperado: object, extraido: object) -> bool:
+    """Texto libre normalizado: similitud alta Y las mismas cifras ("30 %" no es "40 %").
+
+    Si ambos textos tienen números, su multiconjunto debe coincidir; el umbral de similitud solo
+    no basta porque `partial_ratio` perdona una cifra distinta dentro de una frase larga.
+    "No aplica" solo coincide con "no aplica" (ver `_texto_libre_comparable`).
+    """
+    a, b = texto_libre_canonico(esperado), texto_libre_canonico(extraido)
+    if not a and not b:
+        return True
+    if not (a and b):
+        return False
+    na, nb = numeros_canonicos(a), numeros_canonicos(b)
+    if na and nb and na != nb:
+        return False
+    return fuzz.partial_ratio(a, b) >= UMBRAL_TEXTO_LIBRE
+
+
+def _texto_libre_comparable(esperado: object, extraido: object, encontrado: bool) -> bool:
+    """False si el par no dice nada del motor y no se cuenta (ni acierto ni error).
+
+    Criterio conservador: una referencia "no aplica" o vacía solo es comparable si el motor
+    encontró el bloque y respondió "no aplica" de forma explícita, o dio un valor (error). Un
+    bloque rojo o un valor vacío frente a "no aplica" coinciden por ausencia de respuesta, no
+    porque el motor haya acertado, y regalarían aciertos: el par sale del denominador.
+    """
+    if not texto_libre_es_no_aplica(esperado):
+        return True
+    return encontrado and (texto_libre_dice_no_aplica(extraido)
+                           or not texto_libre_es_no_aplica(extraido))
+
+
 def _igual(tipo: str, esperado: str, extraido: str) -> bool:
     ref = valor_canonico(esperado)
     mot = valor_canonico(extraido)
     if tipo == "texto_libre":
-        # normalizado: "no aplica", "n/a" y vacío son lo mismo; números y unidades canónicos
-        a, b = texto_libre_canonico(esperado), texto_libre_canonico(extraido)
-        if not a and not b:
-            return True
-        return bool(a and b) and fuzz.partial_ratio(a, b) >= UMBRAL_TEXTO_LIBRE
+        return _texto_libre_igual(esperado, extraido)
     ref, mot = _cero_es_no_aplica(ref), _cero_es_no_aplica(mot)
     if tipo == "numero":
         a, b = _a_float(ref), _a_float(mot)
@@ -280,6 +309,9 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
                 continue
             # §6.8.3: un bloque de presencia que el motor no encontró cuenta como "no"
             extraido = "no" if f["rol"] == "presencia" and not encontrado else f["valor"]
+            if tipo == "texto_libre" and not _texto_libre_comparable(ref.valor, extraido,
+                                                                       encontrado):
+                continue
             ok = _igual(tipo, ref.valor, extraido)
             for m in nivel + acum(f"campo:{f['campo_key']}"):
                 if ref.veredicto == "revisar":

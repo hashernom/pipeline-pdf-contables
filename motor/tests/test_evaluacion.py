@@ -515,8 +515,7 @@ def test_informe_muestra_exclusion_por_cita_contradictoria(tmp_path, cat_si_no):
 # --- texto libre normalizado ---
 @pytest.mark.parametrize("ref_v,mot_v,ok", [
     ("No aplique", "no_aplica", True),
-    ("no_aplica", "", True),
-    ("1UVT", "Impuesto mínimo de tres (3,0) UVT, una (1) UVT en el sector rural", True),
+    ("1UVT", "Impuesto mínimo de tres (3,0) UVT, una (1) UVT en el sector rural", False),
     ("Presupuesto", "no_aplica", False),
     ("Presupuesto", "", False),
     ("proyectos energéticos", "las profesiones liberales", False),
@@ -526,3 +525,34 @@ def test_texto_libre_normalizado(tmp_path, cat, ref_v, mot_v, ok):
     ext = ext_csv(tmp_path / "ext.csv", [fila(B1, B1 + ".nota", mot_v)])
     m = evaluar(ext, oro, None)["total"]
     assert (m.texto_libre_comparables, m.texto_libre_ok) == (1, int(ok))
+
+
+@pytest.mark.parametrize("a,b,ok", [
+    ("30 %", "40 %", False), ("15%", "10%", False), ("20 %", "25 %", False),
+    ("1 uvt", "3 uvt", False), ("3", "30", False), ("100 uvt", "10 uvt", False),
+    ("2 SMMLV", "3 SMMLV", False), ("3 x mil", "5 x mil", False),
+    ("Impuesto del 30 % sobre los ingresos", "Impuesto del 40 % sobre los ingresos", False),
+    ("1UVT", "una (1) UVT", True), ("No aplique", "no_aplica", True),
+    ("30 %", "treinta por ciento", True), ("3 x 1000", "tres por mil", True),
+    ("1UVT", "Impuesto mínimo de tres (3,0) UVT, una (1) UVT en el sector rural", False),
+])
+def test_texto_libre_compara_las_cifras_aparte(a, b, ok):
+    from motor.evaluacion import _texto_libre_igual
+    assert _texto_libre_igual(a, b) is ok
+
+
+@pytest.mark.parametrize("ref_v,mot_v,encontrado,comparable,ok", [
+    ("No aplique", "no_aplica", True, True, True),     # el motor dijo "no aplica" explícito
+    ("no_aplica", "", True, False, False),             # vacío dentro de un bloque: sin respuesta
+    ("no_aplica", "", False, False, False),            # bloque rojo: sin respuesta
+    ("no_aplica", "Presupuesto", True, True, False),   # el motor inventó un valor
+    ("Presupuesto", "no_aplica", True, True, False),
+    ("Presupuesto", "", False, True, False),           # referencia real y bloque rojo: error
+])
+def test_texto_libre_no_aplica_sin_respuesta_no_es_acierto(tmp_path, cat, ref_v, mot_v,
+                                                           encontrado, comparable, ok):
+    oro = oro_csv(tmp_path / "oro.csv", [ref(B1, B1 + ".nota", ref_v)])
+    estado = "ENCONTRADO" if encontrado else "NO_ENCONTRADO"
+    ext = ext_csv(tmp_path / "ext.csv", [fila(B1, B1 + ".nota", mot_v, estado=estado)])
+    m = evaluar(ext, oro, None)["total"]
+    assert (m.texto_libre_comparables, m.texto_libre_ok) == (int(comparable), int(ok))
