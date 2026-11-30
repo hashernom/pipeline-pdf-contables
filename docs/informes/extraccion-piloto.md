@@ -10,14 +10,14 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 1.0 % | 87.9 % | 97.0 % (802/827) | 93.6 % | 83.2 % (5841/7021) | 388 |
+| total | 100.0 % | 1.0 % | 87.9 % | 97.0 % (802/827) | 93.6 % | 83.7 % (5831/6970) | 388 |
 
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 85.2 % (1035/1215) | 40 |
-| Elementos del tributo | 100.0 % | 1.2 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.3 % (4329/5077) | 288 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 85.3 % (1035/1214) | 40 |
+| Elementos del tributo | 100.0 % | 1.2 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.9 % (4319/5027) | 288 |
 | Tarifas | 100.0 % | 0.0 % | 15.0 % | 97.2 % (35/36) | 97.1 % | 65.4 % (477/729) | 60 |
 
 ### Los 10 bloques con peor acierto
@@ -29,11 +29,11 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 55.6 % (5/9) | 100.0 % | 55.6 % (5/9) | 13 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 0.0 % | 11.7 % | 100.0 % (35/35) | 97.1 % | 65.7 % (477/726) | 56 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.3 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 72.2 % (252/349) | 19 |
-| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 76.9 % (249/324) | 13 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
-| elementos_del_tributo.anticipo | 100.0 % | 2.2 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 72.4 % (252/348) | 19 |
+| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 77.1 % (249/323) | 13 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.8 % (565/726) | 36 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 85.0 % (260/306) | 29 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.9 % (995/1158) | 24 |
 
 ### Los 10 bloques con mejor acierto
 
@@ -43,16 +43,16 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | elementos_del_tributo.sujeto_activo | 100.0 % | 1.9 % | 98.0 % | 98.7 % (77/78) | 90.9 % | 97.4 % (76/78) | 18 |
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 2.2 % | 95.6 % | 97.8 % (44/45) | 90.9 % | 93.3 % (42/45) | 39 |
 | elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 97.9 % | 96.1 % (74/77) | 90.5 % | 92.7 % (508/548) | 13 |
+| elementos_del_tributo.anticipo | 100.0 % | 2.2 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 90.6 % (48/53) | 18 |
 | elementos_del_tributo.hecho_generador | 100.0 % | 1.9 % | 95.1 % | 98.9 % (87/88) | 96.6 % | 90.2 % (714/792) | 3 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 93.3 % | 100.0 % (83/83) | 89.2 % | 88.8 % (1547/1742) | 7 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.8 % (995/1159) | 24 |
-| elementos_del_tributo.anticipo | 100.0 % | 2.2 % | 95.6 % | 96.4 % (27/28) | 100.0 % | 84.2 % (48/57) | 18 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 83.3 % (260/312) | 29 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.3 % (565/731) | 36 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 93.3 % | 100.0 % (83/83) | 89.2 % | 89.9 % (1537/1709) | 7 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 85.9 % (995/1158) | 24 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 85.0 % (260/306) | 29 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 88.2 % | 100.0 % (45/45) | 88.9 % | 77.8 % (565/726) | 36 |
 
 ### Señales secundarias
 
-- Campos de texto libre (parecido >= 90): 74/165.
+- Campos de texto libre (texto normalizado, parecido >= 90): 76/169.
 - Referencias `revisar` (no entran al acierto): 1358/1855 coinciden.
 - Hallazgos sin referencia (no cuentan como error): 388.
 - Costo y tiempo: 0.09 USD por documento (9.81 USD en 104 documentos), 56.9 s por documento.
@@ -76,14 +76,14 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.5 % | 89.8 % | 97.2 % (241/248) | 93.8 % | 80.1 % (1757/2193) | 116 |
+| total | 100.0 % | 0.5 % | 89.8 % | 97.2 % (241/248) | 93.8 % | 80.6 % (1756/2179) | 116 |
 
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.1 % (321/377) | 11 |
-| Elementos del tributo | 100.0 % | 0.6 % | 96.2 % | 97.6 % (201/206) | 93.0 % | 83.2 % (1248/1500) | 88 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.6 % (321/375) | 11 |
+| Elementos del tributo | 100.0 % | 0.6 % | 96.2 % | 97.6 % (201/206) | 93.0 % | 83.8 % (1247/1488) | 88 |
 | Tarifas | 100.0 % | 0.0 % | 18.2 % | 100.0 % (15/15) | 100.0 % | 59.5 % (188/316) | 17 |
 
 ### Los 10 bloques con peor acierto
@@ -93,12 +93,12 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 8.3 % (1/12) | 2 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.9 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 0.0 % | 10.0 % | 100.0 % (14/14) | 100.0 % | 61.5 % (187/304) | 15 |
-| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 73.7 % (14/19) | 2 |
 | elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 40.0 % | 100.0 % (2/2) | 100.0 % | 75.0 % (9/12) | 8 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 92.6 % | 94.7 % (18/19) | 88.9 % | 75.8 % (72/95) | 7 |
 | elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 96.6 % | 100.0 % (15/15) | 93.3 % | 76.2 % (183/240) | 8 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 92.6 % | 94.7 % (18/19) | 88.9 % | 76.6 % (72/94) | 7 |
+| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 77.8 % (14/18) | 2 |
 | elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 80.9 % (182/225) | 1 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 1 |
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
 
 ### Los 10 bloques con mejor acierto
@@ -108,18 +108,18 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | elementos_del_tributo.hecho_imponible | 100.0 % | 3.3 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 20 |
 | elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 93.3 % | 100.0 % (20/20) | 90.0 % | 95.8 % (136/142) | 6 |
 | elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 100.0 % | 100.0 % (20/20) | 90.0 % | 95.0 % (19/20) | 9 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 100.0 % | 86.7 % (313/361) | 6 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 86.1 % (93/108) | 6 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 87.7 % (93/106) | 6 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 100.0 % | 87.2 % (313/359) | 6 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 100.0 % | 100.0 % (24/24) | 83.3 % | 86.7 % (431/497) | 4 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 2 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 100.0 % | 100.0 % (24/24) | 83.3 % | 85.7 % (432/504) | 4 |
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 80.9 % (182/225) | 1 |
-| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 3.3 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 1 |
+| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 77.8 % (14/18) | 2 |
 
 ### Señales secundarias
 
-- Campos de texto libre (parecido >= 90): 15/39.
-- Referencias `revisar` (no entran al acierto): 319/393 coinciden.
+- Campos de texto libre (texto normalizado, parecido >= 90): 17/40.
+- Referencias `revisar` (no entran al acierto): 320/393 coinciden.
 - Hallazgos sin referencia (no cuentan como error): 116.
 - Costo y tiempo: 0.09 USD por documento (2.75 USD en 30 documentos), 62.5 s por documento.
 
@@ -145,14 +145,14 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 76.5 % (1677/2193) | 104 |
+| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 76.9 % (1676/2179) | 104 |
 
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 88.9 % (24/27) | 91.7 % | 79.3 % (299/377) | 12 |
-| Elementos del tributo | 100.0 % | 0.0 % | 98.0 % | 95.1 % (196/206) | 92.3 % | 83.3 % (1249/1500) | 77 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 88.9 % (24/27) | 91.7 % | 79.7 % (299/375) | 12 |
+| Elementos del tributo | 100.0 % | 0.0 % | 98.0 % | 95.1 % (196/206) | 92.3 % | 83.9 % (1248/1488) | 77 |
 | Tarifas | 100.0 % | 3.3 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 40.8 % (129/316) | 15 |
 
 ### Los 10 bloques con peor acierto
@@ -163,12 +163,12 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 | elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 42.9 % | 50.0 % (1/2) | 100.0 % | 41.7 % (5/12) | 6 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 3.6 % | 3.7 % | 92.9 % (13/14) | 92.3 % | 42.4 % (129/304) | 13 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 93.3 % | 75.0 % (6/8) | 66.7 % | 50.0 % (8/16) | 6 |
-| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 77.8 % (7/9) | 100.0 % | 63.2 % (12/19) | 0 |
+| elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 77.8 % (7/9) | 100.0 % | 66.7 % (12/18) | 0 |
 | elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 96.4 % | 93.3 % (14/15) | 92.9 % | 71.2 % (171/240) | 8 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 77.9 % (74/95) | 7 |
 | elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 78.7 % (85/108) | 3 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 80.6 % (291/361) | 6 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.0 % (189/225) | 2 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 78.7 % (74/94) | 7 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 81.1 % (291/359) | 6 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.4 % (189/224) | 2 |
 
 ### Los 10 bloques con mejor acierto
 
@@ -176,19 +176,19 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 |---|---|---|---|---|---|---|---|
 | elementos_del_tributo.hecho_imponible | 100.0 % | 0.0 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 21 |
 | elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (20/20) | 80.0 % | 95.8 % (136/142) | 4 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 96.7 % | 100.0 % (24/24) | 87.5 % | 88.1 % (444/504) | 4 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 96.7 % | 100.0 % (24/24) | 87.5 % | 89.1 % (443/497) | 4 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 86.8 % (92/106) | 6 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 3 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 85.2 % (92/108) | 6 |
 | elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 100.0 % | 85.0 % (17/20) | 82.4 % | 85.0 % (17/20) | 5 |
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 100.0 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 8 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.0 % (189/225) | 2 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 80.6 % (291/361) | 6 |
-| elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 78.7 % (85/108) | 3 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.4 % (189/224) | 2 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 81.1 % (291/359) | 6 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 78.7 % (74/94) | 7 |
 
 ### Señales secundarias
 
-- Campos de texto libre (parecido >= 90): 17/39.
-- Referencias `revisar` (no entran al acierto): 306/393 coinciden.
+- Campos de texto libre (texto normalizado, parecido >= 90): 18/40.
+- Referencias `revisar` (no entran al acierto): 308/393 coinciden.
 - Hallazgos sin referencia (no cuentan como error): 104.
 - Costo y tiempo: 0.04 USD por documento (1.19 USD en 30 documentos), 69.5 s por documento.
 
@@ -250,20 +250,51 @@ la Ley 2010 de 2019, las normas que lo modifiquen o adicionen.
 - `0d6c42df9cd1` elementos_del_tributo.causacion_del_ingreso_para_el_ica.otros: la matriz dice `si` y el motor `no`.
   Cita del motor: El Impuesto de Industria y Comercio se causa desde el inicio de la actividad gravada siempre y cuando confluyan los elementos esenciales del gravamen.
 
+## Rojos de la corrida todos_completa, por causa
+
+Bloques `NO_ENCONTRADO`: 1171 de 3893 bloques de 229 archivos (30.1 %). Un rojo no siempre es un fallo del motor: se separan los de documentos sin texto útil (menos del 25 % de las páginas es digital o tiene capa OCR), los de archivos de modificación o partes de un acuerdo partido, y los de documentos normales. Solo los últimos son candidatos a mejora del motor.
+
+| Causa | Rojos (archivo-bloque) | % de los rojos |
+|---|---|---|
+| Documento sin texto útil | 98 | 8.4 % |
+| Archivo de modificación | 80 | 6.8 % |
+| Parte de un acuerdo partido | 51 | 4.4 % |
+| Documento normal | 942 | 80.4 % |
+
+Por hoja:
+
+| Hoja | Documento sin texto útil | Archivo de modificación | Parte de un acuerdo partido | Documento normal |
+|---|---|---|---|---|
+| Actividades No Sujetas | 12 | 10 | 6 | 116 |
+| Elementos del tributo | 76 | 63 | 38 | 621 |
+| Tarifas | 10 | 7 | 7 | 205 |
+
+### Consolidado por acuerdo
+
+De 226 acuerdos, 1 viene partido en varios archivos (`_ParteN`). Un bloque se da por encontrado si aparece en al menos una de las partes: 35 rojos de archivo se recuperan así. Tras consolidar quedan 1124 rojos de 3842 bloques por acuerdo (29.3 %).
+
+| Causa (acuerdo-bloque) | Rojos | % de los rojos |
+|---|---|---|
+| Documento sin texto útil | 98 | 8.7 % |
+| Archivo de modificación | 80 | 7.1 % |
+| Parte de un acuerdo partido | 4 | 0.4 % |
+| Documento normal | 942 | 83.8 % |
+
 ## Comparación de estrategias
 
 ### Grupo ajuste
 
 | Estrategia | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 76.5 % (1677/2193) | 104 |
-| completa | 100.0 % | 0.5 % | 89.8 % | 97.2 % (241/248) | 93.8 % | 80.1 % (1757/2193) | 116 |
+| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 76.9 % (1676/2179) | 104 |
+| completa | 100.0 % | 0.5 % | 89.8 % | 97.2 % (241/248) | 93.8 % | 80.6 % (1756/2179) | 116 |
 
 Estrategia elegida: **completa** (gana la de mejores citas reales y, a igualdad, la de mejor acierto; si empatan, `localizada` por costo y velocidad).
 
 ## Limitaciones
 
 - Referencias de Tarifas excluidas de la métrica porque no son informativas (la matriz repite un mismo valor en todas las secciones del documento; regla en `claves_tarifa_no_informativas`), por corrida: `ajuste_completa`: 190, `ajuste_localizada`: 190, `prueba_completa`: 304.
+- Referencias `no` de campos Sí/No que se excluyen porque la matriz contradice su propia cita (el nombre del campo, de dos palabras o más, aparece literal en la cita de la referencia; regla en `claves_referencia_contradictoria`), por corrida: `ajuste_completa`: 13, `ajuste_localizada`: 13, `prueba_completa`: 47.
 - Claves excluidas por valores en conflicto entre filas de la matriz: 0.
 - Documentos que fallaron y se omitieron, por corrida: `ajuste_completa`: 0, `ajuste_localizada`: 0, `prueba_completa`: 0.
 - Bloques sin ejemplos en el grupo de ajuste (el pedido va sin ejemplos): ninguno.
@@ -293,7 +324,7 @@ Son criterios del equipo de desarrollo, sujetos a revisión. No provienen de la 
 - `elementos_del_tributo.sujeto_pasivos.unidades_administrativas_con_regimen_especial`: Selecciona 'si' únicamente si el acuerdo municipal menciona de forma expresa que ciertas unidades administrativas (por ejemplo, establecimientos públicos, empresas industriales y comerciales del Estado o entidades descentralizadas) están sujetas a un régimen tributario especial como sujetos pasivos del ICA; en caso contrario, selecciona 'no' cuando la definición de sujeto pasivo no contemple dicho régimen especial, y 'no_aplica' si el texto no aborda el tema de sujetos pasivos.
 - `elementos_del_tributo.sujeto_pasivos.departamento`: Marque 'si' cuando el acuerdo municipal defina expresamente como sujeto pasivo del impuesto a las entidades del orden departamental (o incluya entidades públicas departamentales entre los sujetos pasivos); marque 'no' cuando la definición de sujeto pasivo se limite a personas naturales, jurídicas, sociedades de hecho, consorcios, uniones temporales y patrimonios autónomos sin mencionar entidades departamentales, y 'no_aplica' si el texto no regula sujetos pasivos.
 - `elementos_del_tributo.sujeto_pasivos.nacion`: Marque 'si' cuando el acuerdo municipal incluya expresamente a las entidades públicas del orden nacional (como empresas industriales y comerciales del Estado nacionales) dentro de la enumeración de sujetos pasivos del impuesto; marque 'no' cuando la definición de sujetos pasivos se limite a personas naturales, jurídicas, sociedades de hecho, consorcios, uniones temporales o patrimonios autónomos sin mencionar entidades del orden nacional, y 'no_aplica' si el texto no aborda la determinación de sujetos pasivos.
-- `elementos_del_tributo.sujeto_pasivos.otros`: Marque 'si' cuando el acuerdo municipal incluya como sujetos pasivos del impuesto a otros sujetos distintos de los enumerados en los demás campos del bloque; marque 'no' si no hay otros.
+- `elementos_del_tributo.sujeto_pasivos.otros`: Marque 'si' solo si el acuerdo municipal menciona expresamente, como sujeto pasivo del impuesto, a un sujeto adicional que no corresponde a ninguno de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
 - `elementos_del_tributo.sujeto_pasivos.cuales`: Identifique en el texto del acuerdo municipal las personas naturales o jurídicas, o las actividades económicas, señaladas expresamente como sujetos pasivos del impuesto; si la norma remite a una definición general, transcriba o resuma esa descripción tal como aparece en el articulado.
 - `elementos_del_tributo.hecho_generador (presencia)`: Se asigna 'si' cuando el acuerdo municipal define o describe expresamente el hecho generador del impuesto (presupuesto o causa que origina la obligación tributaria, o la realización de actividades industriales, comerciales o de servicios en la jurisdicción). Se asigna 'no' cuando el texto no contiene dicha definición ni descripción del hecho generador, y 'no_aplica' cuando el campo no resulta pertinente para el bloque analizado.
 - `elementos_del_tributo.hecho_generador.realizacion_directa`: Marque 'si' cuando el texto del acuerdo describa la realización efectiva de actividades industriales, comerciales, de servicios o financieras en la jurisdicción del municipio, ya sea de forma directa o indirecta, permanente u ocasional, con o sin establecimiento de comercio. Marque 'no' cuando la cita se limite a definir el hecho generador en abstracto como presupuesto jurídico del tributo, sin referirse a la realización concreta de dichas actividades.
@@ -303,7 +334,7 @@ Son criterios del equipo de desarrollo, sujetos a revisión. No provienen de la 
 - `elementos_del_tributo.hecho_generador.con_establecimiento`: Asigne 'si' cuando el texto del acuerdo mencione expresamente que las actividades gravadas se realizan con establecimiento de comercio (o en inmuebles destinados como tal), y 'no' cuando el hecho generador se describa sin referencia a establecimientos de comercio o se limite a la definición genérica del presupuesto del tributo.
 - `elementos_del_tributo.hecho_generador.sin_establecimiento`: Marque 'si' cuando el texto del acuerdo mencione explícitamente que el hecho generador del impuesto se causa con o sin establecimiento de comercio (o expresiones equivalentes como 'con establecimientos de comercio o sin ellos'); marque 'no' cuando la definición del hecho generador no haga referencia alguna a la existencia o ausencia de establecimiento de comercio.
 - `elementos_del_tributo.hecho_generador.a_traves_del_uso_de_las_tic`: Marque 'si' cuando el texto del acuerdo incluya explícitamente el uso de tecnologías de la información y la comunicación (TIC) como parte del hecho generador del impuesto de industria y comercio; en caso contrario, marque 'no'.
-- `elementos_del_tributo.hecho_generador.otros`: Marque 'si' cuando el acuerdo municipal describa el hecho generador con una modalidad distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otras.
+- `elementos_del_tributo.hecho_generador.otros`: Marque 'si' solo si el acuerdo municipal menciona expresamente una modalidad adicional del hecho generador que no corresponde a ninguna de las de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
 - `elementos_del_tributo.hecho_generador.cuales`: Identifique en el texto del acuerdo municipal el aparte que define el hecho generador del ICA; si se limita a señalar que es el presupuesto o causa que tipifica el tributo y origina la obligación tributaria, registre 'Presupuesto'; si el aparte describe las actividades gravadas sin definir el presupuesto, registre 'no_aplica'.
 - `elementos_del_tributo.hecho_imponible (presencia)`: Marque 'si' cuando el acuerdo municipal defina expresamente el hecho imponible del ICA, señalando que el gravamen recae sobre las actividades comerciales, industriales, de servicios y/o financieras que se ejerzan o realicen en la jurisdicción del municipio; use 'no' si el texto no contiene dicha definición y 'no_aplica' si el bloque no resulta pertinente para el acuerdo analizado.
 - `elementos_del_tributo.periodo_gravable (presencia)`: Marque 'si' cuando el acuerdo municipal defina o regule expresamente el período gravable del impuesto (por ejemplo, indicando que es anual, bimestral o que corresponde al año calendario o a una fracción de año); marque 'no' si el texto no menciona ni determina el período gravable, y 'no_aplica' si la disposición no regula el impuesto de Industria y Comercio.
@@ -315,22 +346,22 @@ Son criterios del equipo de desarrollo, sujetos a revisión. No provienen de la 
 - `elementos_del_tributo.periodo_gravable.mensual`: Marque 'si' solo si el acuerdo municipal establece expresamente que el período gravable del impuesto de Industria y Comercio es mensual; si define el período como anual, bimestral u otra periodicidad distinta, o no lo determina, marque 'no' o 'no_aplica' según corresponda.
 - `elementos_del_tributo.periodo_gravable.condiciones_de_periodicidad_si_son_mas_de_un_periodo`: Marque 'si' cuando el acuerdo municipal establezca que el periodo gravable comprende o se compone de más de un periodo (por ejemplo, periodos bimestrales, semestrales o anuales con fracciones internas); marque 'no' cuando el periodo gravable sea único y no se subdivida en varios periodos, y 'no_aplica' cuando el texto no regule periodos gravables o no permita determinar su periodicidad.
 - `elementos_del_tributo.causacion_del_ingreso_para_el_ica (presencia)`: Asigne 'si' cuando el texto del acuerdo municipal establezca de forma expresa el momento o hecho a partir del cual se causa el Impuesto de Industria y Comercio (por ejemplo, el inicio de la actividad gravada, la confluencia de los elementos esenciales del tributo, la fecha de iniciación de actividades o el último día del año o período gravable). Asigne 'no' si el acuerdo no menciona ni regula la causación del ingreso para el ICA, y 'no_aplica' si la disposición no guarda relación con este impuesto.
-- `elementos_del_tributo.causacion_del_ingreso_para_el_ica.fecha_de_generacion_del_primer_ingreso_gravable`: Asigne 'si' únicamente cuando el texto del acuerdo fije de manera expresa una fecha o momento cierto de generación del primer ingreso gravable del ICA (por ejemplo, la fecha de inicio de actividades o el momento de la compra o adquisición); asigne 'no' cuando la norma se limite a señalar la causación general del impuesto o su período gravable sin precisar dicha fecha, y 'no_aplica' cuando el acuerdo no trate el tema.
-- `elementos_del_tributo.causacion_del_ingreso_para_el_ica.faccion_del_ano_inicio_fin`: Marque 'si' cuando el texto del acuerdo municipal indique expresamente que el ICA se causa desde la fecha de inicio de la actividad gravada o desde el inicio del período gravable; marque 'no' cuando la cita se refiera a otros aspectos de la causación (elementos esenciales del tributo, reteica, causación al final del año) sin señalar el inicio como hecho generador, y 'no_aplica' si el acuerdo no aborda la causación del ingreso.
+- `elementos_del_tributo.causacion_del_ingreso_para_el_ica.fecha_de_generacion_del_primer_ingreso_gravable`: Asigne 'si' solo cuando el texto del acuerdo fije la causación a partir de la generación del primer ingreso gravable (por ejemplo, 'la fecha de generación del primer ingreso gravable' o 'la primera venta o prestación del servicio') o de un hecho puntual como la compra o la adquisición del bien o servicio. Decir solo que se causa desde el inicio o la iniciación de las actividades NO basta: eso corresponde al campo de la facción del año. Asigne 'no' cuando la norma se limite a la causación general, al inicio de actividades o al período gravable, y 'no_aplica' cuando el acuerdo no trate el tema.
+- `elementos_del_tributo.causacion_del_ingreso_para_el_ica.faccion_del_ano_inicio_fin`: Marque 'si' cuando el texto del acuerdo indique que el ICA se causa desde el inicio o la iniciación de las actividades gravadas (o desde el inicio del período) hasta su terminación o hasta el cierre del período, o que existen períodos menores por fracción de año. Mencionar solo la fecha del primer ingreso, la primera venta o la compra NO basta: eso corresponde al otro campo. Marque 'no' cuando la cita se refiera a otros aspectos de la causación (elementos esenciales del tributo, reteica, causación al final del año) sin señalar el inicio ni la fracción de año, y 'no_aplica' si el acuerdo no aborda la causación del ingreso.
 - `elementos_del_tributo.causacion_del_ingreso_para_el_ica.realizacion_del_ingreso_art_28_et`: Asigna 'si' únicamente si el acuerdo municipal remite expresamente al artículo 28 del Estatuto Tributario o adopta la realización del ingreso como base para determinar la causación del ICA; asigna 'no' si la causación se regula con otros criterios (inicio de actividad, elementos esenciales del gravamen, período gravable, compra o adquisición del bien o servicio) sin mencionar dicha norma; asigna 'no_aplica' si el texto no aborda la causación del ingreso.
-- `elementos_del_tributo.causacion_del_ingreso_para_el_ica.otros`: Marque 'si' cuando el acuerdo municipal fije un momento de causación distinto de los enumerados en los demás campos del bloque; marque 'no' si no hay otro.
+- `elementos_del_tributo.causacion_del_ingreso_para_el_ica.otros`: Marque 'si' solo si el acuerdo municipal menciona expresamente un momento de causación adicional que no corresponde a ninguno de los de los demás campos del bloque (el inicio de actividades y el primer ingreso ya tienen campo propio). Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
 - `elementos_del_tributo.causacion_del_ingreso_para_el_ica.cuales`: Identifique en el texto del acuerdo municipal el hecho o momento a partir del cual se entiende causado el Impuesto de Industria y Comercio (por ejemplo, el inicio de la actividad gravada), verificando que se mencionen los elementos esenciales del gravamen, y transcriba ese hecho generador como valor del campo.
 - `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica (presencia)`: Marque 'si' cuando el acuerdo municipal establezca que el impuesto de industria y comercio por la prestación de servicios públicos domiciliarios se causa en el municipio donde se presta el servicio al usuario final sobre el valor promedio mensual facturado, o incluya reglas de causación para generación, transmisión/conexión de energía, transporte de gas o compraventa de energía; marque 'no' si el texto no contempla dicha causación y 'no_aplica' si el acuerdo no regula la materia.
 - `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.generacion_de_energia_ley_56_de_1981`: Seleccione 'si' cuando el acuerdo municipal disponga que la generación de energía eléctrica continúa gravada por el ICA conforme al artículo 7 de la Ley 56 de 1981; en caso contrario, o si el texto no regula este supuesto, seleccione 'no' o 'no_aplica' según corresponda.
 - `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transmision_y_conexion_de_energia`: Selecciona 'si' cuando el acuerdo municipal establezca que, en las actividades de transmisión y conexión de energía eléctrica, el ICA se causa en el municipio donde se encuentre ubicada la subestación, sobre los ingresos promedio obtenidos en dicho municipio; en caso contrario, selecciona 'no'.
 - `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transporte_de_gas_combustible`: El campo se marca 'si' cuando el acuerdo municipal establece expresamente que, en las actividades de transporte de gas combustible, el impuesto de industria y comercio se causa sobre los ingresos promedio obtenidos por esa actividad, siempre que la puerta de ciudad esté ubicada en jurisdicción del respectivo municipio o distrito; en caso contrario, se marca 'no'.
 - `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.energia_electrica_de_empresas_no_generadoras`: Selecciona 'si' cuando el acuerdo municipal establezca que la compraventa de energía eléctrica realizada por empresas no generadoras, cuyos destinatarios no sean usuarios finales, causa el ICA en el municipio del domicilio del vendedor sobre el valor promedio mensual facturado; selecciona 'no' si el texto no contempla esta regla específica para empresas no generadoras.
-- `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.otros`: Marque 'si' cuando el acuerdo municipal fije una regla de causación para servicios públicos domiciliarios distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otra.
+- `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.otros`: Marque 'si' solo si el acuerdo municipal menciona expresamente una regla de causación para servicios públicos domiciliarios adicional que no corresponde a ninguna de las de los demás campos del bloque (por ejemplo, la distribución de energía al usuario final). Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. La regla general de que se causa donde se presta el servicio al usuario final no cuenta si ya la cubre otro campo. Marque 'no' si no hay ninguno.
 - `elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.cuales`: Identificar y transcribir las reglas específicas de causación del ICA para servicios públicos domiciliarios señaladas en el acuerdo municipal (generación de energía, subestaciones de transmisión, transporte de gas, compraventa de energía, entre otras), indicando en qué supuestos y condiciones se causa el impuesto en la jurisdicción.
 - `elementos_del_tributo.base_gravable (presencia)`: Marque 'si' cuando el acuerdo municipal defina o regule expresamente la base gravable del impuesto de industria y comercio, indicando los ingresos que la constituyen y las exclusiones aplicables; marque 'no' si el texto no contiene disposición alguna sobre la base gravable, y 'no_aplica' si la norma no regula el impuesto de industria y comercio.
 - `elementos_del_tributo.base_gravable.ley_14_de_1983`: Marque 'si' si el acuerdo municipal fundamenta o desarrolla la base gravable del ICA citando expresamente la Ley 14 de 1983 (por ejemplo, su artículo 33) o su concordancia con el Decreto 1333 de 1986; marque 'no' si define la base gravable sin referirse a dicha ley.
-- `elementos_del_tributo.base_gravable.ley_1819_de_2016`: Marque 'si' cuando el acuerdo municipal defina la base gravable del ICA remitiéndose o aplicando expresamente la Ley 1819 de 2016 (por ejemplo, al incorporar las reglas del artículo 28 del Estatuto Tributario Nacional para determinar los ingresos); marque 'no' cuando la base gravable se sustente únicamente en normas anteriores o distintas (Ley 14 de 1983, Decreto 1333 de 1986 u otras) sin referencia a dicha ley.
-- `elementos_del_tributo.base_gravable.otros`: Marque 'si' cuando el acuerdo municipal fundamente la base gravable en una norma distinta de la Ley 14 de 1983 y la Ley 1819 de 2016; marque 'no' si no hay otra.
+- `elementos_del_tributo.base_gravable.ley_1819_de_2016`: Marque 'si' cuando el acuerdo municipal mencione expresamente la Ley 1819 de 2016 en el artículo de la base gravable o en el artículo de autorización legal del mismo tributo que lo precede o lo sigue (por ejemplo, 'autorizado por la Ley 14 de 1983, ... y la Ley 1819 de 2016'), o aplique sus reglas (por ejemplo, el artículo 28 del Estatuto Tributario Nacional para determinar los ingresos). Cite el texto con la ley. Marque 'no' cuando la base gravable se sustente únicamente en normas anteriores o distintas sin mencionar dicha ley en ninguno de esos dos lugares.
+- `elementos_del_tributo.base_gravable.otros`: Marque 'si' solo si el artículo de la base gravable cita expresamente, por su número o nombre, una norma distinta de la Ley 14 de 1983 y de la Ley 1819 de 2016 como fundamento de la base. Cite el texto con la norma. Si no cita ninguna norma distinta, marque 'no'.
 - `elementos_del_tributo.base_gravable.cuales`: Identificar en el acuerdo municipal el artículo que define la base gravable del impuesto de Industria y Comercio y transcribir o resumir los conceptos que la conforman (ingresos ordinarios y extraordinarios, exclusiones, exenciones y no sujeciones); si el acuerdo no regula este elemento, asignar 'no_aplica'.
 - `elementos_del_tributo.base_gravable_especial (presencia)`: Marque 'si' cuando el acuerdo municipal establezca reglas especiales para determinar la base gravable del ICA de ciertos contribuyentes o actividades (por ejemplo, margen bruto de comercialización de combustibles, honorarios y comisiones, AIU, ingresos propios de EPS/IPS, valor promedio facturado en servicios públicos domiciliarios), distintas de la regla general de ingresos brutos; marque 'no' si solo se remite a la base gravable general sin excepciones y 'no_aplica' si el texto no regula la base gravable del impuesto.
 - `elementos_del_tributo.base_gravable_especial.intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_corredores_de_seguros`: Marque 'si' cuando el acuerdo municipal establezca una base gravable especial para las agencias de publicidad, administradoras y corredoras de bienes inmuebles y corredores de seguros, determinada por los ingresos brutos ordinarios y extraordinarios entendidos como honorarios, comisiones y demás ingresos propios percibidos para sí; marque 'no' si el texto no contempla dicha regla especial para estas actividades de intermediación.
@@ -346,10 +377,10 @@ Son criterios del equipo de desarrollo, sujetos a revisión. No provienen de la 
 - `elementos_del_tributo.base_gravable_especial.impuesto_al_consumo`: Seleccione 'si' cuando el acuerdo municipal incluya, dentro de las bases gravables especiales del impuesto de industria y comercio, una regla específica para distribuidores de productos gravados con el impuesto al consumo cedido a los departamentos; en caso contrario, seleccione 'no'.
 - `elementos_del_tributo.base_gravable_especial.venta_de_medios_de_pago`: Seleccione 'si' si el acuerdo municipal incluye expresamente la venta de medios de pago como un supuesto de base gravable especial del ICA; seleccione 'no' si el texto no la contempla entre las bases gravables especiales; y 'no_aplica' si el acuerdo no regula bases gravables especiales o no menciona el tema.
 - `elementos_del_tributo.base_gravable_especial.patrimonios_autonomos`: Marque 'si' si el acuerdo municipal incluye expresamente a los patrimonios autónomos dentro de las reglas de base gravable especial del ICA; marque 'no' si la sección de bases gravables especiales no los menciona; y 'no_aplica' si el texto no regula bases gravables especiales.
-- `elementos_del_tributo.base_gravable_especial.cual`: Marque 'si' cuando el acuerdo municipal establezca una base gravable especial distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otra.
+- `elementos_del_tributo.base_gravable_especial.cual`: Marque 'si' solo si el acuerdo municipal menciona expresamente una base gravable especial adicional que no corresponde a ninguna de las de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
 - `elementos_del_tributo.base_gravable_especial.arrendamientos`: Marque 'si' únicamente si el acuerdo municipal establece expresamente una base gravable especial para los ingresos por arrendamientos; en caso contrario, marque 'no' si la norma no contempla dicha base especial para arrendamientos, y 'no_aplica' si el texto no regula la materia o no permite determinarlo.
-- `elementos_del_tributo.base_gravable_especial.cual_2`: Marque 'si' cuando el acuerdo municipal establezca una base gravable especial distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otra.
-- `elementos_del_tributo.base_gravable_especial.otra`: Marque 'si' cuando el acuerdo municipal enumere otros contribuyentes o actividades con reglas especiales de base gravable, distintos de los de los demás campos del bloque; marque 'no' si no los hay.
+- `elementos_del_tributo.base_gravable_especial.cual_2`: Marque 'si' solo si el acuerdo municipal menciona expresamente una segunda base gravable especial adicional, distinta de las de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
+- `elementos_del_tributo.base_gravable_especial.otra`: Marque 'si' solo si el acuerdo municipal menciona expresamente otros contribuyentes o actividades con regla especial de base gravable que no corresponden a ninguno de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
 - `elementos_del_tributo.base_gravable_especial.cual_3`: Identifique en el texto del acuerdo municipal si se enuncian sujetos o actividades con base gravable especial (agencias de publicidad, corredores de seguros e inmuebles, distribuidores de combustibles, fondos mutuos de inversión, servicios integrales de aseo, cafetería, vigilancia y transporte de valores, servicios temporales y cooperativas de trabajo asociado, distribuidores de productos gravados con impuesto al consumo y servicios públicos domiciliarios) y determine a cuál de esos sectores o actividades corresponde la regla descrita, registrando su denominación.
 - `elementos_del_tributo.base_presunta_minima (presencia)`: Marque 'si' cuando el acuerdo municipal establezca una base presunta mínima o impuesto mínimo a liquidar (por ejemplo, en UVT o en pesos) para los contribuyentes del ICA cuyas bases declaradas sean inferiores a un umbral determinado; en caso contrario, o si no se contempla dicha figura, marque 'no' o 'no_aplica' según corresponda.
 - `elementos_del_tributo.base_presunta_minima.valor_expresado_uvt`: Marque 'si' cuando el acuerdo municipal exprese la base presunta mínima del impuesto en unidades de UVT (por ejemplo, 2.0 UVT o 3.0 UVT) o remita a la UVT fijada por la DIAN para determinar dicho valor mínimo; en caso contrario, marque 'no' o 'no_aplica' según corresponda.
@@ -358,15 +389,15 @@ Son criterios del equipo de desarrollo, sujetos a revisión. No provienen de la 
 - `elementos_del_tributo.base_presunta_minima.valor_expresado_smmlv`: Marque 'no' si la base presunta mínima o el impuesto mínimo se expresa en UVT (unidades de valor tributario) o en pesos, y marque 'si' únicamente cuando el acuerdo municipal exprese dicho valor en salarios mínimos mensuales legales vigentes (SMMLV). Si el texto no menciona base presunta mínima, use 'no_aplica'.
 - `elementos_del_tributo.base_presunta_minima.cuantas_smmlv`: Identifique en el acuerdo municipal el número de salarios mínimos mensuales legales vigentes (SMMLV) que se fija como base presunta mínima para determinar la renta o ingreso gravable del contribuyente; si el texto remite a una tabla, anexo o artículo específico, extraiga allí la cifra exacta en SMMLV.
 - `elementos_del_tributo.base_presunta_minima.equivalente_en_pesos_2`: Identifique en el acuerdo municipal el monto o equivalente en pesos de la base presunta mínima (o el valor en UVT que la determina) y registre ese valor numérico; si la norma remite a la UVT vigente de la DIAN o no fija un monto expreso en pesos, registre 0.
-- `elementos_del_tributo.base_presunta_minima.otra`: Marque 'si' cuando el acuerdo municipal establezca una base presunta mínima expresada en una unidad distinta de UVT y SMMLV; marque 'no' si no hay otra.
+- `elementos_del_tributo.base_presunta_minima.otra`: Marque 'si' solo si el acuerdo municipal expresa la base presunta mínima en una unidad distinta de UVT y SMMLV. Cite el texto que lo dice. Marque 'no' si solo usa esas unidades o no hay base presunta.
 - `elementos_del_tributo.base_presunta_minima.cual`: Identificar en el acuerdo municipal el monto de base gravable o ingresos que activa la base presunta mínima y la tarifa mínima expresada en UVT que debe pagar el contribuyente; si el texto distingue sector urbano y rural, aplicar el valor en UVT correspondiente al rango en que se ubica el contribuyente según su declaración privada.
 - `elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable (presencia)`: Se asigna 'si' cuando el acuerdo municipal exige que toda detracción o disminución de la base gravable del ICA esté sustentada en documentos y soportes contables que el contribuyente debe conservar y exhibir ante la autoridad tributaria, so pena de desconocimiento de dichos valores y sanciones. Se asigna 'no' cuando el texto no impone ni regula dicha exigencia de evidencia, y 'no_aplica' cuando el acuerdo no contempla detracciones o disminuciones de la base gravable.
 - `elementos_del_tributo.actividades_ocasionales (presencia)`: Marque 'si' cuando el acuerdo municipal defina, regule o mencione expresamente las actividades ocasionales o transitorias gravadas con ICA (incluyendo su período gravable, causación, declaración y pago); marque 'no' si el texto aborda el ICA pero no contempla ni alude a actividades ocasionales; y 'no_aplica' si el acuerdo no regula la materia del impuesto de industria y comercio.
 - `elementos_del_tributo.anticipo (presencia)`: Marque 'si' cuando el acuerdo municipal establezca expresamente un anticipo del impuesto de industria y comercio a cargo del contribuyente, indicando su porcentaje o forma de liquidación y su carácter descontable del impuesto del año o periodo gravable siguiente. Marque 'no' cuando el texto no contemple anticipo alguno y 'no_aplica' cuando la disposición no regule este aspecto.
 - `elementos_del_tributo.anticipo.tarifa_porcentual`: Identificar en el texto del acuerdo municipal el porcentaje o tarifa fijada para el anticipo del impuesto de Industria y Comercio (por ejemplo, 'veinte por ciento (20%)', 'cuarenta por ciento (40%)' o 'tres por mil (3 x 1000)') y extraer únicamente la cifra numérica que representa dicho porcentaje o tarifa.
 - `elementos_del_tributo.anticipo.sobre_que_base`: Identifique en el texto del acuerdo municipal la base gravable o el monto sobre el cual se calcula el anticipo (por ejemplo, ingresos brutos, ingresos netos, ventas o el impuesto del periodo anterior) y transcriba esa base tal como la define la norma.
-- `elementos_del_tributo.anticipo.otra`: Marque 'si' cuando el acuerdo municipal establezca una modalidad de anticipo distinta de la descrita en los demás campos del bloque; marque 'no' si no hay otra.
-- `elementos_del_tributo.anticipo.cual`: Marque 'si' cuando el acuerdo municipal establezca expresamente un anticipo del ICA; marque 'no' si no lo establece.
+- `elementos_del_tributo.anticipo.otra`: Marque 'si' solo si el acuerdo municipal menciona expresamente una modalidad de anticipo adicional que no corresponde a la de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Una retención o un cobro anticipado que no es un anticipo descontable del impuesto no cuenta. Marque 'no' si no hay ninguno.
+- `elementos_del_tributo.anticipo.cual`: Identifique en el texto del acuerdo municipal la modalidad de anticipo adicional o los porcentajes por año del anticipo tal como aparecen (por ejemplo, '30 y 40 %'). Registre 'no_aplica' si no hay anticipo.
 - `actividades_no_sujetas.actividades_no_sujetas (presencia)`: Marque 'si' cuando el acuerdo municipal enumere o describa expresamente actividades, ingresos o sujetos que no están gravados con el impuesto de industria y comercio (por ejemplo, producción primaria, exportaciones, establecimientos educativos, entidades sin ánimo de lucro, hospitales, minería con regalías, entre otras); marque 'no' si el texto no contempla ninguna exclusión o prohibición de gravamen, y 'no_aplica' si el acuerdo no regula la materia o no resulta pertinente para el análisis.
 - `actividades_no_sujetas.actividades_no_sujetas.produccion_primaria_agricola_ganadera_y_avicola_sin_proceso_industrial`: Marque 'si' cuando el acuerdo municipal establezca expresamente que la producción primaria agrícola, ganadera y avícola no está sujeta al impuesto de industria y comercio, siempre que no incluya fábricas de productos alimenticios ni industrias con proceso de transformación, por elemental que sea. Marque 'no' cuando el texto no contemple esta exclusión o sujete dicha actividad al gravamen, y 'no_aplica' si el acuerdo no regula la materia.
 - `actividades_no_sujetas.actividades_no_sujetas.establecimientos_educativos_publicos`: Se marca 'si' cuando el acuerdo municipal establece expresamente que las actividades realizadas por establecimientos educativos públicos (de propiedad de la Nación, el departamento o el municipio) no son sujetas o no están gravadas con el impuesto de industria y comercio; se marca 'no' cuando el texto no contempla dicha exclusión o la condiciona a que no realicen actividades distintas de su objeto, y 'no_aplica' si el acuerdo no regula la materia.
@@ -384,8 +415,8 @@ Son criterios del equipo de desarrollo, sujetos a revisión. No provienen de la 
 - `actividades_no_sujetas.actividades_no_sujetas.mercancia_en_transito_ley_26_de_1904`: Marque 'si' cuando el acuerdo municipal establezca como actividad no sujeta al impuesto de industria y comercio el tránsito o cruce de mercancías por la jurisdicción, en aplicación de las prohibiciones de la Ley 26 de 1904; marque 'no' si el texto no contempla dicha exclusión y 'no_aplica' si el bloque no regula actividades no sujetas.
 - `actividades_no_sujetas.actividades_no_sujetas.propiedad_horizontal_ley_675_de_2001_y_decreto_1060_de_2019`: Marque 'si' cuando el acuerdo municipal establezca expresamente que las actividades de las propiedades horizontales (Ley 675 de 2001 y Decreto 1060 de 2019), en sus bienes o áreas comunes o las de uso residencial propias de su objeto social, no son sujetas o no se gravan con ICA; marque 'no' si el texto no contempla dicha exclusión o la limita a otros sujetos, y 'no_aplica' si el acuerdo no regula la materia.
 - `actividades_no_sujetas.actividades_no_sujetas.ips_y_eps_por_los_ingresos_del_pos`: Determine si el acuerdo municipal establece expresamente que los ingresos de las IPS y EPS por concepto del POS (Plan Obligatorio de Salud) no están sujetos al impuesto de industria y comercio; si el texto los excluye o prohíbe gravarlos, marque 'si', si no los menciona o los considera gravados, marque 'no', y si el acuerdo no regula la materia, marque 'no_aplica'.
-- `actividades_no_sujetas.actividades_no_sujetas.juegos_de_suerte_y_azar_ley_643_de_2001_art_49`: Marque 'si' cuando el acuerdo municipal establezca expresamente que los juegos de suerte y azar (incluidos los juegos localizados como bingos, video bingos, esferódromos y máquinas tragamonedas) están sujetos al impuesto de industria y comercio; marque 'no' cuando los excluya o prohíba gravarlos como actividad no sujeta, y 'no_aplica' si el texto no regula la materia.
-- `actividades_no_sujetas.actividades_no_sujetas.otra`: Marque 'si' cuando el acuerdo municipal incluya otras actividades no sujetas distintas de las enumeradas en los demás campos del bloque, o una cláusula residual que remita a ellas; marque 'no' si no hay otras.
+- `actividades_no_sujetas.actividades_no_sujetas.juegos_de_suerte_y_azar_ley_643_de_2001_art_49`: Marque 'si' cuando el acuerdo municipal establezca expresamente que los juegos de suerte y azar (incluidos los juegos localizados como bingos, video bingos, esferódromos y máquinas tragamonedas) NO están sujetos al impuesto de industria y comercio, es decir, que los excluye como actividad no sujeta, igual que los demás campos del bloque. Marque 'no' cuando no los mencione entre las actividades no sujetas o cuando los grave, y 'no_aplica' si el texto no regula la materia.
+- `actividades_no_sujetas.actividades_no_sujetas.otra`: Marque 'si' solo si el acuerdo municipal menciona expresamente otra actividad no sujeta que no corresponde a ninguna de las de los demás campos del bloque, o una cláusula que remita a ellas. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
 - `actividades_no_sujetas.actividades_no_sujetas.cual`: Identifique en el texto del acuerdo municipal el listado o enunciado de las actividades, hechos o sujetos que la norma excluye expresamente del gravamen del impuesto de industria y comercio, y transcriba o describa la actividad no sujeta específica que corresponda al caso consultado, tal como aparece enunciada en el acuerdo.
 - `actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a (presencia)`: Marque 'si' cuando el acuerdo municipal diga expresamente si quienes realizan actividades no sujetas están o no obligados a registrarse en el ICA o a presentar declaración; marque 'no' si el texto no regula esa obligación.
 - `actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a.registrarse_en_ica`: Marque 'si' cuando el acuerdo municipal establezca que quienes realizan actividades no sujetas están obligados a registrarse en el ICA; marque 'no' cuando diga expresamente que no están obligados a registrarse.

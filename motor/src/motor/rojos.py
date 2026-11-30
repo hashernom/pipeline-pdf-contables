@@ -175,7 +175,8 @@ def lineas_informe(rep: ReporteRojos, nombre: str) -> list[str]:
     for h in hojas:
         L.append(f"| {h} | " + " | ".join(str(rep.por_causa_hoja.get((h, c), 0)) for c in CAUSAS) + " |")
     L += ["", "### Consolidado por acuerdo", "",
-          f"De {rep.acuerdos} acuerdos, {rep.acuerdos_partidos} vienen partidos en varios "
+          f"De {rep.acuerdos} acuerdos, {rep.acuerdos_partidos} "
+          f"{'viene partido' if rep.acuerdos_partidos == 1 else 'vienen partidos'} en varios "
           "archivos (`_ParteN`). Un bloque se da por encontrado si aparece en al menos una de las "
           f"partes: {rep.recuperados} rojos de archivo se recuperan así. Tras consolidar quedan "
           f"{rep.unidades_rojas} rojos de {rep.unidades_total} bloques por acuerdo "
