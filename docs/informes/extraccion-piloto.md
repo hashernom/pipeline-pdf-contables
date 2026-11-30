@@ -98,7 +98,44 @@ Son contribuyentes del Impuesto de Industria y Comercio, las sociedades de econo
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 80.8 % (1761/2179) | 115 |
+| total | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 81.0 % (1765/2179) | 115 |
+
+Cifras con el oro original de la matriz.
+
+### Oro original frente a oro corregido
+
+La cifra de arriba usa el oro original de la matriz. Esta sección repite el acierto principal con las correcciones de `motor/catalogo/oro_correcciones.csv` (reglas de `docs/informes/criterios-oro.md`); el original no se edita. El evaluador es el mismo, con la misma comparación por presencia en e-commerce.
+
+| Corte | Oro original | Oro corregido |
+|---|---|---|
+| Total | 81.0 % (1765/2179) | 88.0 % (1918/2179) |
+| Actividades No Sujetas | 85.1 % (319/375) | 96.0 % (360/375) |
+| Elementos del tributo | 84.3 % (1254/1488) | 91.5 % (1361/1488) |
+| Tarifas | 60.8 % (192/316) | 62.3 % (197/316) |
+| Semáforo verde | 83.6 % (1598/1911) | 91.3 % (1745/1911) |
+| Semáforo amarillo | 64.5 % (167/259) | 66.8 % (173/259) |
+| Semáforo sin extracción | 0.0 % (0/9) | 0.0 % (0/9) |
+
+| Semáforo | Bloques correctos, oro original | Bloques correctos, oro corregido |
+|---|---|---|
+| verde | 50.4 % (114/226) | 68.1 % (154/226) |
+| amarillo | 37.5 % (6/16) | 37.5 % (6/16) |
+| sin extracción | 0.0 % (0/6) | 0.0 % (0/6) |
+
+Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo discrepaba del oro original y "acuerdo" uno en que coincidía (la corrección lo vuelve discrepante):
+
+| Regla | En desacuerdo | En acuerdo | Total |
+|---|---|---|---|
+| R01 | 65 | 3 | 68 |
+| R02 | 47 | 3 | 50 |
+| R03 | 14 | 0 | 14 |
+| R04 | 11 | 0 | 11 |
+| R05 | 5 | 0 | 5 |
+| R07 | 0 | 3 | 3 |
+| R08 | 16 | 6 | 22 |
+| R10 | 7 | 0 | 7 |
+| R11 | 5 | 0 | 5 |
+| Total | 170 | 15 | 185 |
 
 ### Por hoja
 
@@ -106,13 +143,13 @@ Son contribuyentes del Impuesto de Industria y Comercio, las sociedades de econo
 |---|---|---|---|---|---|---|---|
 | Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.1 % (319/375) | 11 |
 | Elementos del tributo | 100.0 % | 0.6 % | 95.5 % | 98.1 % (202/206) | 93.6 % | 84.3 % (1254/1488) | 87 |
-| Tarifas | 100.0 % | 0.0 % | 18.2 % | 100.0 % (15/15) | 100.0 % | 59.5 % (188/316) | 17 |
+| Tarifas | 100.0 % | 0.0 % | 18.2 % | 100.0 % (15/15) | 100.0 % | 60.8 % (192/316) | 17 |
 
 ### Los 10 bloques con peor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 8.3 % (1/12) | 2 |
+| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 41.7 % (5/12) | 2 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.9 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 0.0 % | 10.0 % | 100.0 % (14/14) | 100.0 % | 61.5 % (187/304) | 15 |
 | elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 72.2 % (13/18) | 1 |
@@ -144,10 +181,10 @@ El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloq
 
 | Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores | Bloques correctos |
 |---|---|---|---|---|---|---|
-| verde | todas | 348 | 226 | 1594/1911 | 83.4 % | 50.4 % (114/226) |
+| verde | todas | 348 | 226 | 1598/1911 | 83.6 % | 50.4 % (114/226) |
 | verde | Actividades No Sujetas | 43 | 24 | 317/369 | 85.9 % | 16.7 % (4/24) |
 | verde | Elementos del tributo | 299 | 199 | 1242/1466 | 84.7 % | 54.8 % (109/199) |
-| verde | Tarifas | 6 | 3 | 35/76 | 46.1 % | 33.3 % (1/3) |
+| verde | Tarifas | 6 | 3 | 39/76 | 51.3 % | 33.3 % (1/3) |
 | amarillo | todas | 42 | 16 | 167/259 | 64.5 % | 37.5 % (6/16) |
 | amarillo | Actividades No Sujetas | 1 | 1 | 2/2 | 100.0 % | 100.0 % (1/1) |
 | amarillo | Elementos del tributo | 14 | 3 | 12/17 | 70.6 % | 0.0 % (0/3) |
@@ -157,7 +194,7 @@ El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloq
 | sin extracción | Elementos del tributo | 77 | 4 | 0/5 | 0.0 % | 0.0 % (0/4) |
 | sin extracción | Tarifas | 27 | 0 | 0/0 | n/d | n/d (0/0) |
 
-Conciliación: 1761/2179 por color frente a 1761/2179 del total (coincide).
+Conciliación: 1765/2179 por color frente a 1765/2179 del total (coincide).
 
 ### Señales secundarias
 
@@ -188,7 +225,44 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 76.9 % (1676/2179) | 104 |
+| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 77.1 % (1680/2179) | 104 |
+
+Cifras con el oro original de la matriz.
+
+### Oro original frente a oro corregido
+
+La cifra de arriba usa el oro original de la matriz. Esta sección repite el acierto principal con las correcciones de `motor/catalogo/oro_correcciones.csv` (reglas de `docs/informes/criterios-oro.md`); el original no se edita. El evaluador es el mismo, con la misma comparación por presencia en e-commerce.
+
+| Corte | Oro original | Oro corregido |
+|---|---|---|
+| Total | 77.1 % (1680/2179) | 83.4 % (1818/2179) |
+| Actividades No Sujetas | 79.7 % (299/375) | 89.9 % (337/375) |
+| Elementos del tributo | 83.9 % (1248/1488) | 90.4 % (1345/1488) |
+| Tarifas | 42.1 % (133/316) | 43.0 % (136/316) |
+| Semáforo verde | 84.8 % (1534/1809) | 92.1 % (1666/1809) |
+| Semáforo amarillo | 51.5 % (141/274) | 53.3 % (146/274) |
+| Semáforo sin extracción | 5.2 % (5/96) | 6.2 % (6/96) |
+
+| Semáforo | Bloques correctos, oro original | Bloques correctos, oro corregido |
+|---|---|---|
+| verde | 50.0 % (109/218) | 65.6 % (143/218) |
+| amarillo | 40.0 % (6/15) | 40.0 % (6/15) |
+| sin extracción | 0.0 % (0/15) | 13.3 % (2/15) |
+
+Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo discrepaba del oro original y "acuerdo" uno en que coincidía (la corrección lo vuelve discrepante):
+
+| Regla | En desacuerdo | En acuerdo | Total |
+|---|---|---|---|
+| R01 | 57 | 11 | 68 |
+| R02 | 49 | 1 | 50 |
+| R03 | 13 | 1 | 14 |
+| R04 | 7 | 4 | 11 |
+| R05 | 5 | 0 | 5 |
+| R07 | 2 | 1 | 3 |
+| R08 | 19 | 3 | 22 |
+| R10 | 6 | 1 | 7 |
+| R11 | 5 | 0 | 5 |
+| Total | 163 | 22 | 185 |
 
 ### Por hoja
 
@@ -196,13 +270,13 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 |---|---|---|---|---|---|---|---|
 | Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 88.9 % (24/27) | 91.7 % | 79.7 % (299/375) | 12 |
 | Elementos del tributo | 100.0 % | 0.0 % | 98.0 % | 95.1 % (196/206) | 92.3 % | 83.9 % (1248/1488) | 77 |
-| Tarifas | 100.0 % | 3.3 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 40.8 % (129/316) | 15 |
+| Tarifas | 100.0 % | 3.3 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 42.1 % (133/316) | 15 |
 
 ### Los 10 bloques con peor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/12) | 2 |
+| tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 33.3 % (4/12) | 2 |
 | elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 42.9 % | 50.0 % (1/2) | 100.0 % | 41.7 % (5/12) | 6 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 3.6 % | 3.7 % | 92.9 % (13/14) | 92.3 % | 42.4 % (129/304) | 13 |
 | actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 93.3 % | 75.0 % (6/8) | 66.7 % | 50.0 % (8/16) | 6 |
@@ -242,12 +316,12 @@ El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloq
 | amarillo | Actividades No Sujetas | 1 | 1 | 2/2 | 100.0 % | 100.0 % (1/1) |
 | amarillo | Elementos del tributo | 6 | 2 | 17/22 | 77.3 % | 0.0 % (0/2) |
 | amarillo | Tarifas | 26 | 12 | 122/250 | 48.8 % | 41.7 % (5/12) |
-| sin extracción | todas | 141 | 15 | 1/96 | 1.0 % | 0.0 % (0/15) |
+| sin extracción | todas | 141 | 15 | 5/96 | 5.2 % | 0.0 % (0/15) |
 | sin extracción | Actividades No Sujetas | 16 | 3 | 0/23 | 0.0 % | 0.0 % (0/3) |
 | sin extracción | Elementos del tributo | 94 | 10 | 1/32 | 3.1 % | 0.0 % (0/10) |
-| sin extracción | Tarifas | 31 | 2 | 0/41 | 0.0 % | 0.0 % (0/2) |
+| sin extracción | Tarifas | 31 | 2 | 4/41 | 9.8 % | 0.0 % (0/2) |
 
-Conciliación: 1676/2179 por color frente a 1676/2179 del total (coincide).
+Conciliación: 1680/2179 por color frente a 1680/2179 del total (coincide).
 
 ### Señales secundarias
 
@@ -350,8 +424,8 @@ De 226 acuerdos, 1 viene partido en varios archivos (`_ParteN`). Un bloque se da
 
 | Estrategia | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 76.9 % (1676/2179) | 104 |
-| completa | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 80.8 % (1761/2179) | 115 |
+| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 77.1 % (1680/2179) | 104 |
+| completa | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 81.0 % (1765/2179) | 115 |
 
 Estrategia elegida: **completa** (gana la de mejores citas reales y, a igualdad, la de mejor acierto; si empatan, `localizada` por costo y velocidad).
 
