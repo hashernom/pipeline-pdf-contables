@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from motor.catalogo import Catalogo
-from motor.evaluacion import Metricas, comparar_estrategias
+from motor.evaluacion import Metricas, comparar_estrategias, precision_por_color
 from motor.rojos import ReporteRojos, lineas_informe
 
 N_EXTREMOS = 10
@@ -55,6 +55,32 @@ def _extremos(res: dict[str, Metricas]) -> tuple[list, list]:
     con_valores = [(n, m) for n, m in _por_prefijo(res, "bloque:") if m.valores_comparables]
     orden = sorted(con_valores, key=lambda x: (x[1].acierto, x[0]))
     return orden[:N_EXTREMOS], sorted(con_valores, key=lambda x: (-x[1].acierto, x[0]))[:N_EXTREMOS]
+
+
+def _lineas_color(res: dict[str, Metricas]) -> list[str]:
+    filas = precision_por_color(res)
+    if not filas:
+        return []
+    L = ["### Precisión por color del semáforo", "",
+         "El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloques que "
+         "el motor no encontró. Los valores son los del acierto principal (referencias "
+         "`confiable`, sin texto libre, mismas exclusiones), por eso la suma por color es el "
+         "total. Un bloque \"evaluable\" tiene al menos un valor evaluable; \"bloque correcto\" "
+         "es el que lo tiene todo bien.", "",
+         "| Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores "
+         "| Bloques correctos |", "|---|---|---|---|---|---|---|"]
+    for color, hoja, m in filas:
+        bl = (m.bloques_todo_ok / m.bloques_con_valor) if m.bloques_con_valor else None
+        L.append(f"| {color} | {hoja or 'todas'} | {m.bloques} | {m.bloques_con_valor} "
+                 f"| {_frac(m.valores_ok, m.valores_comparables)} | {_pct(m.acierto)} "
+                 f"| {_pct(bl)} ({_frac(m.bloques_todo_ok, m.bloques_con_valor)}) |")
+    por_color = [m for _, h, m in filas if h is None]
+    ok, n = sum(m.valores_ok for m in por_color), sum(m.valores_comparables for m in por_color)
+    t = res["total"]
+    L += ["", f"Conciliación: {_frac(ok, n)} por color frente a "
+          f"{_frac(t.valores_ok, t.valores_comparables)} del total "
+          f"({'coincide' if (ok, n) == (t.valores_ok, t.valores_comparables) else 'NO coincide'}).", ""]
+    return L
 
 
 def _costo(costo: dict, nombre: str) -> str:
@@ -108,6 +134,7 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
         peores, mejores = _extremos(res)
         L += ["### Los 10 bloques con peor acierto", "", *_tabla("Bloque", peores), "",
               "### Los 10 bloques con mejor acierto", "", *_tabla("Bloque", mejores), ""]
+        L += _lineas_color(res)
         t = res["total"]
         L += ["### Señales secundarias", "",
               f"- Campos de texto libre (texto normalizado, parecido >= 90): {_frac(t.texto_libre_ok, t.texto_libre_comparables)}.",

@@ -17,6 +17,9 @@ from motor.normalizar import (numeros_canonicos, texto_busqueda, texto_libre_can
 TOLERANCIA = 1e-6
 UMBRAL_TEXTO_LIBRE = 90.0
 MAX_DESACUERDOS = 5
+# Color de un bloque sin extracción (el motor no lo encontró): no tiene semáforo propio.
+SIN_EXTRACCION = "sin extracción"
+COLORES = ("verde", "amarillo", "rojo", SIN_EXTRACCION)
 _PAGINA = re.compile(r"\d+(?:\.0+)?")
 # Tarifas: mínimo de secciones con valor para juzgar si la referencia de un documento es plana.
 MIN_SECCIONES_TARIFA_PLANA = 3
@@ -56,6 +59,11 @@ class Metricas:
     valores_excluidos_tarifas: int = 0
     # referencias `no` de campos Sí/No cuya propia cita nombra el campo (la matriz se contradice)
     valores_excluidos_cita_contradice: int = 0
+    # solo en las claves "color:*" (precisión por color): bloques, los que tienen al menos un
+    # valor evaluable (el mismo denominador de `acierto`) y los que lo tienen todo correcto
+    bloques: int = 0
+    bloques_con_valor: int = 0
+    bloques_todo_ok: int = 0
     # (sha256, bloque_key, campo_key, esperado, extraído, cita); solo en "total"
     desacuerdos: list[tuple[str, str, str, str, str, str]] = field(default_factory=list)
 
@@ -307,6 +315,11 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
                 if pag_ref is not None and pag_motor is not None:
                     m.pagina_comparable += 1
                     m.pagina_correcta += abs(pag_motor - pag_ref) <= 1
+        color = (filas[0]["semaforo"] if encontrado else SIN_EXTRACCION)
+        nivel_color = acum(f"color:{color}", f"colorhoja:{color}:{hoja}")
+        ev_bloque = ok_bloque = 0
+        for m in nivel_color:
+            m.bloques += 1
         for f in filas:
             ref = refs.get((sha, hoja, f["campo_key"]))
             if ref is None or ref.veredicto not in ("confiable", "revisar"):
@@ -341,12 +354,38 @@ def evaluar(extracciones_csv: Path, set_csv: Path, solo_grupo: str | None,
                 else:
                     m.valores_comparables += 1
                     m.valores_ok += ok
+            if ref.veredicto == "confiable" and tipo != "texto_libre":
+                ev_bloque += 1
+                ok_bloque += ok
+                for m in nivel_color:
+                    m.valores_comparables += 1
+                    m.valores_ok += ok
             total = res["total"]
             if (not ok and ref.veredicto == "confiable"
                     and len(total.desacuerdos) < MAX_DESACUERDOS):
                 total.desacuerdos.append((sha, f["bloque_key"], f["campo_key"], ref.valor,
                                           extraido, f["cita"]))
+        if ev_bloque:
+            for m in nivel_color:
+                m.bloques_con_valor += 1
+                m.bloques_todo_ok += ok_bloque == ev_bloque
     return res
+
+
+def precision_por_color(res: dict[str, Metricas]) -> list[tuple[str, str | None, Metricas]]:
+    """(color, hoja | None, métricas) por color del semáforo y por color y hoja.
+
+    El color es el semáforo del bloque extraído; un bloque que el motor no encontró va en
+    `SIN_EXTRACCION`. Los valores son los del acierto principal (referencias `confiable`, sin
+    texto libre, mismas exclusiones), así que la suma por color es el total.
+    """
+    salida: list[tuple[str, str | None, Metricas]] = []
+    for color in COLORES:
+        if f"color:{color}" in res:
+            salida.append((color, None, res[f"color:{color}"]))
+            pref = f"colorhoja:{color}:"
+            salida += [(color, k[len(pref):], res[k]) for k in sorted(res) if k.startswith(pref)]
+    return salida
 
 
 def _clave_orden(m: Metricas) -> tuple[float, float]:

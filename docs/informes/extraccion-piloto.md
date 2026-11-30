@@ -50,6 +50,27 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 | elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 86.3 % (264/306) | 29 |
 | elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 77.1 % (249/323) | 13 |
 
+### Precisión por color del semáforo
+
+El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloques que el motor no encontró. Los valores son los del acierto principal (referencias `confiable`, sin texto libre, mismas exclusiones), por eso la suma por color es el total. Un bloque "evaluable" tiene al menos un valor evaluable; "bloque correcto" es el que lo tiene todo bien.
+
+| Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores | Bloques correctos |
+|---|---|---|---|---|---|---|
+| verde | todas | 1162 | 752 | 5268/6031 | 87.3 % | 55.7 % (419/752) |
+| verde | Actividades No Sujetas | 147 | 84 | 1042/1204 | 86.5 % | 33.3 % (28/84) |
+| verde | Elementos del tributo | 999 | 664 | 4198/4787 | 87.7 % | 58.4 % (388/664) |
+| verde | Tarifas | 16 | 4 | 28/40 | 70.0 % | 75.0 % (3/4) |
+| amarillo | todas | 161 | 50 | 569/841 | 67.7 % | 24.0 % (12/50) |
+| amarillo | Actividades No Sujetas | 7 | 2 | 2/4 | 50.0 % | 50.0 % (1/2) |
+| amarillo | Elementos del tributo | 63 | 17 | 118/151 | 78.1 % | 29.4 % (5/17) |
+| amarillo | Tarifas | 91 | 31 | 449/686 | 65.5 % | 19.4 % (6/31) |
+| sin extracción | todas | 445 | 25 | 1/100 | 1.0 % | 0.0 % (0/25) |
+| sin extracción | Actividades No Sujetas | 54 | 3 | 0/6 | 0.0 % | 0.0 % (0/3) |
+| sin extracción | Elementos del tributo | 290 | 21 | 1/91 | 1.1 % | 0.0 % (0/21) |
+| sin extracción | Tarifas | 101 | 1 | 0/3 | 0.0 % | 0.0 % (0/1) |
+
+Conciliación: 5838/6972 por color frente a 5838/6972 del total (coincide).
+
 ### Señales secundarias
 
 - Campos de texto libre (texto normalizado, parecido >= 90): 72/165.
@@ -116,6 +137,27 @@ Son contribuyentes del Impuesto de Industria y Comercio, las sociedades de econo
 | elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
 | elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 2 |
 | elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 88.9 % | 100.0 % (19/19) | 89.5 % | 80.9 % (76/94) | 6 |
+
+### Precisión por color del semáforo
+
+El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloques que el motor no encontró. Los valores son los del acierto principal (referencias `confiable`, sin texto libre, mismas exclusiones), por eso la suma por color es el total. Un bloque "evaluable" tiene al menos un valor evaluable; "bloque correcto" es el que lo tiene todo bien.
+
+| Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores | Bloques correctos |
+|---|---|---|---|---|---|---|
+| verde | todas | 348 | 226 | 1594/1911 | 83.4 % | 50.4 % (114/226) |
+| verde | Actividades No Sujetas | 43 | 24 | 317/369 | 85.9 % | 16.7 % (4/24) |
+| verde | Elementos del tributo | 299 | 199 | 1242/1466 | 84.7 % | 54.8 % (109/199) |
+| verde | Tarifas | 6 | 3 | 35/76 | 46.1 % | 33.3 % (1/3) |
+| amarillo | todas | 42 | 16 | 167/259 | 64.5 % | 37.5 % (6/16) |
+| amarillo | Actividades No Sujetas | 1 | 1 | 2/2 | 100.0 % | 100.0 % (1/1) |
+| amarillo | Elementos del tributo | 14 | 3 | 12/17 | 70.6 % | 0.0 % (0/3) |
+| amarillo | Tarifas | 27 | 12 | 153/240 | 63.7 % | 41.7 % (5/12) |
+| sin extracción | todas | 120 | 6 | 0/9 | 0.0 % | 0.0 % (0/6) |
+| sin extracción | Actividades No Sujetas | 16 | 2 | 0/4 | 0.0 % | 0.0 % (0/2) |
+| sin extracción | Elementos del tributo | 77 | 4 | 0/5 | 0.0 % | 0.0 % (0/4) |
+| sin extracción | Tarifas | 27 | 0 | 0/0 | n/d | n/d (0/0) |
+
+Conciliación: 1761/2179 por color frente a 1761/2179 del total (coincide).
 
 ### Señales secundarias
 
@@ -185,6 +227,27 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 | elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.4 % (189/224) | 2 |
 | actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 81.1 % (291/359) | 6 |
 | elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 78.7 % (74/94) | 7 |
+
+### Precisión por color del semáforo
+
+El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloques que el motor no encontró. Los valores son los del acierto principal (referencias `confiable`, sin texto libre, mismas exclusiones), por eso la suma por color es el total. Un bloque "evaluable" tiene al menos un valor evaluable; "bloque correcto" es el que lo tiene todo bien.
+
+| Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores | Bloques correctos |
+|---|---|---|---|---|---|---|
+| verde | todas | 336 | 218 | 1534/1809 | 84.8 % | 50.0 % (109/218) |
+| verde | Actividades No Sujetas | 43 | 23 | 297/350 | 84.9 % | 13.0 % (3/23) |
+| verde | Elementos del tributo | 290 | 194 | 1230/1434 | 85.8 % | 54.6 % (106/194) |
+| verde | Tarifas | 3 | 1 | 7/25 | 28.0 % | 0.0 % (0/1) |
+| amarillo | todas | 33 | 15 | 141/274 | 51.5 % | 40.0 % (6/15) |
+| amarillo | Actividades No Sujetas | 1 | 1 | 2/2 | 100.0 % | 100.0 % (1/1) |
+| amarillo | Elementos del tributo | 6 | 2 | 17/22 | 77.3 % | 0.0 % (0/2) |
+| amarillo | Tarifas | 26 | 12 | 122/250 | 48.8 % | 41.7 % (5/12) |
+| sin extracción | todas | 141 | 15 | 1/96 | 1.0 % | 0.0 % (0/15) |
+| sin extracción | Actividades No Sujetas | 16 | 3 | 0/23 | 0.0 % | 0.0 % (0/3) |
+| sin extracción | Elementos del tributo | 94 | 10 | 1/32 | 3.1 % | 0.0 % (0/10) |
+| sin extracción | Tarifas | 31 | 2 | 0/41 | 0.0 % | 0.0 % (0/2) |
+
+Conciliación: 1676/2179 por color frente a 1676/2179 del total (coincide).
 
 ### Señales secundarias
 

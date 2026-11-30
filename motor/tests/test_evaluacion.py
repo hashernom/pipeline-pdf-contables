@@ -7,7 +7,8 @@ from motor import catalogo, config
 from motor.catalogo import Bloque, Campo, Catalogo
 from motor.cli import main
 from motor.corrida import COLUMNAS_EXTRACCION
-from motor.evaluacion import Metricas, comparar_estrategias, evaluar
+from motor.evaluacion import (SIN_EXTRACCION, Metricas, comparar_estrategias, evaluar,
+                             precision_por_color)
 from motor.informe_extraccion import escribir
 
 H = "Tarifas"
@@ -577,3 +578,48 @@ def test_texto_libre_no_aplica_sin_respuesta_no_es_acierto(tmp_path, cat, ref_v,
     ext = ext_csv(tmp_path / "ext.csv", [fila(B1, B1 + ".nota", mot_v, estado=estado)])
     m = evaluar(ext, oro, None)["total"]
     assert (m.texto_libre_comparables, m.texto_libre_ok) == (int(comparable), int(ok))
+
+
+def _res_por_color(tmp_path, cat):
+    """B1 verde (pres ok + tasa mal), B2 amarillo (pres ok), B3 rojo (pres mal),
+    B4 sin extracción (ref `no`, motor NO_ENCONTRADO)."""
+    oro = oro_csv(tmp_path / "oro.csv", [
+        ref(B1, B1 + ".pres", "si"), ref(B1, B1 + ".tasa", "4.5"),
+        ref(B2, B2 + ".pres", "si"), ref(B3, B3 + ".pres", "si"), ref(B4, B4 + ".pres", "no")])
+    ext = ext_csv(tmp_path / "ext.csv", [
+        fila(B1, B1 + ".pres", "si", rol="presencia"), fila(B1, B1 + ".tasa", "9"),
+        fila(B2, B2 + ".pres", "si", semaforo="amarillo", rol="presencia"),
+        fila(B3, B3 + ".pres", "no", semaforo="rojo", rol="presencia"),
+        fila(B4, B4 + ".pres", "", estado="NO_ENCONTRADO", semaforo="rojo", pagina="", pe="",
+             rol="presencia")])
+    return evaluar(ext, oro, None)
+
+
+def test_precision_por_color_separa_valores_y_bloques(tmp_path, cat):
+    filas = {(c, h): m for c, h, m in precision_por_color(_res_por_color(tmp_path, cat))}
+    v = filas[("verde", None)]
+    assert (v.bloques, v.bloques_con_valor, v.bloques_todo_ok) == (1, 1, 0)
+    assert (v.valores_ok, v.valores_comparables) == (1, 2)
+    a = filas[("amarillo", None)]
+    assert (a.bloques_con_valor, a.bloques_todo_ok, a.valores_ok) == (1, 1, 1)
+    r = filas[("rojo", None)]
+    assert (r.bloques_con_valor, r.bloques_todo_ok, r.valores_ok, r.valores_comparables) == (1, 0, 0, 1)
+    s = filas[(SIN_EXTRACCION, None)]
+    assert (s.bloques, s.bloques_con_valor, s.bloques_todo_ok) == (1, 1, 1)
+    assert filas[("verde", H)].valores_comparables == 2
+
+
+def test_precision_por_color_concilia_con_el_total(tmp_path, cat):
+    res = _res_por_color(tmp_path, cat)
+    por_color = [m for c, h, m in precision_por_color(res) if h is None]
+    assert sum(m.valores_ok for m in por_color) == res["total"].valores_ok
+    assert sum(m.valores_comparables for m in por_color) == res["total"].valores_comparables
+    assert sum(m.bloques for m in por_color) == 4  # los 4 bloques del fixture
+
+
+def test_informe_incluye_precision_por_color(tmp_path, cat):
+    destino = escribir({"prueba_completa": _res_por_color(tmp_path, cat)}, {}, [],
+                       tmp_path / "i.md")
+    texto = destino.read_text(encoding="utf-8")
+    assert "Precisión por color del semáforo" in texto
+    assert "| verde |" in texto and "sin extracción" in texto
