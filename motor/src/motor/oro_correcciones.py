@@ -54,6 +54,19 @@ def reglas_de_criterios(path: Path | None = None) -> set[str]:
     return set(_ENCABEZADO_REGLA.findall(path.read_text(encoding="utf-8")))
 
 
+def validar(c: Correccion, donde: str, reglas: set[str] | None = None) -> None:
+    """Reglas de forma de una corrección (sin tocar el oro ni el documento)."""
+    if not (c.sha256 and c.bloque and c.campo):
+        raise CorreccionInvalida(f"{donde}: faltan sha256, bloque o campo")
+    if not _REGLA.fullmatch(c.regla) or (reglas is not None and c.regla not in reglas):
+        raise CorreccionInvalida(f"{donde}: la regla «{c.regla}» no está en criterios-oro.md")
+    if c.oro_original == c.oro_corregido:
+        raise CorreccionInvalida(f"{donde}: oro_corregido es igual al original")
+    if not c.evidencia and valor_canonico(c.oro_corregido) != "no":
+        raise CorreccionInvalida(
+            f"{donde}: sin evidencia solo se corrige a «no» (concepto ausente)")
+
+
 def cargar(path: Path, reglas: set[str] | None = None) -> list[Correccion]:
     """Lee el overlay. Falla fuerte con columnas, reglas o filas repetidas inválidas."""
     with open(path, newline="", encoding="utf-8-sig") as fh:
@@ -66,15 +79,7 @@ def cargar(path: Path, reglas: set[str] | None = None) -> list[Correccion]:
     for n, f in enumerate(filas, start=2):
         c = Correccion(**{k: (f[k] or "").strip() for k in COLUMNAS})
         donde = f"{path.name} fila {n}"
-        if not (c.sha256 and c.bloque and c.campo):
-            raise CorreccionInvalida(f"{donde}: faltan sha256, bloque o campo")
-        if not _REGLA.fullmatch(c.regla) or (reglas is not None and c.regla not in reglas):
-            raise CorreccionInvalida(f"{donde}: la regla «{c.regla}» no está en criterios-oro.md")
-        if c.oro_original == c.oro_corregido:
-            raise CorreccionInvalida(f"{donde}: oro_corregido es igual al original")
-        if not c.evidencia and valor_canonico(c.oro_corregido) != "no":
-            raise CorreccionInvalida(
-                f"{donde}: sin evidencia solo se corrige a «no» (concepto ausente)")
+        validar(c, donde, reglas)
         if c.clave_campo in vistas:
             raise CorreccionInvalida(f"{donde}: la celda {c.campo} está corregida dos veces")
         vistas.add(c.clave_campo)
