@@ -827,7 +827,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal mencione expresamente la Ley 1819 de 2016 en el artículo de la base gravable o en el artículo de autorización legal del mismo tributo que lo precede o lo sigue (por ejemplo, 'autorizado por la Ley 14 de 1983, ... y la Ley 1819 de 2016'), o aplique sus reglas (por ejemplo, el artículo 28 del Estatuto Tributario Nacional para determinar los ingresos). Cite el texto con la ley. Marque 'no' cuando la base gravable se sustente únicamente en normas anteriores o distintas sin mencionar dicha ley en ninguno de esos dos lugares.
+    criterio: Marque 'si' cuando el acuerdo municipal defina la base gravable del ICA remitiéndose o aplicando expresamente la Ley 1819 de 2016 (por ejemplo, al incorporar las reglas del artículo 28 del Estatuto Tributario Nacional para determinar los ingresos); marque 'no' cuando la base gravable se sustente únicamente en normas anteriores o distintas (Ley 14 de 1983, Decreto 1333 de 1986 u otras) sin referencia a dicha ley.
     critica: null
     metodo: null
     estado: borrador
@@ -840,7 +840,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' solo si el artículo de la base gravable cita expresamente, por su número o nombre, una norma distinta de la Ley 14 de 1983 y de la Ley 1819 de 2016 como fundamento de la base. Cite el texto con la norma. Si no cita ninguna norma distinta, marque 'no'.
+    criterio: Marque 'si' cuando el acuerdo municipal fundamente la base gravable en una norma distinta de la Ley 14 de 1983 y la Ley 1819 de 2016; marque 'no' si no hay otra.
     critica: null
     metodo: null
     estado: borrador

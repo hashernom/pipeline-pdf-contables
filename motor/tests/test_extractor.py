@@ -335,6 +335,9 @@ HUELLAS_BLOQUES_SIN_CAMBIO = {
         "aaaa0c2f13c066f5292c8b21637969e33d0afa63431e36a5205dee2bdae17ba2",
     "elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable":
         "1d74c9f15198f33575117132129e1e4db9033c5710484f57f657bcfbd04bde22",
+    # base_gravable se revirtió a su estado anterior por evidencia de `ajuste`
+    "elementos_del_tributo.base_gravable":
+        "0af3ac497552cade8a2fe0f94cb54e37273d4ca54acd073376e4d01b47a6789d",
     "elementos_del_tributo.actividades_ocasionales":
         "97c17e8fcf837a609fa821a29719858f1eee57a24fabed7f444be7c437128c50",
     "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a":
@@ -347,7 +350,6 @@ BLOQUES_CAMBIADOS_A_PROPOSITO = {
     "elementos_del_tributo.hecho_generador",
     "elementos_del_tributo.causacion_del_ingreso_para_el_ica",
     "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica",
-    "elementos_del_tributo.base_gravable",
     "elementos_del_tributo.base_gravable_especial",
     "elementos_del_tributo.base_presunta_minima",
     "elementos_del_tributo.anticipo",
