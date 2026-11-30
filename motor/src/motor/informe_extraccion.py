@@ -5,6 +5,7 @@ from pathlib import Path
 
 from motor.catalogo import Catalogo
 from motor.evaluacion import COLORES, Metricas, comparar_estrategias, precision_por_color
+from motor.revision_oro import Ajuste, intervalo_wilson
 from motor.rojos import ReporteRojos, lineas_informe
 
 N_EXTREMOS = 10
@@ -127,6 +128,33 @@ def _lineas_corregido(orig: dict[str, Metricas], corr: dict[str, Metricas]) -> l
     return L
 
 
+def _lineas_ajustado(aj: dict[str, Ajuste], k: int, n_muestra: int) -> list[str]:
+    """Acierto corregido ajustado por los acuerdos que no se revisaron."""
+    lo, hi = intervalo_wilson(k, n_muestra)
+    t = aj["total"]
+    ic = lambda a: f"{_pct(a.ajustado)} [{_pct(a.lo)} a {_pct(a.hi)}]"
+    L = ["### Acierto corregido ajustado", "",
+         "Se revisaron todos los desacuerdos pero solo una muestra de los acuerdos. En esa muestra "
+         f"el oro estaba mal en {k} de {n_muestra} acuerdos (p = {_pct(k / n_muestra)}, Wilson 95 % "
+         f"{_pct(lo)} a {_pct(hi)}). Los acuerdos sin revisar probablemente tienen la misma tasa de "
+         "error, y corregirlos convertiría aciertos en fallos, así que el acierto corregido "
+         "sobrestima. El ajustado resta `p` por cada acierto no revisado: "
+         "(aciertos corregidos - p x aciertos no revisados) / valores evaluables. El intervalo "
+         "solo propaga la incertidumbre de `p`; no incluye la variación de cuáles acuerdos "
+         "quedaron sin revisar.", "",
+         f"Acierto corregido sin ajustar: {_pct(t.acierto)} ({_frac(t.ok, t.n)}); acuerdos sin "
+         f"revisar: {t.no_revisados}; errores esperados del oro entre ellos: "
+         f"{t.p * t.no_revisados:.1f}.", "",
+         "| Corte | Acierto corregido | Aciertos sin revisar | Acierto corregido ajustado (IC 95 %) |",
+         "|---|---|---|---|"]
+    for nombre, a in aj.items():
+        etiqueta = ("Total" if nombre == "total" else nombre.replace("hoja:", "").replace(
+            "color:", "Semáforo "))
+        L.append(f"| {etiqueta} | {_pct(a.acierto)} ({_frac(a.ok, a.n)}) | {a.no_revisados} "
+                 f"| {ic(a)} |")
+    return L + [""]
+
+
 def _costo(costo: dict, nombre: str) -> str:
     c = costo.get(nombre)
     if not c or not c.get("documentos"):
@@ -156,7 +184,8 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
              criterios: list[tuple[str, str]], destino: Path,
              sin_ejemplos: Sequence[str] = (),
              rojos: tuple[str, ReporteRojos] | None = None,
-             corregidos: dict[str, dict[str, Metricas]] | None = None) -> Path:
+             corregidos: dict[str, dict[str, Metricas]] | None = None,
+             ajustados: dict[str, tuple[dict[str, Ajuste], int, int]] | None = None) -> Path:
     """Escribe el informe. `resultados` va por corrida (`<grupo>_<estrategia>`).
 
     `corregidos` trae, por corrida, las métricas con el oro corregido; `resultados` sigue siendo
@@ -180,8 +209,9 @@ def escribir(resultados: dict[str, dict[str, Metricas]], costo: dict,
         L += [f"## Corrida {nombre}{etiqueta}", "", "### Total", "",
               *_tabla("Corrida", [("total", res["total"])]), "",
               *(["Cifras con el oro original de la matriz.", "",
-                 *_lineas_corregido(res, corregidos[nombre])] if nombre in (corregidos or {})
-                else []),
+                 *_lineas_corregido(res, corregidos[nombre]),
+                 *(_lineas_ajustado(*ajustados[nombre]) if nombre in (ajustados or {}) else [])]
+                if nombre in (corregidos or {}) else []),
               "### Por hoja", "", *_tabla("Hoja", _por_prefijo(res, "hoja:")), ""]
         peores, mejores = _extremos(res)
         L += ["### Los 10 bloques con peor acierto", "", *_tabla("Bloque", peores), "",

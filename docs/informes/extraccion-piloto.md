@@ -137,6 +137,22 @@ Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo disc
 | R11 | 5 | 0 | 5 |
 | Total | 170 | 15 | 185 |
 
+### Acierto corregido ajustado
+
+Se revisaron todos los desacuerdos pero solo una muestra de los acuerdos. En esa muestra el oro estaba mal en 15 de 414 acuerdos (p = 3.6 %, Wilson 95 % 2.2 % a 5.9 %). Los acuerdos sin revisar probablemente tienen la misma tasa de error, y corregirlos convertiría aciertos en fallos, así que el acierto corregido sobrestima. El ajustado resta `p` por cada acierto no revisado: (aciertos corregidos - p x aciertos no revisados) / valores evaluables. El intervalo solo propaga la incertidumbre de `p`; no incluye la variación de cuáles acuerdos quedaron sin revisar.
+
+Acierto corregido sin ajustar: 88.0 % (1918/2179); acuerdos sin revisar: 1351; errores esperados del oro entre ellos: 48.9.
+
+| Corte | Acierto corregido | Aciertos sin revisar | Acierto corregido ajustado (IC 95 %) |
+|---|---|---|---|
+| Total | 88.0 % (1918/2179) | 1351 | 85.8 % [84.4 % a 86.7 %] |
+| Actividades No Sujetas | 96.0 % (360/375) | 263 | 93.5 % [91.9 % a 94.5 %] |
+| Elementos del tributo | 91.5 % (1361/1488) | 1020 | 89.0 % [87.4 % a 90.0 %] |
+| Tarifas | 62.3 % (197/316) | 68 | 61.6 % [61.1 % a 61.9 %] |
+| Semáforo amarillo | 66.8 % (173/259) | 69 | 65.8 % [65.2 % a 66.2 %] |
+| Semáforo sin extracción | 0.0 % (0/9) | 0 | 0.0 % [0.0 % a 0.0 %] |
+| Semáforo verde | 91.3 % (1745/1911) | 1282 | 88.9 % [87.4 % a 89.8 %] |
+
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |

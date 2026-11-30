@@ -4,6 +4,7 @@ Cada subcomando ejecuta un paso del pipeline; `todo` los encadena.
 """
 
 import argparse
+import sys
 
 from motor import config
 
@@ -16,6 +17,8 @@ SUBCOMANDOS = {
     "extraer": "Extrae los bloques de la matriz con el modelo.",
     "localizar-eval": "Mide sin modelo si la localización incluye la página de oro (ajuste).",
     "evaluar": "Evalúa las extracciones contra el set de oro y escribe el informe.",
+    "revision-armar": "Arma la lista de revisión ciega del grupo de prueba (sin datos del modelo).",
+    "revision-fusionar": "Valida y fusiona la revisión ciega llenada al overlay del oro.",
     "verificar": "Verifica citas y valores contra la fuente.",
     "todo": "Ejecuta el pipeline completo.",
 }
@@ -126,7 +129,7 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool,
 def _evaluar() -> None:
     import json
 
-    from motor import catalogo, evaluacion, informe_extraccion, muestras, oro_correcciones, rojos
+    from motor import catalogo, evaluacion, informe_extraccion, muestras, oro_correcciones, revision_oro, rojos
 
     cat = catalogo.cargar_yaml(config.CATALOGO)
     csv_oro = config.ORO / "set_de_oro.csv"
@@ -134,7 +137,7 @@ def _evaluar() -> None:
                                             oro_correcciones.reglas_de_criterios())
                     if config.CORRECCIONES_ORO.exists() else [])
     shas_corregidos = {c.sha256 for c in correcciones}
-    resultados, costo, corregidos = {}, {}, {}
+    resultados, costo, corregidos, ajustados = {}, {}, {}, {}
     for ruta in sorted(config.EXTRACCION.glob("extracciones_*.csv")):
         nombre = ruta.stem.removeprefix("extracciones_")
         grupo_corrida, _, estrategia = nombre.partition("_")
@@ -148,8 +151,17 @@ def _evaluar() -> None:
                 resultados[f"{g}_{estrategia}"] = res
                 grupo_shas = {f["sha256"] for f in evaluacion._leer(ruta) if f["grupo"] == g}
                 if shas_corregidos & grupo_shas:  # solo los grupos que tienen correcciones
+                    registro: list[dict] = []
                     corregidos[f"{g}_{estrategia}"] = evaluacion.evaluar(
-                        ruta, csv_oro, g, cat, correcciones)
+                        ruta, csv_oro, g, cat, correcciones, registro=registro)
+                    log = config.CATALOGO.parent / f"oro_revision_{g}.csv"
+                    if log.exists():
+                        filas = revision_oro.cargar_revision(log)
+                        k, n = revision_oro.tasa_acuerdo(filas)
+                        aj = revision_oro.ajustar(registro, revision_oro.claves_revisadas(filas),
+                                                  k, n)
+                        if aj:
+                            ajustados[f"{g}_{estrategia}"] = (aj, k, n)
             resumen = config.EXTRACCION / f"resumen_{nombre}.json"
             if g == grupo_corrida and resumen.exists():
                 costo[f"{g}_{estrategia}"] = json.loads(resumen.read_text(encoding="utf-8"))
@@ -168,8 +180,46 @@ def _evaluar() -> None:
         reporte_rojos = ("todos_completa", reporte)
     destino = informe_extraccion.escribir(
         resultados, costo, informe_extraccion.criterios_catalogo(cat),
-        config.INFORMES / "extraccion-piloto.md", sin_ejemplos, reporte_rojos, corregidos)
+        config.INFORMES / "extraccion-piloto.md", sin_ejemplos, reporte_rojos, corregidos,
+        ajustados)
     print(f"Informe: {destino}")
+
+
+def _revision_armar(forzar: bool) -> int:
+    from motor import catalogo, revision_ciega
+
+    destino = config.CATALOGO.parent
+    clave = revision_ciega.ruta_clave()
+    existentes = list(destino.glob(f"revision_{revision_ciega.GRUPO_REVISION}_*.csv"))
+    if (existentes or clave.exists()) and not forzar:
+        print("Ya hay una lista de revisión; use --forzar para rehacerla "
+              "(se pierden las decisiones ya escritas).", file=sys.stderr)
+        return 2
+    cuentas = revision_ciega.armar(
+        config.EXTRACCION / f"extracciones_prueba_{config.ESTRATEGIA_ELEGIDA}.csv",
+        config.ORO / "set_de_oro.csv", "prueba", catalogo.cargar_yaml(config.CATALOGO),
+        destino, clave)
+    for hoja, n in cuentas.items():
+        print(f"{hoja}: {n} ítems")
+    print(f"Total: {sum(cuentas.values())} ítems")
+    return 0
+
+
+def _revision_fusionar() -> int:
+    from motor import oro_correcciones, revision_ciega
+
+    destino = config.CATALOGO.parent
+    archivos = sorted(p for p in destino.glob(f"revision_{revision_ciega.GRUPO_REVISION}_*.csv"))
+    try:
+        n_corr, n_filas = revision_ciega.fusionar(
+            archivos, revision_ciega.ruta_clave(), config.ORO / "set_de_oro.csv",
+            config.CORRECCIONES_ORO, destino / f"oro_revision_{revision_ciega.GRUPO_REVISION}.csv",
+            oro_correcciones.reglas_de_criterios())
+    except oro_correcciones.CorreccionInvalida as exc:
+        print(exc, file=sys.stderr)
+        return 3
+    print(f"Fusionado: {n_filas} ítems revisados, {n_corr} correcciones.")
+    return 0
 
 
 def _localizar_eval() -> None:
@@ -211,6 +261,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--segundo-intento-rojos", action="store_true",
                            help="Re-pregunta los bloques que el modelo dio por no encontrados "
                                 "(solo estrategia completa; cuesta llamadas extra).")
+        if nombre == "revision-armar":
+            p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
     args = parser.parse_args(argv)
     if args.comando == "todo":
         for paso in PASOS.values():
@@ -218,6 +270,10 @@ def main(argv: list[str] | None = None) -> int:
     elif args.comando == "extraer":
         return _extraer(args.grupo, args.estrategia, args.limite, args.si,
                         args.segundo_intento_rojos)
+    elif args.comando == "revision-armar":
+        return _revision_armar(args.forzar)
+    elif args.comando == "revision-fusionar":
+        return _revision_fusionar()
     elif args.comando == "localizar-eval":
         _localizar_eval()
     elif args.comando == "evaluar":
