@@ -30,6 +30,24 @@ def test_generar_sintetico(cat_sintetico):
     assert all(c.criterio == "pendiente" and c.estado == "borrador" for b in cat_sintetico.bloques for c in b.campos)
 
 
+def test_tipo_forzado_gana_sobre_el_inferido(tmp_path, monkeypatch):
+    from motor import catalogo
+    wb = openpyxl.load_workbook(matriz_con_filas(tmp_path / "m.xlsx"), data_only=True)
+    base = generar(wb, ["Tarifas"])
+    campo = base.bloques[0].campos[0]
+    forzado = "si_no" if campo.tipo != "si_no" else "texto_libre"
+    monkeypatch.setitem(catalogo.TIPOS_FORZADOS, campo.key, forzado)
+    nuevo = generar(wb, ["Tarifas"])
+    c2 = next(c for b in nuevo.bloques for c in b.campos if c.key == campo.key)
+    assert c2.tipo == forzado
+
+
+def test_tipos_forzados_del_catalogo_real_coinciden_con_el_yaml():
+    from motor.catalogo import TIPOS_FORZADOS
+    tipos = {c.key: c.tipo for b in cargar_yaml(config.CATALOGO).bloques for c in b.campos}
+    assert TIPOS_FORZADOS and all(tipos[k] == t for k, t in TIPOS_FORZADOS.items())
+
+
 def test_ida_y_vuelta(tmp_path):
     cat = Catalogo(version="v", fuente="f", bloques=[Bloque(
         key="h.b", nombre="Bloque ñ", hoja="h", columnas={"art": "G"},

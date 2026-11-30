@@ -249,24 +249,59 @@ def test_pedido_de_otras_hojas_y_de_tarifas_sin_secciones_no_cambia():
     assert "TARIFA ÚNICA" not in armar_mensajes(bloque_sp, {1: "x"}, [], "localizada")[-1]["content"]
 
 
-# Huella de los mensajes de todos los bloques que NO son de Tarifas, calculada con el código
-# anterior al cambio: si cambia, la caché en disco de esos bloques se invalida y se paga de nuevo.
-HUELLA_BLOQUES_SIN_TARIFAS = "0433dd3c89301500b24648ccd3b7f33989df72d2857480e76c640ef31f2bb838"
+# Huella por bloque de los mensajes de los bloques que NO son de Tarifas, calculada con el código
+# anterior al cambio: si cambia, la caché en disco de ese bloque se invalida y se paga de nuevo.
+# Estos bloques deben seguir idénticos.
+HUELLAS_BLOQUES_SIN_CAMBIO = {
+    "elementos_del_tributo.sujeto_activo":
+        "88ed1f017ad7aa05383f07d0d8eb519ee9c46fe643727c5293cf8f518e5562b5",
+    "elementos_del_tributo.hecho_imponible":
+        "0acbb0456a8c4324504c3e0864ef73d5cce4fa8ee957baca4a4ca56614a8061a",
+    "elementos_del_tributo.periodo_gravable":
+        "aaaa0c2f13c066f5292c8b21637969e33d0afa63431e36a5205dee2bdae17ba2",
+    "elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable":
+        "1d74c9f15198f33575117132129e1e4db9033c5710484f57f657bcfbd04bde22",
+    "elementos_del_tributo.actividades_ocasionales":
+        "97c17e8fcf837a609fa821a29719858f1eee57a24fabed7f444be7c437128c50",
+    "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a":
+        "2bdd8a2818392eeb5f4b9bf5dcc28429cad56abb8aad5960687ec4a09998c5f3",
+}
+# Bloques cuyos criterios cambiaron A PROPÓSITO el 29 nov 2026 (desambiguación de criterios y
+# tipos según docs/informes/validacion-elementos-no-sujetas.md): su caché se paga de nuevo.
+BLOQUES_CAMBIADOS_A_PROPOSITO = {
+    "elementos_del_tributo.sujeto_pasivos",
+    "elementos_del_tributo.hecho_generador",
+    "elementos_del_tributo.causacion_del_ingreso_para_el_ica",
+    "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica",
+    "elementos_del_tributo.base_gravable",
+    "elementos_del_tributo.base_gravable_especial",
+    "elementos_del_tributo.base_presunta_minima",
+    "elementos_del_tributo.anticipo",
+    "actividades_no_sujetas.actividades_no_sujetas",
+}
 HUELLA_ECOMMERCE = "3dc5a26d190fd9bd106b14b6c47330ee548a10ae92ff075c041935755579576c"
+
+
+def _huella_bloque(b, estrategias=("completa", "localizada")) -> str:
+    h = hashlib.sha256()
+    for est in estrategias:
+        e = [Ejemplo("s", "cita x", {b.campos[0].key: "si"})] if b.campos else []
+        m = armar_mensajes(b, {1: "pagina uno", 2: "dos"}, e, est)
+        h.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
+    return h.hexdigest()
 
 
 def test_mensajes_de_otros_bloques_no_cambian_con_el_catalogo_real():
     from motor.catalogo import cargar_yaml
     cat = cargar_yaml(config.CATALOGO)
-    h, h2 = hashlib.sha256(), hashlib.sha256()
-    for b in cat.bloques:
-        for est in ("completa", "localizada"):
-            if b.hoja != "Tarifas":
-                e = [Ejemplo("s", "cita x", {b.campos[0].key: "si"})] if b.campos else []
-                m = armar_mensajes(b, {1: "pagina uno", 2: "dos"}, e, est)
-                h.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
-            elif b.key == config.BLOQUES_TABLA[1]:
-                m = armar_mensajes(b, {1: "p"}, [], est)
-                h2.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
-    assert h.hexdigest() == HUELLA_BLOQUES_SIN_TARIFAS
+    no_tarifas = {b.key: b for b in cat.bloques if b.hoja != "Tarifas"}
+    # todo bloque que no es de Tarifas está en una de las dos listas (un bloque nuevo obliga a decidir)
+    assert set(no_tarifas) == set(HUELLAS_BLOQUES_SIN_CAMBIO) | BLOQUES_CAMBIADOS_A_PROPOSITO
+    for key, huella in HUELLAS_BLOQUES_SIN_CAMBIO.items():
+        assert _huella_bloque(no_tarifas[key]) == huella, key
+    h2 = hashlib.sha256()
+    for est in ("completa", "localizada"):
+        b = next(b for b in cat.bloques if b.key == config.BLOQUES_TABLA[1])
+        m = armar_mensajes(b, {1: "p"}, [], est)
+        h2.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
     assert h2.hexdigest() == HUELLA_ECOMMERCE

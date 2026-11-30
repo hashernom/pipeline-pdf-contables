@@ -16,6 +16,13 @@ SI_NO = {"si", "no", "no_aplica"}
 UMBRAL_TIPO = 0.8
 HOJA_TARIFAS = "Tarifas"
 ROLES_BLOQUE = ("art", "pag", "cita", "presencia")
+# Tipos decididos a mano que la inferencia por valores no alcanza a ver. La validación del 29 nov
+# 2026 (docs/informes/validacion-elementos-no-sujetas.md) mostró que `anticipo.cual` guarda texto
+# en la matriz ("30 y 40 %"), no un Sí/No. `base_gravable_especial.cual` y `cual_2` se dejan
+# como `si_no` porque la matriz solo trae `no` y `no_aplica` en ellos.
+TIPOS_FORZADOS: dict[str, Literal["si_no", "numero", "texto_libre"]] = {
+    "elementos_del_tributo.anticipo.cual": "texto_libre",
+}
 
 
 class Campo(BaseModel):
@@ -91,7 +98,7 @@ def generar(wb, hojas: Sequence[str]) -> Catalogo:
                 if col.rol == "presencia":
                     b.presencia_key = col.campo_key
                 continue
-            tipo = inferir_tipo(valores.get(col.campo_key, []))
+            tipo = TIPOS_FORZADOS.get(col.campo_key) or inferir_tipo(valores.get(col.campo_key, []))
             b.campos.append(
                 Campo(
                     key=col.campo_key,

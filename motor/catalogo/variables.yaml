@@ -305,7 +305,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal incluya como sujetos pasivos del impuesto a otros sujetos distintos de los enumerados en los demás campos del bloque; marque 'no' si no hay otros.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente, como sujeto pasivo del impuesto, a un sujeto adicional que no corresponde a ninguno de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
@@ -443,7 +443,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal describa el hecho generador con una modalidad distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otras.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente una modalidad adicional del hecho generador que no corresponde a ninguna de las de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
@@ -629,7 +629,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Asigne 'si' únicamente cuando el texto del acuerdo fije de manera expresa una fecha o momento cierto de generación del primer ingreso gravable del ICA (por ejemplo, la fecha de inicio de actividades o el momento de la compra o adquisición); asigne 'no' cuando la norma se limite a señalar la causación general del impuesto o su período gravable sin precisar dicha fecha, y 'no_aplica' cuando el acuerdo no trate el tema.
+    criterio: 'Asigne ''si'' solo cuando el texto del acuerdo fije la causación a partir de la generación del primer ingreso gravable (por ejemplo, ''la fecha de generación del primer ingreso gravable'' o ''la primera venta o prestación del servicio'') o de un hecho puntual como la compra o la adquisición del bien o servicio. Decir solo que se causa desde el inicio o la iniciación de las actividades NO basta: eso corresponde al campo de la facción del año. Asigne ''no'' cuando la norma se limite a la causación general, al inicio de actividades o al período gravable, y ''no_aplica'' cuando el acuerdo no trate el tema.'
     critica: null
     metodo: null
     estado: borrador
@@ -642,7 +642,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el texto del acuerdo municipal indique expresamente que el ICA se causa desde la fecha de inicio de la actividad gravada o desde el inicio del período gravable; marque 'no' cuando la cita se refiera a otros aspectos de la causación (elementos esenciales del tributo, reteica, causación al final del año) sin señalar el inicio como hecho generador, y 'no_aplica' si el acuerdo no aborda la causación del ingreso.
+    criterio: 'Marque ''si'' cuando el texto del acuerdo indique que el ICA se causa desde el inicio o la iniciación de las actividades gravadas (o desde el inicio del período) hasta su terminación o hasta el cierre del período, o que existen períodos menores por fracción de año. Mencionar solo la fecha del primer ingreso, la primera venta o la compra NO basta: eso corresponde al otro campo. Marque ''no'' cuando la cita se refiera a otros aspectos de la causación (elementos esenciales del tributo, reteica, causación al final del año) sin señalar el inicio ni la fracción de año, y ''no_aplica'' si el acuerdo no aborda la causación del ingreso.'
     critica: null
     metodo: null
     estado: borrador
@@ -668,7 +668,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal fije un momento de causación distinto de los enumerados en los demás campos del bloque; marque 'no' si no hay otro.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente un momento de causación adicional que no corresponde a ninguno de los de los demás campos del bloque (el inicio de actividades y el primer ingreso ya tienen campo propio). Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
@@ -767,7 +767,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal fije una regla de causación para servicios públicos domiciliarios distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otra.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente una regla de causación para servicios públicos domiciliarios adicional que no corresponde a ninguna de las de los demás campos del bloque (por ejemplo, la distribución de energía al usuario final). Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. La regla general de que se causa donde se presta el servicio al usuario final no cuenta si ya la cubre otro campo. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
@@ -827,7 +827,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal defina la base gravable del ICA remitiéndose o aplicando expresamente la Ley 1819 de 2016 (por ejemplo, al incorporar las reglas del artículo 28 del Estatuto Tributario Nacional para determinar los ingresos); marque 'no' cuando la base gravable se sustente únicamente en normas anteriores o distintas (Ley 14 de 1983, Decreto 1333 de 1986 u otras) sin referencia a dicha ley.
+    criterio: Marque 'si' cuando el acuerdo municipal mencione expresamente la Ley 1819 de 2016 en el artículo de la base gravable o en el artículo de autorización legal del mismo tributo que lo precede o lo sigue (por ejemplo, 'autorizado por la Ley 14 de 1983, ... y la Ley 1819 de 2016'), o aplique sus reglas (por ejemplo, el artículo 28 del Estatuto Tributario Nacional para determinar los ingresos). Cite el texto con la ley. Marque 'no' cuando la base gravable se sustente únicamente en normas anteriores o distintas sin mencionar dicha ley en ninguno de esos dos lugares.
     critica: null
     metodo: null
     estado: borrador
@@ -840,7 +840,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal fundamente la base gravable en una norma distinta de la Ley 14 de 1983 y la Ley 1819 de 2016; marque 'no' si no hay otra.
+    criterio: Marque 'si' solo si el artículo de la base gravable cita expresamente, por su número o nombre, una norma distinta de la Ley 14 de 1983 y de la Ley 1819 de 2016 como fundamento de la base. Cite el texto con la norma. Si no cita ninguna norma distinta, marque 'no'.
     critica: null
     metodo: null
     estado: borrador
@@ -1056,7 +1056,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal establezca una base gravable especial distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otra.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente una base gravable especial adicional que no corresponde a ninguna de las de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
@@ -1082,7 +1082,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal establezca una base gravable especial distinta de las enumeradas en los demás campos del bloque; marque 'no' si no hay otra.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente una segunda base gravable especial adicional, distinta de las de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
@@ -1095,7 +1095,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal enumere otros contribuyentes o actividades con reglas especiales de base gravable, distintos de los de los demás campos del bloque; marque 'no' si no los hay.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente otros contribuyentes o actividades con regla especial de base gravable que no corresponden a ninguno de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
@@ -1202,7 +1202,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal establezca una base presunta mínima expresada en una unidad distinta de UVT y SMMLV; marque 'no' si no hay otra.
+    criterio: Marque 'si' solo si el acuerdo municipal expresa la base presunta mínima en una unidad distinta de UVT y SMMLV. Cite el texto que lo dice. Marque 'no' si solo usa esas unidades o no hay base presunta.
     critica: null
     metodo: null
     estado: borrador
@@ -1317,20 +1317,17 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal establezca una modalidad de anticipo distinta de la descrita en los demás campos del bloque; marque 'no' si no hay otra.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente una modalidad de anticipo adicional que no corresponde a la de los demás campos del bloque. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Una retención o un cobro anticipado que no es un anticipo descontable del impuesto no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
   - key: elementos_del_tributo.anticipo.cual
     nombre: ¿Cuál?
     columna: EU
-    tipo: si_no
+    tipo: texto_libre
     unidad: null
-    valores_permitidos:
-    - si
-    - 'no'
-    - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal establezca expresamente un anticipo del ICA; marque 'no' si no lo establece.
+    valores_permitidos: null
+    criterio: Identifique en el texto del acuerdo municipal la modalidad de anticipo adicional o los porcentajes por año del anticipo tal como aparecen (por ejemplo, '30 y 40 %'). Registre 'no_aplica' si no hay anticipo.
     critica: null
     metodo: null
     estado: borrador
@@ -1575,7 +1572,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal establezca expresamente que los juegos de suerte y azar (incluidos los juegos localizados como bingos, video bingos, esferódromos y máquinas tragamonedas) están sujetos al impuesto de industria y comercio; marque 'no' cuando los excluya o prohíba gravarlos como actividad no sujeta, y 'no_aplica' si el texto no regula la materia.
+    criterio: Marque 'si' cuando el acuerdo municipal establezca expresamente que los juegos de suerte y azar (incluidos los juegos localizados como bingos, video bingos, esferódromos y máquinas tragamonedas) NO están sujetos al impuesto de industria y comercio, es decir, que los excluye como actividad no sujeta, igual que los demás campos del bloque. Marque 'no' cuando no los mencione entre las actividades no sujetas o cuando los grave, y 'no_aplica' si el texto no regula la materia.
     critica: null
     metodo: null
     estado: borrador
@@ -1588,7 +1585,7 @@ bloques:
     - si
     - 'no'
     - no_aplica
-    criterio: Marque 'si' cuando el acuerdo municipal incluya otras actividades no sujetas distintas de las enumeradas en los demás campos del bloque, o una cláusula residual que remita a ellas; marque 'no' si no hay otras.
+    criterio: Marque 'si' solo si el acuerdo municipal menciona expresamente otra actividad no sujeta que no corresponde a ninguna de las de los demás campos del bloque, o una cláusula que remita a ellas. Cite el texto que lo menciona. Una regla general que solo repite o resume lo ya cubierto por los demás campos no cuenta. Marque 'no' si no hay ninguno.
     critica: null
     metodo: null
     estado: borrador
