@@ -20,3 +20,7 @@ web/public/pdf.worker.min.mjs
 datos/
 .claude/worktrees/
 .superpowers/
+
+# Python
+__pycache__/
+*.pyc
