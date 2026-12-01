@@ -183,10 +183,11 @@ class CorridaFallida(RuntimeError):
 def _describir_error(exc: Exception) -> str:
     """Tipo y mensaje corto de la excepción (sin headers ni el pedido)."""
     msg = " ".join(str(getattr(exc, "message", None) or exc).split())
-    clave = os.environ.get("DEEPSEEK_API_KEY")
-    if clave:
-        msg = msg.replace(clave, "[clave]")
-    msg = re.sub(r"sk-[A-Za-z0-9]{8,}", "[clave]", msg)
+    for var in ("DEEPSEEK_API_KEY", "OPENCODE_GO_API_KEY"):
+        clave = os.environ.get(var)
+        if clave:
+            msg = msg.replace(clave, "[clave]")
+    msg = re.sub(r"(?:oc_)?sk[-_][A-Za-z0-9_]{8,}", "[clave]", msg)
     msg = re.sub(r"\s*\(request_id: [^)]*\)", "", msg)  # distinto en cada error: no agrupa causas
     return f"{type(exc).__name__}: {msg[:200]}"
 

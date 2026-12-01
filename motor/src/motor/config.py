@@ -35,8 +35,31 @@ MIN_CHARS_CITA_PAR: int = 120  # largo mínimo de la cita para aceptar coinciden
 
 # Motor de extracción (hito 1)
 EXTRACCION: Path = RAIZ / "datos/extraccion"
-DEEPSEEK_MODELO: str = "deepseek-flash"
+DEEPSEEK_MODELO: str = "deepseek-flash"  # nombre del pedido y de la clave de caché (ambos proveedores)
 DEEPSEEK_BASE_URL: str = "https://api.deepseek.com"
+# Proveedores del mismo modelo (DeepSeek V4.1 Flash). La caché se comparte porque el pedido
+# siempre lleva DEEPSEEK_MODELO; el transporte lo traduce al id del proveedor.
+PROVEEDORES: dict[str, dict] = {
+    "deepseek": {"base_url": DEEPSEEK_BASE_URL, "modelo": DEEPSEEK_MODELO,
+                 "clave": "DEEPSEEK_API_KEY", "tope_usd": True},
+    "opencode_go": {"base_url": "https://opencode.ai/inference/go/v1",
+                    "modelo": "deepseek-v4.1-flash", "clave": "OPENCODE_GO_API_KEY",
+                    "tope_usd": False},  # suscripción con topes de uso, no se paga por token
+}
+OPENCODE_GO_USO_URL: str = "https://opencode.ai/inference/go/v1/usage"
+USER_AGENT: str = "pipeline-pdf-contables/1.0"
+
+
+def proveedor() -> str:
+    """MOTOR_PROVEEDOR si está definido; si no, OpenCode Go cuando hay su clave; si no, DeepSeek."""
+    import os
+
+    elegido = os.environ.get("MOTOR_PROVEEDOR", "").strip()
+    if elegido:
+        if elegido not in PROVEEDORES:
+            raise ValueError(f"MOTOR_PROVEEDOR={elegido!r}; use {' o '.join(PROVEEDORES)}")
+        return elegido
+    return "opencode_go" if os.environ.get("OPENCODE_GO_API_KEY") else "deepseek"
 # USD por millón de tokens; tarifa de hora pico (la más cara) para estimar del lado seguro.
 PRECIO_USD_MTOK: dict[str, float] = {"entrada": 0.30, "cache": 0.014, "salida": 1.20}
 TOPE_USD_CORRIDA: float = 10.0

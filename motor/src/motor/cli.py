@@ -80,10 +80,17 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool,
 
     from motor import catalogo, corrida, llm, muestras
 
-    if not os.environ.get("DEEPSEEK_API_KEY"):
-        print("Falta la variable de entorno DEEPSEEK_API_KEY. Defínela antes de extraer; "
-              "no se estimó ni se corrió nada.", file=sys.stderr)
+    try:
+        nombre_prov = config.proveedor()
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
         return 4
+    prov = config.PROVEEDORES[nombre_prov]
+    if not os.environ.get(prov["clave"]):
+        print(f"Falta la variable de entorno {prov['clave']} (proveedor {nombre_prov}). "
+              "Defínela antes de extraer; no se estimó ni se corrió nada.", file=sys.stderr)
+        return 4
+    print(f"Proveedor: {nombre_prov} ({prov['modelo']}).")
     ruta_part = config.EXTRACCION / "particion.csv"
     if not ruta_part.exists():
         muestras.escribir_particion(muestras.particion(config.ORO / "set_de_oro.csv"), ruta_part)
@@ -111,7 +118,7 @@ def _extraer(grupo: str, estrategia: str, limite: int | None, si: bool,
                   f"modelo dio por no encontrado en la extracción vigente: la re-pregunta y un "
                   f"reintento de cita), techo de {usd:.2f} "
                   f"USD. Total estimado: {estimado:.2f} USD.")
-    if estimado > config.TOPE_USD_CORRIDA:
+    if prov["tope_usd"] and estimado > config.TOPE_USD_CORRIDA:
         print(f"El costo estimado ({estimado:.2f} USD) supera el tope de "
               f"{config.TOPE_USD_CORRIDA:.2f} USD por corrida. No se ejecutó nada.",
               file=sys.stderr)

@@ -46,25 +46,74 @@ def estimar_tokens(texto: str) -> int:
     return math.ceil(len(texto) / 3)
 
 
+def sesion(req: dict) -> str:
+    """ID de sesión estable por documento: el mismo prefijo de mensajes da la misma sesión."""
+    base = "".join(str(m.get("content", ""))[:4000] for m in req["messages"][:2])
+    return "motor-" + hashlib.sha256(base.encode("utf-8")).hexdigest()[:24]
+
+
+def _uso_de(u) -> dict:
+    """Tokens de la respuesta en el formato de DeepSeek o en el de OpenAI (cached_tokens)."""
+    extra = getattr(u, "model_extra", None) or {}
+    miss = getattr(u, "prompt_cache_miss_tokens", extra.get("prompt_cache_miss_tokens"))
+    hit = getattr(u, "prompt_cache_hit_tokens", extra.get("prompt_cache_hit_tokens"))
+    if miss is None:
+        det = getattr(u, "prompt_tokens_details", None)
+        hit = (getattr(det, "cached_tokens", None) if det is not None else None) or 0
+        miss = (u.prompt_tokens or 0) - hit
+    return {"entrada": miss or 0, "cache": hit or 0, "salida": u.completion_tokens or 0}
+
+
+def _esperar_tope_go(clave: str) -> bool:
+    """Si OpenCode Go reporta un tope agotado, duerme hasta que se libere. True si esperó."""
+    import datetime as dt
+    import urllib.request
+
+    pedido = urllib.request.Request(config.OPENCODE_GO_USO_URL, headers={
+        "Authorization": f"Bearer {clave}", "User-Agent": config.USER_AGENT})
+    try:
+        with urllib.request.urlopen(pedido, timeout=30) as r:
+            uso = json.loads(r.read().decode("utf-8")).get("usage", {})
+    except (OSError, ValueError):
+        return False
+    resets = [m.get("resetsAt") for m in uso.values()
+              if isinstance(m, dict) and m.get("status") == "rate-limited"]
+    if not resets:
+        return False
+    hasta = max(dt.datetime.fromisoformat(s.replace("Z", "+00:00")) for s in resets if s)
+    espera = max(60.0, (hasta - dt.datetime.now(dt.timezone.utc)).total_seconds() + 30)
+    print(f"OpenCode Go: tope de uso agotado; se reanuda a las {hasta.isoformat()} "
+          f"({espera / 60:.0f} min).", flush=True)
+    time.sleep(espera)
+    return True
+
+
 def _transporte_real() -> Transporte:
     import openai
 
-    cli = openai.OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"],
-                        base_url=config.DEEPSEEK_BASE_URL,
-                        timeout=120.0, max_retries=4)
+    nombre = config.proveedor()
+    prov = config.PROVEEDORES[nombre]
+    clave = os.environ[prov["clave"]]
+    go = nombre == "opencode_go"
+    cli = openai.OpenAI(api_key=clave, base_url=prov["base_url"], timeout=120.0, max_retries=4,
+                        default_headers={"User-Agent": config.USER_AGENT} if go else None)
 
     def enviar(req: dict) -> dict:
-        r = cli.chat.completions.create(**req)
-        u = r.usage
-        extra = getattr(u, "model_extra", None) or {}
-        miss = getattr(u, "prompt_cache_miss_tokens", extra.get("prompt_cache_miss_tokens"))
-        hit = getattr(u, "prompt_cache_hit_tokens", extra.get("prompt_cache_hit_tokens"))
-        if miss is None:
-            miss = u.prompt_tokens
+        pedido = {**req, "model": prov["modelo"]}
+        if go:
+            pedido["extra_headers"] = {"x-opencode-session": sesion(req)}
+        for intento in range(6):
+            try:
+                r = cli.chat.completions.create(**pedido)
+                break
+            except openai.RateLimitError:
+                if not go or intento == 5:
+                    raise
+                if not _esperar_tope_go(clave):
+                    time.sleep(60 * (intento + 1))
         return {"texto": r.choices[0].message.content or "",
                 "finish_reason": r.choices[0].finish_reason,
-                "uso": {"entrada": miss or 0, "cache": hit or 0,
-                        "salida": u.completion_tokens or 0}}
+                "uso": _uso_de(r.usage)}
 
     return enviar
 
