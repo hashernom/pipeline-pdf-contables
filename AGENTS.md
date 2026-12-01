@@ -1,0 +1,98 @@
+# Guía para agentes — pipeline-pdf-contables
+
+Léela entera antes de tocar nada. Sirve en cualquier PC (Windows o Linux/Kubuntu) y para cualquier
+harness (Claude Code, OpenCode). El estado vivo del trabajo está en la sección **Estado actual** y en
+el handoff más reciente de `docs/superpowers/handoffs/`.
+
+## Qué es el proyecto
+
+Un motor (`motor/`, Python) que lee acuerdos municipales colombianos en PDF sobre el impuesto de
+industria y comercio (ICA) y llena una ficha de ~70 variables con un LLM (DeepSeek V4.1 Flash).
+Cada valor lleva una cita del PDF y un semáforo: verde (comprobado), amarillo (revisar), sin
+extracción. Se mide contra un set de oro hecho a mano y corregido por reglas
+(`docs/informes/criterios-oro.md`).
+
+**Requisito del producto:** un valor verde tiene que ser correcto el 100 % de las veces. Verde no
+significa "el modelo está seguro", significa "un programa lo comprobó contra el PDF". Después se
+busca que haya cada vez más verde, nunca a costa de errores en verde.
+
+## Primer arranque en un PC nuevo (checklist)
+
+Al empezar una sesión en un PC donde esto no está listo, **recuérdale al usuario lo que falte** y no
+sigas con extracciones hasta tenerlo.
+
+1. **Clave de OpenCode Go (obligatoria para extraer).** No está en el repo ni debe estarlo. Pídele al
+   usuario que la defina como variable de entorno en ese PC:
+   - Linux/Kubuntu: agregar a `~/.profile` (o `~/.bashrc`) la línea
+     `export OPENCODE_GO_API_KEY="<su clave>"` y abrir una terminal nueva
+     (o `source ~/.profile`). Comprobar con `test -n "$OPENCODE_GO_API_KEY" && echo ok`.
+   - Windows: `[Environment]::SetEnvironmentVariable('OPENCODE_GO_API_KEY','<su clave>','User')`.
+   - Opcional: `DEEPSEEK_API_KEY` (DeepSeek directo, saldo casi agotado; solo de respaldo).
+   - Nunca imprimas, copies a archivos del repo ni subas una clave.
+2. **Datos (`datos/`, ~8 GB sin el zip).** Están en `.gitignore`: no viajan por git. El usuario tiene
+   que copiarlos a mano (disco externo, OneDrive) a `datos/` en la raíz del repo, con esta estructura:
+   `datos/corpus` (PDFs y texto), `datos/extraccion` (extracciones, caché del LLM y la clave privada
+   de la revisión ciega), `datos/oro`, `datos/matriz`, `datos/fuente`, `datos/inventario`.
+   `datos/OneDrive_2026-11-26.zip` (8 GB) es el original y no hace falta copiarlo.
+   Sin `datos/` funcionan los tests offline, pero no se puede extraer ni evaluar.
+3. **Python y uv.** Python ≥ 3.12 y [uv](https://docs.astral.sh/uv/). Desde `motor/`:
+   `uv sync` y luego `uv run pytest -m "not datos"` (debe pasar todo).
+4. **Prueba de la clave:** `uv run pytest -m datos tests/test_llm.py -k opencode -q` → `1 passed`.
+   Si sale `skipped`, la variable no está cargada en esa terminal.
+
+Las rutas del código son relativas a la raíz del repo (`motor/src/motor/config.py`), así que no hay
+nada que cambiar entre Windows y Linux.
+
+## Proveedor del LLM
+
+- `MOTOR_PROVEEDOR=opencode_go|deepseek`. Por defecto usa OpenCode Go si existe
+  `OPENCODE_GO_API_KEY`. Es el mismo modelo (DeepSeek V4.1 Flash) con otro nombre de endpoint; la caché
+  en `datos/extraccion/cache` se comparte entre proveedores.
+- Go tiene topes de uso (5 horas, semanal, mensual). El motor consulta el tope y espera solo cuando se
+  agota. Úsalo sin restricción, según haga falta. Con Go no aplica el tope en USD por corrida.
+- No uses un segundo modelo (DeepSeek Pro u otros más viejos) para verificar: la segunda lectura del
+  verde es determinista (regex y búsqueda en el documento).
+
+## Comandos (desde `motor/`)
+
+- `uv run motor --help`: lista de comandos.
+- `uv run motor extraer ...`: corrida de extracción (estima, pide confirmación salvo `--si`).
+- `uv run motor evaluar`: regenera `docs/informes/extraccion-piloto.md` contra el oro corregido.
+- `uv run motor semaforo`: recalcula el semáforo estricto sobre `datos/extraccion/`.
+- `uv run motor revision-fusionar`: valida y fusiona revisiones del oro al overlay.
+- `uv run python scripts/revisar_item.py <item_id>`: texto del acuerdo para un ítem de revisión.
+- `uv run python scripts/validar_decisiones.py <csv> <hoja> [--mitad A|B]`: valida decisiones de un revisor.
+
+## Reglas de trabajo
+
+- El usuario decide los criterios; no hay un equipo que apruebe. Se entrega producto terminado.
+- **Grupos `ajuste` y `prueba`:** se diseña y calibra solo con `ajuste`. `prueba` se mide una vez,
+  con la regla ya congelada y commiteada. Nunca se ajusta nada mirando `prueba`.
+- Revisión del oro siempre ciega: el revisor no ve la respuesta del modelo, el semáforo, las cifras
+  ni `datos/extraccion/revision_prueba_clave.csv` (no abrir).
+- El oro original (`datos/oro/set_de_oro.csv`) no se edita; las correcciones van a
+  `motor/catalogo/oro_correcciones.csv` con regla y evidencia literal.
+- TDD; antes de declarar algo terminado, `uv run pytest -m "not datos"` tiene que pasar.
+- Git: `git add` con rutas explícitas; nunca commitear `.claude/launch.json` ni claves.
+  **Mantener el remoto siempre al día: hacer push a `origin main` después de cada commit o grupo de
+  commits** (autorizado por el usuario).
+- Subagentes de código con modelo Sonnet; análisis y mejoras de diseño del motor, Opus.
+- Cuidar el uso: lotes chicos por documento en revisiones masivas (un agente que lee cientos de
+  ítems acumula contexto y se encarece); consultar antes de lanzar controles extra caros.
+- Las extracciones en vivo las corre el agente, no el usuario.
+
+## Estado actual (2026-12-01)
+
+- Oro corregido en ambos grupos. Acierto: `ajuste` 85,8 % ajustado; `prueba` 88,0 % ajustado (verde
+  90,7 %). Ver `docs/informes/revision-oro-prueba.md`.
+- Semáforo estricto (`otro_tributo` funciona; `sin_soporte` es demasiado agresivo):
+  `docs/informes/semaforo-estricto.md`.
+- **En curso: Hito 1 "verde verificado".** Cita por cada valor (no una por bloque) y semáforo por
+  valor, determinista: cita literal en su folio, del articulado del ICA, número dentro de la cita,
+  regex del concepto para los `si` y búsqueda en todo el documento para los `no`. Informe:
+  `docs/informes/verde-verificado.md` (cuando exista). Después: corrida real con Go sobre `ajuste`,
+  adjudicar cada verde errado hasta llegar a cero, congelar y medir `prueba` una vez.
+- Hito 2 (más verde): tablas de tarifas que son imagen (el modelo de Go acepta imágenes; OCR de
+  respaldo), cerrar convenciones pendientes de `criterios-oro.md`, re-preguntas dirigidas para los
+  amarillos. Hito 3: cada amarillo revisado se vuelve regla o test; ninguna corrida se acepta con un
+  error en verde.
