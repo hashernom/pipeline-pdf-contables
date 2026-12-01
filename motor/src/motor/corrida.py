@@ -21,6 +21,7 @@ COLUMNAS_EXTRACCION = [
     "articulo", "pagina", "cita", "valor", "unidad", "check_cita", "detalle_cita",
     "pagina_encontrada", "check_valor", "semaforo", "estrategia", "intentos",
     "paginas_contexto", "tokens_entrada", "tokens_cache", "tokens_salida", "segundo_intento",
+    "semaforo_base", "motivo_semaforo",
 ]
 SALIDA_ESTIMADA_TOKENS = 1500
 
@@ -169,6 +170,8 @@ def _filas(e: Extraccion, archivo: str, grupo: str) -> list[dict]:
             "tokens_cache": e.uso.cache if i == 0 else "",
             "tokens_salida": e.uso.salida if i == 0 else "",
             "segundo_intento": int(e.segundo_intento),
+            "semaforo_base": e.semaforo_base or e.semaforo,
+            "motivo_semaforo": e.motivo_semaforo,
         })
     return filas
 

@@ -14,6 +14,7 @@ from motor.catalogo import Bloque, Campo
 from motor.localizar import ESTRATEGIAS
 from motor.muestras import Ejemplo
 from motor.normalizar import valor_canonico
+from motor.semaforo_estricto import motivos_bloque
 from motor.verificacion import verificar_cita, verificar_valor_en_pagina
 
 SIN_RESPUESTA = "El modelo no devolvió una respuesta válida"
@@ -50,11 +51,15 @@ class RespuestaModelo(BaseModel):
     cita: str | None = None
     campos: dict[str, str | None] | None = None
     unidades: dict[str, str] | None = None
+    # citas por campo: el prompt actual no las pide; si el modelo las trae, el semáforo
+    # estricto las usa como evidencia propia de cada `si`
+    citas: dict[str, str | None] | None = None
 
     @model_validator(mode="after")
     def _sin_nulos(self):
         self.campos = self.campos or {}
         self.unidades = self.unidades or {}
+        self.citas = {k: v for k, v in (self.citas or {}).items() if v}
         return self
 
 
@@ -87,6 +92,8 @@ class Extraccion:
     uso: llm.Uso  # suma de los intentos, tal como se reportó (incluye respuestas de caché)
     uso_real: llm.Uso | None = None  # solo los intentos que fueron a la red (los que cuestan)
     segundo_intento: bool = False  # se hizo la re-pregunta de bloques no encontrados
+    semaforo_base: str | None = None  # color con la regla base, antes del semáforo estricto
+    motivo_semaforo: str = ""  # por qué el semáforo estricto bajó el verde (";" entre motivos)
 
 
 def _permitidos(c: Campo) -> list[str] | None:
@@ -341,8 +348,14 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
     campos = [_campo(k, rol, c, resp, pag_txt) for k, rol, c in claves]
     alerta = any(c.check_valor in ("alerta", "falla") for c in campos)
     verde = ver.estado == "pasa" and not ver.entre_paginas and not alerta
+    base = "verde" if verde else "amarillo"
+    motivos: list[str] = []
+    if verde:  # semáforo estricto: soporte de cada `si` y cita del ICA
+        motivos = motivos_bloque(bloque, {c.campo_key: c.valor for c in campos}, resp.cita,
+                                 ver.pagina_encontrada, paginas,
+                                 citas_campo={k: v for k, v in resp.citas.items() if v})
     return Extraccion(
         sha256, bloque.hoja, bloque.key, "ENCONTRADO", resp.articulo, resp.pagina, resp.cita,
         ver.check["resultado"], ver.check["detalle"], ver.pagina_encontrada,
-        "verde" if verde else "amarillo", estrategia, intentos, nums, campos, uso, uso_real,
-        hizo_segundo)
+        "amarillo" if motivos else base, estrategia, intentos, nums, campos, uso, uso_real,
+        hizo_segundo, base, ";".join(motivos))

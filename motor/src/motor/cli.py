@@ -17,6 +17,7 @@ SUBCOMANDOS = {
     "extraer": "Extrae los bloques de la matriz con el modelo.",
     "localizar-eval": "Mide sin modelo si la localización incluye la página de oro (ajuste).",
     "evaluar": "Evalúa las extracciones contra el set de oro y escribe el informe.",
+    "semaforo": "Recalcula el semáforo estricto sobre las extracciones existentes (sin modelo).",
     "revision-armar": "Arma la lista de revisión ciega del grupo de prueba (sin datos del modelo).",
     "revision-fusionar": "Valida y fusiona la revisión ciega llenada al overlay del oro.",
     "verificar": "Verifica citas y valores contra la fuente.",
@@ -185,6 +186,21 @@ def _evaluar() -> None:
     print(f"Informe: {destino}")
 
 
+def _semaforo(archivos: list[str] | None) -> int:
+    from motor import catalogo, corpus, semaforo_estricto
+
+    cat = catalogo.cargar_yaml(config.CATALOGO)
+    rutas = ([config.EXTRACCION / a for a in archivos] if archivos
+             else sorted(config.EXTRACCION.glob("extracciones_*.csv")))
+    for ruta in rutas:
+        if not ruta.exists():
+            print(f"No existe {ruta}", file=sys.stderr)
+            return 2
+        cuentas = semaforo_estricto.recalcular_csv(ruta, cat, corpus.paginas_con_texto)
+        print(f"{ruta.name}: " + ", ".join(f"{k} {v}" for k, v in sorted(cuentas.items())))
+    return 0
+
+
 def _revision_armar(forzar: bool) -> int:
     from motor import catalogo, revision_ciega
 
@@ -261,6 +277,9 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--segundo-intento-rojos", action="store_true",
                            help="Re-pregunta los bloques que el modelo dio por no encontrados "
                                 "(solo estrategia completa; cuesta llamadas extra).")
+        if nombre == "semaforo":
+            p.add_argument("archivos", nargs="*",
+                           help="CSV de datos/extraccion (por defecto, todos los extracciones_*.csv).")
         if nombre == "revision-armar":
             p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
     args = parser.parse_args(argv)
@@ -272,6 +291,8 @@ def main(argv: list[str] | None = None) -> int:
                         args.segundo_intento_rojos)
     elif args.comando == "revision-armar":
         return _revision_armar(args.forzar)
+    elif args.comando == "semaforo":
+        return _semaforo(args.archivos)
     elif args.comando == "revision-fusionar":
         return _revision_fusionar()
     elif args.comando == "localizar-eval":
