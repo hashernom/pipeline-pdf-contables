@@ -15,6 +15,7 @@ from motor.catalogo import Catalogo, cargar_yaml
 from motor.extractor import (MODELO_NO_ENCONTRO, Extraccion, armar_mensajes, extraer_bloque,
                              pedido_segundo_intento)
 from motor.localizar import ESTRATEGIAS
+from motor.verde_verificado import COLUMNAS_VALOR
 
 COLUMNAS_EXTRACCION = [
     "sha256", "archivo", "grupo", "hoja", "bloque_key", "campo_key", "rol", "estado",
@@ -22,8 +23,11 @@ COLUMNAS_EXTRACCION = [
     "pagina_encontrada", "check_valor", "semaforo", "estrategia", "intentos",
     "paginas_contexto", "tokens_entrada", "tokens_cache", "tokens_salida", "segundo_intento",
     "semaforo_base", "motivo_semaforo",
+    # semáforo por valor (verde_verificado)
+    "no_regulado", *COLUMNAS_VALOR,
 ]
-SALIDA_ESTIMADA_TOKENS = 1500
+# con cita por valor la salida casi se triplica (~530 tokens por bloque con una cita por bloque)
+SALIDA_ESTIMADA_TOKENS = 3000
 
 
 def _leer(path: Path) -> list[dict]:
@@ -89,7 +93,7 @@ def estimar_detalle(shas: list[str], cat: Catalogo, estrategia: str,
             nums = ESTRATEGIAS[estrategia](paginas, citas, b.palabras_clave, b.key)
             ctx = {n: paginas[n] for n in nums if paginas.get(n)}
             msgs = armar_mensajes(b, ctx, ejemplos, estrategia)
-            if cliente.en_cache(msgs):
+            if cliente.en_cache(msgs, config.MAX_TOKENS_EXTRACCION):
                 est.bloques_cache += 1
                 continue
             todos_cache = False
@@ -172,6 +176,12 @@ def _filas(e: Extraccion, archivo: str, grupo: str) -> list[dict]:
             "segundo_intento": int(e.segundo_intento),
             "semaforo_base": e.semaforo_base or e.semaforo,
             "motivo_semaforo": e.motivo_semaforo,
+            "no_regulado": int(c.no_regulado), "cita_valor": c.cita or "",
+            "pagina_valor": c.pagina, "fuente_cita": "propia" if c.propia else "bloque",
+            "pagina_valor_encontrada": ("" if c.pagina_valor_encontrada is None
+                                        else c.pagina_valor_encontrada),
+            "semaforo_valor": c.semaforo_valor, "motivo_valor": c.motivo_valor,
+            "resumen_bloque": e.resumen_bloque,
         })
     return filas
 

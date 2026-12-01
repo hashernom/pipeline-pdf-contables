@@ -18,6 +18,8 @@ SUBCOMANDOS = {
     "localizar-eval": "Mide sin modelo si la localización incluye la página de oro (ajuste).",
     "evaluar": "Evalúa las extracciones contra el set de oro y escribe el informe.",
     "semaforo": "Recalcula el semáforo estricto sobre las extracciones existentes (sin modelo).",
+    "verde-valor": "Semáforo por valor sobre una extracción existente (sin modelo).",
+    "evaluar-valor": "Precisión y cobertura del semáforo por valor contra el oro corregido.",
     "revision-armar": "Arma la lista de revisión ciega del grupo de prueba (sin datos del modelo).",
     "revision-fusionar": "Valida y fusiona la revisión ciega llenada al overlay del oro.",
     "verificar": "Verifica citas y valores contra la fuente.",
@@ -208,6 +210,38 @@ def _semaforo(archivos: list[str] | None) -> int:
     return 0
 
 
+def _verde_valor(grupo: str, estrategia: str) -> int:
+    from motor import catalogo, corpus, verde_verificado
+
+    origen = config.EXTRACCION / f"extracciones_{grupo}_{estrategia}.csv"
+    if not origen.exists():
+        print(f"No existe {origen}", file=sys.stderr)
+        return 2
+    destino = config.EXTRACCION / f"valores_{grupo}_{estrategia}.csv"
+    cuentas = verde_verificado.recalcular_csv(origen, destino, catalogo.cargar_yaml(config.CATALOGO),
+                                              corpus.paginas_con_texto, grupo=grupo)
+    print(f"{destino.name}: " + ", ".join(f"{k} {v}" for k, v in sorted(cuentas.items())))
+    return 0
+
+
+def _evaluar_valor(grupo: str, estrategia: str) -> int:
+    from motor import catalogo, eval_valor, oro_correcciones
+
+    ruta = config.EXTRACCION / f"valores_{grupo}_{estrategia}.csv"
+    if not ruta.exists():
+        print(f"No existe {ruta}: corre antes `motor verde-valor`", file=sys.stderr)
+        return 2
+    corr = (oro_correcciones.cargar(config.CORRECCIONES_ORO, oro_correcciones.reglas_de_criterios())
+            if config.CORRECCIONES_ORO.exists() else [])
+    res = eval_valor.evaluar_valores(ruta, config.ORO / "set_de_oro.csv", grupo,
+                                     catalogo.cargar_yaml(config.CATALOGO), corr)
+    print(eval_valor.resumen_texto(res))
+    errados = config.EXTRACCION / f"verdes_errados_{grupo}_{estrategia}.csv"
+    eval_valor.escribir_verdes_errados(res, errados)
+    print(f"{len(res.verdes_errados)} verdes errados -> {errados}")
+    return 0
+
+
 def _revision_armar(forzar: bool) -> int:
     from motor import catalogo, revision_ciega
 
@@ -287,6 +321,10 @@ def main(argv: list[str] | None = None) -> int:
         if nombre == "semaforo":
             p.add_argument("archivos", nargs="*",
                            help="CSV de datos/extraccion (por defecto, todos los extracciones_*.csv).")
+        if nombre in ("verde-valor", "evaluar-valor"):
+            # por defecto ajuste: el grupo de prueba no se mira mientras se calibra
+            p.add_argument("--grupo", choices=["ajuste", "prueba"], default="ajuste")
+            p.add_argument("--estrategia", choices=["localizada", "completa"], default="completa")
         if nombre == "revision-armar":
             p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
     args = parser.parse_args(argv)
@@ -300,6 +338,10 @@ def main(argv: list[str] | None = None) -> int:
         return _revision_armar(args.forzar)
     elif args.comando == "semaforo":
         return _semaforo(args.archivos)
+    elif args.comando == "verde-valor":
+        return _verde_valor(args.grupo, args.estrategia)
+    elif args.comando == "evaluar-valor":
+        return _evaluar_valor(args.grupo, args.estrategia)
     elif args.comando == "revision-fusionar":
         return _revision_fusionar()
     elif args.comando == "localizar-eval":

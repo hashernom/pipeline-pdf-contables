@@ -63,6 +63,9 @@ def proveedor() -> str:
 # USD por millón de tokens; tarifa de hora pico (la más cara) para estimar del lado seguro.
 PRECIO_USD_MTOK: dict[str, float] = {"entrada": 0.30, "cache": 0.014, "salida": 1.20}
 TOPE_USD_CORRIDA: float = 10.0
+# Tope de salida de una extracción: con cita por valor un bloque de Tarifas (38 campos con su
+# cita) pasa de los 4000 tokens. DeepSeek admite hasta 384K (api-docs, `max_tokens`).
+MAX_TOKENS_EXTRACCION: int = 12000
 N_AJUSTE: int = 30
 SEMILLA: int = 20261126
 MAX_PAGINAS_CONTEXTO: int = 6

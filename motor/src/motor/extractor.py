@@ -15,6 +15,7 @@ from motor.localizar import ESTRATEGIAS
 from motor.muestras import Ejemplo
 from motor.normalizar import valor_canonico
 from motor.semaforo_estricto import motivos_bloque
+from motor.verde_verificado import SIN_EXTRACCION, Evidencia, decidir, resumen_bloque
 from motor.verificacion import verificar_cita, verificar_valor_en_pagina
 
 SIN_RESPUESTA = "El modelo no devolvió una respuesta válida"
@@ -25,7 +26,9 @@ MAX_PALABRAS_SEGUNDO_INTENTO = 12
 # Estados en que la cita sí se encontró en el documento (con página hallada).
 _ENCONTRADA = {"pasa", "pagina_ambigua", "pagina_desplazada"}
 
-SISTEMA = (
+# Prompt de una cita por bloque (extracciones hasta el Hito 1). Se conserva para leer y comparar
+# las corridas viejas; el extractor usa `SISTEMA` (cita por valor).
+SISTEMA_BLOQUE = (
     "Eres un analista tributario colombiano que lee acuerdos municipales de impuestos. "
     "Respondes únicamente con lo que dice el texto entregado, sin suponer nada. "
     "La cita debe copiarse LITERAL del texto, sin resumir ni corregir. "
@@ -41,6 +44,45 @@ SISTEMA = (
     "Si un campo no se puede determinar, déjalo en null."
 )
 
+MAX_CHARS_CITA_VALOR = 300
+SISTEMA = (
+    "Eres un analista tributario colombiano que lee acuerdos municipales de impuestos. "
+    "Respondes únicamente con lo que dice el texto entregado, sin suponer nada. "
+    "Toda cita debe copiarse LITERAL del texto, sin resumir ni corregir: un programa la busca "
+    "palabra por palabra en la página que indiques. "
+    "Si el bloque no aparece en el texto, responde NO_ENCONTRADO. "
+    "Responde solo con un objeto JSON con esta forma exacta: "
+    '{"estado": "ENCONTRADO" o "NO_ENCONTRADO", "articulo": "número del artículo", '
+    '"pagina": número de la página (el n de === PÁGINA n ===) donde está la cita, '
+    '"cita": "texto literal del artículo que regula el bloque", '
+    '"campos": {"clave_del_campo": {"valor": "valor", '
+    '"unidad": "por_mil" | "porcentaje" | "pesos" | null, '
+    '"cita": "texto literal corto que sostiene ESTE valor", "pagina": número de la página de '
+    'esa cita, "no_regulado": false}}}. '
+    "Usa solo las claves de campo que se te listan. Los campos Sí/No valen "
+    '"si", "no" o "no_aplica". Cada valor numérico es solo el número, sin el símbolo de unidad, '
+    'y su unidad va en "unidad". '
+    f"Cada campo lleva su propia cita (máximo {MAX_CHARS_CITA_VALOR} caracteres): "
+    'para "si", la frase que nombra el elemento; para un número, la frase que contiene ese '
+    'número tal como está escrito; para "no", el encabezado del artículo que regula el '
+    "elemento (por ejemplo «ARTÍCULO 25. SUJETOS PASIVOS») y, si el acuerdo no regula ese tema "
+    'en ninguna parte, cita null y "no_regulado": true; para otra, otros o cuál, la frase que '
+    "nombra el elemento adicional. No cites un artículo de otro impuesto (predial, "
+    "sobretasas, estampillas, etc.). "
+    "Si un campo no se puede determinar, déjalo en null."
+)
+
+
+class CampoModelo(BaseModel):
+    """Valor de un campo con su propia evidencia (prompt de cita por valor)."""
+    model_config = ConfigDict(coerce_numbers_to_str=True)
+
+    valor: str | None = None
+    unidad: str | None = None
+    cita: str | None = None
+    pagina: str | None = None
+    no_regulado: bool = False
+
 
 class RespuestaModelo(BaseModel):
     model_config = ConfigDict(coerce_numbers_to_str=True)
@@ -49,17 +91,32 @@ class RespuestaModelo(BaseModel):
     articulo: str | None = None
     pagina: int | None = None
     cita: str | None = None
-    campos: dict[str, str | None] | None = None
+    # cada campo llega como valor suelto (formato viejo, una cita por bloque) o como objeto con
+    # su propia evidencia (`CampoModelo`); se separan en `campos` (valor) y `evidencias`
+    campos: dict[str, str | CampoModelo | None] | None = None
     unidades: dict[str, str] | None = None
-    # citas por campo: el prompt actual no las pide; si el modelo las trae, el semáforo
-    # estricto las usa como evidencia propia de cada `si`
+    # citas por campo sueltas (formato intermedio): cuentan como cita propia del valor
     citas: dict[str, str | None] | None = None
+    evidencias: dict[str, CampoModelo] | None = None
 
     @model_validator(mode="after")
     def _sin_nulos(self):
-        self.campos = self.campos or {}
-        self.unidades = self.unidades or {}
+        self.unidades = dict(self.unidades or {})
         self.citas = {k: v for k, v in (self.citas or {}).items() if v}
+        valores: dict[str, str | None] = {}
+        evid: dict[str, CampoModelo] = dict(self.evidencias or {})
+        for k, v in (self.campos or {}).items():
+            if isinstance(v, CampoModelo):
+                valores[k] = v.valor
+                evid[k] = v
+                if v.unidad:
+                    self.unidades.setdefault(k, v.unidad)
+                if v.cita:
+                    self.citas.setdefault(k, v.cita)
+            else:
+                valores[k] = v
+        self.campos = valores
+        self.evidencias = evid
         return self
 
 
@@ -70,6 +127,14 @@ class ResultadoCampo:
     valor: str | None
     unidad: str | None
     check_valor: str  # pasa | alerta | falla | no_aplica
+    # evidencia del valor y semáforo por valor (verde_verificado)
+    cita: str | None = None
+    pagina: str = ""
+    propia: bool = False  # False: la cita es la del bloque (formato viejo)
+    no_regulado: bool = False
+    semaforo_valor: str = SIN_EXTRACCION
+    motivo_valor: str = ""
+    pagina_valor_encontrada: int | None = None
 
 
 @dataclass
@@ -94,6 +159,7 @@ class Extraccion:
     segundo_intento: bool = False  # se hizo la re-pregunta de bloques no encontrados
     semaforo_base: str | None = None  # color con la regla base, antes del semáforo estricto
     motivo_semaforo: str = ""  # por qué el semáforo estricto bajó el verde (";" entre motivos)
+    resumen_bloque: str = SIN_EXTRACCION  # todo_verde | parcial | sin_extraccion (por valor)
 
 
 def _permitidos(c: Campo) -> list[str] | None:
@@ -167,9 +233,11 @@ def _paginas_txt(paginas_ctx: dict[int, str]) -> str:
 
 
 def armar_mensajes(bloque: Bloque, paginas_ctx: dict[int, str], ejemplos: list[Ejemplo],
-                   estrategia: str) -> list[dict]:
+                   estrategia: str, sistema_txt: str | None = None) -> list[dict]:
+    """`sistema_txt` por defecto es `SISTEMA` (cita por valor); `SISTEMA_BLOQUE` rearma los
+    mensajes de las corridas viejas."""
     pregunta = _bloque_pregunta(bloque, ejemplos)
-    sistema = {"role": "system", "content": SISTEMA}
+    sistema = {"role": "system", "content": sistema_txt or SISTEMA}
     if estrategia == "completa":
         return [sistema,
                 {"role": "user", "content": _paginas_txt(paginas_ctx)},
@@ -306,7 +374,7 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
     limite = 2
     while intentos < limite and not hallada:
         intentos += 1
-        r = cliente.completar(mensajes)
+        r = cliente.completar(mensajes, max_tokens=config.MAX_TOKENS_EXTRACCION)
         uso = _sumar(uso, r.uso)
         if not r.desde_cache:
             uso_real = _sumar(uso_real, r.uso)
@@ -346,6 +414,8 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
     if base is not None and (paginas.get(base) is not None or paginas.get(base + 1) is not None):
         pag_txt = (paginas.get(base) or "") + "\n" + (paginas.get(base + 1) or "")
     campos = [_campo(k, rol, c, resp, pag_txt) for k, rol, c in claves]
+    for rc, (_, _, c) in zip(campos, claves):
+        _semaforo_valor(rc, c, bloque, resp, paginas)
     alerta = any(c.check_valor in ("alerta", "falla") for c in campos)
     verde = ver.estado == "pasa" and not ver.entre_paginas and not alerta
     base = "verde" if verde else "amarillo"
@@ -358,4 +428,23 @@ def extraer_bloque(bloque: Bloque, paginas: dict[int, str | None], cliente: llm.
         sha256, bloque.hoja, bloque.key, "ENCONTRADO", resp.articulo, resp.pagina, resp.cita,
         ver.check["resultado"], ver.check["detalle"], ver.pagina_encontrada,
         "amarillo" if motivos else base, estrategia, intentos, nums, campos, uso, uso_real,
-        hizo_segundo, base, ";".join(motivos))
+        hizo_segundo, base, ";".join(motivos),
+        resumen_bloque([c.semaforo_valor for c in campos], True))
+
+
+def _semaforo_valor(rc: ResultadoCampo, campo: Campo | None, bloque: Bloque,
+                    resp: RespuestaModelo, paginas: dict[int, str | None]) -> None:
+    """Evidencia y color del valor: su cita propia o, si no la trae, la del bloque."""
+    ev = resp.evidencias.get(rc.campo_key)
+    propia = resp.citas.get(rc.campo_key)
+    if propia:
+        pag = ev.pagina if ev is not None and ev.pagina else resp.pagina
+        rc.cita, rc.pagina, rc.propia = propia, "" if pag is None else str(pag), True
+    else:
+        rc.cita = resp.cita
+        rc.pagina = "" if resp.pagina is None else str(resp.pagina)
+    rc.no_regulado = bool(ev and ev.no_regulado)
+    d = decidir(campo, bloque, Evidencia(rc.valor, rc.cita, rc.pagina, rc.propia,
+                                         rc.no_regulado), paginas)
+    rc.semaforo_valor, rc.motivo_valor, rc.pagina_valor_encontrada = (
+        d.semaforo, d.motivo, d.pagina_encontrada)

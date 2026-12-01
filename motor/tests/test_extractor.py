@@ -3,7 +3,8 @@ import json
 import pytest
 
 from motor.catalogo import Bloque, Campo
-from motor.extractor import RespuestaModelo, a_por_mil, armar_mensajes, extraer_bloque
+from motor.extractor import (SISTEMA, SISTEMA_BLOQUE, RespuestaModelo, a_por_mil, armar_mensajes,
+                             extraer_bloque)
 from motor.llm import Cliente
 
 SP = "elementos_del_tributo.sujeto_pasivos.persona_natural"
@@ -362,7 +363,7 @@ def _huella_bloque(b, estrategias=("completa", "localizada")) -> str:
     h = hashlib.sha256()
     for est in estrategias:
         e = [Ejemplo("s", "cita x", {b.campos[0].key: "si"})] if b.campos else []
-        m = armar_mensajes(b, {1: "pagina uno", 2: "dos"}, e, est)
+        m = armar_mensajes(b, {1: "pagina uno", 2: "dos"}, e, est, SISTEMA_BLOQUE)
         h.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
     return h.hexdigest()
 
@@ -378,6 +379,78 @@ def test_mensajes_de_otros_bloques_no_cambian_con_el_catalogo_real():
     h2 = hashlib.sha256()
     for est in ("completa", "localizada"):
         b = next(b for b in cat.bloques if b.key == config.BLOQUES_TABLA[1])
-        m = armar_mensajes(b, {1: "p"}, [], est)
+        m = armar_mensajes(b, {1: "p"}, [], est, SISTEMA_BLOQUE)
         h2.update(json.dumps(m, ensure_ascii=False, sort_keys=True).encode())
     assert h2.hexdigest() == HUELLA_ECOMMERCE
+
+
+# ---- cita por valor (Hito 1) ----
+
+P_VALOR = {1: "portada",
+           2: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTICULO 5. SUJETOS PASIVOS. Son sujetos pasivos "
+              "del impuesto de industria y comercio las personas naturales y juridicas"}
+SP_BLOQUE = "elementos_del_tributo.sujeto_pasivos.presencia"
+
+
+def test_el_prompt_pide_cita_por_valor_y_el_viejo_se_conserva():
+    m = armar_mensajes(bloque_sp, {2: "x"}, [], "completa")
+    assert m[0]["content"] == SISTEMA and "no_regulado" in SISTEMA
+    assert "no_regulado" not in SISTEMA_BLOQUE
+    assert armar_mensajes(bloque_sp, {2: "x"}, [], "completa", SISTEMA_BLOQUE)[0]["content"] \
+        == SISTEMA_BLOQUE
+
+
+def test_respuesta_con_evidencia_por_campo():
+    r = RespuestaModelo.model_validate_json(json.dumps({
+        "estado": "ENCONTRADO", "cita": "c", "pagina": 2,
+        "campos": {SP: {"valor": "si", "cita": "las personas naturales", "pagina": 2},
+                   "t.x": {"valor": 7, "unidad": "por_mil", "cita": "7 por mil"},
+                   "o.y": {"valor": "no", "cita": None, "no_regulado": True},
+                   "viejo": "no"}}))
+    assert r.campos == {SP: "si", "t.x": "7", "o.y": "no", "viejo": "no"}
+    assert r.unidades == {"t.x": "por_mil"}
+    assert r.citas == {SP: "las personas naturales", "t.x": "7 por mil"}
+    assert r.evidencias["o.y"].no_regulado and r.evidencias[SP].pagina == "2"
+
+
+def test_extractor_semaforo_por_valor_con_cita_propia(tmp_path):
+    texto = json.dumps({"estado": "ENCONTRADO", "articulo": "5", "pagina": 2,
+                        "cita": "Son sujetos pasivos del impuesto de industria y comercio",
+                        "campos": {SP: {"valor": "si", "pagina": 2,
+                                        "cita": "Son sujetos pasivos del impuesto de industria y "
+                                                "comercio las personas naturales"},
+                                   SP_BLOQUE: {"valor": "si", "pagina": 2,
+                                               "cita": "Son sujetos pasivos del impuesto"}}})
+    e = extraer_bloque(bloque_sp, P_VALOR, cli(tmp_path, texto), [], [])
+    por = {c.campo_key: c for c in e.campos}
+    assert por[SP].semaforo_valor == "verde" and por[SP].propia
+    assert por[SP].pagina_valor_encontrada == 2
+    assert por[SP_BLOQUE].semaforo_valor == "verde"
+    assert e.resumen_bloque == "todo_verde"
+
+
+def test_extractor_formato_viejo_presta_la_cita_del_bloque(tmp_path):
+    cita = "Son sujetos pasivos del impuesto de industria y comercio las personas naturales"
+    e = extraer_bloque(bloque_sp, P_VALOR, cli(tmp_path, ok_json(cita=cita)), [], [])
+    sp = {c.campo_key: c for c in e.campos}[SP]
+    assert not sp.propia and sp.cita == cita and sp.semaforo_valor == "verde"
+    # la presencia no vino en la respuesta: sin valor, amarillo; el bloque queda parcial
+    assert {c.campo_key: c for c in e.campos}[SP_BLOQUE].motivo_valor == "sin_valor"
+    assert e.resumen_bloque == "parcial"
+
+
+def test_extractor_valor_con_cita_inventada_es_amarillo(tmp_path):
+    texto = json.dumps({"estado": "ENCONTRADO", "articulo": "5", "pagina": 2,
+                        "cita": "Son sujetos pasivos del impuesto de industria y comercio",
+                        "campos": {SP: {"valor": "si", "pagina": 2,
+                                        "cita": "las personas naturales pagan doble tarifa"}}})
+    e = extraer_bloque(bloque_sp, P_VALOR, cli(tmp_path, texto), [], [])
+    sp = {c.campo_key: c for c in e.campos}[SP]
+    assert sp.semaforo_valor == "amarillo" and sp.motivo_valor.startswith("cita_no_verificada")
+    assert e.intentos == 1  # la cita del valor no provoca reintento (no cuesta llamadas)
+
+
+def test_bloque_no_encontrado_queda_sin_extraccion(tmp_path):
+    e = extraer_bloque(bloque_sp, P_VALOR, cli(tmp_path, ok_json(estado="NO_ENCONTRADO")), [], [])
+    assert e.resumen_bloque == "sin_extraccion"
+    assert all(c.semaforo_valor == "sin_extraccion" for c in e.campos)

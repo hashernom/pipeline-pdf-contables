@@ -1,0 +1,599 @@
+"""Semáforo por valor: verde solo si un programa comprobó el valor contra el PDF.
+
+Determinista, sin segundo modelo. La unidad de decisión es el valor de un campo, no el bloque.
+Un valor es verde solo si pasa todas las comprobaciones que le tocan:
+
+a. **Cita**: su cita (propia o, en extracciones viejas, la del bloque) aparece literal en su
+   folio (`verificar_cita` con estado `pasa`, sin repartirse entre dos folios).
+b. **ICA**: el artículo de la cita no es de otro tributo (`semaforo_estricto.tributo_ajeno`) y
+   el encabezado que decide nombra el ICA (`nombra_ica`).
+c. **Números**: el número (en por mil para las tarifas, R10) aparece en la cita, con su unidad
+   compatible (0,7 % = 7 por mil). Un número vacío, 0 o `no_aplica` no se comprueba: amarillo.
+d. **`si`**: el concepto del campo (raíces escritas a mano, `semaforo_estricto.CONCEPTOS`)
+   aparece en la cita o en el artículo citado, y no solo en una frase que lo niega (R11).
+e. **`no`**: el concepto no aparece en NINGÚN artículo del ICA del documento (R02). Si aparece
+   en alguno, el valor es amarillo (posible `si` omitido). La búsqueda de ausencia es más
+   permisiva que la de presencia (ventana de palabras más ancha y sinónimos extra en
+   `CONCEPTOS_AUSENCIA`): un error aquí pinta de verde un `no` errado, así que ante la duda
+   el concepto «aparece».
+
+Campos genéricos (otra, otros, cuál) y texto libre: no hay concepto que buscar; verde solo con
+una cita PROPIA del valor, verificada y del ICA. Una cita prestada del bloque (extracciones
+viejas) no es evidencia del «otro» elemento. Un `no` genérico nunca es verde: afirmar que no
+hay ningún elemento adicional no se puede comprobar con palabras clave.
+
+La regla, la línea de base y los riesgos están en `docs/informes/verde-verificado.md`.
+"""
+from __future__ import annotations
+
+import csv
+import re
+from bisect import bisect_left
+import threading
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from motor.catalogo import Bloque, Campo, Catalogo
+from motor.normalizar import texto_busqueda, valor_canonico
+from motor.semaforo_estricto import (CAMPOS_GENERICOS, Contexto, _ENC_ARTICULO, _ENC_SUPERIOR,
+                                     MAX_ENCABEZADOS, _es_encabezado_tributo, _lineas,
+                                     _titulo_articulo, _titulo_superior, conceptos,
+                                     tributo_ajeno, ubicar)
+from motor.verificacion import ResultadoCita, verificar_cita
+
+VERDE, AMARILLO, SIN_EXTRACCION = "verde", "amarillo", "sin_extraccion"
+TODO_VERDE, PARCIAL = "todo_verde", "parcial"
+# Ventana (palabras) de la búsqueda de ausencia en todo el documento: más ancha que la de
+# presencia, para que un `no` solo sea verde si el concepto de verdad no está.
+VENTANA_AUSENCIA = 20
+# Palabras antes del concepto en que una negación lo anula ("no son sujetos pasivos los ...").
+VENTANA_NEGACION = 6
+_NEGACIONES = {"no", "ni", "excepto", "salvo", "exceptuan", "exceptua", "exceptuados",
+               "exceptuadas", "excluyen", "excluidos", "excluidas", "exclusion", "tampoco"}
+# Hojas cuyo tema ya es una negación ("no se gravan las siguientes actividades"): ahí la
+# negación no anula el concepto.
+HOJAS_SIN_NEGACION = ("Actividades No Sujetas",)
+# b estricto: el encabezado que decide (título del artículo, capítulo...) debe NOMBRAR el ICA; no
+# basta con que no sea de otro tributo (un artículo general de sujetos pasivos de todo el
+# estatuto no es evidencia del ICA). Medido en ajuste: -2 verdes errados, -0,8 pp de cobertura.
+EXIGIR_ICA_POSITIVO = True
+
+# Concepto de la presencia de cada bloque (sufijo de la clave del bloque -> alternativas).
+CONCEPTOS_PRESENCIA: dict[str, list[list[str]]] = {
+    "sujeto_activo": [["sujeto", "activo"]],
+    "sujeto_pasivos": [["sujeto", "pasivo"], ["contrib"]],
+    "hecho_generador": [["hecho", "genera"], ["hecho", "imponi"]],
+    "hecho_imponible": [["hecho", "imponi"], ["materia", "imponi"]],
+    "periodo_gravable": [["period"]],
+    "causacion_del_ingreso_para_el_ica": [["causac"], ["causa"]],
+    "causacion_de_los_servicios_publicos_domiciliarios_para_el_ica":
+        [["servic", "public", "domici"]],
+    "base_gravable": [["base", "gravab"]],
+    "base_gravable_especial": [["base", "gravab"]],
+    "base_presunta_minima": [["presun"], ["base", "minima"], ["impues", "minimo"]],
+    "evidencia_de_la_disminucion_de_la_base_gravable": [["soport"], ["prueba"], ["deducc"],
+                                                        ["conserv"]],
+    "actividades_ocasionales": [["ocasion"]],
+    "anticipo": [["anticip"]],
+    "actividades_no_sujetas": [["no", "sujeta"], ["no", "grava"], ["no", "causan"]],
+    "tarifas_actividades_economicas": [["tarifa"]],
+    "tarifas_de_ica_e_commerce": [["electro"], ["digita"], ["plataf"], ["virtua"]],
+}
+
+# Conceptos de presencia más estrictos que los del semáforo estricto (que quedan congelados):
+# para que un `si` sea verde el texto debe nombrar el elemento, no algo vecino. Una raíz que
+# termina en "$" exige la palabra exacta ("nacion$" no acepta "nacional"). Calibrado con los
+# verdes errados del grupo de ajuste (ver el informe).
+CONCEPTOS_VERDE: dict[str, list[list[str]]] = {
+    # "industrial" suelto también es la Clasificación Industrial Internacional Uniforme (CIIU)
+    "industriales": [["industriales$"], ["sede", "fabril"]],
+    "empresas_industriales_y_comerciales_del_estado": [["industrial", "comercial", "estado"],
+                                                       ["eice$"]],
+    "persona_juridica": [["juridic"]],
+    "departamento": [["departamentos$"], ["departamento$", "nacion$"]],
+    "nacion": [["nacion$"]],
+    "fiducias": [["fiduc"]],
+    "realizacion_directa": [["directa"], ["si$", "mism"]],
+    "con_establecimiento": [["con$", "estable"]],
+    "anual": [["anual"], ["enero", "diciemb"]],
+    "mensual": [["mensual"]],
+    "faccion_del_ano_inicio_fin": [["inici"], ["fraccion"], ["faccion"]],
+    "energia_electrica_de_empresas_no_generadoras": [["energi", "no$", "genera"],
+                                                      ["empres", "no$", "genera"]],
+    "ley_1819_de_2016": [["1819$"]],
+    "distribuido_de_gas_propano": [["propano"], ["gas$", "licuad"], ["glp$"]],
+    "temporales_y_aseo_y_vigilancia": [["servic", "tempora"], ["empres", "tempora"], ["aseo$"],
+                                       ["vigilan"]],
+    "ips_eps_arl_y_ars": [["eps$"], ["ips$"], ["arl$"], ["ars$"], ["promot", "salud"],
+                          ["prestad", "salud"], ["riesgo", "labora"]],
+    "margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_mayorista":
+        [["mayorist"]],
+    "margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_minorista":
+        [["minorist"]],
+    "distribucion_de_ingresos_transporte_terrestre_entre_empresa_y_propietario":
+        [["transpo", "terrest"], ["propiet", "vehicul"], ["transpo", "propiet"]],
+    "asociaciones_profesionales_sin_lucro": [["asocia", "profesi"], ["colegi", "profesi"]],
+    "establecimientos_educativos_publicos": [["educa", "public"], ["educa", "oficial"],
+                                             ["educa", "estado"]],
+    "mercancia_en_transito_ley_26_de_1904": [["mercanc", "transit"], ["1904$"]],
+    "hospitales_vinculados_al_sistema_de_salud": [["hospit"]],
+    "ips_y_eps_por_los_ingresos_del_pos": [["pos$"], ["eps$"], ["ips$"],
+                                           ["plan", "obligat", "salud"]],
+}
+
+# Sinónimos extra solo para la búsqueda de ausencia (amplían, nunca restringen): un `no` es
+# verde solo si tampoco aparece ninguna de estas formas.
+CONCEPTOS_AUSENCIA: dict[str, list[list[str]]] = {
+    "persona_natural": [["natural"]],
+    "persona_juridica": [["juridic"]],
+    "sociedad_de_hecho": [["hecho", "socied"]],
+    "comunidades_organizadas": [["comunid"]],
+    "sucesiones_iliquidas": [["sucesi"]],
+    "uniones_temporales": [["tempora"]],
+    "patrimonios_autonomos": [["patrim"], ["fidei"]],
+    "fiducias": [["fiduc"], ["fidei"]],
+    "cuentas_de_participacion": [["partici"]],
+    "entidades_sin_animo_de_lucro": [["lucro"], ["coopera"], ["fundaci"], ["corpora"]],
+    "establecimientos_publicos": [["estable", "public"], ["entida", "public"]],
+    "empresas_industriales_y_comerciales_del_estado": [["estado"], ["eice"]],
+    "sociedades_de_economia_mixta": [["mixta"]],
+    "unidades_administrativas_con_regimen_especial": [["regime", "especi"],
+                                                      ["unidad", "adminis"]],
+    "departamento": [["departa"]],
+    "nacion": [["nacion"]],
+    "realizacion_indirecta": [["indirec"], ["terce"], ["interpu"]],
+    "de_forma_permanente": [["permane"], ["habitual"], ["continu"]],
+    "de_forma_ocasional": [["ocasion"], ["transit"], ["tempora"], ["esporad"]],
+    "sin_establecimiento": [["sin", "estable"], ["sin", "sede"], ["ambulan"]],
+    "fecha_de_generacion_del_primer_ingreso_gravable": [["primer"], ["ingreso", "gravab"]],
+    "realizacion_del_ingreso_art_28_et": [["28"], ["realiz"]],
+    "ley_14_de_1983": [["14"], ["1333"], ["1983"]],
+    "ley_1819_de_2016": [["1819"], ["28"], ["2016"]],
+    "valor_expresado_uvt": [["uvt"], ["unidad", "valor"]],
+    "valor_expresado_smmlv": [["salari"], ["sml"], ["smm"]],
+    "asociaciones_profesionales_sin_lucro": [["profesi"], ["asocia"]],
+    "asociaciones_gremiales_sin_lucro": [["gremia"], ["asocia"]],
+    "establecimientos_educativos_publicos": [["educa"], ["ensena"], ["escuel"], ["colegi"]],
+    "hospitales_vinculados_al_sistema_de_salud": [["hospit"], ["salud"], ["clinic"]],
+    "ips_y_eps_por_los_ingresos_del_pos": [["salud"], ["pos"], ["eps"], ["ips"], ["sgsss"]],
+    "registrarse_en_ica": [["regist"], ["inscri"], ["matric"]],
+    "declarar_ica": [["declar"]],
+}
+
+
+# ---- índice del documento (una vez por documento y por hilo) ----
+
+@dataclass
+class Documento:
+    paginas: dict[int, str | None]
+    palabras: list[str] = field(default_factory=list)
+    linea_de_palabra: list[int] = field(default_factory=list)
+    lineas: list = field(default_factory=list)
+    tributo_de_linea: list[str | None] = field(default_factory=list)
+    _citas: dict = field(default_factory=dict)
+    _contextos: dict = field(default_factory=dict)
+    _raices: dict = field(default_factory=dict)
+
+    def posiciones(self, raiz: str) -> list[int]:
+        if raiz not in self._raices:
+            self._raices[raiz] = [i for i, p in enumerate(self.palabras) if _coincide(p, raiz)]
+        return self._raices[raiz]
+
+    def verificar(self, cita: str, pagina: str) -> ResultadoCita:
+        k = (cita, pagina)
+        if k not in self._citas:
+            self._citas[k] = verificar_cita(cita, pagina, self.paginas)
+        return self._citas[k]
+
+    def ubicar(self, cita: str, pagina: int) -> Contexto | None:
+        k = (cita, pagina)
+        if k not in self._contextos:
+            self._contextos[k] = ubicar(cita, pagina, self.paginas)
+        return self._contextos[k]
+
+
+def _tributos_por_linea(lineas: list) -> list[str | None]:
+    """Tributo ajeno (o None = ICA o sin saber) del artículo al que pertenece cada línea.
+
+    Misma decisión que `tributo_ajeno` sobre `ubicar`: título del artículo y, hacia atrás,
+    hasta `MAX_ENCABEZADOS` capítulos, títulos o líneas en mayúsculas que nombran un tributo."""
+    salida: list[str | None] = []
+    encabezados: list[str] = []
+    actual: str | None = None
+    for i, l in enumerate(lineas):
+        if _ENC_ARTICULO.match(l.crudo):
+            ctx = Contexto("", _titulo_articulo(lineas, i),
+                           list(reversed(encabezados[-MAX_ENCABEZADOS:])))
+            actual = tributo_ajeno(ctx)
+        elif _ENC_SUPERIOR.match(l.crudo) or _es_encabezado_tributo(l):
+            texto = (_titulo_superior(lineas, i) if _ENC_SUPERIOR.match(l.crudo) else l.norm)
+            encabezados.append(texto)
+            # texto suelto antes del primer artículo de la sección: decide el encabezado
+            actual = tributo_ajeno(Contexto("", "", list(reversed(encabezados[-MAX_ENCABEZADOS:]))))
+        salida.append(actual)
+    return salida
+
+
+_CACHE = threading.local()
+
+
+def documento(paginas: dict[int, str | None]) -> Documento:
+    previo = getattr(_CACHE, "doc", None)
+    if previo is not None and previo.paginas is paginas:
+        return previo
+    lineas = _lineas(paginas)
+    doc = Documento(paginas, lineas=lineas)
+    for p, i in _tokens_con_origen([(l.norm, i) for i, l in enumerate(lineas)]):
+        doc.palabras.append(p)
+        doc.linea_de_palabra.append(i)
+    doc.tributo_de_linea = _tributos_por_linea(lineas)
+    _CACHE.doc = doc
+    return doc
+
+
+# ---- conceptos ----
+
+def _sufijo(key: str) -> str:
+    return key.rsplit(".", 1)[-1]
+
+
+def es_generico(campo: Campo | None) -> bool:
+    return campo is not None and (_sufijo(campo.key) in CAMPOS_GENERICOS
+                                  or campo.tipo == "texto_libre")
+
+
+def concepto_de(campo: Campo | None, bloque: Bloque) -> list[list[str]] | None:
+    """Concepto que debe aparecer para que un `si` sea verde (estricto)."""
+    if campo is None:
+        return CONCEPTOS_PRESENCIA.get(_sufijo(bloque.key))
+    return CONCEPTOS_VERDE.get(_sufijo(campo.key)) or conceptos(campo)
+
+
+def concepto_ausencia(campo: Campo) -> list[list[str]]:
+    """Concepto amplio para la búsqueda de ausencia de un `no`: la unión del estricto, el del
+    semáforo estricto y los sinónimos de `CONCEPTOS_AUSENCIA` (más formas = más amarillo)."""
+    alts: list[list[str]] = []
+    for fuente in (CONCEPTOS_VERDE.get(_sufijo(campo.key)), conceptos(campo),
+                   CONCEPTOS_AUSENCIA.get(_sufijo(campo.key))):
+        alts += [a for a in (fuente or []) if a not in alts]
+    return alts
+
+
+def _coincide(palabra: str, raiz: str) -> bool:
+    return palabra == raiz[:-1] if raiz.endswith("$") else palabra.startswith(raiz)
+
+
+_ICA_FRASE = {("industria", "y", "comercio"), ("industria", "e", "comercio")}
+
+
+def tokens(texto_norm: str) -> list[str]:
+    """Palabras de un texto normalizado con «industria y comercio» colapsado en «ica»: el
+    nombre del impuesto no sostiene «industriales» ni «comercio»."""
+    return [p for p, _ in _tokens_con_origen([(texto_norm, 0)])]
+
+
+def _tokens_con_origen(partes: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    planas = [(p, o) for t, o in partes for p in t.split()]
+    salida: list[tuple[str, int]] = []
+    i = 0
+    while i < len(planas):
+        if tuple(p for p, _ in planas[i:i + 3]) in _ICA_FRASE:
+            salida.append(("ica", planas[i][1]))
+            i += 3
+        else:
+            salida.append(planas[i])
+            i += 1
+    return salida
+
+
+def apariciones(alternativas: list[list[str]], palabras: list[str], ventana: int,
+                posiciones: Callable[[str], list[int]] | None = None) -> list[int]:
+    """Posiciones (de la primera raíz) donde alguna alternativa tiene todas sus raíces cerca."""
+    salida: set[int] = set()
+    for alt in alternativas:
+        pos = [posiciones(r) if posiciones else
+               [i for i, p in enumerate(palabras) if _coincide(p, r)] for r in alt]
+        if not all(pos):
+            continue
+        for i in pos[0]:
+            if all(_cerca(ps, i, ventana) for ps in pos[1:]):
+                salida.add(i)
+    return sorted(salida)
+
+
+def _cerca(ordenadas: list[int], i: int, ventana: int) -> bool:
+    k = bisect_left(ordenadas, i - ventana)
+    return k < len(ordenadas) and ordenadas[k] <= i + ventana
+
+
+def _negada(palabras: list[str], i: int) -> bool:
+    return bool(_NEGACIONES.intersection(palabras[max(0, i - VENTANA_NEGACION):i]))
+
+
+def concepto_afirmado(alternativas: list[list[str]], texto: str, negacion: bool) -> str:
+    """"si" si el concepto aparece sin negación cerca; "negado" si solo aparece negado;
+    "no" si no aparece."""
+    palabras = tokens(texto)
+    pos = apariciones(alternativas, palabras, 8)
+    if not pos:
+        return "no"
+    if not negacion or any(not _negada(palabras, i) for i in pos):
+        return "si"
+    return "negado"
+
+
+def concepto_en_ica(alternativas: list[list[str]], doc: Documento) -> int | None:
+    """Folio de la primera aparición del concepto en un artículo del ICA (o de tributo
+    desconocido); None si no aparece en ninguno."""
+    for i in apariciones(alternativas, doc.palabras, VENTANA_AUSENCIA, doc.posiciones):
+        li = doc.linea_de_palabra[i]
+        if doc.tributo_de_linea[li] is None:
+            return doc.lineas[li].pagina
+    return None
+
+
+# ---- decisión por valor ----
+
+@dataclass
+class Evidencia:
+    """Lo que el modelo dio para un valor."""
+    valor: str | None
+    cita: str | None = None
+    pagina: str = ""  # folio anotado, tal como vino
+    propia: bool = False  # la cita es del valor (prompt nuevo), no prestada del bloque
+    no_regulado: bool = False  # el modelo marcó que el tema no está regulado
+
+
+@dataclass
+class Decision:
+    semaforo: str
+    motivos: list[str]
+    pagina_encontrada: int | None = None
+
+    @property
+    def motivo(self) -> str:
+        return ";".join(self.motivos)
+
+
+_NUM = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)(?![\d])")
+_PORCENTAJE = re.compile(r"^\s*(%|por\s*ciento|porciento)", re.IGNORECASE)
+_POR_MIL = re.compile(r"^\s*(‰|o/oo|0/00|por\s*mil|x\s*mil|x\s*1\.?000|por\s*1\.?000|"
+                      r"\*\s*1\.?000|mil\b)", re.IGNORECASE)
+
+
+def _decimales(token: str) -> set[Decimal]:
+    """Lecturas posibles de un número escrito ("1.000" = 1000 o 1; "4,5" = 4.5)."""
+    lecturas = {token.replace(",", "."), token.replace(".", "").replace(",", ".")}
+    salida = set()
+    for t in lecturas:
+        try:
+            salida.add(Decimal(t))
+        except InvalidOperation:
+            pass
+    return salida
+
+
+# Antes de un número que no es un valor: referencia normativa, código o fecha.
+_REFERENCIA = re.compile(r"(art[ií]culos?|art\.?|arts\.?|ley|leyes|decreto|acuerdo|resoluci[oó]n|"
+                         r"c[oó]digo|ciiu|par[aá]grafo|numeral|literal|inciso|no\.|n[º°]|"
+                         r"a[nñ]o|vigencia|(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+                         r"septiembre|setiembre|octubre|noviembre|diciembre)\s+de)\s*$",
+                         re.IGNORECASE)
+_DESPUES_FECHA = re.compile(r"^\s*(de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+                            r"septiembre|setiembre|octubre|noviembre|diciembre)|°|º)",
+                            re.IGNORECASE)
+_RANGO = re.compile(r"(?:\bdel?|\bentre)\s+(\d+(?:[.,]\d+)?)\s*(?:%|por\s*mil|x\s*mil)?\s*"
+                    r"(?:\bal?|\by|\bhasta|-)\s+(\d+(?:[.,]\d+)?)", re.IGNORECASE)
+
+
+def numero_en_cita(valor: str, cita: str, por_mil: bool) -> bool:
+    """True si el número `valor` aparece en la cita como valor. En tarifas (`por_mil`) el número
+    de la cita se lleva a por mil según la unidad que lo sigue: "0,7 %" sostiene 7; "7 %" no
+    sostiene 7. No cuentan los extremos de un rango («del 2 al 8 por mil» es la horquilla de
+    la categoría, no la tarifa de una sección) ni los números de referencias normativas,
+    códigos o fechas («artículo 8», «Acuerdo 020», «30 de noviembre»)."""
+    try:
+        objetivo = Decimal(valor)
+    except InvalidOperation:
+        return False
+    cita = cita or ""
+    en_rango = {k for m in _RANGO.finditer(cita) for k in (m.start(1), m.start(2))}
+    for m in _NUM.finditer(cita):
+        if m.start() in en_rango or _REFERENCIA.search(cita[max(0, m.start() - 14):m.start()]):
+            continue
+        resto = cita[m.end():m.end() + 12]
+        if _DESPUES_FECHA.match(cita[m.end():m.end() + 24]):
+            continue
+        for d in _decimales(m.group(1)):
+            if por_mil and _PORCENTAJE.match(resto):
+                d = d * 10
+            if d == objetivo:
+                return True
+    return False
+
+
+_VACIAS_SECCION = {"actividades", "actividad", "otras", "otros", "general", "generales",
+                   "demas", "mayor", "menor", "entre", "sobre", "minimo", "maximo", "comercio"}
+
+
+def concepto_seccion(campo: Campo) -> list[list[str]] | None:
+    """Raíces que la cita de una tarifa debe nombrar: la categoría del acuerdo (industrial,
+    comercial, financiera, servicios) o alguna palabra distintiva del nombre de la sección.
+    «industria y comercio» no cuenta (ver `tokens`)."""
+    from motor import config
+
+    base = _sufijo(campo.key)
+    base = base[:-7] if base.endswith(("_minimo", "_maximo")) else base
+    cat = next((k for k, ini in config.CATEGORIAS_TARIFA_SECCIONES.items()
+                if base.startswith(ini)), None)
+    raiz_cat = {"industrial": "industri", "comercial": "comerci", "financiera": "financ"}
+    alts: list[list[str]] = []
+    if cat:
+        alts.append([raiz_cat[cat]])
+    elif not base.startswith(config.SECCIONES_TARIFA_SIN_CATEGORIA) and campo.key.startswith(
+            config.BLOQUES_TABLA[0]):
+        alts.append(["servic"])
+    nombre = campo.nombre.rsplit(" · ", 1)[0]
+    for p in texto_busqueda(nombre).split():
+        if len(p) >= 5 and p not in _VACIAS_SECCION and [p[:6]] not in alts:
+            alts.append([p[:6]])
+    return alts or None
+
+
+def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
+            paginas: dict[int, str | None]) -> Decision:
+    """Color de un valor. `campo` None es la presencia del bloque."""
+    doc = documento(paginas)
+    valor = valor_canonico(ev.valor) if ev.valor is not None else None
+    if valor is None:
+        return Decision(AMARILLO, ["sin_valor"])
+    tipo = campo.tipo if campo is not None else "si_no"
+    generico = es_generico(campo)
+    motivos: list[str] = []
+    pag_enc: int | None = None
+    ctx: Contexto | None = None
+
+    # a + b: cita literal en su folio y del ICA
+    if not (ev.cita or "").strip():
+        motivos.append("sin_cita")
+    else:
+        ver = doc.verificar(ev.cita, str(ev.pagina or ""))
+        pag_enc = ver.pagina_encontrada
+        if ver.estado != "pasa":
+            motivos.append(f"cita_no_verificada:{ver.estado}")
+        elif ver.entre_paginas:
+            motivos.append("cita_entre_folios")
+        if pag_enc is not None:
+            ctx = doc.ubicar(ev.cita, pag_enc)
+            if ctx is None:
+                motivos.append("sin_ubicacion")
+            else:
+                ajeno = tributo_ajeno(ctx, ev.cita)
+                if ajeno:
+                    motivos.append(f"otro_tributo:{ajeno}")
+                elif EXIGIR_ICA_POSITIVO and not nombra_ica(ctx):
+                    motivos.append("ica_no_nombrado")
+
+    if generico:
+        if not ev.propia:
+            motivos.append("generico_sin_cita_propia")
+        if tipo == "si_no" and valor != "si":
+            motivos.append("generico_no")
+    elif tipo == "numero":
+        if valor in ("no_aplica",) or valor == "0" or not re.fullmatch(r"-?\d+(\.\d+)?", valor):
+            motivos.append("numero_sin_valor")
+        elif not numero_en_cita(valor, ev.cita or "",
+                                bool(campo and campo.unidad == "por_mil")):
+            motivos.append("numero_no_en_cita")
+        elif bloque.hoja == "Tarifas" and campo is not None:
+            seccion = concepto_seccion(campo)
+            if seccion and not concepto_afirmado(seccion, texto_busqueda(ev.cita or ""), False) == "si":
+                motivos.append("seccion_no_en_cita")
+    elif tipo == "si_no":
+        alts = concepto_de(campo, bloque)
+        if alts is None:
+            motivos.append("sin_concepto")
+        elif valor == "si":
+            texto = texto_busqueda(ev.cita or "") + " " + (ctx.region if ctx else "")
+            negacion = campo is not None and bloque.hoja not in HOJAS_SIN_NEGACION
+            estado = concepto_afirmado(alts, texto, negacion)
+            if estado == "no":
+                motivos.append("sin_soporte")
+            elif estado == "negado":
+                motivos.append("si_negado")
+        elif valor == "no":
+            if campo is None:
+                motivos.append("presencia_no")
+            else:
+                folio = concepto_en_ica(concepto_ausencia(campo), doc)
+                if folio is not None:
+                    motivos.append(f"concepto_en_documento:{folio}")
+        else:  # no_aplica
+            motivos.append("no_aplica")
+    return Decision(AMARILLO if motivos else VERDE, motivos, pag_enc)
+
+
+def nombra_ica(ctx: Contexto) -> bool:
+    """True si el encabezado más cercano que decide (título del artículo, capítulos...) nombra
+    el ICA."""
+    from motor.semaforo_estricto import _ICA, OTROS_TRIBUTOS
+
+    for texto in [ctx.titulo_articulo, *ctx.titulos_superiores]:
+        if re.search(_ICA, texto):
+            return True
+        if sum(bool(re.search(p, texto)) for p in OTROS_TRIBUTOS.values()) == 1:
+            return False
+    return False
+
+
+def resumen_bloque(colores: list[str], encontrado: bool) -> str:
+    if not encontrado:
+        return SIN_EXTRACCION
+    return TODO_VERDE if colores and all(c == VERDE for c in colores) else PARCIAL
+
+
+# ---- recálculo sobre CSV de extracción existentes (una cita por bloque) ----
+
+COLUMNAS_VALOR = ["cita_valor", "pagina_valor", "fuente_cita", "pagina_valor_encontrada",
+                  "semaforo_valor", "motivo_valor", "resumen_bloque"]
+
+
+def recalcular_csv(origen: Path, destino: Path, cat: Catalogo,
+                   paginas_de: Callable[[str], dict[int, str | None]],
+                   grupo: str | None = None) -> dict[str, int]:
+    """Escribe en `destino` las filas de `origen` (del `grupo`, si se da) con el semáforo por
+    valor. Una fila sin `cita_valor` toma la cita y el folio del bloque (`fuente_cita` =
+    `bloque`): así se miden las extracciones viejas. Devuelve cuentas por color de valor."""
+    with open(origen, newline="", encoding="utf-8-sig") as fh:
+        lector = csv.DictReader(fh)
+        columnas = list(lector.fieldnames or [])
+        filas = [f for f in lector if grupo is None or f.get("grupo") == grupo]
+    columnas += [c for c in COLUMNAS_VALOR if c not in columnas]
+    bloques = {b.key: b for b in cat.bloques}
+    por_bloque: dict[tuple[str, str], list[dict]] = {}
+    for f in filas:
+        por_bloque.setdefault((f["sha256"], f["bloque_key"]), []).append(f)
+    cuentas: dict[str, int] = {}
+    cache: tuple[str, dict[int, str | None]] | None = None
+    for (sha, bkey), fs in sorted(por_bloque.items()):
+        encontrado = fs[0].get("estado") == "ENCONTRADO"
+        bloque = bloques.get(bkey)
+        colores = []
+        for f in fs:
+            fuente = (f.get("fuente_cita") or "").strip()
+            propia = (fuente == "propia") if fuente else bool((f.get("cita_valor") or "").strip())
+            if not (f.get("cita_valor") or "").strip():
+                f["cita_valor"], f["pagina_valor"] = f.get("cita", ""), f.get("pagina", "")
+            f["fuente_cita"] = "propia" if propia else "bloque"
+            if not encontrado or bloque is None:
+                f["semaforo_valor"], f["motivo_valor"] = SIN_EXTRACCION, ""
+                f["pagina_valor_encontrada"] = ""
+                continue
+            if cache is None or cache[0] != sha:
+                cache = (sha, paginas_de(sha))
+            campo = next((c for c in bloque.campos if c.key == f["campo_key"]), None)
+            if campo is None and f.get("rol") != "presencia" and f["campo_key"] != bloque.presencia_key:
+                f["semaforo_valor"], f["motivo_valor"] = AMARILLO, "campo_desconocido"
+                f["pagina_valor_encontrada"] = ""
+                colores.append(AMARILLO)
+                continue
+            pag = (f.get("pagina_valor") or "").strip()
+            pag = str(int(float(pag))) if re.fullmatch(r"\d+(\.0+)?", pag) else pag
+            d = decidir(campo, bloque, Evidencia(f.get("valor") or None, f["cita_valor"], pag,
+                                                 propia, f.get("no_regulado") == "1"),
+                        cache[1])
+            f["semaforo_valor"], f["motivo_valor"] = d.semaforo, d.motivo
+            f["pagina_valor_encontrada"] = "" if d.pagina_encontrada is None else d.pagina_encontrada
+            colores.append(d.semaforo)
+        res = resumen_bloque(colores, encontrado and bloque is not None)
+        for f in fs:
+            f["resumen_bloque"] = res
+            cuentas[f["semaforo_valor"]] = cuentas.get(f["semaforo_valor"], 0) + 1
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    with open(destino, "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=columnas)
+        w.writeheader()
+        w.writerows(filas)
+    return cuentas
