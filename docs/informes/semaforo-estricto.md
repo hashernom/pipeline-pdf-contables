@@ -85,8 +85,38 @@ Las métricas se calculan con el oro corregido (overlay `motor/catalogo/oro_corr
 |---|---|---|---|---|---|---|
 | ajuste | antes | 91,3 % (1745/1911) | 66,8 % (173/259) | 68,1 % (154/226) | 87,7 % (1911/2179) | 89,2 % (348/390) |
 | ajuste | después | 92,5 % (1612/1743) | 71,7 % (306/427) | 70,8 % (153/216) | 80,0 % (1743/2179) | 83,6 % (326/390) |
-| prueba | antes | _pendiente_ | | | | |
-| prueba | después | _pendiente_ | | | | |
+| prueba | antes | 93,6 % (5647/6031) | 80,1 % (674/841) | 73,9 % (556/752) | 86,5 % (6031/6972) | 87,8 % (1162/1323) |
+| prueba | después | 93,7 % (5072/5413) | 85,6 % (1249/1459) | 75,3 % (522/693) | 77,6 % (5413/6972) | 80,5 % (1065/1323) |
+
+### Lectura
+
+| Grupo | Precisión verde | Cobertura valores | Valores que salen del verde | Errados entre ellos |
+|---|---|---|---|---|
+| ajuste | +1,2 pp | −7,7 pp | 168 | 35 (21 %) |
+| prueba | +0,1 pp | −8,9 pp | 618 | 43 (7 %) |
+
+- **En prueba, la ganancia de precisión no se sostiene.** Prueba se midió una sola vez, con
+  la regla ya congelada. Los valores que salen del verde fallan un 7 %, casi lo mismo que el
+  verde de base (6,4 %). Eso indica que la regla aparta sobre todo bloques buenos. En ajuste
+  apartaba un 21 % de errados. La diferencia muestra que los conceptos escritos a mano quedaron
+  ajustados a los casos de ajuste.
+- **Lo que sí mejora en los dos grupos:**
+  - los verdes todo correctos suben (68,1 → 70,8 % en ajuste; 73,9 → 75,3 % en prueba);
+  - el amarillo queda más limpio (66,8 → 71,7 % y 80,1 → 85,6 %).
+- **Otro tributo es la parte que más rinde por bloque bajado.** En ajuste sumó +0,7 pp por
+  −1,9 pp de cobertura y atrapó los dos sujetos pasivos sacados del predial. En prueba bajó
+  39 bloques; no se revisaron uno por uno.
+- **Recomendación:** el verde gana poco y la cobertura cae casi 9 puntos, así que no vale
+  dejar el soporte por concepto como regla dura de color. Las opciones son:
+  - dejar `otro_tributo` como regla dura y usar `sin_soporte` solo como marca de revisión
+    (la columna `motivo_semaforo` ya la trae);
+  - o pedir citas por campo en el prompt (la regla ya las acepta). Eso exige una corrida
+    nueva con saldo.
+
+  Esta decisión no se tomó aquí: cambiarla después de ver prueba sería calibrar con prueba.
+- El techo de la regla es bajo por diseño. De los 166 errores del verde en ajuste, 68 son `no`
+  donde el oro dice `si` y 24 son tarifas vacías. La regla solo mira los `si`, así que no
+  puede atrapar esos errores.
 
 En ajuste bajaron 22 de los 348 verdes: 5 por `otro_tributo` y 36 motivos `sin_soporte` (un
 bloque puede tener varios). Los 5 de otro tributo incluyen los dos casos de sujetos pasivos

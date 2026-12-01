@@ -10,7 +10,7 @@ El 100 % de citas reales es una garantía del sistema, no una medida del modelo:
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 1.0 % | 87.8 % | 97.0 % (802/827) | 93.6 % | 83.7 % (5838/6972) | 382 |
+| total | 100.0 % | 1.0 % | 80.5 % | 97.0 % (802/827) | 93.6 % | 83.7 % (5838/6972) | 382 |
 
 Cifras con el oro original de la matriz.
 
@@ -24,14 +24,14 @@ La cifra de arriba usa el oro original de la matriz. Esta sección repite el aci
 | Actividades No Sujetas | 86.0 % (1044/1214) | 92.3 % (1120/1214) |
 | Elementos del tributo | 85.8 % (4317/5029) | 92.2 % (4638/5029) |
 | Tarifas | 65.4 % (477/729) | 77.4 % (564/729) |
-| Semáforo verde | 87.3 % (5268/6031) | 93.6 % (5647/6031) |
-| Semáforo amarillo | 67.7 % (569/841) | 80.1 % (674/841) |
+| Semáforo verde | 87.9 % (4756/5413) | 93.7 % (5072/5413) |
+| Semáforo amarillo | 74.1 % (1081/1459) | 85.6 % (1249/1459) |
 | Semáforo sin extracción | 1.0 % (1/100) | 1.0 % (1/100) |
 
 | Semáforo | Bloques correctos, oro original | Bloques correctos, oro corregido |
 |---|---|---|
-| verde | 55.7 % (419/752) | 73.9 % (556/752) |
-| amarillo | 24.0 % (12/50) | 40.0 % (20/50) |
+| verde | 57.3 % (397/693) | 75.3 % (522/693) |
+| amarillo | 31.2 % (34/109) | 49.5 % (54/109) |
 | sin extracción | 0.0 % (0/25) | 0.0 % (0/25) |
 
 Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo discrepaba del oro original y "acuerdo" uno en que coincidía (la corrección lo vuelve discrepante):
@@ -61,16 +61,16 @@ Acierto corregido sin ajustar: 90.7 % (6322/6972); acuerdos sin revisar: 4704; e
 | Actividades No Sujetas | 92.3 % (1120/1214) | 874 | 89.4 % [88.5 % a 90.1 %] |
 | Elementos del tributo | 92.2 % (4638/5029) | 3605 | 89.4 % [88.4 % a 90.1 %] |
 | Tarifas | 77.4 % (564/729) | 225 | 76.1 % [75.7 % a 76.4 %] |
-| Semáforo amarillo | 80.1 % (674/841) | 292 | 78.8 % [78.3 % a 79.1 %] |
+| Semáforo amarillo | 85.6 % (1249/1459) | 710 | 83.7 % [83.0 % a 84.2 %] |
 | Semáforo sin extracción | 1.0 % (1/100) | 0 | 1.0 % [1.0 % a 1.0 %] |
-| Semáforo verde | 93.6 % (5647/6031) | 4412 | 90.7 % [89.8 % a 91.5 %] |
+| Semáforo verde | 93.7 % (5072/5413) | 3994 | 90.8 % [89.8 % a 91.5 %] |
 
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 95.5 % | 96.6 % (86/89) | 96.5 % | 86.0 % (1044/1214) | 40 |
-| Elementos del tributo | 100.0 % | 1.3 % | 94.1 % | 97.0 % (681/702) | 93.1 % | 85.8 % (4317/5029) | 282 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 88.3 % | 96.6 % (86/89) | 96.5 % | 86.0 % (1044/1214) | 40 |
+| Elementos del tributo | 100.0 % | 1.3 % | 86.0 % | 97.0 % (681/702) | 93.1 % | 85.8 % (4317/5029) | 282 |
 | Tarifas | 100.0 % | 0.0 % | 15.0 % | 97.2 % (35/36) | 97.1 % | 65.4 % (477/729) | 60 |
 
 ### Los 10 bloques con peor acierto
@@ -78,30 +78,30 @@ Acierto corregido sin ajustar: 90.7 % (6322/6972); acuerdos sin revisar: 4704; e
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 0.0 % (0/3) | 4 |
-| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 30.0 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 13 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 20.0 % | 60.0 % (6/10) | 100.0 % | 50.9 % (28/55) | 13 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 55.6 % (5/9) | 100.0 % | 55.6 % (5/9) | 13 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 0.0 % | 11.7 % | 100.0 % (35/35) | 97.1 % | 65.7 % (477/726) | 56 |
-| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.3 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 2.2 % | 97.8 % | 94.4 % (67/71) | 94.0 % | 74.1 % (258/348) | 19 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 87.3 % | 100.0 % (45/45) | 91.1 % | 76.9 % (558/726) | 36 |
-| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 77.1 % (249/323) | 13 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 86.3 % (264/306) | 29 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 86.7 % (1004/1158) | 24 |
+| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 82.7 % | 89.3 % (25/28) | 92.0 % | 71.4 % (40/56) | 16 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 2.2 % | 95.6 % | 94.4 % (67/71) | 94.0 % | 74.1 % (258/348) | 19 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 1.9 % | 53.9 % | 100.0 % (45/45) | 91.1 % | 76.9 % (558/726) | 36 |
+| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 95.1 % | 100.0 % (81/81) | 92.6 % | 77.1 % (249/323) | 13 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 89.0 % | 96.2 % (50/52) | 96.0 % | 86.3 % (264/306) | 29 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 91.2 % | 100.0 % (61/61) | 98.4 % | 86.7 % (1004/1158) | 24 |
 
 ### Los 10 bloques con mejor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| elementos_del_tributo.hecho_imponible | 100.0 % | 1.9 % | 95.1 % | 100.0 % (35/35) | 100.0 % | 100.0 % (35/35) | 65 |
-| elementos_del_tributo.sujeto_activo | 100.0 % | 1.9 % | 98.0 % | 98.7 % (77/78) | 90.9 % | 97.4 % (76/78) | 18 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 2.2 % | 95.6 % | 97.8 % (44/45) | 90.9 % | 93.3 % (42/45) | 39 |
-| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 97.9 % | 96.1 % (74/77) | 90.5 % | 92.7 % (508/548) | 13 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 92.3 % | 100.0 % (83/83) | 88.0 % | 90.2 % (1544/1711) | 7 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 1.9 % | 95.1 % | 98.9 % (87/88) | 96.6 % | 88.8 % (703/792) | 3 |
-| elementos_del_tributo.anticipo | 100.0 % | 2.4 % | 97.6 % | 96.4 % (27/28) | 100.0 % | 88.7 % (47/53) | 14 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 97.1 % | 100.0 % (61/61) | 98.4 % | 86.7 % (1004/1158) | 24 |
-| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 95.6 % | 96.2 % (50/52) | 96.0 % | 86.3 % (264/306) | 29 |
-| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 97.1 % | 100.0 % (81/81) | 92.6 % | 77.1 % (249/323) | 13 |
+| elementos_del_tributo.hecho_imponible | 100.0 % | 1.9 % | 92.2 % | 100.0 % (35/35) | 100.0 % | 100.0 % (35/35) | 65 |
+| elementos_del_tributo.sujeto_activo | 100.0 % | 1.9 % | 89.1 % | 98.7 % (77/78) | 90.9 % | 97.4 % (76/78) | 18 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 2.2 % | 90.0 % | 97.8 % (44/45) | 90.9 % | 93.3 % (42/45) | 39 |
+| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 88.7 % | 96.1 % (74/77) | 90.5 % | 92.7 % (508/548) | 13 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 83.7 % | 100.0 % (83/83) | 88.0 % | 90.2 % (1544/1711) | 7 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 1.9 % | 91.2 % | 98.9 % (87/88) | 96.6 % | 88.8 % (703/792) | 3 |
+| elementos_del_tributo.anticipo | 100.0 % | 2.4 % | 95.1 % | 96.4 % (27/28) | 100.0 % | 88.7 % (47/53) | 14 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 91.2 % | 100.0 % (61/61) | 98.4 % | 86.7 % (1004/1158) | 24 |
+| elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 89.0 % | 96.2 % (50/52) | 96.0 % | 86.3 % (264/306) | 29 |
+| elementos_del_tributo.base_gravable | 100.0 % | 1.0 % | 95.1 % | 100.0 % (81/81) | 92.6 % | 77.1 % (249/323) | 13 |
 
 ### Precisión por color del semáforo
 
@@ -109,13 +109,13 @@ El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloq
 
 | Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores | Bloques correctos |
 |---|---|---|---|---|---|---|
-| verde | todas | 1162 | 752 | 5268/6031 | 87.3 % | 55.7 % (419/752) |
-| verde | Actividades No Sujetas | 147 | 84 | 1042/1204 | 86.5 % | 33.3 % (28/84) |
-| verde | Elementos del tributo | 999 | 664 | 4198/4787 | 87.7 % | 58.4 % (388/664) |
+| verde | todas | 1065 | 693 | 4756/5413 | 87.9 % | 57.3 % (397/693) |
+| verde | Actividades No Sujetas | 136 | 78 | 986/1141 | 86.4 % | 32.1 % (25/78) |
+| verde | Elementos del tributo | 913 | 611 | 3742/4232 | 88.4 % | 60.4 % (369/611) |
 | verde | Tarifas | 16 | 4 | 28/40 | 70.0 % | 75.0 % (3/4) |
-| amarillo | todas | 161 | 50 | 569/841 | 67.7 % | 24.0 % (12/50) |
-| amarillo | Actividades No Sujetas | 7 | 2 | 2/4 | 50.0 % | 50.0 % (1/2) |
-| amarillo | Elementos del tributo | 63 | 17 | 118/151 | 78.1 % | 29.4 % (5/17) |
+| amarillo | todas | 258 | 109 | 1081/1459 | 74.1 % | 31.2 % (34/109) |
+| amarillo | Actividades No Sujetas | 18 | 8 | 58/67 | 86.6 % | 50.0 % (4/8) |
+| amarillo | Elementos del tributo | 149 | 70 | 574/706 | 81.3 % | 34.3 % (24/70) |
 | amarillo | Tarifas | 91 | 31 | 449/686 | 65.5 % | 19.4 % (6/31) |
 | sin extracción | todas | 445 | 25 | 1/100 | 1.0 % | 0.0 % (0/25) |
 | sin extracción | Actividades No Sujetas | 54 | 3 | 0/6 | 0.0 % | 0.0 % (0/3) |
@@ -151,7 +151,7 @@ Son contribuyentes del Impuesto de Industria y Comercio, las sociedades de econo
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 81.0 % (1765/2179) | 115 |
+| total | 100.0 % | 0.5 % | 83.6 % | 97.6 % (242/248) | 94.2 % | 81.0 % (1765/2179) | 115 |
 
 Cifras con el oro original de la matriz.
 
@@ -165,14 +165,14 @@ La cifra de arriba usa el oro original de la matriz. Esta sección repite el aci
 | Actividades No Sujetas | 85.1 % (319/375) | 96.0 % (360/375) |
 | Elementos del tributo | 84.3 % (1254/1488) | 91.5 % (1361/1488) |
 | Tarifas | 60.8 % (192/316) | 62.3 % (197/316) |
-| Semáforo verde | 83.6 % (1598/1911) | 91.3 % (1745/1911) |
-| Semáforo amarillo | 64.5 % (167/259) | 66.8 % (173/259) |
+| Semáforo verde | 84.5 % (1473/1743) | 92.5 % (1612/1743) |
+| Semáforo amarillo | 68.4 % (292/427) | 71.7 % (306/427) |
 | Semáforo sin extracción | 0.0 % (0/9) | 0.0 % (0/9) |
 
 | Semáforo | Bloques correctos, oro original | Bloques correctos, oro corregido |
 |---|---|---|
-| verde | 50.4 % (114/226) | 68.1 % (154/226) |
-| amarillo | 37.5 % (6/16) | 37.5 % (6/16) |
+| verde | 52.3 % (113/216) | 70.8 % (153/216) |
+| amarillo | 26.9 % (7/26) | 26.9 % (7/26) |
 | sin extracción | 0.0 % (0/6) | 0.0 % (0/6) |
 
 Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo discrepaba del oro original y "acuerdo" uno en que coincidía (la corrección lo vuelve discrepante):
@@ -202,16 +202,16 @@ Acierto corregido sin ajustar: 88.0 % (1918/2179); acuerdos sin revisar: 1351; e
 | Actividades No Sujetas | 96.0 % (360/375) | 263 | 93.5 % [91.9 % a 94.5 %] |
 | Elementos del tributo | 91.5 % (1361/1488) | 1020 | 89.0 % [87.4 % a 90.0 %] |
 | Tarifas | 62.3 % (197/316) | 68 | 61.6 % [61.1 % a 61.9 %] |
-| Semáforo amarillo | 66.8 % (173/259) | 69 | 65.8 % [65.2 % a 66.2 %] |
+| Semáforo amarillo | 71.7 % (306/427) | 165 | 70.3 % [69.4 % a 70.8 %] |
 | Semáforo sin extracción | 0.0 % (0/9) | 0 | 0.0 % [0.0 % a 0.0 %] |
-| Semáforo verde | 91.3 % (1745/1911) | 1282 | 88.9 % [87.4 % a 89.8 %] |
+| Semáforo verde | 92.5 % (1612/1743) | 1186 | 90.0 % [88.5 % a 91.0 %] |
 
 ### Por hoja
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 92.6 % (25/27) | 96.0 % | 85.1 % (319/375) | 11 |
-| Elementos del tributo | 100.0 % | 0.6 % | 95.5 % | 98.1 % (202/206) | 93.6 % | 84.3 % (1254/1488) | 87 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 88.6 % | 92.6 % (25/27) | 96.0 % | 85.1 % (319/375) | 11 |
+| Elementos del tributo | 100.0 % | 0.6 % | 89.8 % | 98.1 % (202/206) | 93.6 % | 84.3 % (1254/1488) | 87 |
 | Tarifas | 100.0 % | 0.0 % | 18.2 % | 100.0 % (15/15) | 100.0 % | 60.8 % (192/316) | 17 |
 
 ### Los 10 bloques con peor acierto
@@ -219,30 +219,30 @@ Acierto corregido sin ajustar: 88.0 % (1918/2179); acuerdos sin revisar: 1351; e
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 100.0 % (1/1) | 100.0 % | 41.7 % (5/12) | 2 |
-| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 92.9 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
+| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 78.6 % | 75.0 % (6/8) | 83.3 % | 50.0 % (8/16) | 5 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 0.0 % | 10.0 % | 100.0 % (14/14) | 100.0 % | 61.5 % (187/304) | 15 |
 | elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 88.9 % (8/9) | 100.0 % | 72.2 % (13/18) | 1 |
 | elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 30.0 % | 100.0 % (2/2) | 100.0 % | 75.0 % (9/12) | 8 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 3.4 % | 96.4 % | 100.0 % (15/15) | 93.3 % | 77.1 % (185/240) | 8 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 3.4 % | 64.3 % | 100.0 % (15/15) | 93.3 % | 77.1 % (185/240) | 8 |
 | elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 77.8 % (84/108) | 3 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 88.9 % | 100.0 % (19/19) | 89.5 % | 80.9 % (76/94) | 6 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 2 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 85.2 % | 100.0 % (19/19) | 89.5 % | 80.9 % (76/94) | 6 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 96.7 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 2 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 91.7 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
 
 ### Los 10 bloques con mejor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | elementos_del_tributo.hecho_imponible | 100.0 % | 3.3 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 20 |
-| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 93.3 % | 100.0 % (20/20) | 90.0 % | 95.8 % (136/142) | 6 |
+| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 90.0 % | 100.0 % (20/20) | 90.0 % | 95.8 % (136/142) | 6 |
 | elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 100.0 % | 100.0 % (20/20) | 90.0 % | 95.0 % (19/20) | 9 |
 | elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 87.7 % (93/106) | 6 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 100.0 % | 100.0 % (24/24) | 87.5 % | 87.1 % (433/497) | 4 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 100.0 % | 86.6 % (311/359) | 6 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 83.3 % | 100.0 % (24/24) | 87.5 % | 87.1 % (433/497) | 4 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 93.3 % | 100.0 % (19/19) | 100.0 % | 86.6 % (311/359) | 6 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 2 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.8 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 2 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 88.9 % | 100.0 % (19/19) | 89.5 % | 80.9 % (76/94) | 6 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 91.7 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 12 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 96.7 % | 100.0 % (25/25) | 92.0 % | 81.2 % (182/224) | 2 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 85.2 % | 100.0 % (19/19) | 89.5 % | 80.9 % (76/94) | 6 |
 
 ### Precisión por color del semáforo
 
@@ -250,13 +250,13 @@ El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloq
 
 | Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores | Bloques correctos |
 |---|---|---|---|---|---|---|
-| verde | todas | 348 | 226 | 1598/1911 | 83.6 % | 50.4 % (114/226) |
-| verde | Actividades No Sujetas | 43 | 24 | 317/369 | 85.9 % | 16.7 % (4/24) |
-| verde | Elementos del tributo | 299 | 199 | 1242/1466 | 84.7 % | 54.8 % (109/199) |
+| verde | todas | 326 | 216 | 1473/1743 | 84.5 % | 52.3 % (113/216) |
+| verde | Actividades No Sujetas | 39 | 23 | 301/350 | 86.0 % | 17.4 % (4/23) |
+| verde | Elementos del tributo | 281 | 190 | 1133/1317 | 86.0 % | 56.8 % (108/190) |
 | verde | Tarifas | 6 | 3 | 39/76 | 51.3 % | 33.3 % (1/3) |
-| amarillo | todas | 42 | 16 | 167/259 | 64.5 % | 37.5 % (6/16) |
-| amarillo | Actividades No Sujetas | 1 | 1 | 2/2 | 100.0 % | 100.0 % (1/1) |
-| amarillo | Elementos del tributo | 14 | 3 | 12/17 | 70.6 % | 0.0 % (0/3) |
+| amarillo | todas | 64 | 26 | 292/427 | 68.4 % | 26.9 % (7/26) |
+| amarillo | Actividades No Sujetas | 5 | 2 | 18/21 | 85.7 % | 50.0 % (1/2) |
+| amarillo | Elementos del tributo | 32 | 12 | 121/166 | 72.9 % | 8.3 % (1/12) |
 | amarillo | Tarifas | 27 | 12 | 153/240 | 63.7 % | 41.7 % (5/12) |
 | sin extracción | todas | 120 | 6 | 0/9 | 0.0 % | 0.0 % (0/6) |
 | sin extracción | Actividades No Sujetas | 16 | 2 | 0/4 | 0.0 % | 0.0 % (0/2) |
@@ -294,7 +294,7 @@ PARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Na
 
 | Corrida | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| total | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 77.1 % (1680/2179) | 104 |
+| total | 100.0 % | 0.3 % | 82.7 % | 94.0 % (233/248) | 92.3 % | 77.1 % (1680/2179) | 104 |
 
 Cifras con el oro original de la matriz.
 
@@ -308,14 +308,14 @@ La cifra de arriba usa el oro original de la matriz. Esta sección repite el aci
 | Actividades No Sujetas | 79.7 % (299/375) | 89.9 % (337/375) |
 | Elementos del tributo | 83.9 % (1248/1488) | 90.4 % (1345/1488) |
 | Tarifas | 42.1 % (133/316) | 43.0 % (136/316) |
-| Semáforo verde | 84.8 % (1534/1809) | 92.1 % (1666/1809) |
-| Semáforo amarillo | 51.5 % (141/274) | 53.3 % (146/274) |
+| Semáforo verde | 85.7 % (1409/1644) | 93.2 % (1533/1644) |
+| Semáforo amarillo | 60.6 % (266/439) | 63.6 % (279/439) |
 | Semáforo sin extracción | 5.2 % (5/96) | 6.2 % (6/96) |
 
 | Semáforo | Bloques correctos, oro original | Bloques correctos, oro corregido |
 |---|---|---|
-| verde | 50.0 % (109/218) | 65.6 % (143/218) |
-| amarillo | 40.0 % (6/15) | 40.0 % (6/15) |
+| verde | 51.2 % (104/203) | 69.0 % (140/203) |
+| amarillo | 36.7 % (11/30) | 30.0 % (9/30) |
 | sin extracción | 0.0 % (0/15) | 13.3 % (2/15) |
 
 Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo discrepaba del oro original y "acuerdo" uno en que coincidía (la corrección lo vuelve discrepante):
@@ -337,8 +337,8 @@ Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo disc
 
 | Hoja | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| Actividades No Sujetas | 100.0 % | 0.0 % | 97.7 % | 88.9 % (24/27) | 91.7 % | 79.7 % (299/375) | 12 |
-| Elementos del tributo | 100.0 % | 0.0 % | 98.0 % | 95.1 % (196/206) | 92.3 % | 83.9 % (1248/1488) | 77 |
+| Actividades No Sujetas | 100.0 % | 0.0 % | 84.1 % | 88.9 % (24/27) | 91.7 % | 79.7 % (299/375) | 12 |
+| Elementos del tributo | 100.0 % | 0.0 % | 89.5 % | 95.1 % (196/206) | 92.3 % | 83.9 % (1248/1488) | 77 |
 | Tarifas | 100.0 % | 3.3 % | 10.3 % | 86.7 % (13/15) | 92.3 % | 42.1 % (133/316) | 15 |
 
 ### Los 10 bloques con peor acierto
@@ -346,30 +346,30 @@ Correcciones evaluadas por regla; "desacuerdo" es un valor en que el modelo disc
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | tarifas.tarifas_de_ica_e_commerce | 100.0 % | 0.0 % | 100.0 % | 0.0 % (0/1) | n/d | 33.3 % (4/12) | 2 |
-| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 42.9 % | 50.0 % (1/2) | 100.0 % | 41.7 % (5/12) | 6 |
+| elementos_del_tributo.base_presunta_minima | 100.0 % | 0.0 % | 28.6 % | 50.0 % (1/2) | 100.0 % | 41.7 % (5/12) | 6 |
 | tarifas.tarifas_actividades_economicas | 100.0 % | 3.6 % | 3.7 % | 92.9 % (13/14) | 92.3 % | 42.4 % (129/304) | 13 |
-| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 93.3 % | 75.0 % (6/8) | 66.7 % | 50.0 % (8/16) | 6 |
+| actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a | 100.0 % | 0.0 % | 66.7 % | 75.0 % (6/8) | 66.7 % | 50.0 % (8/16) | 6 |
 | elementos_del_tributo.anticipo | 100.0 % | 0.0 % | 100.0 % | 77.8 % (7/9) | 100.0 % | 66.7 % (12/18) | 0 |
-| elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 96.4 % | 93.3 % (14/15) | 92.9 % | 71.2 % (171/240) | 8 |
+| elementos_del_tributo.base_gravable_especial | 100.0 % | 0.0 % | 64.3 % | 93.3 % (14/15) | 92.9 % | 71.2 % (171/240) | 8 |
 | elementos_del_tributo.base_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (27/27) | 100.0 % | 78.7 % (85/108) | 3 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 78.7 % (74/94) | 7 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 81.1 % (291/359) | 6 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.4 % (189/224) | 2 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 71.4 % | 100.0 % (19/19) | 89.5 % | 78.7 % (74/94) | 7 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 93.1 % | 94.7 % (18/19) | 100.0 % | 81.1 % (291/359) | 6 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 96.7 % | 100.0 % (25/25) | 96.0 % | 84.4 % (189/224) | 2 |
 
 ### Los 10 bloques con mejor acierto
 
 | Bloque | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
 | elementos_del_tributo.hecho_imponible | 100.0 % | 0.0 % | 100.0 % | 100.0 % (7/7) | 100.0 % | 100.0 % (7/7) | 21 |
-| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 100.0 % | 100.0 % (20/20) | 80.0 % | 95.8 % (136/142) | 4 |
-| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 96.7 % | 100.0 % (24/24) | 87.5 % | 89.1 % (443/497) | 4 |
+| elementos_del_tributo.periodo_gravable | 100.0 % | 0.0 % | 96.3 % | 100.0 % (20/20) | 80.0 % | 95.8 % (136/142) | 4 |
+| elementos_del_tributo.sujeto_pasivos | 100.0 % | 0.0 % | 86.7 % | 100.0 % (24/24) | 87.5 % | 89.1 % (443/497) | 4 |
 | elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (18/18) | 100.0 % | 86.8 % (92/106) | 6 |
 | elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable | 100.0 % | 0.0 % | 100.0 % | 85.7 % (6/7) | 100.0 % | 85.7 % (6/7) | 3 |
-| elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 100.0 % | 85.0 % (17/20) | 82.4 % | 85.0 % (17/20) | 5 |
-| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 100.0 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 8 |
-| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 100.0 % | 100.0 % (25/25) | 96.0 % | 84.4 % (189/224) | 2 |
-| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 100.0 % | 94.7 % (18/19) | 100.0 % | 81.1 % (291/359) | 6 |
-| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 100.0 % | 100.0 % (19/19) | 89.5 % | 78.7 % (74/94) | 7 |
+| elementos_del_tributo.sujeto_activo | 100.0 % | 0.0 % | 95.7 % | 85.0 % (17/20) | 82.4 % | 85.0 % (17/20) | 5 |
+| elementos_del_tributo.actividades_ocasionales | 100.0 % | 0.0 % | 95.0 % | 84.6 % (11/13) | 90.9 % | 84.6 % (11/13) | 8 |
+| elementos_del_tributo.hecho_generador | 100.0 % | 0.0 % | 96.7 % | 100.0 % (25/25) | 96.0 % | 84.4 % (189/224) | 2 |
+| actividades_no_sujetas.actividades_no_sujetas | 100.0 % | 0.0 % | 93.1 % | 94.7 % (18/19) | 100.0 % | 81.1 % (291/359) | 6 |
+| elementos_del_tributo.causacion_del_ingreso_para_el_ica | 100.0 % | 0.0 % | 71.4 % | 100.0 % (19/19) | 89.5 % | 78.7 % (74/94) | 7 |
 
 ### Precisión por color del semáforo
 
@@ -377,13 +377,13 @@ El color es el semáforo del bloque extraído; `sin extracción` agrupa los bloq
 
 | Color | Hoja | Bloques | Bloques evaluables | Valores correctos | Acierto en valores | Bloques correctos |
 |---|---|---|---|---|---|---|
-| verde | todas | 336 | 218 | 1534/1809 | 84.8 % | 50.0 % (109/218) |
-| verde | Actividades No Sujetas | 43 | 23 | 297/350 | 84.9 % | 13.0 % (3/23) |
-| verde | Elementos del tributo | 290 | 194 | 1230/1434 | 85.8 % | 54.6 % (106/194) |
+| verde | todas | 305 | 203 | 1409/1644 | 85.7 % | 51.2 % (104/203) |
+| verde | Actividades No Sujetas | 37 | 22 | 297/348 | 85.3 % | 13.6 % (3/22) |
+| verde | Elementos del tributo | 265 | 180 | 1105/1271 | 86.9 % | 56.1 % (101/180) |
 | verde | Tarifas | 3 | 1 | 7/25 | 28.0 % | 0.0 % (0/1) |
-| amarillo | todas | 33 | 15 | 141/274 | 51.5 % | 40.0 % (6/15) |
-| amarillo | Actividades No Sujetas | 1 | 1 | 2/2 | 100.0 % | 100.0 % (1/1) |
-| amarillo | Elementos del tributo | 6 | 2 | 17/22 | 77.3 % | 0.0 % (0/2) |
+| amarillo | todas | 64 | 30 | 266/439 | 60.6 % | 36.7 % (11/30) |
+| amarillo | Actividades No Sujetas | 7 | 2 | 2/4 | 50.0 % | 50.0 % (1/2) |
+| amarillo | Elementos del tributo | 31 | 16 | 142/185 | 76.8 % | 31.2 % (5/16) |
 | amarillo | Tarifas | 26 | 12 | 122/250 | 48.8 % | 41.7 % (5/12) |
 | sin extracción | todas | 141 | 15 | 5/96 | 5.2 % | 0.0 % (0/15) |
 | sin extracción | Actividades No Sujetas | 16 | 3 | 0/23 | 0.0 % | 0.0 % (0/3) |
@@ -493,8 +493,8 @@ De 226 acuerdos, 1 viene partido en varios archivos (`_ParteN`). Un bloque se da
 
 | Estrategia | Citas reales | Citas rechazadas | Citas en verde | Cobertura | Página correcta | Acierto en valores | Hallazgos sin referencia |
 |---|---|---|---|---|---|---|---|
-| localizada | 100.0 % | 0.3 % | 91.1 % | 94.0 % (233/248) | 92.3 % | 77.1 % (1680/2179) | 104 |
-| completa | 100.0 % | 0.5 % | 89.2 % | 97.6 % (242/248) | 94.2 % | 81.0 % (1765/2179) | 115 |
+| localizada | 100.0 % | 0.3 % | 82.7 % | 94.0 % (233/248) | 92.3 % | 77.1 % (1680/2179) | 104 |
+| completa | 100.0 % | 0.5 % | 83.6 % | 97.6 % (242/248) | 94.2 % | 81.0 % (1765/2179) | 115 |
 
 Estrategia elegida: **completa** (gana la de mejores citas reales y, a igualdad, la de mejor acierto; si empatan, `localizada` por costo y velocidad).
 
