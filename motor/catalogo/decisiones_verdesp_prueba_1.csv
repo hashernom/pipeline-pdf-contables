@@ -1,0 +1,80 @@
+item_id,decision,oro_corregido,regla,pagina,evidencia,revisor_nota
+W001,sin_cambio,,,,,
+W002,sin_cambio,,,,,
+W003,sin_cambio,,,,,
+W004,corregir,si,R01,14,"que se cumplan en forma permanente, u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",A10: la frase cubre con_establecimiento
+W005,sin_cambio,,,,,
+W006,sin_cambio,,,,,
+W007,sin_cambio,,,,,
+W008,sin_cambio,,,,,
+W009,sin_cambio,,,,,
+W010,sin_cambio,,,,,
+W011,sin_cambio,,,,,
+W012,sin_cambio,,,,,
+W013,sin_cambio,,,,,
+W014,sin_cambio,,,,,
+W015,sin_cambio,,,,,
+W016,sin_cambio,,,,,
+W017,corregir,si,R01,20,"que se cumplan en forma permanente, u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",A10
+W018,sin_cambio,,,,,
+W019,sin_cambio,,,,,
+W020,sin_cambio,,,,,
+W021,duda,,,,,Art. 91 (folio 51) solo remite a las actividades no sujetas del art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerarlas; el concepto no aparece literal en el documento. R01 y R02 dan lecturas distintas; se deja el oro (R12).
+W022,duda,,,,,Art. 91 (folio 51) solo remite a las actividades no sujetas del art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerarlas; el concepto no aparece literal en el documento. R01 y R02 dan lecturas distintas; se deja el oro (R12).
+W023,sin_cambio,,,,,
+W024,sin_cambio,,,,,
+W025,corregir,si,R01,41,"no forman parte de la base gravable del impuesto de Industria y Comercio, los recursos de las entidades integrantes del Sistema General de Seguridad Social en Salud",Art. 44; el paragrafo nombra EPS e IPS
+W026,sin_cambio,,,,,
+W027,sin_cambio,,,,,
+W028,duda,,,,,"El art. 28 del ET aparece en un paragrafo (folio 31, ""Realizacion del ingreso"") que no pertenece al articulo de causacion (folio 22, periodo/fraccion de ano); no queda claro que cuente para el bloque de causacion. Se deja el oro (R12)."
+W029,sin_cambio,,,,,
+W030,corregir,si,R01,21,"La primera etapa de transformación realizada en predios rurales, cuando se trate de actividades de producción agropecuaria",Art. 89 lit. e
+W031,corregir,si,R01,38,"entidades de beneficencia, culturales y deportivas, los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos",Art. 56 numeral 4
+W032,corregir,si,R01,38,"entidades de beneficencia, culturales y deportivas, los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos",Art. 56 numeral 4
+W033,corregir,si,R01,16,"que se cumplan en forma permanente, u ocasional, en in- muebles determinados, con establecimientos de comercio o sin ellos.",A10; art. 42 hecho imponible (R06)
+W034,sin_cambio,,,,,
+W035,sin_cambio,,,,,
+W036,corregir,si,R01,38,"entidades de beneficencia, culturales y deportivas, los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos",Art. 56 numeral 4
+W037,sin_cambio,,,,,
+W038,corregir,si,R01,41,prestados por las cooperativas y precooperativas de trabajo asociado en cuanto a mano de obra se refiere,"Paragrafo 8 de base gravable, sobre el AIU; convencion no cubierta"
+W039,corregir,si,R01,64,"es el valor que le corresponda, una vez descontado el ingreso del propietario del vehículo según la negociación",Art. 123 base gravable especial transporte terrestre automotor
+W040,corregir,si,R01,16,"que se cumplan en forma permanente, u ocasional, en in- muebles determinados, con establecimientos de comercio o sin ellos.",A10; art. 42 hecho imponible (R06)
+W041,corregir,si,R01,27,"Las actividades referidas a juegos de suerte y azar no podrán ser gravados por los departamentos, distritos o municipios","Art. 84 numeral 6, actividades no sujetas"
+W042,duda,,,,,Art. 91 (folio 51) solo remite a las actividades no sujetas del art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerarlas; el concepto no aparece literal en el documento. R01 y R02 dan lecturas distintas; se deja el oro (R12).
+W043,corregir,si,R01,20,La producción nacional de Artículos destinados a la exportación.,"Art. 89 actividades no gravables, lit. b"
+W044,sin_cambio,,,,,
+W045,corregir,si,R01,16,"que se cumplan en forma permanente, u ocasional, en in- muebles determinados, con establecimientos de comercio o sin ellos.",A10; art. 42 hecho imponible (R06)
+W046,corregir,si,R01,20,"Los establecimientos oficiales de educación pública, las entidades de beneficencia, las culturales y deportivas",Art. 89 lit. d; oficiales = publicos
+W047,sin_cambio,,,,,
+W048,sin_cambio,,,,,
+W049,corregir,si,R01,65,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",A10
+W050,corregir,si,R01,20,"que se cumplan en forma permanente, u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",A10
+W051,corregir,si,R01,20,"La producción primaria agrícola, ganadera y avícola, piscícola sin que se incluyan la fabricación de productos alimenticios",Existe el articulo de actividades no gravables (art. 89)
+W052,corregir,si,R01,37,La producción de artículos nacionales destinados a la exportación.,Art. 56 numeral 2
+W053,duda,,,,,"Art. 98 (folio 43) dice ""las asociaciones de profesionales gremiales"" sin ""sin animo de lucro""; el criterio del campo pide sin animo de lucro. Ambiguo; se deja el oro (R12)."
+W054,duda,,,,,Art. 69 (folio 26) solo remite al art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerar; concepto ausente como texto literal en el articulo. Dos lecturas razonables (R01/R02); se deja el oro (R12).
+W055,sin_cambio,,,,,
+W056,sin_cambio,,,,,
+W057,sin_cambio,,,,,
+W058,sin_cambio,,,,,
+W059,sin_cambio,,,,,
+W060,corregir,si,R01,20,"que se cumplan en forma permanente, u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",A10
+W061,sin_cambio,,,,,
+W062,sin_cambio,,,,,
+W063,sin_cambio,,,,,
+W064,sin_cambio,,,,,
+W065,corregir,si,R01,25,prestados por las cooperativas y pre cooperativas de trabajo asociado en cuanto a mano de obra se refiere,"Paragrafo sexto de base gravable, sobre el AIU; convencion no cubierta"
+W066,corregir,si,R01,38,"La explotación de canteras y minas diferentes de sal, esmeraldas y metales preciosos",Art. 56 numeral 3
+W067,corregir,si,R01,20,"La producción primaria agrícola, ganadera y avícola, piscícola sin que se incluyan la fabricación de productos alimenticios",Art. 89 lit. a
+W068,sin_cambio,,,,,
+W069,corregir,si,R05,39,"El artículo 33 de la Ley 14 de 1983, compilado en el artículo 196 del Decreto-ley 1333 de 1986",Art. 50 base gravable
+W070,sin_cambio,,,,,
+W071,duda,,,,,Art. 69 (folio 26) solo remite al art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerar; concepto ausente como texto literal en el articulo. Dos lecturas razonables (R01/R02); se deja el oro (R12).
+W072,sin_cambio,,,,,
+W073,sin_cambio,,,,,
+W074,corregir,si,R01,20,"que se cumplan en forma permanente, u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",A10
+W075,corregir,si,R01,38,"entidades de beneficencia, culturales y deportivas, los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos",Art. 56 numeral 4
+W076,duda,,,,,Art. 91 (folio 51) solo remite a las actividades no sujetas del art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerarlas; el concepto no aparece literal en el documento. R01 y R02 dan lecturas distintas; se deja el oro (R12).
+W077,sin_cambio,,,,,
+W078,sin_cambio,,,,,
+W079,corregir,si,R01,38,"que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",A10

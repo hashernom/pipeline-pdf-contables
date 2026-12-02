@@ -1,0 +1,80 @@
+item_id,decision,oro_corregido,regla,pagina,evidencia,revisor_nota
+W080,duda,,R12,,,"Art. 50 (exenciones, f.17) solo dice 'Las prohibiciones que consagra la Ley 26 de 1904' sin nombrar transito de mercancias; art. 52 (no sujetas) no lo trae. Ambiguo."
+W149,duda,,R12,,,"La prohibicion de gravar la primera etapa de transformacion en predios rurales esta en art. 50 (titulado exenciones, f.17), no en art. 52 de actividades no sujetas. Dos lecturas razonables."
+W081,corregir,si,R06,14,"Boyacá, que se cumplan en forma permanente, u ocasional, en in-",Art. 42 hecho imponible: permanente u ocasional (A10).
+W099,corregir,si,R06,14,"Boyacá, que se cumplan en forma permanente, u ocasional, en in-",Art. 42 hecho imponible: permanente u ocasional (A10).
+W150,corregir,si,R06,14,"muebles determinados, con establecimientos de comercio o sin ellos.",Art. 42 hecho imponible: con establecimientos o sin ellos (A10).
+W132,sin_cambio,,,,,
+W089,corregir,si,R01,33,Solo pueden ser objeto de gravamen los recursos que las EPS y las IPS captan por concepto,"Art. 92 base gravable especial para entidades del SGSSS (EPS, IPS) precisa que recursos no forman parte de la base."
+W097,sin_cambio,,,,,
+W082,sin_cambio,,,,,
+W083,sin_cambio,,,,,
+W084,sin_cambio,,,,,
+W085,sin_cambio,,,,,
+W086,sin_cambio,,,,,
+W087,duda,,R12,,,Art. 91 (f.51) solo remite a las actividades 'determinadas por el articulo 39 de la Ley 14 de 1983' sin enumerarlas; el concepto no aparece literal en ninguna otra parte. Dos lecturas.
+W088,duda,,R12,,,Art. 91 (f.51) solo remite al art. 39 de la Ley 14 de 1983 sin enumerar; canteras no aparece literal en el documento. Dos lecturas.
+W139,duda,,R12,,,Art. 91 (f.51) solo remite al art. 39 de la Ley 14 de 1983 sin enumerar; primera etapa no aparece literal en el documento. Dos lecturas.
+W090,sin_cambio,,,,,
+W103,sin_cambio,,,,,
+W158,corregir,si,R07,38,En los contratos de cuentas en participación el responsable del cumplimiento de la,"Art. 48 sujeto pasivo: cuentas en participacion, socio gestor responsable."
+W091,sin_cambio,,,,,
+W156,sin_cambio,,,,,
+W092,duda,,R12,,,Art. 69 (f.26) solo remite a 'las determinadas por el articulo 39 de la Ley 14 de 1983 y normas concordantes' sin enumerar; el concepto no aparece literal en el documento.
+W094,duda,,R12,,,Art. 69 (f.26) solo remite al art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerar; gremiales no aparece literal.
+W115,duda,,R12,,,Art. 69 (f.26) solo remite al art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerar; partidos politicos no aparece literal en el articulo (solo en otro tributo).
+W120,duda,,R12,,,Art. 69 (f.26) solo remite al art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerar; produccion primaria no aparece literal.
+W128,duda,,R12,,,Art. 69 (f.26) solo remite al art. 39 de la Ley 14 de 1983 y normas concordantes sin enumerar; entidades deportivas no aparece literal como no sujeta.
+W140,duda,,R12,,,Art. 69 (f.26) solo remite al art. 39 de la Ley 14 de 1983 y normas concordantes; propiedad horizontal Ley 675 no aparece como no sujeta en ICA.
+W093,corregir,si,R06,38,"que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",Art. 94 hecho imponible: con establecimientos de comercio o sin ellos (A10).
+W146,corregir,si,R06,38,"que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",Art. 94 hecho imponible: con establecimientos de comercio o sin ellos (A10).
+W153,corregir,si,R06,38,"que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",Art. 94 hecho imponible: permanente u ocasional (A10).
+W095,corregir,si,R01,20,"de lucro, los partidos políticos  y los hospitales  adscritos o vinculados al sistema nacional de","Art. 89 actividades no gravables, literal d."
+W108,corregir,si,R01,20,"culturales  y  deportivas,  los  sindicatos,  las asociaciones de profesionales y gremiales sin ánimo",Art. 89 literal d.
+W111,corregir,si,R01,20,"culturales  y  deportivas,  los  sindicatos,  las asociaciones de profesionales y gremiales sin ánimo",Art. 89 literal d.
+W112,corregir,si,R01,20,"Los  establecimientos  oficiales  de educación  pública,  las  entidades de beneficencia,",Art. 89 literal d.
+W129,corregir,si,R01,20,"culturales  y  deportivas,  los  sindicatos,  las asociaciones de profesionales y gremiales sin ánimo",Art. 89 literal d.
+W138,corregir,si,R01,20,"La explotación  de canteras y minas diferentes de  sal,  esmeraldas y metales preciosos",Art. 89 literal c.
+W147,corregir,si,R01,20,"culturales  y  deportivas,  los  sindicatos,  las asociaciones de profesionales y gremiales sin ánimo",Art. 89 literal d.
+W096,sin_cambio,,,,,
+W098,sin_cambio,,,,,
+W118,sin_cambio,,,,,
+W100,sin_cambio,,,,,
+W101,corregir,si,R01,38,políticos y los hospitales públicos adscritos o vinculados al sistema nacional,"Art. 56 actividades que no causan impuesto, num. 4."
+W114,corregir,si,R01,38,"entidades de beneficencia, culturales y deportivas, los sindicatos, las",Art. 56 num. 4.
+W121,corregir,si,R01,37,"La producción primaria agrícola, ganadera y avícola, sin que se",Art. 56 num. 1.
+W125,corregir,si,R01,38,"entidades de beneficencia, culturales y deportivas, los sindicatos, las",Art. 56 num. 4.
+W134,corregir,si,R01,38,"La primera etapa de transformación realizada en predios rurales,",Art. 56 num. 5.
+W141,corregir,si,R01,38,políticos y los hospitales públicos adscritos o vinculados al sistema nacional,Art. 56 num. 4.
+W148,corregir,si,R01,38,"Las actividades realizadas por los establecimientos educativos públicos,",Art. 56 num. 4.
+W102,sin_cambio,,,,,
+W104,sin_cambio,,,,,
+W119,duda,,R12,,,Art. 98 num. 4 (f.43) dice 'las asociaciones de profesionales gremiales' sin 'sin animo de lucro'; ambiguo entre campo gremiales y campo asociaciones profesionales.
+W105,sin_cambio,,,,,
+W106,sin_cambio,,,,,
+W107,corregir,si,R01,41,Base gravable especial servicios de aseo y vigilancia. Para los servicios integrales,Art. 44: base especial aseo y vigilancia/servicios temporales sobre AIU.
+W109,sin_cambio,,,,,
+W110,sin_cambio,,,,,
+W144,corregir,si,R01,63,de gravamen los recursos que las EPS y las IPS captan por concepto de primas de,"Art. 120: base gravable de entidades del SGSSS (EPS, IPS) precisa recursos gravables."
+W113,sin_cambio,,,,,
+W126,sin_cambio,,,,,
+W116,sin_cambio,,,,,
+W135,sin_cambio,,,,,
+W117,corregir,si,R01,55,descontado el ingreso de las compensaciones entregado a los trabajadores asociados,Art. 104: base gravable de cooperativas de trabajo asociado descontadas las compensaciones.
+W122,sin_cambio,,,,,
+W124,corregir,si,R07,54,"En los contratos de cuentas en participación son responsables por las obligaciones formales y sustanciales del impuesto,","Articulo de sujeto pasivo del ICA (f.54): cuentas en participacion, socio gestor."
+W142,sin_cambio,,,,,
+W127,corregir,no,R02,,,"Busqueda 'sucesion/iliquida' en todo el documento: art. 35 (sujeto pasivo del ICA, f.17) no la nombra; solo aparece 'por las sucesiones' en el articulo de representacion/responsables (albaceas), que no la declara sujeto pasivo (A1)."
+W143,sin_cambio,,,,,
+W130,sin_cambio,,,,,
+W131,sin_cambio,,,,,
+W133,sin_cambio,,,,,
+W136,sin_cambio,,,,,
+W137,sin_cambio,,,,,
+W154,sin_cambio,,,,,
+W145,sin_cambio,,,,,
+W151,sin_cambio,,,,,
+W152,duda,,R12,,,"Art. 59 num. 2 (f.20) fija base especial 'para los sujetos pasivos que realicen actividades de intermediacion' (honorarios, comisiones, ingresos propios) sin nombrar agencias de publicidad, administradoras ni corredores; no hay otra mencion en el documento. Dos lecturas."
+W155,sin_cambio,,,,,
+W157,sin_cambio,,,,,
+W123,sin_cambio,,,,,
