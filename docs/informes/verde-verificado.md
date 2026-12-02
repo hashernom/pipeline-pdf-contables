@@ -321,3 +321,134 @@ entre ellos:
 - `concepto_en_documento` es el precio de la regla e. Bajarlo exige distinguir el artículo que
   regula el elemento de los que solo lo nombran (R07), y eso hoy no se puede hacer sin
   errores.
+
+---
+
+## Hito 1c — 2026-12-01: más cobertura sin perder el 100 %
+
+Toda la calibración se hizo con ajuste. No se miró `prueba` ni se llamó a la API.
+
+### 1. Cita propia corta, verificada contra un ancla
+
+Antes, una cita propia de menos de `MIN_CHARS_CITA` (30) caracteres, como «personas
+naturales», quedaba como `no_verificable`: eran 611 filas. Ahora se acepta si aparece
+**literal**, con palabras completas y sobre el texto normalizado, en uno de dos lugares:
+
+1. dentro del artículo de la cita del bloque, cuando esa cita está verificada (estado `pasa`,
+   sin repartirse entre folios); o
+2. **una sola vez** en el folio anotado del valor. Si aparece dos veces, la cita es ambigua y
+   el valor queda amarillo.
+
+Después se aplica el paso b (el artículo nombra el ICA y no es de otro tributo) sobre el
+artículo donde cayó la cita, y luego el resto de la regla.
+
+**Umbral contra coincidencias por azar:** la cita corta necesita al menos **2 palabras con
+contenido**, es decir, no artículos ni preposiciones y de 3 letras o más, y al menos **12
+caracteres** normalizados. Así, «los consorcios» o «los demás» quedan amarillos con
+`cita_corta_insuficiente`. Si la cita no aparece literal en ningún lado, el motivo es
+`cita_corta_no_encontrada`.
+
+### 2. Búsqueda del `no` (`concepto_en_documento`): se deja como está
+
+Se midieron dos filtros en ajuste. Ninguno aplica en Actividades No Sujetas, porque ahí la
+negación es el tema.
+
+| Variante | Verde | Cobertura | Efecto |
+|---|---|---|---|
+| Sin filtros (**elegida**) | 100 % (1038/1038) | 45,2 % | — |
+| No contar apariciones negadas | 100 % (1040/1040) | 45,3 % | +2 valores |
+| No contar apariciones en artículos de exclusión (título con no sujetas, exclusiones, prohibiciones o exenciones) | 100 % (1038/1038) | 45,2 % | 0 |
+| Las dos | 100 % (1040/1040) | 45,3 % | +2 valores |
+
+Ganar 2 valores no justifica abrir una vía para que pase un `si` omitido: un artículo puede
+negar una forma y afirmar otra. Los filtros quedan en el código, apagados
+(`NEGACION_EN_AUSENCIA` y `EXCLUSION_EN_AUSENCIA`). De los 537 amarillos con
+`concepto_en_documento`, 488 son correctos. Casi todos son conceptos que aparecen en
+artículos del ICA que no regulan el elemento, como la declaración o la retención (R07).
+Distinguirlos no se puede hacer sin riesgo con palabras clave.
+
+### Cobertura verde en ajuste, antes y después
+
+El verde se mantiene en 100 % en todas las hojas.
+
+| Hoja | Antes (Hito 1b) | Después (Hito 1c) |
+|---|---|---|
+| **Total** | 40,6 % (931/2295) | **45,2 % (1038/2295)** |
+| Actividades No Sujetas | 68,1 % (256/376) | **74,5 % (280/376)** |
+| Elementos del tributo | 44,4 % (661/1489) | **50,0 % (744/1489)** |
+| Tarifas | 3,3 % (14/430) | 3,3 % (14/430) |
+
+El amarillo acierta el 74,6 % (931/1248). Verdes errados: **ninguno**.
+
+---
+
+## Regla congelada para prueba
+
+Es la regla vigente en `motor/src/motor/verde_verificado.py`, en el commit que agrega esta
+sección. Se fijó solo con ajuste. Para medir `prueba` **una sola vez**, sin tocar la regla
+después:
+
+```
+uv run motor verde-valor --grupo prueba
+uv run motor evaluar-valor --grupo prueba
+```
+
+El primer comando requiere `datos/extraccion/extracciones_prueba_completa.csv`, extraído con el
+prompt de cita por valor.
+
+Un valor es **verde** solo si pasa todo lo que le corresponde. Si no, es **amarillo**, con
+todos sus motivos en `motivo_valor`. Si el modelo no encontró el bloque, sus valores son **sin
+extracción**.
+
+1. **Cita (a).**
+   - Cita de 30 caracteres o más: tiene que aparecer literal en el folio anotado
+     (`verificar_cita` con estado `pasa`, sin repartirse entre dos folios).
+   - Cita propia más corta: necesita 2 o más palabras con contenido y 12 o más caracteres, y
+     tiene que estar literal dentro del artículo de la cita del bloque (verificada) o una sola
+     vez en su folio.
+   - Una cita prestada del bloque (formato viejo) se verifica como cita del valor.
+2. **ICA (b).** El artículo donde cae la cita no es de otro tributo (`tributo_ajeno`) y el
+   encabezado que decide (título del artículo, capítulos, títulos o líneas en mayúsculas)
+   nombra el ICA.
+3. **Tarifas.** Ningún valor numérico de la hoja Tarifas es verde
+   (`tarifa_sin_recalculo`), hasta el Hito 2.
+4. **Otros números.** El número aparece en la cita. No cuentan los extremos de un rango, los
+   números de referencias normativas o códigos, ni las fechas. Un valor vacío, 0 o
+   `no_aplica` es amarillo.
+5. **`si`.**
+   - Nunca es verde en `CAMPOS_SI_CON_CRITERIO`: `industriales`, `impuesto_al_consumo`,
+     `energia_electrica_de_empresas_no_generadoras`,
+     `condiciones_de_periodicidad_si_son_mas_de_un_periodo`, `faccion_del_ano_inicio_fin` e
+     `ips_y_eps_por_los_ingresos_del_pos`.
+   - En los demás campos, el concepto estricto (`CONCEPTOS_VERDE` y, si el campo no está ahí,
+     `semaforo_estricto.CONCEPTOS`, con «industria y comercio» colapsado) tiene que aparecer
+     en la cita o en el artículo citado, y no solo negado. La negación no se mira en
+     Actividades No Sujetas.
+6. **`no`.** El concepto amplio (el estricto, el del semáforo estricto y
+   `CONCEPTOS_AUSENCIA`, con las raíces a 20 palabras o menos) no aparece en ningún artículo
+   atribuido al ICA ni de tributo desconocido, en todo el documento. Las negaciones y los
+   artículos de exclusión **sí** cuentan como aparición.
+7. **Genéricos.**
+   - `otra` y `otros` (Sí/No) nunca son verdes.
+   - `cual` y los demás textos libres: solo con una cita propia, verificada, del ICA, que
+     contenga todas sus palabras.
+8. **Presencia.** `si`: el concepto del bloque (`CONCEPTOS_PRESENCIA`) aparece en la cita o en
+   el artículo. `no` con el bloque encontrado: amarillo.
+
+Constantes que forman parte de la regla congelada:
+
+| Constante | Valor |
+|---|---|
+| `MIN_CHARS_CITA` | 30 |
+| `MIN_PALABRAS_CITA_CORTA` | 2 |
+| `MIN_CHARS_CITA_CORTA` | 12 |
+| `VENTANA_AUSENCIA` | 20 |
+| `VENTANA_NEGACION` | 6 |
+| ventana de presencia | 8 |
+| `EXIGIR_ICA_POSITIVO` | `True` |
+| `NEGACION_EN_AUSENCIA` | `False` |
+| `EXCLUSION_EN_AUSENCIA` | `False` |
+
+Hay que tener presente que cada regla de los Hitos 1b y 1c salió de errores de ajuste. Un 100
+% en ajuste no garantiza un 100 % en prueba: la medición de prueba dirá cuánto de la regla
+quedó ajustado al grupo con que se calibró.

@@ -172,6 +172,7 @@ class Documento:
     linea_de_palabra: list[int] = field(default_factory=list)
     lineas: list = field(default_factory=list)
     tributo_de_linea: list[str | None] = field(default_factory=list)
+    titulo_de_linea: list[str] = field(default_factory=list)
     _citas: dict = field(default_factory=dict)
     _contextos: dict = field(default_factory=dict)
     _raices: dict = field(default_factory=dict)
@@ -192,6 +193,16 @@ class Documento:
         if k not in self._contextos:
             self._contextos[k] = ubicar(cita, pagina, self.paginas)
         return self._contextos[k]
+
+
+def _titulos_por_linea(lineas: list) -> list[str]:
+    """Título (normalizado) del artículo al que pertenece cada línea; "" antes del primero."""
+    salida, actual = [], ""
+    for i, l in enumerate(lineas):
+        if _ENC_ARTICULO.match(l.crudo):
+            actual = _titulo_articulo(lineas, i)
+        salida.append(actual)
+    return salida
 
 
 def _tributos_por_linea(lineas: list) -> list[str | None]:
@@ -229,6 +240,7 @@ def documento(paginas: dict[int, str | None]) -> Documento:
         doc.palabras.append(p)
         doc.linea_de_palabra.append(i)
     doc.tributo_de_linea = _tributos_por_linea(lineas)
+    doc.titulo_de_linea = _titulos_por_linea(lineas)
     _CACHE.doc = doc
     return doc
 
@@ -324,14 +336,75 @@ def concepto_afirmado(alternativas: list[list[str]], texto: str, negacion: bool)
     return "negado"
 
 
-def concepto_en_ica(alternativas: list[list[str]], doc: Documento) -> int | None:
+# Variantes de la búsqueda de ausencia medidas en ajuste (ver el informe):
+# - NEGACION_EN_AUSENCIA: no cuenta una aparición negada ("no son sujetos pasivos los ...").
+# - EXCLUSION_EN_AUSENCIA: no cuenta una aparición dentro de un artículo cuyo título es de
+#   exclusión (no sujetas, exclusiones, prohibiciones, exenciones).
+# Ninguna aplica en Actividades No Sujetas, donde la negación es el tema.
+NEGACION_EN_AUSENCIA = False
+EXCLUSION_EN_AUSENCIA = False
+_TITULO_EXCLUSION = re.compile(r"no sujet|exclu|prohib|exen|no gravad|no causan")
+
+
+def concepto_en_ica(alternativas: list[list[str]], doc: Documento,
+                    hoja: str | None = None) -> int | None:
     """Folio de la primera aparición del concepto en un artículo del ICA (o de tributo
     desconocido); None si no aparece en ninguno."""
+    filtrar = hoja not in HOJAS_SIN_NEGACION
     for i in apariciones(alternativas, doc.palabras, VENTANA_AUSENCIA, doc.posiciones):
         li = doc.linea_de_palabra[i]
-        if doc.tributo_de_linea[li] is None:
-            return doc.lineas[li].pagina
+        if doc.tributo_de_linea[li] is not None:
+            continue
+        if filtrar and NEGACION_EN_AUSENCIA and _negada(doc.palabras, i):
+            continue
+        if (filtrar and EXCLUSION_EN_AUSENCIA
+                and _TITULO_EXCLUSION.search(doc.titulo_de_linea[li])):
+            continue
+        return doc.lineas[li].pagina
     return None
+
+
+# ---- cita propia corta ----
+
+# Una cita propia de menos de MIN_CHARS_CITA caracteres ("personas naturales") no la acepta el
+# verificador general. Se acepta si aparece LITERAL (palabras completas, texto normalizado):
+#   1. dentro del artículo de la cita del bloque, que debe estar verificada (estado `pasa`); o
+#   2. una sola vez en el folio anotado del valor.
+# En los dos casos el artículo donde cae pasa después por el paso b (ICA). Para que no coincida
+# por azar, la cita corta debe tener al menos MIN_PALABRAS_CITA_CORTA palabras con contenido
+# (sin artículos ni preposiciones) y MIN_CHARS_CITA_CORTA caracteres normalizados: una o dos
+# palabras comunes («los demás», «sociedades») quedan amarillas.
+MIN_PALABRAS_CITA_CORTA = 2
+MIN_CHARS_CITA_CORTA = 12
+
+
+def _contenido(norm: str) -> list[str]:
+    return [p for p in norm.split() if p not in _VACIAS_TEXTO and len(p) >= 3]
+
+
+def _apariciones_literal(frase: str, texto: str) -> int:
+    return len(re.findall(rf"(?<![a-z0-9]){re.escape(frase)}(?![a-z0-9])", texto))
+
+
+def verificar_cita_corta(ev: "Evidencia", doc: Documento) -> tuple[int, Contexto] | str:
+    """(folio, contexto) si la cita propia corta se verifica; si no, el motivo."""
+    frase = texto_busqueda(ev.cita or "")
+    if len(frase) < MIN_CHARS_CITA_CORTA or len(_contenido(frase)) < MIN_PALABRAS_CITA_CORTA:
+        return "cita_corta_insuficiente"
+    if (ev.cita_bloque or "").strip():
+        vb = doc.verificar(ev.cita_bloque, str(ev.pagina_bloque or ""))
+        if vb.estado == "pasa" and not vb.entre_paginas and vb.pagina_encontrada is not None:
+            ctx_b = doc.ubicar(ev.cita_bloque, vb.pagina_encontrada)
+            if ctx_b is not None and _apariciones_literal(frase, ctx_b.region):
+                return vb.pagina_encontrada, ctx_b
+    nums = [int(x) for x in re.findall(r"\d+", str(ev.pagina or ""))]
+    if len(nums) == 1 and doc.paginas.get(nums[0]):
+        folio = texto_busqueda(doc.paginas[nums[0]] or "")
+        if _apariciones_literal(frase, folio) == 1:
+            ctx = doc.ubicar(ev.cita, nums[0])
+            if ctx is not None:
+                return nums[0], ctx
+    return "cita_corta_no_encontrada"
 
 
 # ---- decisión por valor ----
@@ -344,6 +417,9 @@ class Evidencia:
     pagina: str = ""  # folio anotado, tal como vino
     propia: bool = False  # la cita es del valor (prompt nuevo), no prestada del bloque
     no_regulado: bool = False  # el modelo marcó que el tema no está regulado
+    # cita y folio del bloque: ancla para verificar una cita propia corta
+    cita_bloque: str | None = None
+    pagina_bloque: str = ""
 
 
 @dataclass
@@ -433,20 +509,28 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
     else:
         ver = doc.verificar(ev.cita, str(ev.pagina or ""))
         pag_enc = ver.pagina_encontrada
-        if ver.estado != "pasa":
+        corta = None
+        if ver.estado == "no_verificable" and ev.propia:
+            corta = verificar_cita_corta(ev, doc)
+        if corta is not None:
+            if isinstance(corta, str):
+                motivos.append(corta)
+            else:
+                pag_enc, ctx = corta
+        elif ver.estado != "pasa":
             motivos.append(f"cita_no_verificada:{ver.estado}")
         elif ver.entre_paginas:
             motivos.append("cita_entre_folios")
-        if pag_enc is not None:
+        if pag_enc is not None and ctx is None and not isinstance(corta, str):
             ctx = doc.ubicar(ev.cita, pag_enc)
             if ctx is None:
                 motivos.append("sin_ubicacion")
-            else:
-                ajeno = tributo_ajeno(ctx, ev.cita)
-                if ajeno:
-                    motivos.append(f"otro_tributo:{ajeno}")
-                elif EXIGIR_ICA_POSITIVO and not nombra_ica(ctx):
-                    motivos.append("ica_no_nombrado")
+        if ctx is not None:
+            ajeno = tributo_ajeno(ctx, ev.cita)
+            if ajeno:
+                motivos.append(f"otro_tributo:{ajeno}")
+            elif EXIGIR_ICA_POSITIVO and not nombra_ica(ctx):
+                motivos.append("ica_no_nombrado")
 
     if generico and tipo == "si_no":
         # otra / otros: si el elemento adicional es concreto y no repite otro campo es un juicio
@@ -485,7 +569,7 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
             if campo is None:
                 motivos.append("presencia_no")
             else:
-                folio = concepto_en_ica(concepto_ausencia(campo), doc)
+                folio = concepto_en_ica(concepto_ausencia(campo), doc, bloque.hoja)
                 if folio is not None:
                     motivos.append(f"concepto_en_documento:{folio}")
         else:  # no_aplica
@@ -589,8 +673,11 @@ def recalcular_csv(origen: Path, destino: Path, cat: Catalogo,
                 continue
             pag = (f.get("pagina_valor") or "").strip()
             pag = str(int(float(pag))) if re.fullmatch(r"\d+(\.0+)?", pag) else pag
+            pag_b = (f.get("pagina") or "").strip()
+            pag_b = str(int(float(pag_b))) if re.fullmatch(r"\d+(\.0+)?", pag_b) else pag_b
             d = decidir(campo, bloque, Evidencia(f.get("valor") or None, f["cita_valor"], pag,
-                                                 propia, f.get("no_regulado") == "1"),
+                                                 propia, f.get("no_regulado") == "1",
+                                                 f.get("cita") or None, pag_b),
                         cache[1])
             f["semaforo_valor"], f["motivo_valor"] = d.semaforo, d.motivo
             f["pagina_valor_encontrada"] = "" if d.pagina_encontrada is None else d.pagina_encontrada

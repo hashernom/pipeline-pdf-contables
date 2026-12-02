@@ -445,6 +445,8 @@ def _semaforo_valor(rc: ResultadoCampo, campo: Campo | None, bloque: Bloque,
         rc.pagina = "" if resp.pagina is None else str(resp.pagina)
     rc.no_regulado = bool(ev and ev.no_regulado)
     d = decidir(campo, bloque, Evidencia(rc.valor, rc.cita, rc.pagina, rc.propia,
-                                         rc.no_regulado), paginas)
+                                         rc.no_regulado, resp.cita,
+                                         "" if resp.pagina is None else str(resp.pagina)),
+                paginas)
     rc.semaforo_valor, rc.motivo_valor, rc.pagina_valor_encontrada = (
         d.semaforo, d.motivo, d.pagina_encontrada)

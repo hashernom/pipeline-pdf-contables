@@ -303,3 +303,45 @@ def test_no_detecta_sinonimos_de_la_muestra(sufijo, pre, texto):
     d = decidir(campo, b, Evidencia("no", "ARTÍCULO 51. DISPOSICIONES. Se aplica lo siguiente",
                                     "1", True), doc)
     assert d.semaforo == AMARILLO and d.motivos[-1] == "concepto_en_documento:1"
+
+
+# ---- cita propia corta ----
+
+def evc(valor, cita, pagina="2", cita_bloque=CITA_ICA, pagina_bloque="2"):
+    return Evidencia(valor, cita, pagina, True, False, cita_bloque, pagina_bloque)
+
+
+def test_cita_corta_dentro_del_articulo_del_bloque_es_verde():
+    d = decidir(C["persona_natural"], BLOQUE, evc("si", "las personas naturales", pagina=""), DOC)
+    assert d.semaforo == VERDE and d.pagina_encontrada == 2
+
+
+def test_cita_corta_unica_en_su_folio_es_verde():
+    d = decidir(C["persona_natural"], BLOQUE,
+                evc("si", "las personas naturales y juridicas", cita_bloque=None), DOC)
+    assert d.semaforo == VERDE
+
+
+def test_cita_corta_de_una_palabra_comun_no_se_acepta():
+    d = decidir(C["consorcios"], BLOQUE, evc("si", "los consorcios"), DOC)
+    assert d.motivos[0] == "cita_corta_insuficiente"
+
+
+def test_cita_corta_ausente_no_se_acepta():
+    d = decidir(C["persona_natural"], BLOQUE, evc("si", "personas naturales residentes"), DOC)
+    assert d.motivos[0] == "cita_corta_no_encontrada"
+
+
+def test_cita_corta_en_articulo_de_otro_tributo_no_es_verde():
+    d = decidir(C["sucesiones_iliquidas"], BLOQUE,
+                evc("si", "las sucesiones ilíquidas", pagina="1", cita_bloque=CITA_PREDIAL,
+                    pagina_bloque="1"), DOC)
+    assert "otro_tributo:predial" in d.motivos
+
+
+def test_cita_corta_repetida_en_el_folio_sin_ancla_no_se_acepta():
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 1. SUJETOS PASIVOS. Las personas "
+              "naturales pagan.\nARTÍCULO 2. DECLARACIÓN. Las personas naturales declaran."}
+    d = decidir(C["persona_natural"], BLOQUE,
+                evc("si", "personas naturales", pagina="1", cita_bloque=None), doc)
+    assert d.motivos[0] == "cita_corta_no_encontrada"
