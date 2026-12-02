@@ -170,8 +170,25 @@ def test_numero_fuera_de_tarifas_se_busca_en_la_cita():
     doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 40. BASE PRESUNTA MÍNIMA. La base "
               "presunta mínima será de 350 UVT por año para cada contribuyente."}
     cita = "La base presunta mínima será de 350 UVT por año"
+    # el número que está en la cita pasa la comprobación, pero no es verde mientras los
+    # números no tengan una medición propia (`numero_sin_medir`)
+    assert decidir(campo, b, Evidencia("350", cita, "1", True), doc).motivos == ["numero_sin_medir"]
+    assert decidir(campo, b, Evidencia("300", cita, "1", True), doc).motivos == [
+        "numero_no_en_cita", "numero_sin_medir"]
+
+
+def test_numero_vuelve_a_verde_solo_con_la_bandera(monkeypatch):
+    from motor import verde_verificado
+    pre = "elementos_del_tributo.base_presunta_minima"
+    campo = Campo(key=f"{pre}.valor", nombre="Valor", columna="X", tipo="numero")
+    b = Bloque(key=pre, nombre="Base presunta", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 40. BASE PRESUNTA MÍNIMA. La base "
+              "presunta mínima será de 350 UVT por año para cada contribuyente."}
+    cita = "La base presunta mínima será de 350 UVT por año"
+    assert verde_verificado.NUMEROS_VERDES is False
+    monkeypatch.setattr(verde_verificado, "NUMEROS_VERDES", True)
     assert decidir(campo, b, Evidencia("350", cita, "1", True), doc).semaforo == VERDE
-    assert decidir(campo, b, Evidencia("300", cita, "1", True), doc).motivos == ["numero_no_en_cita"]
 
 
 # ---- genéricos y presencia ----

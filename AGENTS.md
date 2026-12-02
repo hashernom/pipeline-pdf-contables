@@ -94,7 +94,7 @@ nada que cambiar entre Windows y Linux.
 
 ## Estado actual (2026-12-02)
 
-**Empieza por `docs/superpowers/handoffs/2026-12-02-hito1-verde-verificado.md`**: todo lo hecho hasta el cierre del Hito 1 y el plan del Hito 2 (el usuario aún no autorizó arrancarlo; confírmalo).
+**Empieza por `docs/superpowers/handoffs/2026-12-02-hito2-arranque.md`**: el Hito 2 arrancó con un orden nuevo; ahí está qué se hizo y qué sigue (el paso 0, que necesita `datos/`). El handoff anterior, `2026-12-02-hito1-verde-verificado.md`, cuenta el Hito 1; su plan del Hito 2 quedó reemplazado.
 
 - Oro corregido en ambos grupos. Acierto: `ajuste` 85,8 % ajustado; `prueba` 88,0 % ajustado (verde
   90,7 %). Ver `docs/informes/revision-oro-prueba.md`.
@@ -105,6 +105,7 @@ nada que cambiar entre Windows y Linux.
   regex del concepto para los `si` y búsqueda en todo el documento para los `no`. Informe:
   `docs/informes/verde-verificado.md` (cuando exista). Después: corrida real con Go sobre `ajuste`,
   adjudicar cada verde errado hasta llegar a cero, congelar y medir `prueba` una vez.
+- **Regla vigente: `verde-congelado-v3`** (los números tampoco son verdes, `numero_sin_medir`, hasta medirlos).
 - **Hito 2 arrancó (2026-12-02) con otro orden**, tras una revisión escéptica del plan: (0) contar los
   motivos de amarillo de la v2 en `ajuste` y `nuevos`, explicar la caída de cobertura (38,5 % → 22,5 %)
   y medir aparte los verdes numéricos (en el holdout hubo uno solo); (1) criterios ambiguos: **hecho**,

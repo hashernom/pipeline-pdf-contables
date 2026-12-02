@@ -652,3 +652,21 @@ tres revisores que no vieron el valor del modelo ni su cita
 Veredicto del Hito 1: **aprobado para campos Sí/No y numéricos** (verde 100 % en 131 valores de
 documentos nunca vistos). Cobertura verde en `nuevos`: 22,5 % de todos los valores; subirla es el
 Hito 2.
+
+## Regla congelada v3 (2026-12-02): números fuera del verde
+
+Decisión del usuario, después de una revisión escéptica del plan del Hito 2. En la medición final
+del holdout `nuevos` hubo **un solo número** (fuera de tarifas) entre los 131 verdes decididos:
+el 100 % demostrado vale para los sí/no, no para los números. Mientras los números no tengan una
+medición propia, **ningún número es verde**:
+
+- Motivo nuevo: `numero_sin_medir`, en todos los campos `numero` fuera de la hoja Tarifas (las
+  tarifas ya eran amarillas por `tarifa_sin_recalculo`).
+- La comprobación (c) se sigue haciendo: un número que no está en la cita lleva además
+  `numero_no_en_cita`. Así el diagnóstico muestra cuántos números *pasarían* la regla
+  (motivo único `numero_sin_medir`): esa es la población que habrá que medir.
+- Vuelven a verde con `NUMEROS_VERDES = True` en `verde_verificado.py`, solo después de medirlos
+  en un holdout nuevo con dos revisores, como cualquier cambio del Hito 2.
+
+Es un endurecimiento: solo puede bajar la cobertura, nunca agregar un error en verde. Etiqueta
+`verde-congelado-v3`. Desde aquí, la base para medir cada cambio del Hito 2 es la v3.

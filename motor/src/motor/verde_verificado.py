@@ -10,6 +10,10 @@ b. **ICA**: el artículo de la cita no es de otro tributo (`semaforo_estricto.tr
 c. **Números**: el número aparece en la cita (sin rangos, referencias normativas ni fechas).
    Un número vacío, 0 o `no_aplica` no se comprueba: amarillo. **Tarifas: nunca verdes**
    (`tarifa_sin_recalculo`) hasta que el mínimo y el máximo se recalculen desde la tabla.
+   **Números fuera de tarifas: tampoco verdes por ahora** (`numero_sin_medir`, decisión del
+   2026-12-02): en la medición del holdout `nuevos` hubo un solo número, así que su 100 % no
+   está demostrado. La comprobación (c) se sigue haciendo y queda en los motivos; vuelven a
+   verde con `NUMEROS_VERDES = True` solo después de una medición propia.
 d. **`si`**: el concepto del campo (raíces escritas a mano, `semaforo_estricto.CONCEPTOS`)
    aparece en la cita o en el artículo citado, y no solo en una frase que lo niega (R11).
 e. **`no`**: el concepto no aparece en NINGÚN artículo del ICA del documento (R02). Si aparece
@@ -496,6 +500,10 @@ def numero_en_cita(valor: str, cita: str, por_mil: bool) -> bool:
     return False
 
 
+# Números fuera de tarifas: no son verdes hasta tener una medición propia (ver docstring, c).
+NUMEROS_VERDES = False
+
+
 def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
             paginas: dict[int, str | None]) -> Decision:
     """Color de un valor. `campo` None es la presencia del bloque."""
@@ -564,6 +572,8 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
         elif not numero_en_cita(valor, ev.cita or "",
                                 bool(campo and campo.unidad == "por_mil")):
             motivos.append("numero_no_en_cita")
+        if not NUMEROS_VERDES:
+            motivos.append("numero_sin_medir")
     elif tipo == "si_no":
         alts = concepto_de(campo, bloque)
         if alts is None:
