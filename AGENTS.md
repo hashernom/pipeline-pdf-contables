@@ -61,6 +61,17 @@ nada que cambiar entre Windows y Linux.
 - `uv run motor semaforo`: recalcula el semáforo estricto sobre `datos/extraccion/`.
 - `uv run motor revision-fusionar`: valida y fusiona revisiones del oro al overlay.
 - `uv run python scripts/revisar_item.py <item_id>`: texto del acuerdo para un ítem de revisión.
+- `uv run motor diagnostico [--grupos ajuste nuevos]`: paso 0 del Hito 2, cobertura y motivos de
+  amarillo por grupo y clase de campo → `docs/informes/diagnostico-amarillos.md`.
+- Holdouts sucesivos: `motor extraer --grupo nuevos2 …` elige 40 documentos nuevos (fijos en
+  `datos/extraccion/nuevos2.csv`) que excluyen el oro, la partición y los documentos y municipios
+  de los holdouts anteriores.
+- Medir un cambio de regla: guardar `valores_<holdout>_completa.csv` con la regla congelada,
+  recalcular con la nueva y `motor revision-verdes-armar --grupo <holdout> --base <csv congelado>
+  [--n-por-estrato 50]` (solo lo que pasó a verde, por estrato, lista `D###`). Dos revisores ciegos
+  e independientes llenan copias aparte; `motor revision-verdes-medir --grupo <holdout> --delta
+  --a <A.csv> --b <B.csv> [--adjudicacion <adj.csv>]`. Solo cuenta lo que los dos confirman; los
+  desacuerdos se adjudican antes de dar la cifra.
 - `uv run python scripts/validar_decisiones.py <csv> <hoja> [--mitad A|B]`: valida decisiones de un revisor.
 
 ## Reglas de trabajo

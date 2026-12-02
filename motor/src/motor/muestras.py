@@ -141,7 +141,8 @@ def _entero(v: object) -> int:
 
 def seleccionar_nuevos(corpus_filas: list[dict], excluir: set[str], n: int = N_NUEVOS,
                        semilla: int = config.SEMILLA,
-                       menciona_ica=lambda sha: True) -> list[str]:
+                       menciona_ica=lambda sha: True,
+                       excluir_danes: set[str] = frozenset()) -> list[str]:
     """Holdout de `n` documentos del corpus que no están en el set de oro.
 
     Candidatos: acuerdos (no decretos) con texto digital y sin páginas corruptas. Se prioriza el
@@ -149,10 +150,14 @@ def seleccionar_nuevos(corpus_filas: list[dict], excluir: set[str], n: int = N_N
     modificación. Municipios que no están en el set de oro van primero (evita versiones casi
     idénticas de un acuerdo ya visto); dentro de cada grupo el orden es al azar con `semilla`.
     Se recorre ese orden y se toma cada documento cuyo texto trata el ICA (`menciona_ica`) hasta
-    juntar `n`."""
+    juntar `n`.
+
+    `excluir_danes`: municipios que ya se usaron en otro holdout. Se excluyen enteros, no solo su
+    documento: el siguiente vigente del municipio sería otra versión del mismo acuerdo."""
     danes_oro = {r.get("dane", "") for r in corpus_filas if r["sha256"] in excluir}
     cands = [r for r in corpus_filas
-             if r["sha256"] not in excluir and r.get("tipo_doc") == "Acuerdo"
+             if r["sha256"] not in excluir and r.get("dane", "") not in excluir_danes
+             and r.get("tipo_doc") == "Acuerdo"
              and _entero(r.get("digital")) > 0 and _entero(r.get("texto_corrupto")) == 0]
     vigente: dict[str, dict] = {}
     for r in sorted(cands, key=lambda r: r["sha256"]):

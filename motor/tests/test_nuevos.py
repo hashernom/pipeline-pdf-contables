@@ -1,3 +1,5 @@
+import pytest
+
 from motor import muestras
 
 
@@ -54,7 +56,7 @@ def test_nuevos_se_elige_una_vez_y_queda_fijo(tmp_path, monkeypatch):
 
 def test_documentos_objetivo_de_nuevos(monkeypatch):
     from motor import corrida
-    monkeypatch.setattr(corrida, "nuevos", lambda: ["n1", "n2"])
+    monkeypatch.setattr(corrida, "nuevos", lambda grupo="nuevos": ["n1", "n2"])
     assert corrida.documentos_objetivo("nuevos", {"a": "ajuste"}) == ["n1", "n2"]
 
 
@@ -72,3 +74,55 @@ def test_regex_de_titulo_de_exclusion():
     from motor.verde_verificado import _TITULO_EXCLUSION
     assert _TITULO_EXCLUSION.search("actividades no sujetas")
     assert not _TITULO_EXCLUSION.search("sujetos pasivos")
+
+
+# ---- holdouts sucesivos: nuevos2, nuevos3… sin repetir documentos ni municipios ----
+
+def test_excluir_danes_saca_todo_el_municipio():
+    # a_nuevo (DANE 200) ya se usó: no vale tomar a_viejo, otra versión del mismo acuerdo
+    sel = muestras.seleccionar_nuevos(FILAS, {"oro1", "a_nuevo"}, n=10, excluir_danes={"200"})
+    assert not {"a_nuevo", "a_viejo", "a_mod"} & set(sel)
+    assert set(sel) == {"b", "f", "g"}
+
+
+def test_es_holdout_y_numero():
+    from motor import corrida
+    assert corrida.es_holdout("nuevos") and corrida.es_holdout("nuevos2")
+    assert not corrida.es_holdout("ajuste") and not corrida.es_holdout("nuevosx")
+    assert corrida.numero_holdout("nuevos") == 0 and corrida.numero_holdout("nuevos3") == 3
+
+
+def test_holdout_nuevo_excluye_los_anteriores_y_sus_municipios(tmp_path, monkeypatch):
+    from motor import corrida
+    llamadas = []
+
+    def sel(filas, excluir, **kw):
+        llamadas.append((excluir, kw))
+        return ["y1"]
+
+    muestras.escribir_particion({"n1": "nuevos", "n2": "nuevos"}, tmp_path / "nuevos.csv")
+    monkeypatch.setattr(corrida.muestras, "seleccionar_nuevos", sel)
+    corpus_filas = [{"sha256": "n1", "dane": "11"}, {"sha256": "n2", "dane": "22"},
+                    {"sha256": "z", "dane": "33"}]
+    monkeypatch.setattr(corrida, "_leer", lambda p: corpus_filas if p.name == "corpus.csv"
+                        else [{"sha256": "oro"}])
+    monkeypatch.setattr(corrida, "particion", lambda: {"aj": "ajuste"})
+    assert corrida.nuevos(tmp_path / "nuevos2.csv", grupo="nuevos2") == ["y1"]
+    excluir, kw = llamadas[0]
+    assert excluir == {"oro", "aj", "n1", "n2"}
+    assert kw["excluir_danes"] == {"11", "22"}
+    assert kw["semilla"] != corrida.config.SEMILLA  # otra semilla que la de `nuevos`
+    assert muestras.leer_particion(tmp_path / "nuevos2.csv") == {"y1": "nuevos2"}
+
+
+def test_documentos_objetivo_de_un_holdout_numerado(monkeypatch):
+    from motor import corrida
+    monkeypatch.setattr(corrida, "nuevos", lambda grupo="nuevos": [grupo])
+    assert corrida.documentos_objetivo("nuevos2", {}) == ["nuevos2"]
+
+
+def test_cli_acepta_holdouts_numerados():
+    from motor import cli
+    assert cli._grupo("nuevos4") == "nuevos4" and cli._grupo("ajuste") == "ajuste"
+    with pytest.raises(Exception):
+        cli._grupo("cualquiera")

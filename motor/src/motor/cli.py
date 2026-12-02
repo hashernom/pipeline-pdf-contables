@@ -20,8 +20,9 @@ SUBCOMANDOS = {
     "semaforo": "Recalcula el semáforo estricto sobre las extracciones existentes (sin modelo).",
     "verde-valor": "Semáforo por valor sobre una extracción existente (sin modelo).",
     "evaluar-valor": "Precisión y cobertura del semáforo por valor contra el oro corregido.",
-    "revision-verdes-armar": "Arma la lista ciega de N valores verdes al azar de un grupo (holdout).",
-    "revision-verdes-medir": "Precisión del verde (Wilson, regla de 3) con las decisiones del revisor.",
+    "revision-verdes-armar": "Lista ciega de verdes de un holdout (con --base: solo el delta, por estrato).",
+    "revision-verdes-medir": "Precisión del verde (Wilson, regla de 3); con --a y --b, dos revisores.",
+    "diagnostico": "Paso 0 del Hito 2: cobertura y motivos de amarillo por grupo (informe .md).",
     "revision-armar": "Arma la lista de revisión ciega del grupo de prueba (sin datos del modelo).",
     "revision-fusionar": "Valida y fusiona la revisión ciega llenada al overlay del oro.",
     "verificar": "Verifica citas y valores contra la fuente.",
@@ -244,15 +245,22 @@ def _evaluar_valor(grupo: str, estrategia: str) -> int:
     return 0
 
 
-def _revision_verdes_armar(grupo: str, estrategia: str, n: int, forzar: bool) -> int:
+def _revision_verdes_armar(grupo: str, estrategia: str, n: int, forzar: bool,
+                           base: str | None = None, n_por_estrato: int = 50) -> int:
+    from pathlib import Path
+
     from motor import catalogo, revision_ciega, revision_verde
 
     valores = config.EXTRACCION / f"valores_{grupo}_{estrategia}.csv"
-    if not valores.exists():
-        print(f"No existe {valores}: corre antes `motor verde-valor --grupo {grupo}`",
+    faltan = [p for p in [valores, *([Path(base)] if base else [])] if not p.exists()]
+    if faltan:
+        print(f"No existe {', '.join(map(str, faltan))}: corre antes "
+              f"`motor verde-valor --grupo {grupo}` (y guarda el de la regla congelada)",
               file=sys.stderr)
         return 2
-    lista, clave = revision_verde.ruta_lista(grupo), revision_verde.ruta_clave(grupo)
+    delta = base is not None
+    lista = revision_verde.ruta_lista(grupo, delta=delta)
+    clave = revision_verde.ruta_clave(grupo, delta=delta)
     if lista.exists() and not forzar:
         print(f"Ya existe {lista}; usa --forzar para rehacerla.", file=sys.stderr)
         return 2
@@ -263,25 +271,77 @@ def _revision_verdes_armar(grupo: str, estrategia: str, n: int, forzar: bool) ->
     with open(config.CORPUS / "corpus.csv", newline="", encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):  # documentos fuera del set de oro (holdout)
             docs.setdefault(r["sha256"], r["archivo_estandar"])
-    k = revision_verde.armar(valores, grupo, n, catalogo.cargar_yaml(config.CATALOGO), lista,
-                             clave, docs)
+    cat = catalogo.cargar_yaml(config.CATALOGO)
+    if delta:
+        k = revision_verde.armar_delta(Path(base), valores, grupo, n_por_estrato, cat, lista,
+                                       clave, docs)
+    else:
+        k = revision_verde.armar(valores, grupo, n, cat, lista, clave, docs)
     print(f"{k} ítems -> {lista} (clave aparte: {clave})")
     return 0
 
 
-def _revision_verdes_medir(grupo: str, archivos: list[str] | None) -> int:
+def _revision_verdes_medir(grupo: str, archivos: list[str] | None, delta: bool = False,
+                           a: list[str] | None = None, b: list[str] | None = None,
+                           adjudicacion: list[str] | None = None) -> int:
     from pathlib import Path
 
     from motor import revision_verde
 
-    clave = revision_verde.ruta_clave(grupo)
-    rutas = [Path(a) for a in archivos] if archivos else [revision_verde.ruta_lista(grupo)]
+    clave = revision_verde.ruta_clave(grupo, delta=delta)
+    if bool(a) != bool(b):
+        print("Con dos revisores hay que dar --a y --b.", file=sys.stderr)
+        return 2
+    if a:
+        rutas = [Path(x) for x in [*a, *b, *(adjudicacion or [])]]
+    else:
+        rutas = ([Path(x) for x in archivos] if archivos
+                 else [revision_verde.ruta_lista(grupo, delta=delta)])
     faltan = [str(p) for p in [clave, *rutas] if not p.exists()]
     if faltan:
         print(f"No existe: {', '.join(faltan)}", file=sys.stderr)
         return 2
+    if a:
+        m = revision_verde.medir_doble([Path(x) for x in a], [Path(x) for x in b], clave,
+                                       [Path(x) for x in adjudicacion or []])
+    else:
+        m = revision_verde.medir(rutas, clave)
     sys.stdout.reconfigure(encoding="utf-8")
-    print(revision_verde.informe(revision_verde.medir(rutas, clave)))
+    print(revision_verde.informe(m))
+    return 0
+
+
+GRUPOS_CON_ORO = ("ajuste", "prueba")
+
+
+def _diagnostico(grupos: list[str], estrategia: str, salida: str) -> int:
+    from pathlib import Path
+
+    from motor import catalogo, diagnostico, eval_valor, oro_correcciones
+
+    cat = catalogo.cargar_yaml(config.CATALOGO)
+    rutas = {g: config.EXTRACCION / f"valores_{g}_{estrategia}.csv" for g in grupos}
+    faltan = [str(p) for p in rutas.values() if not p.exists()]
+    if faltan:
+        print(f"No existe: {', '.join(faltan)}: corre antes `motor verde-valor --grupo …`",
+              file=sys.stderr)
+        return 2
+    diags = {}
+    for g, ruta in rutas.items():
+        ok = None
+        if g in GRUPOS_CON_ORO:
+            corr = (oro_correcciones.cargar(config.CORRECCIONES_ORO,
+                                            oro_correcciones.reglas_de_criterios())
+                    if config.CORRECCIONES_ORO.exists() else [])
+            ok = eval_valor.evaluar_valores(ruta, config.ORO / "set_de_oro.csv", g, cat,
+                                            corr).ok_por_valor
+        diags[g] = diagnostico.resumir(ruta, g, cat, ok)
+    texto = diagnostico.informe(diags)
+    Path(salida).parent.mkdir(parents=True, exist_ok=True)
+    Path(salida).write_text(texto, encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(texto)
+    print(f"-> {salida}")
     return 0
 
 
@@ -345,6 +405,16 @@ PASOS = {
 }
 
 
+def _grupo(valor: str) -> str:
+    """Grupo de la línea de comandos: ajuste, prueba, todos o un holdout (nuevos, nuevos2…)."""
+    from motor.corrida import es_holdout
+
+    if valor in ("ajuste", "prueba", "todos") or es_holdout(valor):
+        return valor
+    raise argparse.ArgumentTypeError(
+        f"grupo inválido: {valor!r} (ajuste, prueba, todos, nuevos, nuevos2…)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="motor", description="Motor del set de oro.")
     sub = parser.add_subparsers(dest="comando", required=True, metavar="COMANDO")
@@ -354,8 +424,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--enriquecer", action="store_true",
                            help="Además genera palabras clave y criterios con el modelo.")
         if nombre == "extraer":
-            p.add_argument("--grupo", choices=["ajuste", "prueba", "todos", "nuevos"],
-                           required=True)
+            p.add_argument("--grupo", type=_grupo, required=True,
+                           help="ajuste, prueba, todos o un holdout: nuevos, nuevos2…")
             p.add_argument("--estrategia", choices=["localizada", "completa"], required=True)
             p.add_argument("--limite", type=int, default=None, help="Máximo de documentos.")
             p.add_argument("--si", action="store_true", help="No pedir confirmación.")
@@ -367,18 +437,34 @@ def main(argv: list[str] | None = None) -> int:
                            help="CSV de datos/extraccion (por defecto, todos los extracciones_*.csv).")
         if nombre in ("verde-valor", "evaluar-valor"):
             # por defecto ajuste: el grupo de prueba no se mira mientras se calibra
-            p.add_argument("--grupo", choices=["ajuste", "prueba", "nuevos"], default="ajuste")
+            p.add_argument("--grupo", type=_grupo, default="ajuste",
+                           help="ajuste, prueba o un holdout: nuevos, nuevos2…")
             p.add_argument("--estrategia", choices=["localizada", "completa"], default="completa")
         if nombre == "revision-verdes-armar":
             p.add_argument("--grupo", default="nuevos")
             p.add_argument("--estrategia", choices=["localizada", "completa"], default="completa")
             p.add_argument("--n", type=int, default=150, help="Valores verdes a revisar.")
             p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
+            p.add_argument("--base", default=None,
+                           help="CSV de valores con la regla congelada: arma solo el delta "
+                                "(lo que pasó a verde), estratificado por motivo.")
+            p.add_argument("--n-por-estrato", type=int, default=50,
+                           help="Con --base: valores por estrato (los chicos entran enteros).")
         if nombre == "revision-verdes-medir":
             p.add_argument("--grupo", default="nuevos")
+            p.add_argument("--delta", action="store_true", help="Mide la lista del delta.")
+            p.add_argument("--a", nargs="+", default=None, help="Decisiones del revisor A.")
+            p.add_argument("--b", nargs="+", default=None, help="Decisiones del revisor B.")
+            p.add_argument("--adjudicacion", nargs="+", default=None,
+                           help="Decisiones que resuelven los desacuerdos entre A y B.")
             p.add_argument("archivos", nargs="*",
                            help="CSV con item_id, valor_correcto y decision (por defecto, la "
                                 "lista llenada).")
+        if nombre == "diagnostico":
+            p.add_argument("--grupos", nargs="+", type=_grupo, default=["ajuste", "nuevos"])
+            p.add_argument("--estrategia", choices=["localizada", "completa"], default="completa")
+            p.add_argument("--salida", default=str(config.RAIZ / "docs/informes/"
+                                                   "diagnostico-amarillos.md"))
         if nombre == "revision-armar":
             p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
     args = parser.parse_args(argv)
@@ -397,9 +483,13 @@ def main(argv: list[str] | None = None) -> int:
     elif args.comando == "evaluar-valor":
         return _evaluar_valor(args.grupo, args.estrategia)
     elif args.comando == "revision-verdes-armar":
-        return _revision_verdes_armar(args.grupo, args.estrategia, args.n, args.forzar)
+        return _revision_verdes_armar(args.grupo, args.estrategia, args.n, args.forzar,
+                                      args.base, args.n_por_estrato)
     elif args.comando == "revision-verdes-medir":
-        return _revision_verdes_medir(args.grupo, args.archivos)
+        return _revision_verdes_medir(args.grupo, args.archivos, args.delta, args.a, args.b,
+                                      args.adjudicacion)
+    elif args.comando == "diagnostico":
+        return _diagnostico(args.grupos, args.estrategia, args.salida)
     elif args.comando == "revision-fusionar":
         return _revision_fusionar()
     elif args.comando == "localizar-eval":

@@ -36,8 +36,8 @@ def _leer(path: Path) -> list[dict]:
 
 
 def documentos_objetivo(grupo: str, part: dict[str, str]) -> list[str]:
-    if grupo == GRUPO_NUEVOS:
-        return nuevos()
+    if es_holdout(grupo):
+        return nuevos(grupo=grupo)
     if grupo != "todos":
         return sorted(s for s, g in part.items() if g == grupo)
     shas = set(part)
@@ -58,15 +58,43 @@ def menciona_ica(sha: str) -> bool:
     return len(re.findall(r"\bindustria (?:y|e) comercio\b", texto)) >= MIN_MENCIONES_ICA
 
 
-def nuevos(ruta: Path | None = None) -> list[str]:
-    """Holdout `nuevos` (sin oro): se elige una vez y queda fijo en `nuevos.csv`."""
-    ruta = ruta or config.EXTRACCION / "nuevos.csv"
+_HOLDOUT = re.compile(rf"{GRUPO_NUEVOS}(\d*)")
+
+
+def es_holdout(grupo: str) -> bool:
+    """`nuevos`, `nuevos2`, `nuevos3`…: holdouts sin oro."""
+    return _HOLDOUT.fullmatch(grupo) is not None
+
+
+def numero_holdout(grupo: str) -> int:
+    m = _HOLDOUT.fullmatch(grupo)
+    if m is None:
+        raise ValueError(f"{grupo!r} no es un holdout")
+    return int(m.group(1) or 0)
+
+
+def nuevos(ruta: Path | None = None, grupo: str = GRUPO_NUEVOS) -> list[str]:
+    """Holdout sin oro (`nuevos`, `nuevos2`…): se elige una vez y queda fijo en `<grupo>.csv`.
+
+    Cada holdout nuevo excluye el set de oro, la partición y los documentos y municipios de los
+    holdouts que ya existen junto a él, y usa su propia semilla (`SEMILLA + número`), así que
+    nunca repite un documento ya medido."""
+    ruta = ruta or config.EXTRACCION / f"{grupo}.csv"
     if ruta.exists():
         return sorted(muestras.leer_particion(ruta))
     excluir = {r["sha256"] for r in _leer(config.ORO / "set_de_oro.csv")} | set(particion())
-    shas = muestras.seleccionar_nuevos(_leer(config.CORPUS / "corpus.csv"), excluir,
-                                       menciona_ica=menciona_ica)
-    muestras.escribir_particion({s: GRUPO_NUEVOS for s in shas}, ruta)
+    usados: set[str] = set()
+    for otro in sorted(ruta.parent.glob(f"{GRUPO_NUEVOS}*.csv")):
+        if otro != ruta and es_holdout(otro.stem):
+            usados |= set(muestras.leer_particion(otro))
+    filas = _leer(config.CORPUS / "corpus.csv")
+    kw = {}
+    if usados:
+        kw["excluir_danes"] = {r.get("dane", "") for r in filas if r["sha256"] in usados}
+    if numero_holdout(grupo):
+        kw["semilla"] = config.SEMILLA + numero_holdout(grupo)
+    shas = muestras.seleccionar_nuevos(filas, excluir | usados, menciona_ica=menciona_ica, **kw)
+    muestras.escribir_particion({s: grupo for s in shas}, ruta)
     return shas
 
 
@@ -243,7 +271,7 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
     def procesar(sha: str):
         t0 = time.monotonic()
         paginas = corpus.paginas_con_texto(sha)
-        gr = part.get(sha, GRUPO_NUEVOS if grupo == GRUPO_NUEVOS else "corpus")
+        gr = part.get(sha, grupo if es_holdout(grupo) else "corpus")
         filas, piloto, seg_piloto = [], 0.0, 0.0
         for b in cat.bloques:
             ejemplos, citas = ejemplos_y_citas(refs, part, b.key, sha)

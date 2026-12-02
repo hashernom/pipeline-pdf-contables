@@ -38,6 +38,8 @@ class ResultadoValor:
     por_clase: dict[tuple[str, str], Cuenta] = field(default_factory=dict)
     # motivo (primera parte, sin el detalle tras ":") -> valores amarillos con ese motivo
     motivos_amarillo: dict[str, Cuenta] = field(default_factory=dict)
+    # (sha256, campo) -> el valor del modelo coincide con el oro corregido
+    ok_por_valor: dict[tuple[str, str], bool] = field(default_factory=dict)
 
     def cobertura(self, hoja: str | None = None) -> float | None:
         n = self.total.get(hoja, 0)
@@ -56,6 +58,7 @@ def evaluar_valores(valores_csv: Path, set_csv: Path, grupo: str, cat: Catalogo,
     res = ResultadoValor()
     for r in registro:
         f = filas.get((r["sha256"], r["campo"]), {})
+        res.ok_por_valor[(r["sha256"], r["campo"])] = bool(r["ok"])
         color = f.get("semaforo_valor") or SIN_EXTRACCION
         for hoja in (None, r["hoja"]):
             c = res.por_color.setdefault((color, hoja), Cuenta())
