@@ -1,0 +1,76 @@
+item_id,decision,oro_corregido,regla,pagina,evidencia,revisor_nota
+V001,corregir,10,R10,23,"Servicio de alojamiento en hoteles, hostales, apartahoteles, residencias,","Fila 303 (hoteles, restaurante, cafeteria, bar) tarifa 10 por mil; unica fila de la seccion; el 5,4 corresponde a alimentos industrial/comercial."
+V005,sin_cambio,,,,,
+V023,sin_cambio,,,,,
+V026,sin_cambio,,,,,
+V043,sin_cambio,,,,,
+V048,corregir,si,R01,20,"y para el distribuidor minorista, la diferencia entre el precio de compra al distribuidor mayorista",Art. 55 y su definicion de margen bruto cubren al distribuidor minorista.
+V066,sin_cambio,,,,,
+V071,corregir,si,R01,20,"para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador",Art. 55 y su definicion de margen bruto cubren al distribuidor mayorista.
+V002,sin_cambio,,,,,
+V003,corregir,si,R08,66,"La cría y levante de especies menores tales como: Cuyes, cerdos, conejos,","Art. 91 numerales 8 a 12 traen actividades no sujetas sin campo propio (cria de especies menores, juntas de acueductos, transporte fluvial, actos notariales, juntas de accion comunal)."
+V004,corregir,si,R04,17,del primer ingreso gravable (primera venta o prestación del servicio),Periodo de causacion del ICA a partir del primer ingreso gravable.
+V041,corregir,7,R10,84,8559 Otros tipos de educación n.c.p.,Art. 108 tabla por clases CIIU: division 85 (8511-8560) con tarifas 5 y 7 por mil; maximo 7.
+V068,corregir,si,R06,14,con establecimientos de comercio o sin ellos,"Art. 30 hecho imponible: actividades 'en inmuebles determinados, con establecimientos de comercio o sin ellos' (A10)."
+V006,sin_cambio,,,,,
+V009,sin_cambio,,,,,
+V029,sin_cambio,,,,,
+V007,corregir,si,R01,31,la parte que le corresponda en la negociación; para la empresa transportadora el valor que le,"Art. 75 par. 9: base gravable en ingresos de transporte terrestre automotor, distribucion entre propietario del vehiculo y empresa."
+V027,duda,,,,,"Art. 75 cita Ley 14/1983 y Decreto 1333, pero sus parágrafos fundan bases especiales en Ley 383/1997, Ley 56/1981, Ley 788/2002, Ley 633/2000 y Ley 49/1990; no es claro si son concordancia o fundamento distinto (R05/R12)."
+V051,corregir,6,R10,102,ACTIVIDADES DE SERVICIOS PARA LA CONSTRUCCION.,Art. 101 tabla: seccion de servicios para la construccion (SF45 a SF4550) todas 6X1000; no hay otra tarifa para construccion; minimo y maximo 6.
+V008,corregir,si,R08,21,"Las personas que ejerzan las actividades gravadas con el impuesto, a través de la concesión o arrendamiento de espacios",Art. 52 enumera sujetos sin campo propio: quienes ejercen la actividad via concesion o arrendamiento de espacios y quienes la desarrollan en centros comerciales (A6).
+V039,sin_cambio,,,,,
+V057,sin_cambio,,,,,
+V010,sin_cambio,,,,,
+V012,corregir,si,R08,53,"La distribución domiciliaria de energía eléctrica, los servicios públicos",Art. 58 regla adicional: distribucion domiciliaria de energia al usuario final gravada en la sede del usuario final (A6).
+V053,sin_cambio,,,,,
+V063,sin_cambio,,,,,
+V014,duda,,,,,"Art. 47 (contratos de obra: base por acta final de liquidacion / valor nominal del contrato) y art. 49 (descuento de ingresos de otros municipios) podrian ser reglas especiales sin campo propio, pero estan en articulos generales; dos lecturas razonables (R12)."
+V017,sin_cambio,,,,,
+V065,corregir,si,R08,15,"Las personas que ejerzan las actividades gravadas con el impuesto, a travÃ©s de la concesiÃ³n","Art. 44 literales b y c: sujetos pasivos via concesion o arrendamiento de espacios y en centros comerciales, sin campo propio (A6)."
+V016,corregir,si,R08,28,"En los contratos de construcción a través de la figura de administración delegada, la base","Art. 56 num. 6: base especial para construccion por administracion delegada y para entes concesionarios de obras publicas, sin campo propio en el bloque."
+V034,sin_cambio,,,,,
+V059,sin_cambio,,,,,
+V015,corregir,si,R01,42,"que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimiento de comercio o sin ellos",Art. 100 materia imponible: actividades en forma permanente u ocasional (A10).
+V046,sin_cambio,,,,,
+V069,corregir,si,R01,42,"que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimiento de comercio o sin ellos",Art. 100 materia imponible: con establecimiento de comercio o sin ellos (A10).
+V011,corregir,10,R10,64,Comercio al por mayor de bebidas y tabaco,"Art. 93 tabla CIIU legible: division 45-47 con tarifas de 4.0 a 10.0 por mil; el maximo es 10 (varias filas, p.ej. 4632 = 10.0)."
+V013,sin_cambio,,,,,
+V020,corregir,7.5,R10,75,Actividades de paisajismo y servicios de mantenimiento conexos,"Art. 93 tabla servicios, divisiones 77-82: la fila 8130 tiene 7.5 y es la menor (el resto 7.5 a 10); minimo 7.5, no 8."
+V025,corregir,5,R10,63,Actividades de saneamiento ambiental,"Art. 93 tabla: divisiones 36-39; la fila industrial 3900 tiene 5.0 (servicios 3900 = 7.0, resto 10.0); minimo 5."
+V037,sin_cambio,,,,,
+V052,corregir,10,R10,69,Transmisión de energía eléctrica,"Art. 93 tabla de servicios: division 35, filas 3512-3530 con 10.0 (3511 generacion 7.0); maximo 10."
+V056,corregir,4,R10,65,"Comercio al por menor de leche,","Art. 93 tabla CIIU: fila 4722 (leche, productos lacteos y huevos) 4.0 es la menor de la division 45-47; minimo 4."
+V018,corregir,si,R04,21,comenzará a causarse desde la fecha de iniciación de las actividades objeto del,Art. 66 (hecho generador): el impuesto comienza a causarse desde la iniciacion de las actividades; no fija primer ingreso.
+V045,corregir,si,R04,24,se causa desde el inicio de la actividad gravada siempre y cuando,Art. 41: causacion desde el inicio de la actividad; la clausula de elementos esenciales no cambia el momento (R04).
+V049,sin_cambio,,,,,
+V021,sin_cambio,,,,,
+V022,sin_cambio,,,,,
+V064,sin_cambio,,,,,
+V072,sin_cambio,,,,,
+V058,sin_cambio,,,,,
+V028,corregir,5,R10,43,Actividades financieras en general,Art. 57 tabla por clase de actividad: la unica fila financiera (401) fija 5.00 por mil; minimo y maximo 5 (el 10 corresponde a servicios en general).
+V035,sin_cambio,,,,,
+V030,sin_cambio,,,,,
+V031,sin_cambio,,,,,
+V042,duda,,,,,Art. 78 tiene inmobiliarias a 8.0 (cod. 304) pero arrendamientos de inmuebles a 7.0 (cod. 319) y el art. 79 fija otra tabla por tamano de empresa; mapeo a la seccion no es univoco (R10/R12).
+V055,duda,,,,,Art. 78 cod. 304 inmobiliarios 8.0 vs cod. 319 arrendamientos de inmuebles 7.0; ademas art. 79 por tamano de empresa; minimo ambiguo (R10/R12).
+V032,sin_cambio,,,,,
+V036,sin_cambio,,,,,
+V033,corregir,10,R10,17,Superiores a $ 50.000.000 10 x mil,Art. 47: tarifa de comerciales y servicios por tramos de ingreso de 4 a 10 por mil; el maximo de la seccion de servicios es 10 (el 8 es un tramo intermedio).
+V038,sin_cambio,,,,,
+V040,corregir,4,R10,27,"Comercio al por menor de leche, productos lácteos y huevos","Art. 37 tabla: division 45 y 47 con tarifas 4, 5, 6 y 7 por mil; el minimo es 4 y el valor 4,5 no aparece en el documento."
+V047,corregir,7,R10,36,"Captación, tratamiento y distribución de","Art. 37 tabla por agrupacion: divisiones 36, 37 y 39 (360, 370, 390) con 7 por mil cada una; minimo 7; el 4,5 no aparece en el documento."
+V019,sin_cambio,,,,,
+V024,sin_cambio,,,,,
+V044,sin_cambio,,,,,
+V070,duda,,,,,"Art. 54 tabla de servicios: solo el cod. 302 nombra 'compraventa y administración de bienes inmuebles' (5.5) y el cod. 303 'otras actividades del servicio' es 4.5; el oro 5 no coincide con ninguna fila de servicios, pero el mapeo a la seccion no es univoco (R10/R12)."
+V050,sin_cambio,,,,,
+V054,duda,,,,,"Campo de texto. El art. de periodo gravable fija periodo anual con fraccion de año; el oro cita la declaracion bimensual voluntaria con incentivo (art. de folio 17), que no es el periodo (A3), pero el campo pide condiciones de periodicidad si hay mas de un periodo y no hay regla para corregir texto (R12)."
+V060,duda,,,,,"Art. 56 num. 3 (folio 27) trae la regla pero dice 'cuyos destinatarios sean usuarios finales', contrario al criterio ('no sean'); probable error de redaccion pero el texto literal difiere (R12)."
+V062,corregir,si,R01,27,los recursos de las entidades integrantes del Sistema General de Seguridad Social en Salud,"Art. 57 y su par. 1: base gravable de entidades del SGSSS, EPS e IPS, excluyendo recursos del POS."
+V067,sin_cambio,,,,,
+V075,sin_cambio,,,,,
+V061,sin_cambio,,,,,
+V073,sin_cambio,,,,,
+V074,sin_cambio,,,,,

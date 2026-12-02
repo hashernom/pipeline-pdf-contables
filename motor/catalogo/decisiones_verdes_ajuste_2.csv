@@ -1,0 +1,76 @@
+item_id,decision,oro_corregido,regla,pagina,evidencia,revisor_nota
+V076,sin_cambio,,,,,
+V103,sin_cambio,,,,,
+V109,duda,,R05,,,"Art. 50 base gravable; el par. segundo cita art. 67 Ley 383 de 1997 para base especial de combustibles (norma distinta, pero como base especial/concordancia): dos lecturas razonables"
+V112,sin_cambio,,,,,
+V142,duda,,R10,,,"Tarifas por clases de actividad (comercial 201-204: 5,4/7/10/9,6); no mapea unívocamente a la seccion CIIU (A8/R12). Max de filas comerciales seria 10, oro 9,6"
+V077,sin_cambio,,,,,
+V117,sin_cambio,,,,,
+V086,sin_cambio,,,,,
+V139,sin_cambio,,,,,
+V078,sin_cambio,,,,,
+V081,corregir,si,R01,72,la base gravable está constituida por el total de ingresos propios,"Art. 66 Galan, base gravable especial para EPS, IPS, ARL y ARS"
+V100,duda,,R12,,,"Art. 54 fija base de la actividad industrial (sede fabril, ingresos brutos de comercializacion) pero es regla del bloque de base general, no del bloque de bases especiales; dos lecturas"
+V118,sin_cambio,,,,,
+V119,corregir,si,R08,73,en estos casos se gravarán los ingresos brutos por,"Art. 67 (construccion, administracion delegada, urbanizadores) y art. 69 interventoria: base especial sin campo propio en el bloque"
+V127,sin_cambio,,,,,Solo aparece impuesto al consumo como deduccion en art. 57; no hay base especial para distribuidores
+V141,sin_cambio,,,,,
+V079,corregir,si,R06,14,con establecimientos de comercio o sin ellos,Art. 30 hecho imponible (R06): cuenta para modalidades; A10
+V099,corregir,si,R06,14,"que se cumplan en forma permanente, u ocasional",Art. 30 hecho imponible (R06): modalidad permanente u ocasional; A10
+V123,sin_cambio,,,,,Periodo gravable: numero de meses del año; no es bimestral
+V138,sin_cambio,,,,,
+V148,corregir,si,R06,14,"que se cumplan en forma permanente, u ocasional",Art. 30 hecho imponible (R06): modalidad permanente u ocasional; A10
+V080,sin_cambio,,,,,
+V098,sin_cambio,,,,,Sujetos listados ya tienen campo propio; entidades financieras y aseguradoras es mencion generica dentro de la clausula abierta (R08)
+V113,corregir,si,R08,12,Para las empresas de servicios públicos domiciliarios la base gravable,Art. 38 num. 4 (servicios publicos) y art. 39 (sector financiero) son bases especiales sin campo propio; A6
+V082,corregir,3,R10,32,"Restaurantes, cafeterías, heladerías","Art. 78 tarifas por clase: hoteles/hospedaje 10,0 (fila 305) y restaurantes 3,0 (fila 311); minimo de la seccion alojamiento y comidas = 3"
+V087,sin_cambio,,,,,"Construccion: unica fila 302 (9,0)"
+V130,sin_cambio,,,,,"Transporte terrestre fila 307 = 4,0"
+V132,duda,,R10,,,"Fila 304 mezcla publicidad, seguros e inmobiliarias y 301/302 mezclan consultoria con otras actividades: no mapea unívocamente a la seccion M"
+V150,sin_cambio,,,,,"Construccion: unica fila 302 (9,0)"
+V128,sin_cambio,,,,,
+V083,corregir,6,R10,102,ACTIVIDADES DE SERVICIOS PARA LA CONSTRUCCION.,Art. 104 tabla CIIU legible: SF45 y todas sus filas = 6X1000; no hay otra fila de construccion; minimo=maximo=6
+V090,duda,,R10,,,"Seccion J: edicion (ID22) 4X1000, correo y telecomunicaciones (SI64) y informatica (SK72) 6X1000; mapeo de edicion CIIU rev.3 a seccion J ambiguo, minimo 4 o 6; oro 0 no corresponde a ninguna fila"
+V091,corregir,6,R10,104,"SERVICIO DE TRANSPORTE POR VIA TERRESTRE, TRANSPORTE POR TUBERIAS.","Art. 104 tabla CIIU: SI60, SI61, SI62, SI63 y subfilas = 6X1000; maximo=6"
+V108,sin_cambio,,,,,
+V115,sin_cambio,,,,,Periodo gravable del 1 de enero al 31 de diciembre
+V121,sin_cambio,,R04,,,Solo el art. de matricula dice se causara desde la iniciacion; articulo de causacion del ICA no lo trae (A1); causacion en folio 38 es de Reteica
+V084,sin_cambio,,,,,
+V145,sin_cambio,,,,,
+V085,duda,,R10,,,Art. 57 (mod. Acuerdo 020/2022) no tiene fila de construccion; las obras civiles son servicios (art. 46) y caerian en 301 servicios en general (10) o en 102 materiales para construccion (5): lectura ambigua; oro 5
+V094,duda,,R10,,,"Art. 57: filas 302 (transporte + publicaciones 5), 303 (reparaciones + cine/TV 6) mezclan secciones; oro 10 corresponde a servicios en general; no mapea unívocamente"
+V107,corregir,si,R01,47,BASE GRAVABLE DE LAS ENTIDADES INTEGRANTES DEL,"Art. 67 base gravable de entidades del sistema de seguridad social en salud, precisa que recursos no forman parte de la base"
+V110,sin_cambio,,,,,
+V129,corregir,5,R10,43,Actividades financieras en general,Art. 57 FINANCIERA: unica fila 401 = 5.00; min=max=5
+V131,sin_cambio,,,,,
+V134,duda,,R10,,,Misma situacion que V085: sin fila de construccion; servicios en general 10 vs materiales construccion 5
+V135,sin_cambio,,,,,"Mencion generica a ""las demas señaladas"" (R08)"
+V088,sin_cambio,,,,,
+V089,sin_cambio,,,,,
+V102,corregir,si,R04,16,desde el inicio de la actividad gravada siempre y cuando confluyan los elementos,Art. 44 causacion; R04: la clausula de elementos esenciales no cambia que el momento sea el inicio
+V122,sin_cambio,,R10,,,Tabla CIIU art. 71 legible; secciones 45-47 max = 10
+V125,corregir,si,R01,19,"La explotación de canteras y minas diferentes a las de sal, esmeraldas y",Art. 51 num. 5 actividades no sujetas
+V146,sin_cambio,,R10,,,CIIU 8430 = 10; demas filas de 84 N/A
+V149,sin_cambio,,,,,Art. 41 no menciona venta de medios de pago; solo aparece en retencion (art. 89)
+V092,corregir,7,R10,8,"Ensamblaje automotriz, Industria de tabaco,","Art. 54 industriales: 101=3.0, 102=7.0, 103=5.0 por mil; maximo 7"
+V096,corregir,5.5,R10,8,Compraventa y administración de bienes,Art. 54 servicios: fila 302 (5.5 por mil) nombra compraventa y administracion de bienes inmuebles; unica fila
+V097,sin_cambio,,,,,
+V093,sin_cambio,,,,,
+V126,sin_cambio,,,,,
+V095,corregir,si,R06,42,que se cumplan en forma permanente u ocasional,Art. 100 materia imponible (R06; A10)
+V116,corregir,si,R06,42,"desarrollen, directa o indirectamente, en jurisdicción del Municipio de Coloso",Art. 99 hecho gravado (R06; A10)
+V101,duda,,R12,,,Campo de texto libre (cuales): el oro dice no_aplica aunque art. 37 regula la base gravable; ninguna regla cubre campos de descripcion libre
+V147,sin_cambio,,R05,,,"Art. 37 solo cita Ley 2010 de 2019 (SIMPLE) como limite en par. 2, no como fundamento de la base; concordancia"
+V104,sin_cambio,,,,,
+V143,sin_cambio,,,,,
+V124,corregir,si,R01,66,Las actividades de servicios realizadas por las propiedades horizontales,Art. 91 num. 7 actividades que no causan el impuesto
+V114,sin_cambio,,,,,
+V120,sin_cambio,,,,,
+V136,sin_cambio,,,,,
+V105,sin_cambio,,,,,
+V106,corregir,8,R10,76,Educación de universidades,"Art. 93 tabla CIIU legible: division 85 tarifas 5,0 a 8,0 (8544 = 8,0); maximo 8"
+V111,duda,,R12,,,"Art. 59 fija base de la actividad industrial (ingresos brutos de comercializacion de la produccion) antes del art. 61 de bases especiales; dos lecturas, igual que V100"
+V133,sin_cambio,,,,,
+V137,sin_cambio,,,,,
+V140,corregir,si,R08,24,Las Empresas de Servicios Públicos (ESP) serán gravadas sobre la totalidad de sus,"Art. 99 lit. b (ESP) y lit. d (consultores, interventores, administradores delegados) son bases especiales sin campo propio; A6"
+V144,duda,,R10,,,"Oro 4,5 no es ninguna tarifa (coincide con el numero de clausula 4.5); filas: clubes sociales y de recreacion 9, cine 9, otros servicios 10, billares base 40% SMDLV; seccion R no mapea unívocamente"
