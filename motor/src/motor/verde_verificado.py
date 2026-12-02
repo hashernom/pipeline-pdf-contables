@@ -349,7 +349,7 @@ def concepto_afirmado(alternativas: list[list[str]], texto: str, negacion: bool)
 # Ninguna aplica en Actividades No Sujetas, donde la negación es el tema.
 NEGACION_EN_AUSENCIA = False
 EXCLUSION_EN_AUSENCIA = False
-_TITULO_EXCLUSION = re.compile(r"no sujet|exclu|prohib|exen|no gravad|no causan")
+_TITULO_EXCLUSION = re.compile(r"\bno sujet|\bexclu|\bprohib|\bexen|\bno gravad|\bno causan")
 
 
 def concepto_en_ica(alternativas: list[list[str]], doc: Documento,

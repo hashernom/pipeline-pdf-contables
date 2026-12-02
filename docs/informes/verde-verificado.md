@@ -357,8 +357,8 @@ negación es el tema.
 |---|---|---|---|
 | Sin filtros (**elegida**) | 100 % (1038/1038) | 45,2 % | — |
 | No contar apariciones negadas | 100 % (1040/1040) | 45,3 % | +2 valores |
-| No contar apariciones en artículos de exclusión (título con no sujetas, exclusiones, prohibiciones o exenciones) | 100 % (1038/1038) | 45,2 % | 0 |
-| Las dos | 100 % (1040/1040) | 45,3 % | +2 valores |
+| No contar apariciones en artículos de exclusión (título con no sujetas, exclusiones, prohibiciones o exenciones) | — | — | sin medir: la expresión regular tenía un error (corregido el 2026-12-02) y el filtro nunca se aplicó |
+| Las dos | 100 % (1040/1040) | 45,3 % | +2 valores (solo actuó la negación) |
 
 Ganar 2 valores no justifica abrir una vía para que pase un `si` omitido: un artículo puede
 negar una forma y afirmar otra. Los filtros quedan en el código, apagados

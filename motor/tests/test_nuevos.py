@@ -56,3 +56,19 @@ def test_documentos_objetivo_de_nuevos(monkeypatch):
     from motor import corrida
     monkeypatch.setattr(corrida, "nuevos", lambda: ["n1", "n2"])
     assert corrida.documentos_objetivo("nuevos", {"a": "ajuste"}) == ["n1", "n2"]
+
+
+def test_menciona_ica_cuenta_el_nombre_del_impuesto(monkeypatch):
+    from motor import corrida
+    monkeypatch.setattr(corrida.corpus, "paginas_con_texto", lambda sha: {
+        1: "Impuesto de Industria y Comercio. " * 3, 2: None})
+    assert corrida.menciona_ica("x")
+    monkeypatch.setattr(corrida.corpus, "paginas_con_texto", lambda sha: {
+        1: "Impuesto predial; industria y comercio una vez"})
+    assert not corrida.menciona_ica("x")
+
+
+def test_regex_de_titulo_de_exclusion():
+    from motor.verde_verificado import _TITULO_EXCLUSION
+    assert _TITULO_EXCLUSION.search("actividades no sujetas")
+    assert not _TITULO_EXCLUSION.search("sujetos pasivos")

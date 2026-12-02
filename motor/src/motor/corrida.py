@@ -55,7 +55,7 @@ def menciona_ica(sha: str) -> bool:
     from motor.normalizar import texto_busqueda
 
     texto = " ".join(texto_busqueda(t) for t in corpus.paginas_con_texto(sha).values() if t)
-    return len(re.findall(r"industria (?:y|e) comercio", texto)) >= MIN_MENCIONES_ICA
+    return len(re.findall(r"\bindustria (?:y|e) comercio\b", texto)) >= MIN_MENCIONES_ICA
 
 
 def nuevos(ruta: Path | None = None) -> list[str]:
