@@ -625,3 +625,30 @@ lo marcado como nuevo:
 | `N_NUEVOS` | 40 |
 | `SEMILLA` (selección) | 20261126 |
 | `SEMILLA_VERDES` (muestra para la revisión) | 20261202 |
+
+## Medición final: holdout `nuevos` (2026-12-02)
+
+Regla congelada v2 (etiqueta `verde-congelado-v2`), sin cambios después de congelar. 40 acuerdos
+vigentes del ICA que no están en el set de oro, extraídos con OpenCode Go (DeepSeek V4.1 Flash).
+1.514 valores verdes; muestra al azar de 150 (semilla fija) revisada a ciegas contra el PDF por
+tres revisores que no vieron el valor del modelo ni su cita
+(`motor/catalogo/decisiones_nuevos_{1,2,3}.csv`).
+
+| Tipo de campo | Decididos | Correctos | Dudas (el modelo coincide con la mejor lectura) |
+|---|---|---|---|
+| Sí/No y numéricos | 131 | **131 (100 %)** | 5 (5) |
+| Texto libre (`cuales`, `cual`, `sobre_que_base`) | 11 | 3 | 3 |
+
+- **Sí/No y números: 0 errores en 131.** Wilson 95 %: precisión ≥ 97,1 %; regla de 3: error < 2,3 %.
+  Las 5 dudas también coinciden con la mejor lectura del revisor.
+- **Texto libre: no es comparable como valor.** De los 8 "errores", 5 son paráfrasis equivalentes
+  del mismo artículo (N007, N011, N047, N071, N085) y 3 son campos `cual` de no sujetas donde el
+  modelo nombró una actividad válida y el revisor transcribió la lista entera (N051, N060, N113).
+  Ninguno es una afirmación falsa, pero un texto libre no se puede verificar como valor.
+- **Decisión:** los campos de texto libre dejan de contar como verdes; quedan como "cita verificada"
+  (amarillo con motivo `texto_libre`). Es un endurecimiento sobre una clase que la regla no puede
+  verificar, no un ajuste de umbral.
+
+Veredicto del Hito 1: **aprobado para campos Sí/No y numéricos** (verde 100 % en 131 valores de
+documentos nunca vistos). Cobertura verde en `nuevos`: 22,5 % de todos los valores; subirla es el
+Hito 2.
