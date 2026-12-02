@@ -7,8 +7,9 @@ a. **Cita**: su cita (propia o, en extracciones viejas, la del bloque) aparece l
    folio (`verificar_cita` con estado `pasa`, sin repartirse entre dos folios).
 b. **ICA**: el artículo de la cita no es de otro tributo (`semaforo_estricto.tributo_ajeno`) y
    el encabezado que decide nombra el ICA (`nombra_ica`).
-c. **Números**: el número (en por mil para las tarifas, R10) aparece en la cita, con su unidad
-   compatible (0,7 % = 7 por mil). Un número vacío, 0 o `no_aplica` no se comprueba: amarillo.
+c. **Números**: el número aparece en la cita (sin rangos, referencias normativas ni fechas).
+   Un número vacío, 0 o `no_aplica` no se comprueba: amarillo. **Tarifas: nunca verdes**
+   (`tarifa_sin_recalculo`) hasta que el mínimo y el máximo se recalculen desde la tabla.
 d. **`si`**: el concepto del campo (raíces escritas a mano, `semaforo_estricto.CONCEPTOS`)
    aparece en la cita o en el artículo citado, y no solo en una frase que lo niega (R11).
 e. **`no`**: el concepto no aparece en NINGÚN artículo del ICA del documento (R02). Si aparece
@@ -17,10 +18,10 @@ e. **`no`**: el concepto no aparece en NINGÚN artículo del ICA del documento (
    `CONCEPTOS_AUSENCIA`): un error aquí pinta de verde un `no` errado, así que ante la duda
    el concepto «aparece».
 
-Campos genéricos (otra, otros, cuál) y texto libre: no hay concepto que buscar; verde solo con
-una cita PROPIA del valor, verificada y del ICA. Una cita prestada del bloque (extracciones
-viejas) no es evidencia del «otro» elemento. Un `no` genérico nunca es verde: afirmar que no
-hay ningún elemento adicional no se puede comprobar con palabras clave.
+Campos genéricos Sí/No (otra, otros): nunca verdes (R08 es un juicio). Texto libre (cuál):
+verde solo con cita PROPIA verificada, del ICA, que contenga todas sus palabras.
+Un `si` además exige que el artículo citado sea del elemento del bloque (su título lo nombra)
+y no es verde en los campos de `CAMPOS_SI_CON_CRITERIO`.
 
 La regla, la línea de base y los riesgos están en `docs/informes/verde-verificado.md`.
 """
@@ -414,34 +415,6 @@ def numero_en_cita(valor: str, cita: str, por_mil: bool) -> bool:
     return False
 
 
-_VACIAS_SECCION = {"actividades", "actividad", "otras", "otros", "general", "generales",
-                   "demas", "mayor", "menor", "entre", "sobre", "minimo", "maximo", "comercio"}
-
-
-def concepto_seccion(campo: Campo) -> list[list[str]] | None:
-    """Raíces que la cita de una tarifa debe nombrar: la categoría del acuerdo (industrial,
-    comercial, financiera, servicios) o alguna palabra distintiva del nombre de la sección.
-    «industria y comercio» no cuenta (ver `tokens`)."""
-    from motor import config
-
-    base = _sufijo(campo.key)
-    base = base[:-7] if base.endswith(("_minimo", "_maximo")) else base
-    cat = next((k for k, ini in config.CATEGORIAS_TARIFA_SECCIONES.items()
-                if base.startswith(ini)), None)
-    raiz_cat = {"industrial": "industri", "comercial": "comerci", "financiera": "financ"}
-    alts: list[list[str]] = []
-    if cat:
-        alts.append([raiz_cat[cat]])
-    elif not base.startswith(config.SECCIONES_TARIFA_SIN_CATEGORIA) and campo.key.startswith(
-            config.BLOQUES_TABLA[0]):
-        alts.append(["servic"])
-    nombre = campo.nombre.rsplit(" · ", 1)[0]
-    for p in texto_busqueda(nombre).split():
-        if len(p) >= 5 and p not in _VACIAS_SECCION and [p[:6]] not in alts:
-            alts.append([p[:6]])
-    return alts or None
-
-
 def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
             paginas: dict[int, str | None]) -> Decision:
     """Color de un valor. `campo` None es la presencia del bloque."""
@@ -476,26 +449,34 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
                 elif EXIGIR_ICA_POSITIVO and not nombra_ica(ctx):
                     motivos.append("ica_no_nombrado")
 
-    if generico:
+    if generico and tipo == "si_no":
+        # otra / otros: si el elemento adicional es concreto y no repite otro campo es un juicio
+        # (R08) que las palabras clave no resuelven; nunca verde
+        motivos.append("generico_no_verificable")
+    elif generico:  # texto libre (cuál, tarifa del anticipo...)
         if not ev.propia:
             motivos.append("generico_sin_cita_propia")
-        if tipo == "si_no" and valor != "si":
-            motivos.append("generico_no")
+        elif not texto_en_cita(valor, ev.cita or ""):
+            motivos.append("texto_no_en_cita")
+    elif tipo == "numero" and bloque.hoja == "Tarifas":
+        # el mínimo y el máximo de una sección salen de la tabla entera; mientras no haya un
+        # recálculo determinista (Hito 2), ninguna tarifa es verde
+        motivos.append("tarifa_sin_recalculo")
     elif tipo == "numero":
         if valor in ("no_aplica",) or valor == "0" or not re.fullmatch(r"-?\d+(\.\d+)?", valor):
             motivos.append("numero_sin_valor")
         elif not numero_en_cita(valor, ev.cita or "",
                                 bool(campo and campo.unidad == "por_mil")):
             motivos.append("numero_no_en_cita")
-        elif bloque.hoja == "Tarifas" and campo is not None:
-            seccion = concepto_seccion(campo)
-            if seccion and not concepto_afirmado(seccion, texto_busqueda(ev.cita or ""), False) == "si":
-                motivos.append("seccion_no_en_cita")
     elif tipo == "si_no":
         alts = concepto_de(campo, bloque)
         if alts is None:
             motivos.append("sin_concepto")
+        elif valor == "si" and campo is not None and _sufijo(campo.key) in CAMPOS_SI_CON_CRITERIO:
+            motivos.append("si_requiere_criterio")
         elif valor == "si":
+            if campo is not None and ctx is not None and not articulo_del_bloque(ctx, bloque):
+                motivos.append("articulo_de_otro_elemento")
             texto = texto_busqueda(ev.cita or "") + " " + (ctx.region if ctx else "")
             negacion = campo is not None and bloque.hoja not in HOJAS_SIN_NEGACION
             estado = concepto_afirmado(alts, texto, negacion)
@@ -526,6 +507,59 @@ def nombra_ica(ctx: Contexto) -> bool:
         if sum(bool(re.search(p, texto)) for p in OTROS_TRIBUTOS.values()) == 1:
             return False
     return False
+
+
+# Campos cuyo `si` depende de una condición que las palabras clave no comprueban (el criterio
+# del catálogo pide más que nombrar el concepto); su `si` nunca es verde. Cada uno salió de un
+# verde errado de ajuste (ver el informe).
+CAMPOS_SI_CON_CRITERIO = {
+    # "reglas especiales" de base para la industria: un artículo de base gravable industrial
+    # puede ser la regla general
+    "industriales",
+    # regla para distribuidores de productos con impuesto al consumo, no cualquier mención
+    "impuesto_al_consumo",
+    # exige que los destinatarios NO sean usuarios finales
+    "energia_electrica_de_empresas_no_generadoras",
+    # que el período se componga de varios períodos, no la fracción de año
+    "condiciones_de_periodicidad_si_son_mas_de_un_periodo",
+    # R04: inicio y fin de actividades frente a primer ingreso
+    "faccion_del_ano_inicio_fin",
+    # que los ingresos del POS no estén sujetos, no que no formen parte de la base
+    "ips_y_eps_por_los_ingresos_del_pos",
+}
+
+# Palabras que el título del artículo citado debe nombrar para que un `si` sea del elemento
+# (R01: «en el artículo que regula ese elemento»). Se suman a `CONCEPTOS_PRESENCIA`.
+TITULOS_EXTRA: dict[str, list[list[str]]] = {
+    "hecho_generador": [["hecho", "gravad"], ["actividad", "gravad"]],
+    "actividades_no_sujetas": [["prohib"], ["no", "sujec"], ["exclu"]],
+    "base_gravable_especial": [["especia"]],
+}
+# Palabras del comienzo del artículo que se miran cuando no se detectó su título.
+PALABRAS_INICIO_ARTICULO = 30
+
+
+def articulo_del_bloque(ctx: Contexto, bloque: Bloque) -> bool:
+    """True si el artículo citado es del elemento del bloque: su título (o, sin título, su
+    comienzo) nombra el concepto del bloque. Sin concepto definido para el bloque, no decide."""
+    sufijo = _sufijo(bloque.key)
+    alts = CONCEPTOS_PRESENCIA.get(sufijo)
+    if not alts:
+        return True
+    alts = alts + TITULOS_EXTRA.get(sufijo, [])
+    titulo = ctx.titulo_articulo or " ".join(ctx.region.split()[:PALABRAS_INICIO_ARTICULO])
+    return bool(apariciones(alts, tokens(titulo), 8))
+
+
+_VACIAS_TEXTO = {"de", "del", "la", "las", "el", "los", "y", "e", "o", "u", "a", "al", "en",
+                 "con", "por", "para", "que", "se", "su", "sus", "un", "una"}
+
+
+def texto_en_cita(valor: str, cita: str) -> bool:
+    """Todas las palabras con contenido del texto libre aparecen en la cita."""
+    palabras = [p for p in texto_busqueda(valor).split() if p not in _VACIAS_TEXTO]
+    cita_p = set(texto_busqueda(cita).split())
+    return bool(palabras) and all(p in cita_p for p in palabras)
 
 
 def resumen_bloque(colores: list[str], encontrado: bool) -> str:

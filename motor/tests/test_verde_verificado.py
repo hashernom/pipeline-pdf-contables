@@ -5,7 +5,7 @@ import pytest
 from motor.catalogo import Bloque, Campo, Catalogo
 from motor.verde_verificado import (AMARILLO, PARCIAL, SIN_EXTRACCION, TODO_VERDE, VERDE,
                                     Evidencia, decidir, numero_en_cita, recalcular_csv,
-                                    resumen_bloque)
+                                    resumen_bloque, tokens)
 
 PRE = "elementos_del_tributo.sujeto_pasivos"
 
@@ -47,6 +47,7 @@ DOC = {
 CITA_ICA = "Son sujetos pasivos del impuesto de industria y comercio"
 CITA_PREDIAL = "Son sujetos pasivos del impuesto predial las personas naturales"
 CITA_TARIFA = "Las actividades comerciales pagarán el 0,7 % y las industriales"
+CITA_CONS = "las personas naturales y juridicas y los consorcios que realicen"
 
 
 def ev(valor, cita=CITA_ICA, pagina="2", propia=True):
@@ -155,38 +156,38 @@ def test_numero_en_cita(valor, cita, por_mil, ok):
     assert numero_en_cita(valor, cita, por_mil) is ok
 
 
-def test_tarifa_en_la_cita_es_verde():
-    d = decidir(TC, TARIFAS, ev("7", CITA_TARIFA), DOC)
-    assert d.semaforo == VERDE
+def test_tarifa_nunca_es_verde_sin_recalculo():
+    # aunque el número esté en la cita: el mínimo/máximo de la sección sale de la tabla entera
+    for v in ("7", "5", "0", "no_aplica"):
+        assert decidir(TC, TARIFAS, ev(v, CITA_TARIFA), DOC).motivos == ["tarifa_sin_recalculo"]
 
 
-def test_tarifa_ausente_de_la_cita_es_amarillo():
-    d = decidir(TC, TARIFAS, ev("5", CITA_TARIFA), DOC)
-    assert d.motivos == ["numero_no_en_cita"]
-
-
-def test_tarifa_vacia_o_cero_es_amarillo():
-    assert decidir(TC, TARIFAS, ev("0", CITA_TARIFA), DOC).motivos == ["numero_sin_valor"]
-    assert decidir(TC, TARIFAS, ev("no_aplica", CITA_TARIFA), DOC).motivos == ["numero_sin_valor"]
+def test_numero_fuera_de_tarifas_se_busca_en_la_cita():
+    pre = "elementos_del_tributo.base_presunta_minima"
+    campo = Campo(key=f"{pre}.valor", nombre="Valor", columna="X", tipo="numero")
+    b = Bloque(key=pre, nombre="Base presunta", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 40. BASE PRESUNTA MÍNIMA. La base "
+              "presunta mínima será de 350 UVT por año para cada contribuyente."}
+    cita = "La base presunta mínima será de 350 UVT por año"
+    assert decidir(campo, b, Evidencia("350", cita, "1", True), doc).semaforo == VERDE
+    assert decidir(campo, b, Evidencia("300", cita, "1", True), doc).motivos == ["numero_no_en_cita"]
 
 
 # ---- genéricos y presencia ----
 
-def test_generico_si_con_cita_propia_del_ica_es_verde():
-    assert decidir(C["otros"], BLOQUE, ev("si"), DOC).semaforo == VERDE
+def test_generico_si_no_nunca_es_verde():
+    for v, propia in (("si", True), ("si", False), ("no", True)):
+        d = decidir(C["otros"], BLOQUE, ev(v, propia=propia), DOC)
+        assert d.motivos == ["generico_no_verificable"]
 
 
-def test_generico_con_cita_prestada_del_bloque_es_amarillo():
-    d = decidir(C["otros"], BLOQUE, ev("si", propia=False), DOC)
-    assert d.motivos == ["generico_sin_cita_propia"]
-
-
-def test_generico_no_nunca_es_verde():
-    assert decidir(C["otros"], BLOQUE, ev("no"), DOC).motivos == ["generico_no"]
-
-
-def test_texto_libre_con_cita_propia_es_verde():
-    assert decidir(C["cual"], BLOQUE, ev("las cooperativas"), DOC).semaforo == VERDE
+def test_texto_libre_verde_solo_si_la_cita_propia_lo_contiene():
+    assert decidir(C["cual"], BLOQUE, ev("los consorcios", CITA_CONS), DOC).semaforo == VERDE
+    assert decidir(C["cual"], BLOQUE, ev("las cooperativas", CITA_CONS), DOC).motivos == \
+        ["texto_no_en_cita"]
+    assert decidir(C["cual"], BLOQUE, ev("los consorcios", CITA_CONS, propia=False),
+                   DOC).motivos == ["generico_sin_cita_propia"]
 
 
 def test_presencia_si_con_concepto_es_verde_y_no_es_amarillo():
@@ -248,22 +249,9 @@ def test_numero_excluye_rangos_referencias_y_fechas(valor, cita, ok):
     assert numero_en_cita(valor, cita, True) is ok
 
 
-def test_tarifa_de_otra_seccion_es_amarillo():
-    fin = TARIFAS.campos[1]
-    d = decidir(fin, TARIFAS, ev("7", CITA_TARIFA), DOC)
-    assert d.motivos == ["seccion_no_en_cita"]
-
-
-def test_industria_y_comercio_no_sostiene_industriales():
-    pre = "elementos_del_tributo.base_gravable_especial"
-    campo = Campo(key=f"{pre}.industriales", nombre="Industriales", columna="X", tipo="si_no")
-    b = Bloque(key=pre, nombre="Base especial", hoja="Elementos del tributo",
-               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
-    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 30. BASES ESPECIALES. Las agencias "
-              "de publicidad pagarán el impuesto de industria y comercio sobre sus comisiones."}
-    d = decidir(campo, b, Evidencia("si", "Las agencias de publicidad pagarán el impuesto", "1",
-                                    True), doc)
-    assert d.motivos == ["sin_soporte"]
+def test_industria_y_comercio_se_colapsa():
+    assert tokens("impuesto de industria y comercio de los industriales") == \
+        ["impuesto", "de", "ica", "de", "los", "industriales"]
 
 
 def test_palabra_exacta_nacion_no_acepta_nacional():
@@ -275,20 +263,50 @@ def test_palabra_exacta_nacion_no_acepta_nacional():
     assert d.motivos == ["sin_soporte"]
 
 
-def test_ciiu_no_sostiene_industriales():
-    pre = "elementos_del_tributo.base_gravable_especial"
-    campo = Campo(key=f"{pre}.industriales", nombre="Industriales", columna="X", tipo="si_no")
-    b = Bloque(key=pre, nombre="Base especial", hoja="Elementos del tributo",
-               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
-    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 30. BASES ESPECIALES. Las agencias "
-              "de publicidad homologan sus actividades a la clasificación industrial internacional."}
-    d = decidir(campo, b, Evidencia("si", "Las agencias de publicidad homologan", "1", True), doc)
-    assert d.motivos == ["sin_soporte"]
-
-
 def test_articulo_general_sin_encabezado_del_ica_no_es_verde():
     doc = {1: "TÍTULO I\nDISPOSICIONES GENERALES\nARTÍCULO 19. SUJETOS PASIVOS. Son sujetos "
               "pasivos de los tributos municipales las personas naturales y los consorcios."}
     d = decidir(C["persona_natural"], BLOQUE,
                 Evidencia("si", "Son sujetos pasivos de los tributos municipales", "1", True), doc)
     assert d.motivos == ["ica_no_nombrado"]
+
+
+# ---- endurecimiento tras la corrida con cita por valor ----
+
+def test_si_citado_de_un_articulo_de_otro_elemento_es_amarillo():
+    # consorcios aparece en el art. 12 (declaración), no en el de sujetos pasivos
+    d = decidir(C["consorcios"], BLOQUE,
+                ev("si", "Los consorcios declaran cada año ante la tesorería", "3"), DOC)
+    assert d.motivos == ["articulo_de_otro_elemento"]
+
+
+def test_si_de_campo_con_criterio_nunca_es_verde():
+    pre = "elementos_del_tributo.causacion_del_ingreso_para_el_ica"
+    campo = Campo(key=f"{pre}.faccion_del_ano_inicio_fin", nombre="Facción", columna="X",
+                  tipo="si_no")
+    b = Bloque(key=pre, nombre="Causación", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 5. CAUSACIÓN. El impuesto se causa "
+              "desde la iniciación de las actividades hasta su terminación."}
+    d = decidir(campo, b, Evidencia("si", "El impuesto se causa desde la iniciación", "1", True),
+                doc)
+    assert d.motivos == ["si_requiere_criterio"]
+
+
+@pytest.mark.parametrize("sufijo,pre,texto", [
+    ("la_explotacion_de_canteras_y_minas_diferentes_a_las_de_sal_esmeraldas_y_metales_preciosos",
+     "actividades_no_sujetas.actividades_no_sujetas",
+     "5. La explotación de canteras y minas diferentes de sal, esmeraldas y metales preciosos."),
+    ("fecha_de_generacion_del_primer_ingreso_gravable",
+     "elementos_del_tributo.causacion_del_ingreso_para_el_ica",
+     "El impuesto se causa a partir del primer ingreso gravable del contribuyente."),
+])
+def test_no_detecta_sinonimos_de_la_muestra(sufijo, pre, texto):
+    campo = Campo(key=f"{pre}.{sufijo}", nombre=sufijo, columna="X", tipo="si_no")
+    b = Bloque(key=pre, nombre="b", hoja="Actividades No Sujetas",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 51. DISPOSICIONES. Se aplica lo "
+              "siguiente en el impuesto de industria y comercio.\n" + texto}
+    d = decidir(campo, b, Evidencia("no", "ARTÍCULO 51. DISPOSICIONES. Se aplica lo siguiente",
+                                    "1", True), doc)
+    assert d.semaforo == AMARILLO and d.motivos[-1] == "concepto_en_documento:1"
