@@ -36,12 +36,38 @@ def _leer(path: Path) -> list[dict]:
 
 
 def documentos_objetivo(grupo: str, part: dict[str, str]) -> list[str]:
+    if grupo == GRUPO_NUEVOS:
+        return nuevos()
     if grupo != "todos":
         return sorted(s for s, g in part.items() if g == grupo)
     shas = set(part)
     shas |= {r["sha256"] for r in _leer(config.CORPUS / "corpus.csv")
              if int(r.get("digital") or 0) > 0}
     return sorted(shas)
+
+
+GRUPO_NUEVOS = "nuevos"
+# Menciones mínimas de «industria y comercio» para dar un documento por acuerdo del ICA.
+MIN_MENCIONES_ICA = 3
+
+
+def menciona_ica(sha: str) -> bool:
+    from motor.normalizar import texto_busqueda
+
+    texto = " ".join(texto_busqueda(t) for t in corpus.paginas_con_texto(sha).values() if t)
+    return len(re.findall(r"industria (?:y|e) comercio", texto)) >= MIN_MENCIONES_ICA
+
+
+def nuevos(ruta: Path | None = None) -> list[str]:
+    """Holdout `nuevos` (sin oro): se elige una vez y queda fijo en `nuevos.csv`."""
+    ruta = ruta or config.EXTRACCION / "nuevos.csv"
+    if ruta.exists():
+        return sorted(muestras.leer_particion(ruta))
+    excluir = {r["sha256"] for r in _leer(config.ORO / "set_de_oro.csv")} | set(particion())
+    shas = muestras.seleccionar_nuevos(_leer(config.CORPUS / "corpus.csv"), excluir,
+                                       menciona_ica=menciona_ica)
+    muestras.escribir_particion({s: GRUPO_NUEVOS for s in shas}, ruta)
+    return shas
 
 
 def particion() -> dict[str, str]:
@@ -217,7 +243,7 @@ def correr(grupo: str, estrategia: str, limite: int | None, cliente: llm.Cliente
     def procesar(sha: str):
         t0 = time.monotonic()
         paginas = corpus.paginas_con_texto(sha)
-        gr = part.get(sha, "corpus")
+        gr = part.get(sha, GRUPO_NUEVOS if grupo == GRUPO_NUEVOS else "corpus")
         filas, piloto, seg_piloto = [], 0.0, 0.0
         for b in cat.bloques:
             ejemplos, citas = ejemplos_y_citas(refs, part, b.key, sha)

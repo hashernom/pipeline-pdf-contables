@@ -125,3 +125,52 @@ def citas_referencia(refs: dict[Clave, Referencia], part: dict[str, str], bloque
             if r.cita:
                 vistas.setdefault(r.cita)
     return list(vistas)
+
+
+# ---- holdout `nuevos`: documentos del corpus fuera del set de oro ----
+
+N_NUEVOS = 40
+
+
+def _entero(v: object) -> int:
+    try:
+        return int(float(str(v)))
+    except ValueError:
+        return 0
+
+
+def seleccionar_nuevos(corpus_filas: list[dict], excluir: set[str], n: int = N_NUEVOS,
+                       semilla: int = config.SEMILLA,
+                       menciona_ica=lambda sha: True) -> list[str]:
+    """Holdout de `n` documentos del corpus que no están en el set de oro.
+
+    Candidatos: acuerdos (no decretos) con texto digital y sin páginas corruptas. Se prioriza el
+    acuerdo vigente: por municipio (DANE) se toma el más reciente, y a igual año el que no es una
+    modificación. Municipios que no están en el set de oro van primero (evita versiones casi
+    idénticas de un acuerdo ya visto); dentro de cada grupo el orden es al azar con `semilla`.
+    Se recorre ese orden y se toma cada documento cuyo texto trata el ICA (`menciona_ica`) hasta
+    juntar `n`."""
+    danes_oro = {r.get("dane", "") for r in corpus_filas if r["sha256"] in excluir}
+    cands = [r for r in corpus_filas
+             if r["sha256"] not in excluir and r.get("tipo_doc") == "Acuerdo"
+             and _entero(r.get("digital")) > 0 and _entero(r.get("texto_corrupto")) == 0]
+    vigente: dict[str, dict] = {}
+    for r in sorted(cands, key=lambda r: r["sha256"]):
+        clave = (_entero(r.get("anio")), str(r.get("es_modificacion")) != "True")
+        previo = vigente.get(r.get("dane", ""))
+        if previo is None or clave > (_entero(previo.get("anio")),
+                                      str(previo.get("es_modificacion")) != "True"):
+            vigente[r.get("dane", "")] = r
+    rng = random.Random(semilla)
+    orden: list[str] = []
+    for tier in (False, True):  # primero municipios fuera del set de oro
+        grupo = sorted(r["sha256"] for d, r in vigente.items() if (d in danes_oro) is tier)
+        rng.shuffle(grupo)
+        orden += grupo
+    salida: list[str] = []
+    for sha in orden:
+        if len(salida) >= n:
+            break
+        if menciona_ica(sha):
+            salida.append(sha)
+    return sorted(salida)

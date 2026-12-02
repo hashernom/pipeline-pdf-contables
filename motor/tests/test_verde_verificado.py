@@ -345,3 +345,93 @@ def test_cita_corta_repetida_en_el_folio_sin_ancla_no_se_acepta():
     d = decidir(C["persona_natural"], BLOQUE,
                 evc("si", "personas naturales", pagina="1", cita_bloque=None), doc)
     assert d.motivos[0] == "cita_corta_no_encontrada"
+
+
+# ---- regla v2: artículo del elemento, exenciones, remisión genérica ----
+
+NS = "actividades_no_sujetas.actividades_no_sujetas"
+
+
+def _ns_bloque():
+    sufs = ["exportaciones", "sindicatos", "partidos_politicos", "actividades_de_beneficencia",
+            "entidades_deportivas"]
+    return Bloque(key=NS, nombre="No sujetas", hoja="Actividades No Sujetas",
+                  columnas={"art": "A", "pag": "B", "cita": "C"},
+                  campos=[Campo(key=f"{NS}.{s}", nombre=s, columna="X", tipo="si_no")
+                          for s in sufs])
+
+
+def test_no_sujeta_citada_de_un_articulo_de_exenciones_es_amarillo():
+    b = _ns_bloque()
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 50. EXENCIONES. Se encuentran exentas "
+              "las siguientes: b) La de gravar los artículos destinados a la exportación."}
+    d = decidir(b.campos[0], b, Evidencia("si", "La de gravar los artículos destinados a la "
+                                          "exportación", "1", True), doc)
+    assert "articulo_de_exenciones" in d.motivos
+
+
+def test_si_en_texto_sin_articulo_identificado_es_amarillo():
+    pre = "elementos_del_tributo.hecho_generador"
+    campo = Campo(key=f"{pre}.a_traves_del_uso_de_las_tic", nombre="TIC", columna="X",
+                  tipo="si_no")
+    b = Bloque(key=pre, nombre="Hecho generador", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "CAPÍTULO IV DISPOSICIONES GENERALES DE INDUSTRIA Y COMERCIO\nEl desarrollo de "
+              "actividades con el uso de las tecnologías de la información y las comunicaciones "
+              "TIC también serán gravadas con el impuesto."}
+    d = decidir(campo, b, Evidencia("si", "actividades con el uso de las tecnologías de la "
+                                          "información", "1", True), doc)
+    assert "articulo_no_identificado" in d.motivos
+
+
+def test_si_citado_de_un_articulo_de_otro_elemento_es_amarillo():
+    d = decidir(C["consorcios"], BLOQUE,
+                ev("si", "Los consorcios declaran cada año ante la tesorería", "3"), DOC)
+    assert "articulo_de_otro_elemento" in d.motivos
+
+
+def test_base_especial_exige_que_el_titulo_o_su_encabezado_digan_especial():
+    pre = "elementos_del_tributo.base_gravable_especial"
+    campo = Campo(key=f"{pre}.patrimonios_autonomos", nombre="Patrimonios autónomos",
+                  columna="X", tipo="si_no")
+    b = Bloque(key=pre, nombre="Base especial", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    cita = "En el caso de los patrimonios autónomos se tomará el ingreso"
+    sin = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 59. BASE GRAVABLE DE LOS PATRIMONIOS "
+              "AUTÓNOMOS. En el caso de los patrimonios autónomos se tomará el ingreso."}
+    con = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nCAPÍTULO V BASES GRAVABLES ESPECIALES\n"
+              "ARTÍCULO 59. PATRIMONIOS AUTÓNOMOS. En el caso de los patrimonios autónomos se "
+              "tomará el ingreso."}
+    assert "articulo_de_otro_elemento" in decidir(campo, b, Evidencia("si", cita, "1", True),
+                                                   sin).motivos
+    assert decidir(campo, b, Evidencia("si", cita, "1", True), con).semaforo == VERDE
+
+
+@pytest.mark.parametrize("texto,remite", [
+    ("Son actividades no sujetas al impuesto de industria y comercio las determinadas por el "
+     "artículo 39 de la Ley 14 de 1983.", True),
+    ("De conformidad con la Ley 14 de 1983 no se gravan las siguientes actividades: los "
+     "sindicatos, los partidos políticos, la exportación, las entidades deportivas.", False),
+    ("No se gravan las siguientes actividades: los sindicatos.", False),
+])
+def test_remision_generica_en_no_sujetas(texto, remite):
+    b = _ns_bloque()
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 69. ACTIVIDADES NO SUJETAS. " + texto}
+    d = decidir(b.campos[1], b, Evidencia("no", "ARTÍCULO 69. ACTIVIDADES NO SUJETAS.", "1",
+                                          True), doc)
+    assert ("remision_generica" in d.motivos) is remite
+
+
+def test_gremiales_sin_animo_de_lucro_exige_la_frase():
+    campo = Campo(key=f"{NS}.asociaciones_gremiales_sin_lucro", nombre="Gremiales",
+                  columna="X", tipo="si_no")
+    b = Bloque(key=NS, nombre="No sujetas", hoja="Actividades No Sujetas",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    base = "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 98. ACTIVIDADES NO SUJETAS. No se gravan "
+    cita = "No se gravan las asociaciones de profesionales gremiales"
+    d = decidir(campo, b, Evidencia("si", cita, "1", True),
+                {1: base + "las asociaciones de profesionales gremiales."})
+    assert "sin_soporte" in d.motivos
+    d = decidir(campo, b, Evidencia("si", cita, "1", True),
+                {1: base + "las asociaciones de profesionales gremiales sin ánimo de lucro."})
+    assert d.semaforo == VERDE

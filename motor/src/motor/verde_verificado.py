@@ -114,7 +114,13 @@ CONCEPTOS_VERDE: dict[str, list[list[str]]] = {
         [["minorist"]],
     "distribucion_de_ingresos_transporte_terrestre_entre_empresa_y_propietario":
         [["transpo", "terrest"], ["propiet", "vehicul"], ["transpo", "propiet"]],
-    "asociaciones_profesionales_sin_lucro": [["asocia", "profesi"], ["colegi", "profesi"]],
+    # el criterio pide «sin ánimo de lucro»: sin esa frase el `si` no se sostiene
+    "asociaciones_profesionales_sin_lucro": [["asocia", "profesi", "lucro"],
+                                             ["colegi", "profesi", "lucro"]],
+    "asociaciones_gremiales_sin_lucro": [["gremia", "lucro"]],
+    # los intermediarios que nombra el campo, no la intermediación en general
+    "intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_corredores_de_seguros":
+        [["agenci", "publici"], ["corredo"], ["adminis", "inmueb"]],
     "establecimientos_educativos_publicos": [["educa", "public"], ["educa", "oficial"],
                                              ["educa", "estado"]],
     "mercancia_en_transito_ley_26_de_1904": [["mercanc", "transit"], ["1904$"]],
@@ -532,6 +538,9 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
             elif EXIGIR_ICA_POSITIVO and not nombra_ica(ctx):
                 motivos.append("ica_no_nombrado")
 
+    if (campo is not None and ctx is not None and bloque.key.endswith(BLOQUE_NO_SUJETAS)
+            and remision_generica(ctx, bloque)):
+        motivos.append("remision_generica")
     if generico and tipo == "si_no":
         # otra / otros: si el elemento adicional es concreto y no repite otro campo es un juicio
         # (R08) que las palabras clave no resuelven; nunca verde
@@ -558,6 +567,10 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
         elif valor == "si" and campo is not None and _sufijo(campo.key) in CAMPOS_SI_CON_CRITERIO:
             motivos.append("si_requiere_criterio")
         elif valor == "si":
+            if campo is not None and ctx is not None:
+                m_art = motivo_articulo(ctx, bloque)
+                if m_art:
+                    motivos.append(m_art)
             texto = texto_busqueda(ev.cita or "") + " " + (ctx.region if ctx else "")
             negacion = campo is not None and bloque.hoja not in HOJAS_SIN_NEGACION
             estado = concepto_afirmado(alts, texto, negacion)
@@ -608,6 +621,79 @@ CAMPOS_SI_CON_CRITERIO = {
     # que los ingresos del POS no estén sujetos, no que no formen parte de la base
     "ips_y_eps_por_los_ingresos_del_pos",
 }
+
+# ---- el artículo citado es el del elemento (R01) ----
+
+# Palabras que el título del artículo citado debe nombrar para que un `si` sea del elemento del
+# bloque. Por defecto, el concepto de presencia del bloque (`CONCEPTOS_PRESENCIA`).
+TITULOS_BLOQUE: dict[str, list[list[str]]] = {
+    "hecho_generador": [["hecho", "genera"], ["hecho", "imponi"], ["hecho", "gravad"],
+                        ["materia", "imponi"]],
+    "actividades_no_sujetas": [["no$", "sujeta"], ["no$", "sujec"], ["no$", "grava"],
+                               ["no$", "causan"], ["prohib"], ["exclu"]],
+    # el criterio pide reglas de base gravable ESPECIAL: el título (o el encabezado que lo
+    # agrupa) debe decirlo
+    "base_gravable_especial": [["especia"]],
+}
+_TITULO_EXENCION = re.compile(r"\bexen|\bexent|\bexoner")
+
+
+def motivo_articulo(ctx: Contexto, bloque: Bloque) -> str | None:
+    """Motivo si el artículo citado no es el que regula el elemento del bloque; None si lo es.
+
+    - Sin título de artículo identificado (texto suelto, parágrafo sin su artículo): no se sabe
+      qué artículo es, `articulo_no_identificado`.
+    - No sujetas citadas de un artículo de exenciones: una exención no es una no sujeción,
+      `articulo_de_exenciones`.
+    - El título no nombra el elemento del bloque: `articulo_de_otro_elemento`.
+    En base gravable especial cuenta también el encabezado más cercano («BASES GRAVABLES
+    ESPECIALES» sobre varios artículos)."""
+    sufijo = _sufijo(bloque.key)
+    alts = TITULOS_BLOQUE.get(sufijo) or CONCEPTOS_PRESENCIA.get(sufijo)
+    if not alts:
+        return None
+    titulo = ctx.titulo_articulo
+    if not titulo:
+        return "articulo_no_identificado"
+    textos = [titulo]
+    if sufijo == "base_gravable_especial" and ctx.titulos_superiores:
+        textos.append(ctx.titulos_superiores[0])
+    if any(apariciones(alts, tokens(t), 8) for t in textos):
+        return None
+    if sufijo == "actividades_no_sujetas" and _TITULO_EXENCION.search(titulo):
+        return "articulo_de_exenciones"
+    return "articulo_de_otro_elemento"
+
+
+# ---- remisión genérica en no sujetas ----
+
+BLOQUE_NO_SUJETAS = "actividades_no_sujetas.actividades_no_sujetas"
+_LEY_NO_SUJETAS = re.compile(r"\bley 14 de 1983\b|\bley 14 83\b|\barticulo 39\b|\bart 39\b|"
+                             r"\b1333 de 1986\b|\bdecreto 1333\b|\barticulo 259\b")
+_REMISION = re.compile(r"\b(determinad|establecid|senalad|contemplad|previst|consagrad|"
+                       r"definid|indicad)\w*\s+(por|en)\s+(el|la|los|las)?\s*"
+                       r"(articulo|art|ley|decreto|norma|estatuto)")
+# Si el artículo enumera menos conceptos que esto, no enumera: solo remite.
+MIN_CONCEPTOS_ENUMERACION = 3
+
+
+def remision_generica(ctx: Contexto, bloque: Bloque) -> bool:
+    """True si el artículo de no sujetas remite a la ley en vez de enumerar.
+
+    Remite si nombra la Ley 14 de 1983 (art. 39), el Decreto 1333 de 1986 (art. 259) o una
+    fórmula de remisión («las determinadas por el artículo…»), y además o usa la fórmula de
+    remisión o enumera menos de `MIN_CONCEPTOS_ENUMERACION` conceptos de los campos del bloque.
+    En ese caso un `no` puede ser un `si` por remisión y un `si` no tiene enumeración propia."""
+    region = ctx.region
+    if not _LEY_NO_SUJETAS.search(region):
+        return False
+    if _REMISION.search(region):
+        return True
+    palabras = tokens(region)
+    n = sum(1 for c in bloque.campos if c.tipo == "si_no" and not es_generico(c)
+            and (alts := concepto_de(c, bloque)) and apariciones(alts, palabras, 8))
+    return n < MIN_CONCEPTOS_ENUMERACION
+
 
 _VACIAS_TEXTO = {"de", "del", "la", "las", "el", "los", "y", "e", "o", "u", "a", "al", "en",
                  "con", "por", "para", "que", "se", "su", "sus", "un", "una"}

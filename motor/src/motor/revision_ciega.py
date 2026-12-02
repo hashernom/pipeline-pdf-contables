@@ -228,7 +228,9 @@ def contexto(item: dict, cat: Catalogo, paginas: dict[int, str | None],
          f"Campo: {campo.nombre if campo else item['campo']} ({item['campo']}), tipo {item['tipo']}"]
     if campo is not None and campo.valores_permitidos:
         L.append(f"Valores permitidos: {', '.join(campo.valores_permitidos)}")
-    L += [f"Criterio: {item['criterio']}", f"Oro original: {item['oro_original']}"]
+    L.append(f"Criterio: {item['criterio']}")
+    if "oro_original" in item:  # la lista de verdes del holdout no trae oro
+        L.append(f"Oro original: {item['oro_original']}")
     if item.get("oro_cita") or item.get("oro_pagina"):
         L += [f"Oro, página: {item.get('oro_pagina', '')}", f"Oro, cita: {item.get('oro_cita', '')}"]
     L.append("")

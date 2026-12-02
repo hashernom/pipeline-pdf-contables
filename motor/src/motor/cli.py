@@ -20,6 +20,8 @@ SUBCOMANDOS = {
     "semaforo": "Recalcula el semáforo estricto sobre las extracciones existentes (sin modelo).",
     "verde-valor": "Semáforo por valor sobre una extracción existente (sin modelo).",
     "evaluar-valor": "Precisión y cobertura del semáforo por valor contra el oro corregido.",
+    "revision-verdes-armar": "Arma la lista ciega de N valores verdes al azar de un grupo (holdout).",
+    "revision-verdes-medir": "Precisión del verde (Wilson, regla de 3) con las decisiones del revisor.",
     "revision-armar": "Arma la lista de revisión ciega del grupo de prueba (sin datos del modelo).",
     "revision-fusionar": "Valida y fusiona la revisión ciega llenada al overlay del oro.",
     "verificar": "Verifica citas y valores contra la fuente.",
@@ -242,6 +244,47 @@ def _evaluar_valor(grupo: str, estrategia: str) -> int:
     return 0
 
 
+def _revision_verdes_armar(grupo: str, estrategia: str, n: int, forzar: bool) -> int:
+    from motor import catalogo, revision_ciega, revision_verde
+
+    valores = config.EXTRACCION / f"valores_{grupo}_{estrategia}.csv"
+    if not valores.exists():
+        print(f"No existe {valores}: corre antes `motor verde-valor --grupo {grupo}`",
+              file=sys.stderr)
+        return 2
+    lista, clave = revision_verde.ruta_lista(grupo), revision_verde.ruta_clave(grupo)
+    if lista.exists() and not forzar:
+        print(f"Ya existe {lista}; usa --forzar para rehacerla.", file=sys.stderr)
+        return 2
+    import csv
+
+    docs = revision_ciega.nombres_documentos(config.ORO / "set_de_oro.csv",
+                                             config.CORPUS / "corpus.csv")
+    with open(config.CORPUS / "corpus.csv", newline="", encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):  # documentos fuera del set de oro (holdout)
+            docs.setdefault(r["sha256"], r["archivo_estandar"])
+    k = revision_verde.armar(valores, grupo, n, catalogo.cargar_yaml(config.CATALOGO), lista,
+                             clave, docs)
+    print(f"{k} ítems -> {lista} (clave aparte: {clave})")
+    return 0
+
+
+def _revision_verdes_medir(grupo: str, archivos: list[str] | None) -> int:
+    from pathlib import Path
+
+    from motor import revision_verde
+
+    clave = revision_verde.ruta_clave(grupo)
+    rutas = [Path(a) for a in archivos] if archivos else [revision_verde.ruta_lista(grupo)]
+    faltan = [str(p) for p in [clave, *rutas] if not p.exists()]
+    if faltan:
+        print(f"No existe: {', '.join(faltan)}", file=sys.stderr)
+        return 2
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(revision_verde.informe(revision_verde.medir(rutas, clave)))
+    return 0
+
+
 def _revision_armar(forzar: bool) -> int:
     from motor import catalogo, revision_ciega
 
@@ -311,7 +354,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--enriquecer", action="store_true",
                            help="Además genera palabras clave y criterios con el modelo.")
         if nombre == "extraer":
-            p.add_argument("--grupo", choices=["ajuste", "prueba", "todos"], required=True)
+            p.add_argument("--grupo", choices=["ajuste", "prueba", "todos", "nuevos"],
+                           required=True)
             p.add_argument("--estrategia", choices=["localizada", "completa"], required=True)
             p.add_argument("--limite", type=int, default=None, help="Máximo de documentos.")
             p.add_argument("--si", action="store_true", help="No pedir confirmación.")
@@ -323,8 +367,18 @@ def main(argv: list[str] | None = None) -> int:
                            help="CSV de datos/extraccion (por defecto, todos los extracciones_*.csv).")
         if nombre in ("verde-valor", "evaluar-valor"):
             # por defecto ajuste: el grupo de prueba no se mira mientras se calibra
-            p.add_argument("--grupo", choices=["ajuste", "prueba"], default="ajuste")
+            p.add_argument("--grupo", choices=["ajuste", "prueba", "nuevos"], default="ajuste")
             p.add_argument("--estrategia", choices=["localizada", "completa"], default="completa")
+        if nombre == "revision-verdes-armar":
+            p.add_argument("--grupo", default="nuevos")
+            p.add_argument("--estrategia", choices=["localizada", "completa"], default="completa")
+            p.add_argument("--n", type=int, default=150, help="Valores verdes a revisar.")
+            p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
+        if nombre == "revision-verdes-medir":
+            p.add_argument("--grupo", default="nuevos")
+            p.add_argument("archivos", nargs="*",
+                           help="CSV con item_id, valor_correcto y decision (por defecto, la "
+                                "lista llenada).")
         if nombre == "revision-armar":
             p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
     args = parser.parse_args(argv)
@@ -342,6 +396,10 @@ def main(argv: list[str] | None = None) -> int:
         return _verde_valor(args.grupo, args.estrategia)
     elif args.comando == "evaluar-valor":
         return _evaluar_valor(args.grupo, args.estrategia)
+    elif args.comando == "revision-verdes-armar":
+        return _revision_verdes_armar(args.grupo, args.estrategia, args.n, args.forzar)
+    elif args.comando == "revision-verdes-medir":
+        return _revision_verdes_medir(args.grupo, args.archivos)
     elif args.comando == "revision-fusionar":
         return _revision_fusionar()
     elif args.comando == "localizar-eval":

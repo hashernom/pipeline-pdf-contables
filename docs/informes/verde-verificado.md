@@ -452,3 +452,176 @@ Constantes que forman parte de la regla congelada:
 Hay que tener presente que cada regla de los Hitos 1b y 1c salió de errores de ajuste. Un 100
 % en ajuste no garantiza un 100 % en prueba: la medición de prueba dirá cuánto de la regla
 quedó ajustado al grupo con que se calibró.
+
+---
+
+## Hito 2a — 2026-12-02: correcciones tras la medición de prueba y holdout `nuevos`
+
+Prueba se midió una sola vez con la regla congelada v1 (etiqueta `verde-congelado-v1`). Con el
+oro corregido tras la revisión ciega de 158 verdes, el verde acertó el **99,2 % (3333/3360)**
+con 48,2 % de cobertura: 6 errores claros y 21 dudas. Desde aquí, **prueba deja de ser una
+medición limpia**, porque sus casos se usaron para entender las causas. La medición final es el
+holdout `nuevos`, sin oro y con revisión ciega.
+
+### Los «verdes `no` errados» (W049 y W117) no lo eran
+
+En los dos casos el modelo respondió **`si`** con cita propia y el valor salió verde:
+
+- W049: «ya sea que se cumplan en forma permanente u ocasional», f. 65.
+- W117: cita en el bloque de bases especiales, f. 54.
+
+El `no` era el valor del oro, y la revisión lo corrigió a `si`. Son verdes `si` correctos, no
+verdes `no` errados. El chequeo e tampoco falla en esos documentos: la búsqueda de ausencia
+encuentra «permanente» (f. 65) y «cooperativas… de trabajo asociado» (f. 54–55) en artículos
+del ICA, así que un `no` habría quedado amarillo.
+
+La clave de la revisión (`revision_verdesp_prueba_clave.csv`) los etiqueta como `acierto`,
+probablemente porque la celda de oro estaba fuera del denominador al armarla. Conviene revisar
+cómo se arma esa etiqueta. No se encontró una causa general que corregir en la regla. El riesgo
+de un `no` verde errado que el oro comparte sigue existiendo, y solo se mide con revisión ciega
+contra el PDF: para eso está el holdout.
+
+### Reglas nuevas (generales, sin casos a mano)
+
+1. **El artículo citado es el del elemento (R01)** (`motivo_articulo`, para todo `si` de un
+   campo; la presencia no entra).
+   - Si `ubicar` no identifica el título del artículo (texto suelto, parágrafo sin su
+     artículo), el motivo es `articulo_no_identificado`. Cubre W019 (TIC) y W020 (propiedad
+     horizontal).
+   - Si el título no nombra el elemento del bloque (`TITULOS_BLOQUE` o, si no está ahí,
+     `CONCEPTOS_PRESENCIA`), el motivo es `articulo_de_otro_elemento`. Cubre W023 («otros
+     ingresos operacionales»), W132 («base legal») y W028 (art. 28 del ET dentro de un
+     artículo de tarifas).
+   - **Base gravable especial**: el título del artículo o el encabezado que lo agrupa debe
+     decir «especial», porque el criterio pide reglas de base *especial*. Cubre W010 («base
+     gravable y cumplimiento de las obligaciones de los patrimonios autónomos»).
+2. **Artículos de exenciones** (`articulo_de_exenciones`). Una no sujeta citada de un artículo
+   cuyo título es de exenciones (exención, exento, exoneración) y no de no sujeción no es
+   verde. Cubre W005 (exportaciones) y las dudas W080 y W149.
+3. **Remisión genérica** (`remision_generica`), según la decisión de la revisión. En el bloque
+   de no sujetas, ningún campo (ni `si` ni `no`) es verde si el artículo citado remite a la ley
+   en vez de enumerar. Se considera que remite cuando nombra la Ley 14 de 1983 (art. 39), el
+   Decreto 1333 de 1986 o su art. 259, **y** además se cumple una de estas dos condiciones:
+   - usa una fórmula de remisión («las determinadas / establecidas / señaladas… por el
+     artículo…»);
+   - enumera menos de 3 conceptos de los campos del bloque.
+
+   Cubre las 15 dudas de Turmequé y Villa de Leyva.
+4. **Conceptos.**
+   - `asociaciones_profesionales_sin_lucro` y `asociaciones_gremiales_sin_lucro` exigen
+     «lucro» junto al concepto (W053, W119).
+   - La intermediación de agencias de publicidad y corredores ya no acepta «intermediación»
+     sola: exige los intermediarios que nombra el campo (W152).
+
+Ningún umbral se ajustó con métricas de prueba.
+
+### Resultado
+
+| Grupo | Verde | Cobertura v1 | Cobertura v2 |
+|---|---|---|---|
+| ajuste (calibración) | **100 % (884/884)** | 45,2 % | 38,5 % |
+| — No Sujetas | 100 % (246/246) | 74,5 % | 65,4 % |
+| — Elementos | 100 % (624/624) | 50,0 % | 41,9 % |
+| — Tarifas | 100 % (14/14) | 3,3 % | 3,3 % |
+| prueba (solo informativo, ya no es limpio) | 100 % (2739/2739) | 48,2 % | 39,3 % |
+| — No Sujetas | 100 % (578/578) | — | 47,6 % |
+| — Elementos | 100 % (2129/2129) | — | 42,3 % |
+| — Tarifas | 100 % (32/32) | — | 4,4 % |
+
+En ajuste, las reglas nuevas mandan a amarillo `articulo_de_otro_elemento` (112 valores, 110
+correctos), `remision_generica` (54 valores, todos correctos) y `articulo_no_identificado` (18
+valores, todos correctos).
+
+### Holdout `nuevos` (medición final)
+
+**Selección.** La hace `muestras.seleccionar_nuevos` y queda fija en
+`datos/extraccion/nuevos.csv` desde la primera vez.
+
+1. Candidatos: acuerdos del corpus que no están en el set de oro ni en la partición. Se
+   excluyen los decretos, los documentos sin texto digital y los que tienen páginas
+   corruptas.
+2. Por municipio (DANE) se toma el **vigente**: el más reciente y, a igual año, el que no es
+   una modificación.
+3. Van primero los municipios que no están en el set de oro, para no repetir versiones de un
+   acuerdo ya visto.
+4. El orden es al azar, con la semilla `config.SEMILLA`.
+5. Se toman los primeros **40** cuyo texto nombra «industria y comercio» al menos 3 veces.
+
+**Comandos** (desde `motor/`, sin oro):
+
+```
+uv run motor extraer --grupo nuevos --estrategia completa          # llamadas a la API
+uv run motor verde-valor --grupo nuevos
+uv run motor revision-verdes-armar --grupo nuevos --n 150           # lista ciega y clave aparte
+uv run python scripts/revisar_item.py N001 --grupo nuevos           # contexto para el revisor
+uv run motor revision-verdes-medir --grupo nuevos                   # precisión, Wilson, regla de 3
+```
+
+**Revisión ciega.**
+
+- La lista, en `motor/catalogo/revision_nuevos_verdes.csv`, trae documento, campo, tipo,
+  valores permitidos y criterio. **No trae el valor del modelo, su cita ni su folio.**
+- El revisor llena `valor_correcto` y `decision` (`valor`, o `duda` si el caso es dudoso).
+  Puede agregar `pagina`, `evidencia` y `revisor_nota`.
+- La clave, con el valor del modelo y su cita, queda en
+  `datos/extraccion/revision_nuevos_verdes_clave.csv`.
+
+**Medición** (`revision-verdes-medir`). Entrega:
+
+- la precisión del verde sobre los ítems decididos;
+- el intervalo de Wilson al 95 %;
+- la regla de 3: con 0 errores en n ítems, la precisión es al menos 1 − 3/n con 95 % de
+  confianza (con 150 ítems, al menos 98 %);
+- la cifra pesimista, que cuenta las dudas como errores;
+- la lista de errores con su cita.
+
+El comando también acepta otros CSV de decisiones con las columnas `item_id`,
+`valor_correcto` y `decision`.
+
+---
+
+## Regla congelada v2
+
+Es la regla de `motor/src/motor/verde_verificado.py` en el commit que agrega esta sección. Se
+aplica sin cambios al holdout `nuevos`. Parte de la regla congelada para prueba (v1) y le suma
+lo marcado como nuevo:
+
+1. **Paso a**, sin cambios: la cita aparece literal en su folio. Una cita propia corta (2 o más
+   palabras con contenido y 12 o más caracteres) vale si aparece literal dentro del artículo
+   de la cita del bloque, o una sola vez en su folio.
+2. **Paso b**, sin cambios: el artículo no es de otro tributo y su encabezado nombra el ICA.
+3. **Tarifas**: nunca son verdes (`tarifa_sin_recalculo`).
+4. **Otros números**: el número aparece en la cita. No cuentan los rangos, las referencias
+   normativas ni las fechas.
+5. **`si`**:
+   - nunca es verde en `CAMPOS_SI_CON_CRITERIO`;
+   - **nuevo:** el artículo citado tiene un título identificado que nombra el elemento del
+     bloque (`TITULOS_BLOQUE` o `CONCEPTOS_PRESENCIA`). En base gravable especial, el título
+     o su encabezado dicen «especial». En no sujetas, un artículo de exenciones no sirve;
+   - el concepto estricto aparece en la cita o en el artículo citado, y no solo negado
+     (`CONCEPTOS_VERDE`, que ahora exige «lucro» en las asociaciones y ya no acepta
+     «intermediación» sola).
+6. **`no`**: el concepto amplio no aparece en ningún artículo del ICA del documento. Las
+   negaciones y las exclusiones cuentan como aparición.
+7. **Nuevo, no sujetas**: si el artículo citado remite a la Ley 14 o al Decreto 1333 sin
+   enumerar, ningún campo del bloque es verde (`remision_generica`).
+8. **Genéricos**: `otra` y `otros` nunca son verdes. `cual` solo es verde con una cita propia
+   verificada que contenga todas sus palabras.
+9. **Presencia**: `si` es verde con el concepto del bloque en la cita o en el artículo. `no` es
+   amarillo.
+
+| Constante | Valor |
+|---|---|
+| `MIN_CHARS_CITA` | 30 |
+| `MIN_PALABRAS_CITA_CORTA` | 2 |
+| `MIN_CHARS_CITA_CORTA` | 12 |
+| `VENTANA_AUSENCIA` | 20 |
+| `VENTANA_NEGACION` | 6 |
+| ventana de presencia | 8 |
+| `MIN_CONCEPTOS_ENUMERACION` | 3 |
+| `EXIGIR_ICA_POSITIVO` | `True` |
+| `NEGACION_EN_AUSENCIA` | `False` |
+| `EXCLUSION_EN_AUSENCIA` | `False` |
+| `N_NUEVOS` | 40 |
+| `SEMILLA` (selección) | 20261126 |
+| `SEMILLA_VERDES` (muestra para la revisión) | 20261202 |
