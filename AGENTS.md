@@ -94,7 +94,14 @@ nada que cambiar entre Windows y Linux.
   regex del concepto para los `si` y búsqueda en todo el documento para los `no`. Informe:
   `docs/informes/verde-verificado.md` (cuando exista). Después: corrida real con Go sobre `ajuste`,
   adjudicar cada verde errado hasta llegar a cero, congelar y medir `prueba` una vez.
-- Hito 2 (más verde): tablas de tarifas que son imagen (el modelo de Go acepta imágenes; OCR de
+- **Hito 2 arrancó (2026-12-02) con otro orden**, tras una revisión escéptica del plan: (0) contar los
+  motivos de amarillo de la v2 en `ajuste` y `nuevos`, explicar la caída de cobertura (38,5 % → 22,5 %)
+  y medir aparte los verdes numéricos (en el holdout hubo uno solo); (1) criterios ambiguos: **hecho**,
+  R13–R19 en la enmienda 1 de `criterios-oro.md`; (2) guiones y citas cortas; (3) tarifas con capa de
+  texto; (4) «no» dudosos solo con clasificador determinista de títulos; (5) OCR, tablas en imagen y
+  genéricos. Cada cambio se mide con una muestra estratificada de los valores que pasaron a verde y
+  dos revisores independientes. El paso 0 espera los datos (en el PC Kubuntu `datos/` aún no está).
+- Plan original del Hito 2 (más verde): tablas de tarifas que son imagen (el modelo de Go acepta imágenes; OCR de
   respaldo), cerrar convenciones pendientes de `criterios-oro.md`, re-preguntas dirigidas para los
   amarillos. Hito 3: cada amarillo revisado se vuelve regla o test; ninguna corrida se acepta con un
   error en verde.

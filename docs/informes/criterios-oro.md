@@ -157,3 +157,77 @@ corrige para mejorar el acierto.
 | R07 | Criterios de EICE y cuentas de participación: "en la enumeración o en los parágrafos del artículo de sujetos pasivos". |
 | R09 | Ninguno en el catálogo; el evaluador compara por presencia. |
 | R03, R04, R05, R08 | Ninguno: el catálogo ya dice lo que la regla exige. El prompt debería recordar que la fórmula de la base gravable no es una cita y que "inicio de actividades" no es primer ingreso. |
+| R13 | Quitar «o una cláusula que remita a ellas» del criterio de `actividades_no_sujetas.actividades_no_sujetas.otra`. |
+| R15 | Criterio de `base_gravable_especial.distribuido_de_gas_propano`: `si` solo si el texto nombra el gas propano, GLP o gas licuado; «demás combustibles» no basta. |
+| R16 | Criterio de `actividades_no_sujetas.ips_y_eps_por_los_ingresos_del_pos`: «no forman parte de la base gravable» no es no sujeción. |
+| R19 | Criterio de `actividades_no_sujetas.cual`: transcribir todas las actividades que sostienen `otra = si`, separadas por `;`. |
+
+Estos cambios de catálogo cambian el prompt y, con él, la caché del LLM. Se aplican junto con una
+corrida nueva de `ajuste` y su medición, no por separado.
+
+## Enmienda 1 (2026-12-02): convenciones pendientes de la revisión de `prueba`
+
+Origen: la sección «Convenciones sin regla» de `docs/informes/revision-oro-prueba.md` y la
+revisión del holdout `nuevos`. Decididas por el usuario el 2026-12-02, antes de mirar los ítems
+afectados. Rigen para todos los grupos desde esta fecha.
+
+### R13. Remisión genérica a la ley en no sujetas
+
+Un artículo que declara no sujetas «las actividades señaladas en el artículo 39 de la Ley 14 de
+1983» (o en el Decreto 1333 de 1986, art. 259) sin nombrarlas no hace `si` a ningún campo. Cada
+campo vale `si` solo si el acuerdo nombra el concepto (R01); los demás valen `no`. La remisión
+tampoco hace `si` a `otra`: es una cláusula abierta sin elemento concreto (R08). Esto contradice
+el texto actual del criterio de `otra` («o una cláusula que remita a ellas»), que se corrige en
+el catálogo.
+
+### R14. Exenciones frente a no sujeciones
+
+Una exención no es una no sujeción: el exento es sujeto pasivo con un beneficio. Una actividad
+que el acuerdo solo declara exenta (o exonerada) vale `no` en el bloque de no sujetas. Excepción,
+por contenido (como R06): si el artículo, aunque se titule de exenciones, dice que la actividad
+«no está sujeta», «no causa el impuesto» o «no podrá gravarse», cuenta como no sujeta.
+
+### R15. Margen bruto de combustibles sin separar mayorista y minorista
+
+Si el acuerdo fija el margen bruto de comercialización para «los distribuidores» de derivados del
+petróleo y demás combustibles sin restringir el tipo, valen `si` el campo de mayorista y el de
+minorista. Si nombra solo uno de los dos, solo ese vale `si`. `distribuido_de_gas_propano` vale
+`si` solo si el texto nombra el gas propano, el GLP o el gas licuado; «demás combustibles» no
+basta.
+
+### R16. EPS e IPS: base especial frente a no sujeción
+
+- `base_gravable_especial.ips_eps_arl_y_ars` vale `si` cuando el acuerdo precisa qué recursos del
+  sistema de salud no forman parte de la base gravable o cuáles son los únicos gravables (por
+  ejemplo, «solo son gravables las primas de sobreaseguramiento» o «lo que exceda el POS»).
+- `actividades_no_sujetas.ips_y_eps_por_los_ingresos_del_pos` vale `si` solo si el texto dice que
+  esos ingresos no están sujetos, no están gravados o no podrán gravarse. «No forman parte de la
+  base gravable» no basta: es una regla de base, no una no sujeción.
+- Efecto sobre adjudicaciones anteriores: las correcciones del overlay que pusieron `si` en el
+  campo de no sujetas con una frase de base (por ejemplo Tausa, `f9b56568`) se revisan con esta
+  regla y, si no hay una frase de no sujeción, pasan a duda.
+
+### R17. Período gravable como «número de meses del año»
+
+«El período gravable es el número de meses del año en los cuales se desarrolla la actividad» (la
+definición del Decreto 1333) es un período anual con fracción para el inicio y el cese:
+`anual = si`. La fracción de año no es un período compuesto:
+`condiciones_de_periodicidad_si_son_mas_de_un_periodo = no`, salvo que el texto fije además
+períodos menores (bimestrales u otros).
+
+### R18. Filas genéricas en las tablas de tarifas
+
+Una fila genérica («demás actividades comerciales», «otras actividades de servicios») que está
+dentro de una sección de la tabla es una fila más de esa sección y cuenta para el mínimo y el
+máximo (R10). Una fila general para todo lo no clasificado, fuera de cualquier sección, no entra
+en ninguna sección. Si no se puede saber a qué sección pertenece, es duda (R12).
+
+### R19. Campos `otra` frente a `cual`
+
+- `actividades_no_sujetas.cual` (texto libre) transcribe las actividades concretas que sostienen
+  `otra = si`, todas, separadas por `;`. Si `otra = no`, `cual` queda vacío.
+- Dos lecturas del mismo artículo con distinta redacción, o una actividad válida frente a la
+  lista completa, no son un error de valor del motor: el texto libre se evalúa como cita
+  verificada, no como valor (y nunca es verde).
+- Los campos `cual`, `cual_2` y `cual_3` de base gravable especial son `si_no` en el catálogo y
+  se rigen como `otra` (R08).
