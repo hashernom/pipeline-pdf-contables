@@ -81,7 +81,9 @@ nada que cambiar entre Windows y Linux.
   ítems acumula contexto y se encarece); consultar antes de lanzar controles extra caros.
 - Las extracciones en vivo las corre el agente, no el usuario.
 
-## Estado actual (2026-12-01)
+## Estado actual (2026-12-02)
+
+**Empieza por `docs/superpowers/handoffs/2026-12-02-hito1-verde-verificado.md`**: todo lo hecho hasta el cierre del Hito 1 y el plan del Hito 2 (el usuario aún no autorizó arrancarlo; confírmalo).
 
 - Oro corregido en ambos grupos. Acierto: `ajuste` 85,8 % ajustado; `prueba` 88,0 % ajustado (verde
   90,7 %). Ver `docs/informes/revision-oro-prueba.md`.
