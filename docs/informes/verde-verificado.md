@@ -233,3 +233,91 @@ sigue pudiendo sostenerlo (paso d: «en la cita o en el artículo citado»).
 
 No se hizo ninguna llamada a la API en este hito. Todo se probó con transportes falsos, y la
 línea de base usa las respuestas ya guardadas en el CSV.
+
+---
+
+## Hito 1b — 2026-12-01: corrida real con cita por valor y endurecimiento a cero errores
+
+Partida: la extracción de ajuste con el prompt de cita por valor (OpenCode Go, 30 documentos)
+y el overlay del oro corregido tras la revisión ciega de 150 verdes. Con la regla del Hito 1,
+`evaluar-valor` daba un verde de **92,0 % (1144/1243)**: No Sujetas 99,6 %, Elementos 97,7 % y
+Tarifas 64,9 %. Había 99 verdes errados, 81 de ellos en Tarifas. Todo se calibró con ajuste:
+no se miró `prueba` ni se llamó a la API.
+
+### Cambios (ninguna regla anterior se relajó)
+
+1. **Tarifas sin verde** (`tarifa_sin_recalculo`). El chequeo c dejaba pasar números de
+   cláusula («4.5») y valores intermedios que no son ni el mínimo ni el máximo de la sección.
+   Hasta que exista el recálculo determinista desde la tabla (Hito 2), ningún valor numérico
+   de la hoja Tarifas es verde. El chequeo de sección quedó sin uso y se retiró; el de número
+   en la cita sigue para los números de otras hojas (base presunta).
+2. **`otra` / `otros` nunca son verdes** (`generico_no_verificable`). De los errores que
+   quedaban, 10 eran de este tipo:
+   - «en concordancia con el art. 196 del Decreto 1333» (R05);
+   - «art. 28 del Estatuto Tributario» (R03);
+   - «y demás entidades…» (cláusula abierta, R08);
+   - el artículo de causación de servicios públicos citado como «otra» base especial;
+   - y casos parecidos.
+
+   Saber si el elemento es concreto y no repite otro campo es un juicio que las palabras
+   clave no resuelven. `cuál` (texto libre) solo es verde con una cita propia que contenga
+   todas sus palabras.
+3. **`si` de campos cuyo criterio pide más que nombrar el concepto**
+   (`si_requiere_criterio`, lista `CAMPOS_SI_CON_CRITERIO`). Cada campo de la lista salió de
+   un error de ajuste:
+
+   | Campo | Por qué el concepto no basta |
+   |---|---|
+   | `industriales` | «Base gravable de las actividades industriales» puede ser la regla general, no una base especial (3 errores). |
+   | `impuesto_al_consumo` | Una mención del impuesto al consumo no es la regla para sus distribuidores. |
+   | `energia_electrica_de_empresas_no_generadoras` | El criterio exige destinatarios que **no** sean usuarios finales; la cita decía «sean usuarios finales». |
+   | `condiciones_de_periodicidad_si_son_mas_de_un_periodo` | La fracción de año no es un período compuesto de varios. |
+   | `faccion_del_ano_inicio_fin` | R04: caso dudoso, con un `si` del modelo citado fuera del artículo de causación. |
+   | `ips_y_eps_por_los_ingresos_del_pos` | «No forman parte de la base gravable» no es «no sujetos». |
+
+4. **Sinónimos de ausencia (regla e).** Hay pruebas nuevas para los dos casos de la muestra:
+   «explotación de canteras y minas» en un numeral de no sujetas y «a partir del primer
+   ingreso gravable». Los dos ya los encuentra la búsqueda amplia y los manda a amarillo. En
+   ajuste, ningún `no` verde quedó errado.
+
+**Variante descartada:** exigir que el título del artículo citado nombre el elemento del
+bloque (R01, «en el artículo que regula ese elemento»). En ajuste no atrapó ningún error y
+mandaba a amarillo 100 valores correctos. Se midió y se retiró.
+
+### Resultado en ajuste (cita por valor, oro corregido)
+
+| Hoja | Precisión verde | Precisión amarillo | Cobertura verde |
+|---|---|---|---|
+| **Total** | **100,0 % (931/931)** | 76,6 % (1038/1355) | **40,6 %** (931/2295) |
+| Actividades No Sujetas | 100,0 % (256/256) | 94,8 % (110/116) | 68,1 % (256/376) |
+| Elementos del tributo | 100,0 % (661/661) | 88,6 % (729/823) | 44,4 % (661/1489) |
+| Tarifas | 100,0 % (14/14, solo presencia) | 47,8 % (199/416) | 3,3 % (14/430) |
+
+**Verdes errados que quedan: ninguno.** Un 100 % medido en el mismo grupo con que se calibró
+no garantiza el 100 % en `prueba`: cada regla nueva salió de un error de ajuste.
+
+### Qué frena la cobertura y qué falta
+
+Valores evaluables en amarillo cuyo único motivo es una regla, con los que estaban correctos
+entre ellos:
+
+| Motivo único | Valores | Correctos |
+|---|---|---|
+| `tarifa_sin_recalculo` | 280 | 161 |
+| `concepto_en_documento` | 259 | 235 |
+| `generico_no_verificable` | 124 | 107 |
+| `cita_no_verificada` | 119 | 116 |
+| `si_requiere_criterio` | 48 | 40 |
+| `sin_soporte` | 41 | 39 |
+
+- **Citas propias demasiado cortas.** De las filas con cita no verificada, 611 son
+  `no_verificable`: la cita del valor (por ejemplo «personas naturales») tiene menos de
+  `MIN_CHARS_CITA`. Hay dos salidas sin relajar la verificación: pedir en el prompt una
+  frase completa de al menos 40 caracteres, o verificar la cita corta como subcadena literal
+  dentro del artículo de la cita del bloque, que ya está verificada. Las dos se pueden medir
+  en ajuste sin llamadas, salvo la del prompt.
+- **Hito 2:** recálculo determinista del mínimo y el máximo de cada sección desde la tabla.
+  Es lo único que puede devolver tarifas al verde.
+- `concepto_en_documento` es el precio de la regla e. Bajarlo exige distinguir el artículo que
+  regula el elemento de los que solo lo nombran (R07), y eso hoy no se puede hacer sin
+  errores.

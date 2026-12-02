@@ -20,8 +20,7 @@ e. **`no`**: el concepto no aparece en NINGÚN artículo del ICA del documento (
 
 Campos genéricos Sí/No (otra, otros): nunca verdes (R08 es un juicio). Texto libre (cuál):
 verde solo con cita PROPIA verificada, del ICA, que contenga todas sus palabras.
-Un `si` además exige que el artículo citado sea del elemento del bloque (su título lo nombra)
-y no es verde en los campos de `CAMPOS_SI_CON_CRITERIO`.
+Un `si` no es verde en los campos de `CAMPOS_SI_CON_CRITERIO`.
 
 La regla, la línea de base y los riesgos están en `docs/informes/verde-verificado.md`.
 """
@@ -475,8 +474,6 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
         elif valor == "si" and campo is not None and _sufijo(campo.key) in CAMPOS_SI_CON_CRITERIO:
             motivos.append("si_requiere_criterio")
         elif valor == "si":
-            if campo is not None and ctx is not None and not articulo_del_bloque(ctx, bloque):
-                motivos.append("articulo_de_otro_elemento")
             texto = texto_busqueda(ev.cita or "") + " " + (ctx.region if ctx else "")
             negacion = campo is not None and bloque.hoja not in HOJAS_SIN_NEGACION
             estado = concepto_afirmado(alts, texto, negacion)
@@ -527,29 +524,6 @@ CAMPOS_SI_CON_CRITERIO = {
     # que los ingresos del POS no estén sujetos, no que no formen parte de la base
     "ips_y_eps_por_los_ingresos_del_pos",
 }
-
-# Palabras que el título del artículo citado debe nombrar para que un `si` sea del elemento
-# (R01: «en el artículo que regula ese elemento»). Se suman a `CONCEPTOS_PRESENCIA`.
-TITULOS_EXTRA: dict[str, list[list[str]]] = {
-    "hecho_generador": [["hecho", "gravad"], ["actividad", "gravad"]],
-    "actividades_no_sujetas": [["prohib"], ["no", "sujec"], ["exclu"]],
-    "base_gravable_especial": [["especia"]],
-}
-# Palabras del comienzo del artículo que se miran cuando no se detectó su título.
-PALABRAS_INICIO_ARTICULO = 30
-
-
-def articulo_del_bloque(ctx: Contexto, bloque: Bloque) -> bool:
-    """True si el artículo citado es del elemento del bloque: su título (o, sin título, su
-    comienzo) nombra el concepto del bloque. Sin concepto definido para el bloque, no decide."""
-    sufijo = _sufijo(bloque.key)
-    alts = CONCEPTOS_PRESENCIA.get(sufijo)
-    if not alts:
-        return True
-    alts = alts + TITULOS_EXTRA.get(sufijo, [])
-    titulo = ctx.titulo_articulo or " ".join(ctx.region.split()[:PALABRAS_INICIO_ARTICULO])
-    return bool(apariciones(alts, tokens(titulo), 8))
-
 
 _VACIAS_TEXTO = {"de", "del", "la", "las", "el", "los", "y", "e", "o", "u", "a", "al", "en",
                  "con", "por", "para", "que", "se", "su", "sus", "un", "una"}

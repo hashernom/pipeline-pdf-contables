@@ -273,13 +273,6 @@ def test_articulo_general_sin_encabezado_del_ica_no_es_verde():
 
 # ---- endurecimiento tras la corrida con cita por valor ----
 
-def test_si_citado_de_un_articulo_de_otro_elemento_es_amarillo():
-    # consorcios aparece en el art. 12 (declaración), no en el de sujetos pasivos
-    d = decidir(C["consorcios"], BLOQUE,
-                ev("si", "Los consorcios declaran cada año ante la tesorería", "3"), DOC)
-    assert d.motivos == ["articulo_de_otro_elemento"]
-
-
 def test_si_de_campo_con_criterio_nunca_es_verde():
     pre = "elementos_del_tributo.causacion_del_ingreso_para_el_ica"
     campo = Campo(key=f"{pre}.faccion_del_ano_inicio_fin", nombre="Facción", columna="X",
