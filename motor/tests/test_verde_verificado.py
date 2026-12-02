@@ -182,12 +182,13 @@ def test_generico_si_no_nunca_es_verde():
         assert d.motivos == ["generico_no_verificable"]
 
 
-def test_texto_libre_verde_solo_si_la_cita_propia_lo_contiene():
-    assert decidir(C["cual"], BLOQUE, ev("los consorcios", CITA_CONS), DOC).semaforo == VERDE
+def test_texto_libre_nunca_es_verde():
+    assert decidir(C["cual"], BLOQUE, ev("los consorcios", CITA_CONS), DOC).motivos == \
+        ["texto_libre"]
     assert decidir(C["cual"], BLOQUE, ev("las cooperativas", CITA_CONS), DOC).motivos == \
-        ["texto_no_en_cita"]
+        ["texto_libre", "texto_no_en_cita"]
     assert decidir(C["cual"], BLOQUE, ev("los consorcios", CITA_CONS, propia=False),
-                   DOC).motivos == ["generico_sin_cita_propia"]
+                   DOC).motivos == ["texto_libre", "generico_sin_cita_propia"]
 
 
 def test_presencia_si_con_concepto_es_verde_y_no_es_amarillo():

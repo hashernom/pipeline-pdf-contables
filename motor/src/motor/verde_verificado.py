@@ -546,6 +546,10 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
         # (R08) que las palabras clave no resuelven; nunca verde
         motivos.append("generico_no_verificable")
     elif generico:  # texto libre (cuál, tarifa del anticipo...)
+        # un texto no se verifica como valor: en el holdout `nuevos` 8 de 11 textos verdes eran
+        # paráfrasis o un elemento de una lista, no comparables con la lectura del revisor.
+        # La cita sigue verificada, pero el valor nunca es verde.
+        motivos.append("texto_libre")
         if not ev.propia:
             motivos.append("generico_sin_cita_propia")
         elif not texto_en_cita(valor, ev.cita or ""):

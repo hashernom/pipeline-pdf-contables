@@ -87,7 +87,7 @@ nada que cambiar entre Windows y Linux.
   90,7 %). Ver `docs/informes/revision-oro-prueba.md`.
 - Semáforo estricto (`otro_tributo` funciona; `sin_soporte` es demasiado agresivo):
   `docs/informes/semaforo-estricto.md`.
-- **En curso: Hito 1 "verde verificado".** Cita por cada valor (no una por bloque) y semáforo por
+- **Hito 1 "verde verificado": aprobado** para Sí/No y numéricos (holdout `nuevos`: 131/131 verdes correctos, Wilson ≥ 97,1 %; texto libre ya no es verde). Antes: Cita por cada valor (no una por bloque) y semáforo por
   valor, determinista: cita literal en su folio, del articulado del ICA, número dentro de la cita,
   regex del concepto para los `si` y búsqueda en todo el documento para los `no`. Informe:
   `docs/informes/verde-verificado.md` (cuando exista). Después: corrida real con Go sobre `ajuste`,
