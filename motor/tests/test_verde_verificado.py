@@ -550,3 +550,8 @@ def test_recalcular_csv_lee_la_tabla_una_vez_por_documento(tmp_path, tarifas_ver
     assert llamadas == [("s1", [2])]
     assert out[G_MIN.key]["semaforo_valor"] == VERDE
     assert out[G_MAX.key]["motivo_valor"] == "tarifa_recalculo_distinto:10"
+
+
+def test_seccion_insegura(tarifas_verdes):
+    t = Tabla(True, "fila_sin_tarifa", {}, [2], ["fila_sin_tarifa"], {"G"})
+    assert motivos_tarifa(G_MIN, "5", t) == ["tarifa_seccion_insegura", "fila_sin_tarifa"]

@@ -287,6 +287,7 @@ class Tabla:
     por_seccion: dict[str, tuple[Decimal, Decimal]]
     paginas: list[int]
     detalle: list[str] = field(default_factory=list)  # todos los problemas, para calibrar
+    inseguras: set[str] = field(default_factory=set)  # secciones que una fila dudosa puede mover
 
 
 # Palabras que comparten casi todas las descripciones: no prueban que la fila sea esa clase.
@@ -330,59 +331,95 @@ def _por_mil(tarifa: str, unidad: str) -> Decimal | None:
 
 
 def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
-    """Todo o nada: una sola fila dudosa deja la tabla inválida y sin secciones."""
+    """Mínimo y máximo por sección, solo de las secciones que ninguna fila dudosa puede mover.
+
+    - Fila dudosa con sección conocida (código oficial, descripción coincidente; sin tarifa, con
+      varias o sin unidad): su sección es insegura.
+    - Fila dudosa sin sección conocida (código no oficial, descripción que no coincide, tarifa sin
+      código) con tarifas legibles: es insegura toda sección cuyo rango no contiene esas tarifas,
+      porque solo así podría mover su mínimo o su máximo.
+    - Fila sin sección ni tarifa legible, tabla duplicada o tabla sin mención de CIIU con pocas
+      filas: el documento entero queda inválido."""
     problemas: list[str] = []
     bases_con_hijos = {_base(f.codigo) for f in filas if _COD.match(f.codigo or "")
                        and _COD.match(f.codigo).group(2)}
     vistos: dict[tuple[str, str], Decimal] = {}
     por_seccion: dict[str, list[Decimal]] = {}
+    inseguras: set[str] = set()
+    sueltas: list[Decimal] = []
+    todo_invalido = False
     con_tarifa = 0
+
+    def legibles(f: FilaCruda) -> list[Decimal] | None:
+        if not f.tarifas or f.unidad is None:
+            return None
+        vals = [_por_mil(t, f.unidad) for t in f.tarifas]
+        return None if any(v is None for v in vals) else vals
+
+    def sin_seccion(f: FilaCruda, motivo: str) -> None:
+        nonlocal todo_invalido
+        problemas.append(motivo)
+        vals = legibles(f)
+        if vals is None:
+            todo_invalido = True
+        else:
+            sueltas.extend(vals)
+
     for f in filas:
         if not f.codigo:
-            problemas.append("fila_sin_codigo")
+            sin_seccion(f, "fila_sin_codigo")
             continue
         seccion = seccion_de(f.codigo, ciiu)
         if seccion is None:
-            problemas.append("codigo_no_ciiu")
+            sin_seccion(f, "codigo_no_ciiu")
             continue
         base = _base(f.codigo)
         oficiales = [d for c, d in ciiu.descripciones.items()
                      if c == base or (len(base) == 3 and len(c) == 4 and c.startswith(base))]
         if not any(_coincide_descripcion(f.descripcion_amplia or f.descripcion, d)
                    for d in oficiales):
-            problemas.append("descripcion_no_coincide")
+            sin_seccion(f, "descripcion_no_coincide")
             continue
         if not f.tarifas:
             es_padre = not _COD.match(f.codigo).group(2) and f.codigo in bases_con_hijos
             if not es_padre:
                 problemas.append("fila_sin_tarifa")
+                inseguras.add(seccion)
             continue
         if len(f.tarifas) > 1:
             problemas.append("varias_tarifas")
+            inseguras.add(seccion)
             continue
-        if f.unidad is None:
-            problemas.append("tarifa_sin_unidad")
-            continue
-        valor = _por_mil(f.tarifas[0], f.unidad)
+        valor = _por_mil(f.tarifas[0], f.unidad) if f.unidad else None
         if valor is None:
             problemas.append("tarifa_sin_unidad")
+            inseguras.add(seccion)
             continue
         # dos versiones de la tabla: mismo código y misma descripción con otra tarifa (un grupo
         # puede repetirse en varias filas con descripciones distintas)
         clave = (f.codigo, texto_busqueda(f.descripcion_amplia or f.descripcion))
         if clave in vistos and vistos[clave] != valor:
             problemas.append("tabla_duplicada")
+            todo_invalido = True
             continue
         vistos[clave] = valor
         por_seccion.setdefault(seccion, []).append(valor)
         con_tarifa += 1
     if not nombra_ciiu and con_tarifa < _MIN_FILAS_SIN_CIIU:
         problemas.append("pocas_filas_sin_ciiu")
+        todo_invalido = True
     paginas = sorted({f.pagina for f in filas})
-    if problemas:
-        motivo = min(problemas, key=_ORDEN_MOTIVOS.index)
+    motivo = min(problemas, key=_ORDEN_MOTIVOS.index) if problemas else None
+    if todo_invalido:
+        if "tabla_duplicada" in problemas:
+            motivo = "tabla_duplicada"
         return Tabla(False, motivo, {}, paginas, problemas)
-    return Tabla(True, None, {s: (min(v), max(v)) for s, v in por_seccion.items()}, paginas)
+    rangos = {s: (min(v), max(v)) for s, v in por_seccion.items()}
+    for s_, (mn, mx) in rangos.items():
+        if any(not (mn <= x <= mx) for x in sueltas):
+            inseguras.add(s_)
+    seguras = {s_: r for s_, r in rangos.items() if s_ not in inseguras}
+    return Tabla(True, motivo, seguras, paginas, problemas, inseguras)
 
 
 def leer_tabla(pdf: Path, paginas_citadas: list[int], ciiu: Ciiu) -> Tabla:

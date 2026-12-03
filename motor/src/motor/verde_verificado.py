@@ -524,6 +524,8 @@ def motivos_tarifa(campo: Campo, valor: str, tabla: Tabla | None) -> list[str]:
         return ["tarifa_sin_recalculo"]
     if not tabla.valida:
         return ["tarifa_sin_recalculo", tabla.motivo or "tabla_invalida"]
+    if seccion in tabla.inseguras:
+        return ["tarifa_seccion_insegura", tabla.motivo or "fila_dudosa"]
     if seccion not in tabla.por_seccion:
         return ["tarifa_seccion_sin_filas"]
     esperado = tabla.por_seccion[seccion][0 if m.group(2) == "minimo" else 1]

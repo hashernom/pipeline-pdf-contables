@@ -131,6 +131,22 @@ líneas de celda, otra sin ellas). `uv run pytest -m "not datos"` debe pasar.
   tarifas queda cerca de cero, se vuelve al usuario antes de seguir.
 - **Lista DANE:** ya descargada y convertida (2026-12-03); el CSV entra al repo en la primera tarea.
 
+## Enmienda 1 (2026-12-03): bloqueo por sección acotado, no por documento
+
+La calibración en `ajuste` mostró que el todo o nada por documento deja cobertura cero: casi todos
+los acuerdos con tabla CIIU tienen alguna fila con un código internacional, mal digitado o sin
+tarifa. El usuario aprobó seguir con esta regla:
+
+- Una fila dudosa cuya **sección se conoce** (código oficial y descripción coincidente; falta la
+  tarifa, tiene varias o no se sabe la unidad) vuelve insegura solo su sección.
+- Una fila dudosa cuya **sección no se conoce** (código no oficial, descripción que no coincide,
+  tarifa sin código) pero con tarifas legibles solo puede mover el mínimo o el máximo de una
+  sección si alguna de sus tarifas cae fuera del rango de esa sección. Las secciones cuyo rango
+  contiene todas esas tarifas siguen seguras.
+- Una fila dudosa sin sección y sin tarifa legible, una tabla duplicada o una tabla sin mención de
+  CIIU con pocas filas siguen invalidando el documento entero.
+- Una sección insegura da amarillo `tarifa_seccion_insegura`.
+
 ## Lo que queda al constructor
 - Cómo reconstruir las filas desde las palabras (columnas por coordenada x, filas partidas).
 - Umbrales de coincidencia de descripción y de proporción de códigos oficiales, calibrados con

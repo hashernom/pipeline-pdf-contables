@@ -231,29 +231,57 @@ def test_mismo_codigo_misma_tarifa_no_es_duplicada(ciiu):
     assert validar(ALOJ + [fc("5511", "Alojamiento en hoteles", ["8"])], ciiu, True).valida
 
 
+# ALOJ: sección I con tarifas 6,5 a 9. COM: sección G con 5 a 10.
+COM = [fc("4711", "Comercio al por menor con surtido de alimentos", ["5"]),
+       fc("4719", "Comercio al por menor no especializado", ["10"])]
+
+
 @pytest.mark.parametrize("fila,motivo", [
-    (fc("", "Demás actividades", ["10"]), "fila_sin_codigo"),
-    (fc("2204", "Venta de maderas", ["7"]), "codigo_no_ciiu"),
-    (fc("4711", "Discotecas y bares", ["10"]), "descripcion_no_coincide"),
-    (fc("4711", "", ["10"]), "descripcion_no_coincide"),
     (fc("4711", "Comercio al por menor de alimentos", [], None), "fila_sin_tarifa"),
     (fc("4711", "Comercio al por menor de alimentos", ["5", "6"]), "varias_tarifas"),
     (fc("4711", "Comercio al por menor de alimentos", ["5"], None), "tarifa_sin_unidad"),
 ])
-def test_cualquier_duda_bloquea_el_documento(ciiu, fila, motivo):
-    t = validar(ALOJ + [fila], ciiu, True)
-    assert not t.valida and t.motivo == motivo and t.por_seccion == {}
+def test_fila_dudosa_con_seccion_conocida_solo_tumba_su_seccion(ciiu, fila, motivo):
+    t = validar(ALOJ + COM + [fila], ciiu, True)
+    assert t.valida and t.motivo == motivo
+    assert t.inseguras == {"G"} and "G" not in t.por_seccion
+    assert t.por_seccion["I"] == (Decimal("6.5"), Decimal("9"))
+
+
+@pytest.mark.parametrize("fila,motivo", [
+    (fc("", "Demás actividades", ["7"]), "fila_sin_codigo"),
+    (fc("2204", "Venta de maderas", ["7"]), "codigo_no_ciiu"),
+    (fc("4711", "Discotecas y bares", ["7"]), "descripcion_no_coincide"),
+])
+def test_fila_sin_seccion_solo_tumba_las_secciones_cuyo_rango_no_la_contiene(ciiu, fila, motivo):
+    # tarifa 7: dentro de G (5–10), fuera de I (6,5–9 la contiene) → probamos con 12 abajo
+    t = validar(ALOJ + COM + [fila], ciiu, True)
+    assert t.valida and t.motivo == motivo and t.inseguras == set()
+    fuera = FilaCruda(fila.codigo, fila.descripcion, ["12"], "por_mil", 1)
+    t = validar(ALOJ + COM + [fuera], ciiu, True)
+    assert t.inseguras == {"G", "I"} and t.por_seccion == {}
+
+
+def test_tarifa_igual_a_un_extremo_no_mueve_el_rango(ciiu):
+    t = validar(ALOJ + COM + [fc("2204", "Venta de maderas", ["10"])], ciiu, True)
+    assert t.inseguras == {"I"} and t.por_seccion == {"G": (Decimal("5"), Decimal("10"))}
+
+
+def test_fila_sin_seccion_y_sin_tarifa_legible_invalida_todo(ciiu):
+    for fila in (fc("2204", "Venta de maderas", [], None), fc("2204", "Venta de maderas", ["7"], None)):
+        t = validar(ALOJ + COM + [fila], ciiu, True)
+        assert not t.valida and t.por_seccion == {}
 
 
 def test_mismo_codigo_otra_tarifa_es_duplicada(ciiu):
     t = validar(ALOJ + [fc("5511", "Alojamiento en hoteles", ["10"])], ciiu, True)
-    assert (t.valida, t.motivo) == (False, "tabla_duplicada")
+    assert (t.valida, t.motivo, t.por_seccion) == (False, "tabla_duplicada", {})
 
 
 def test_palabras_genericas_no_bastan_para_coincidir(ciiu):
     # 4711 oficial: «Comercio al por menor ... alimentos ...»; «comercio» sola no prueba nada
     t = validar(ALOJ + [fc("4711", "Comercio de vehículos", ["10"])], ciiu, True)
-    assert t.motivo == "descripcion_no_coincide"
+    assert t.motivo == "descripcion_no_coincide" and "G" not in t.por_seccion
 
 
 def test_sin_mencion_ciiu_exige_diez_filas(ciiu):
@@ -387,7 +415,7 @@ def test_descripcion_coincide_por_raiz(ciiu):
 
 def test_descripcion_oficial_solo_generica_se_compara_entera(ciiu):
     assert validar(ALOJ + [fc("4669", "Comercio al por mayor de otros productos n.c.p.", ["7"])], ciiu, True).valida
-    assert not validar(ALOJ + [fc("4669", "Comercio al por mayor", ["7"])], ciiu, True).valida
+    assert validar(ALOJ + [fc("4669", "Comercio al por mayor", ["7"])], ciiu, True).motivo == "descripcion_no_coincide"
 
 
 def test_tabla_con_columna_de_grupo_y_columna_de_clase(tmp_path):
