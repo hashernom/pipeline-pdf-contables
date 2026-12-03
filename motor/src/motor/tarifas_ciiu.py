@@ -130,6 +130,22 @@ def _unidad_encabezado(texto: str) -> str | None:
     return None
 
 
+def _limpiar_bandas(bandas: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Quita las «filas» que find_tables a veces arma sobre toda la tabla (más de 4 veces el
+    alto típico): meterían en una celda las tarifas de muchas filas."""
+    if not bandas:
+        return []
+    altos = sorted(b - a for a, b in bandas)
+    tipico = altos[len(altos) // 2]
+    return [b for b in bandas if b[1] - b[0] <= 4 * tipico]
+
+
+def _banda_de(bandas: list[tuple[float, float]], y: float) -> tuple[float, float] | None:
+    """La celda más estrecha que contiene `y`."""
+    dentro = [b for b in bandas if b[0] <= y < b[1]]
+    return min(dentro, key=lambda b: b[1] - b[0]) if dentro else None
+
+
 def _cluster_mayor(items: list, bordes, tol: float) -> list:
     """El grupo más grande de `items` alineados con uno de ellos por la izquierda, el centro o la
     derecha (`bordes(item)` = (x0, centro, x1)) dentro de `tol`."""
@@ -201,7 +217,7 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
             return (palabras[i][1] + palabras[i][3]) / 2
 
         def banda_de(y: float) -> tuple[float, float] | None:
-            return next((b for b in bandas if b[0] <= y < b[1]), None)
+            return _banda_de(bandas, y)
 
         def filas_de(i: int) -> list[int]:
             """Filas a las que pertenece la palabra `i`. En una tabla con bordes, los códigos de su
@@ -369,17 +385,26 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
         if not f.codigo:
             sin_seccion(f, "fila_sin_codigo")
             continue
-        seccion = seccion_de(f.codigo, ciiu)
-        if seccion is None:
+        # un código de 3 cifras puede ser un grupo o una clase sin su cero inicial («620» = 0620):
+        # vale la lectura cuya descripción oficial coincide, si es una sola
+        lecturas = [c for c in ([f.codigo] + (["0" + f.codigo] if len(_base(f.codigo)) == 3 else []))
+                    if seccion_de(c, ciiu) is not None]
+        if not lecturas:
             sin_seccion(f, "codigo_no_ciiu")
             continue
-        base = _base(f.codigo)
-        oficiales = [d for c, d in ciiu.descripciones.items()
-                     if c == base or (len(base) == 3 and len(c) == 4 and c.startswith(base))]
-        if not any(_coincide_descripcion(f.descripcion_amplia or f.descripcion, d)
-                   for d in oficiales):
+        texto_fila = f.descripcion_amplia or f.descripcion
+
+        def coincide(codigo: str) -> bool:
+            base = _base(codigo)
+            oficiales = [d for c, d in ciiu.descripciones.items()
+                         if c == base or (len(base) == 3 and len(c) == 4 and c.startswith(base))]
+            return any(_coincide_descripcion(texto_fila, d) for d in oficiales)
+
+        validas = [c for c in lecturas if coincide(c)]
+        if len({seccion_de(c, ciiu) for c in validas}) != 1:
             sin_seccion(f, "descripcion_no_coincide")
             continue
+        seccion = seccion_de(validas[0], ciiu)
         if not f.tarifas:
             es_padre = not _COD.match(f.codigo).group(2) and f.codigo in bases_con_hijos
             if not es_padre:

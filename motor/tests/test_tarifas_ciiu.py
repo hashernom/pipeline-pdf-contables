@@ -506,3 +506,21 @@ def test_leer_tabla_solo_usa_paginas_digitales(tmp_path, ciiu):
     assert (t.valida, t.motivo, t.por_seccion) == (False, "tabla_no_digital", {})
     assert leer_tabla(pdf, [3], ciiu, digitales={1, 2}).motivo == "tabla_no_digital"
     assert leer_tabla(pdf, [2], ciiu, digitales={1, 2, 3}).valida
+
+
+def test_banda_mas_estrecha_y_sin_bandas_gigantes():
+    from motor.tarifas_ciiu import _banda_de, _limpiar_bandas
+    bandas = _limpiar_bandas([(119, 129), (129, 134), (134, 683), (154, 189), (189, 224), (224, 259)])
+    assert (134, 683) not in bandas
+    assert _banda_de(bandas, 160) == (154, 189)
+    assert _banda_de([(100, 300), (150, 180)], 160) == (150, 180)
+    assert _banda_de(bandas, 140) is None
+
+
+def test_codigo_sin_cero_inicial_se_lee_por_su_descripcion(ciiu):
+    t = validar(ALOJ + [fc("620", "Extracción de gas natural", ["6"]),
+                        fc("510", "Extracción de hulla (carbón de piedra)", ["6"])], ciiu, True)
+    assert t.motivo is None and t.por_seccion["B"] == (Decimal("6"), Decimal("6"))
+    # el mismo número con la descripción del grupo 620 (informática) es la sección J
+    t = validar(ALOJ + [fc("620", "Desarrollo de sistemas informáticos", ["10"])], ciiu, True)
+    assert t.por_seccion["J"] == (Decimal("10"), Decimal("10"))
