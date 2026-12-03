@@ -548,3 +548,11 @@ def test_hija_con_sufijo_hereda_la_clase_de_su_madre(ciiu):
     # sin la madre en la tabla, la hija se compara con la descripción oficial
     t = validar(ALOJ + [fc("4631A", "Distribución de productos lácteos", ["2"])], ciiu, True)
     assert t.motivo == "descripcion_no_coincide"
+
+
+def test_tarifa_cero_vuelve_insegura_su_seccion(ciiu):
+    # «0 por mil» para sindicatos: si cuenta como mínimo no lo decide aún criterios-oro
+    t = validar(ALOJ + COM + [fc("9420", "Actividades de sindicatos de empleados", ["0"]),
+                              fc("9602", "Peluquería y otros tratamientos de belleza", ["5"])], ciiu, True)
+    assert t.inseguras == {"S"} and "S" not in t.por_seccion and t.motivo == "tarifa_cero"
+    assert t.por_seccion["G"] == (Decimal("5"), Decimal("10"))

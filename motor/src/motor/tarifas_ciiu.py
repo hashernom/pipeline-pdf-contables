@@ -320,7 +320,8 @@ _GENERICAS = {"actividades", "actividad", "otras", "otros", "demas", "servicios"
               "explotacion", "relacionadas", "conexas", "partes", "piezas", "tipos", "clases"}
 _MIN_FILAS_SIN_CIIU = 10
 _ORDEN_MOTIVOS = ("fila_sin_codigo", "codigo_no_ciiu", "descripcion_no_coincide", "fila_sin_tarifa",
-                  "varias_tarifas", "tarifa_sin_unidad", "tabla_duplicada", "pocas_filas_sin_ciiu")
+                  "varias_tarifas", "tarifa_sin_unidad", "tarifa_cero", "tabla_duplicada",
+                  "pocas_filas_sin_ciiu")
 
 
 _RAIZ = 5  # letras de la raíz con que se comparan las palabras («temporal» ~ «temporales»)
@@ -444,6 +445,11 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
         valor = _por_mil(f.tarifas[0], f.unidad) if f.unidad else None
         if valor is None:
             problemas.append("tarifa_sin_unidad")
+            inseguras.add(seccion)
+            continue
+        if valor == 0:
+            # si «0 por mil» cuenta como mínimo de la sección no lo decide aún criterios-oro
+            problemas.append("tarifa_cero")
             inseguras.add(seccion)
             continue
         # dos versiones de la tabla: mismo código y misma descripción con otra tarifa (un grupo
