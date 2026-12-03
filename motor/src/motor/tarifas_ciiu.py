@@ -80,6 +80,9 @@ class FilaCruda:
 # Una palabra que puede ser una tarifa: número, con unidad pegada o no ("10X1.000", "0,7%").
 _TARIFA = re.compile(r"^(\d+(?:[.,]\d+)?)(%|‰|[xX]\s*1\.?000|[xX]\s*mil)?$", re.IGNORECASE)
 _MARCA_POR_MIL = {"x", "por", "*"}
+# Tarifa escrita como «no aplica»: la fila no aporta valor al mínimo ni al máximo.
+_NO_APLICA = re.compile(r"^(N/?A|N\.A\.?)$", re.IGNORECASE)
+NO_APLICA = "N/A"
 _TOL_COLUMNA_COD = 4.0
 _TOL_COLUMNA_TAR = 20.0
 _MIN_FILAS = 3
@@ -190,8 +193,8 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
         col_cod.sort(key=lambda i: (palabras[i][1], palabras[i][0]))
         en_col_cod = set(col_cod)
 
-        candidatas = [i for i, w in enumerate(palabras)
-                      if i not in en_col_cod and _es_tarifa(w[4]) and not tras_marca(i)]
+        candidatas = [i for i, w in enumerate(palabras) if i not in en_col_cod and (
+            (_es_tarifa(w[4]) and not tras_marca(i)) or _NO_APLICA.match(w[4]))]
         col_tar = _cluster_mayor(candidatas, lambda i: (bordes(i)[1],) * 3, _TOL_COLUMNA_TAR)
         if len(col_tar) < 2:
             col_tar = []
@@ -246,7 +249,11 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
                 continue
             ks = filas_de(i)
             if i in en_col_tar and not ks:
-                huerfanas.append(i)
+                if not _NO_APLICA.match(w[4]):
+                    huerfanas.append(i)
+            elif i in en_col_tar and _NO_APLICA.match(w[4]):
+                for k in ks:
+                    tarifas[k].append(NO_APLICA)
             elif i in en_col_tar:
                 m = _TARIFA.match(w[4])
                 for k in ks:
@@ -346,6 +353,29 @@ def _por_mil(tarifa: str, unidad: str) -> Decimal | None:
     return d * 10 if unidad == "porcentaje" else d
 
 
+def _ubicar(f: FilaCruda, ciiu: Ciiu) -> tuple[str | None, str | None]:
+    """Sección de una fila por su código y su descripción, o (None, motivo).
+
+    Un código de 3 cifras puede ser un grupo o una clase sin su cero inicial («620» = 0620): vale
+    la lectura cuya descripción oficial coincide, si todas las que coinciden dan una sola sección."""
+    lecturas = [c for c in ([f.codigo] + (["0" + f.codigo] if len(_base(f.codigo)) == 3 else []))
+                if seccion_de(c, ciiu) is not None]
+    if not lecturas:
+        return None, "codigo_no_ciiu"
+    texto_fila = f.descripcion_amplia or f.descripcion
+
+    def coincide(codigo: str) -> bool:
+        base = _base(codigo)
+        oficiales = [d for c, d in ciiu.descripciones.items()
+                     if c == base or (len(base) == 3 and len(c) == 4 and c.startswith(base))]
+        return any(_coincide_descripcion(texto_fila, d) for d in oficiales)
+
+    secciones = {seccion_de(c, ciiu) for c in lecturas if coincide(c)}
+    if len(secciones) != 1:
+        return None, "descripcion_no_coincide"
+    return secciones.pop(), None
+
+
 def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
     """Mínimo y máximo por sección, solo de las secciones que ninguna fila dudosa puede mover.
 
@@ -366,10 +396,16 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
     todo_invalido = False
     con_tarifa = 0
 
+    madres = {f.codigo: sec for f in filas if _COD.match(f.codigo or "")
+              and not _COD.match(f.codigo).group(2) and (sec := _ubicar(f, ciiu)[0])}
+
     def legibles(f: FilaCruda) -> list[Decimal] | None:
-        if not f.tarifas or f.unidad is None:
+        tarifas = [t for t in f.tarifas if t != NO_APLICA]
+        if f.tarifas and not tarifas:
+            return []
+        if not tarifas or f.unidad is None:
             return None
-        vals = [_por_mil(t, f.unidad) for t in f.tarifas]
+        vals = [_por_mil(t, f.unidad) for t in tarifas]
         return None if any(v is None for v in vals) else vals
 
     def sin_seccion(f: FilaCruda, motivo: str) -> None:
@@ -385,26 +421,16 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
         if not f.codigo:
             sin_seccion(f, "fila_sin_codigo")
             continue
-        # un código de 3 cifras puede ser un grupo o una clase sin su cero inicial («620» = 0620):
-        # vale la lectura cuya descripción oficial coincide, si es una sola
-        lecturas = [c for c in ([f.codigo] + (["0" + f.codigo] if len(_base(f.codigo)) == 3 else []))
-                    if seccion_de(c, ciiu) is not None]
-        if not lecturas:
-            sin_seccion(f, "codigo_no_ciiu")
-            continue
-        texto_fila = f.descripcion_amplia or f.descripcion
-
-        def coincide(codigo: str) -> bool:
-            base = _base(codigo)
-            oficiales = [d for c, d in ciiu.descripciones.items()
-                         if c == base or (len(base) == 3 and len(c) == 4 and c.startswith(base))]
-            return any(_coincide_descripcion(texto_fila, d) for d in oficiales)
-
-        validas = [c for c in lecturas if coincide(c)]
-        if len({seccion_de(c, ciiu) for c in validas}) != 1:
-            sin_seccion(f, "descripcion_no_coincide")
-            continue
-        seccion = seccion_de(validas[0], ciiu)
+        if _COD.match(f.codigo).group(2) and _base(f.codigo) in madres:
+            # subactividad («4631A») de una clase cuya fila madre está en la tabla y coincide
+            seccion = madres[_base(f.codigo)]
+        else:
+            seccion, motivo_ubicar = _ubicar(f, ciiu)
+            if seccion is None:
+                sin_seccion(f, motivo_ubicar)
+                continue
+        if f.tarifas and all(t == NO_APLICA for t in f.tarifas):
+            continue  # «N/A»: la actividad no tiene tarifa; no aporta al mínimo ni al máximo
         if not f.tarifas:
             es_padre = not _COD.match(f.codigo).group(2) and f.codigo in bases_con_hijos
             if not es_padre:

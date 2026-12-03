@@ -524,3 +524,27 @@ def test_codigo_sin_cero_inicial_se_lee_por_su_descripcion(ciiu):
     # el mismo número con la descripción del grupo 620 (informática) es la sección J
     t = validar(ALOJ + [fc("620", "Desarrollo de sistemas informáticos", ["10"])], ciiu, True)
     assert t.por_seccion["J"] == (Decimal("10"), Decimal("10"))
+
+
+def test_tarifa_no_aplica_se_lee_y_no_es_duda(tmp_path, ciiu):
+    pg = pagina_sintetica(tmp_path, [
+        ("0141", ["Cría de ganado bovino y bufalino"], "N/A", 0),
+        ("0149A", ["Cría y reproducción de animales domésticos"], "10", 0),
+        ("0145", ["Cría de aves de corral"], "N/A", 0),
+        ("5511", ["Alojamiento en hoteles"], "8", 0),
+    ])
+    filas = leer_filas(pg, 1)
+    assert [f.tarifas for f in filas] == [["N/A"], ["10"], ["N/A"], ["8"]]
+    t = validar(filas, ciiu, True)
+    assert t.motivo is None and t.por_seccion["A"] == (Decimal("10"), Decimal("10"))
+
+
+def test_hija_con_sufijo_hereda_la_clase_de_su_madre(ciiu):
+    filas = ALOJ + [fc("4631", "Comercio al por mayor de productos alimenticios", [], None),
+                    fc("4631A", "Distribución de productos lácteos", ["2"]),
+                    fc("4631B", "Los demás", ["5"])]
+    t = validar(filas, ciiu, True)
+    assert t.motivo is None and t.por_seccion["G"] == (Decimal("2"), Decimal("5"))
+    # sin la madre en la tabla, la hija se compara con la descripción oficial
+    t = validar(ALOJ + [fc("4631A", "Distribución de productos lácteos", ["2"])], ciiu, True)
+    assert t.motivo == "descripcion_no_coincide"
