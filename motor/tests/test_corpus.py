@@ -90,6 +90,7 @@ def test_paginas_con_texto_y_fuente(tmp_path, fuente, monkeypatch):
     assert corpus.fuente_texto(h, 1) == "digital"
     assert corpus.fuente_texto(h, 99) == "ninguna"
     assert corpus.ruta_pdf(h).exists() and corpus.ruta_pdf(h).parent == tmp_path / "corpus"
+    assert corpus.paginas_digitales(h) == {1}
 
 
 @pytest.mark.datos

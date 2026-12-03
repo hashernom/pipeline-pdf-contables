@@ -123,7 +123,7 @@ def _unidad_siguiente(palabras: list[tuple], i: int) -> str | None:
 def _unidad_encabezado(texto: str) -> str | None:
     t = texto.lower()
     if re.search(r"tarifa\W{0,5}(?:\w+\W+){0,2}?(?:x|por|\*)\s*(?:mil|1\.?000)|tarifa\W{0,5}"
-                 r"(?:\w+\W+){0,2}?‰|tarifa\s+por\s+mil", t):
+                 r"(?:\w+\W+){0,2}?‰|tarifa\s+por\s+mil|tarifa\W{0,5}mil+aje", t):
         return "por_mil"
     if re.search(r"tarifa\W{0,5}(?:\w+\W+){0,2}?(?:%|porcentaje)", t):
         return "porcentaje"
@@ -422,18 +422,29 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
     return Tabla(True, motivo, seguras, paginas, problemas, inseguras)
 
 
-def leer_tabla(pdf: Path, paginas_citadas: list[int], ciiu: Ciiu) -> Tabla:
-    """Lee la tabla CIIU desde las páginas citadas, extendida a las vecinas mientras tengan filas."""
+def leer_tabla(pdf: Path, paginas_citadas: list[int], ciiu: Ciiu,
+               digitales: set[int] | None = None) -> Tabla:
+    """Lee la tabla CIIU desde las páginas citadas, extendida a las vecinas mientras tengan filas.
+    Solo páginas digitales (`digitales`; None = todas): si la tabla toca o podría seguir en una
+    página escaneada, sus filas no se ven y la tabla es inválida (`tabla_no_digital`)."""
     if not paginas_citadas:
         return Tabla(False, "tabla_sin_paginas", {}, [], ["tabla_sin_paginas"])
+    no_digital = Tabla(False, "tabla_no_digital", {}, sorted(set(paginas_citadas)),
+                       ["tabla_no_digital"])
     with pymupdf.open(pdf) as doc:
         n = doc.page_count
         tiene = {}
 
+        def es_digital(p: int) -> bool:
+            return digitales is None or p in digitales
+
         def con_filas(p: int) -> bool:
             if p not in tiene:
-                tiene[p] = 1 <= p <= n and bool(leer_filas(doc[p - 1], p))
+                tiene[p] = 1 <= p <= n and es_digital(p) and bool(leer_filas(doc[p - 1], p))
             return tiene[p]
+
+        if not any(es_digital(p) for p in paginas_citadas):
+            return no_digital
 
         region: set[int] = set()
         for p in sorted(set(paginas_citadas)):
@@ -448,6 +459,8 @@ def leer_tabla(pdf: Path, paginas_citadas: list[int], ciiu: Ciiu) -> Tabla:
         if not region:
             return Tabla(False, "tabla_no_ciiu", {}, sorted(set(paginas_citadas)), ["tabla_no_ciiu"])
         paginas = sorted(region)
+        if any(1 <= q <= n and not es_digital(q) for q in (paginas[0] - 1, paginas[-1] + 1)):
+            return no_digital
         textos = {p: doc[p - 1].get_text() for p in paginas}
         unidad = next((u for p in paginas if (u := _unidad_encabezado(textos[p]))), None)
         filas = [f for p in paginas for f in leer_filas(doc[p - 1], p, unidad)]

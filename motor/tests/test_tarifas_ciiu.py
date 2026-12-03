@@ -483,3 +483,26 @@ def test_eleccion_de_columna_cuenta_las_tarifas_huerfanas(tmp_path):
         textos += [(40, y, g), (130, y, d), (480, y, t)] + ([(80, y, c)] if c else [])
     out = leer_filas(_pdf_libre(tmp_path, textos), 1)
     assert all(f.codigo for f in out) and len(out) == 6
+
+
+def test_millaje_es_por_mil(tmp_path):
+    pg = pagina_sintetica(tmp_path, [
+        ("4711", ["Comercio al por menor de alimentos"], "7", 0),
+        ("4719", ["Comercio no especializado"], "8", 0),
+        ("4721", ["Comercio de productos agrícolas"], "8", 0),
+    ], encabezado="TARIFA MILLAJE")
+    assert {f.unidad for f in leer_filas(pg, 1)} == {"por_mil"}
+
+
+def test_leer_tabla_solo_usa_paginas_digitales(tmp_path, ciiu):
+    pdf = _pdf_tabla(tmp_path, [
+        [("5511", "Alojamiento en hoteles", "8"), ("5530", "Servicio de estancia por horas", "9"),
+         ("5611", "Expendio a la mesa de comidas preparadas", "6")],
+        [("9602", "Peluquería y otros tratamientos de belleza", "10"), ("9603", "Pompas fúnebres", "10"),
+         ("9609", "Otras actividades de servicios personales", "12")],
+    ])
+    # la tabla podría seguir en la página 3, que no es digital: no se ven sus filas
+    t = leer_tabla(pdf, [2], ciiu, digitales={1, 2})
+    assert (t.valida, t.motivo, t.por_seccion) == (False, "tabla_no_digital", {})
+    assert leer_tabla(pdf, [3], ciiu, digitales={1, 2}).motivo == "tabla_no_digital"
+    assert leer_tabla(pdf, [2], ciiu, digitales={1, 2, 3}).valida

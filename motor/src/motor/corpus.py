@@ -101,6 +101,11 @@ def ruta_pdf(sha256: str) -> Path:
     return config.CORPUS / _corpus_csv(config.CORPUS / "corpus.csv")[sha256]["archivo_corpus"]
 
 
+def paginas_digitales(sha256: str) -> set[int]:
+    """Páginas con texto nativo del PDF (sin OCR)."""
+    return {p for p, t in _tipos(sha256).items() if t == "digital"}
+
+
 def paginas_con_texto(sha256: str) -> dict[int, str | None]:
     """Texto crudo por página (1-based); None si la página no es digital ni capa_ocr."""
     fila = _corpus_csv(config.CORPUS / "corpus.csv")[sha256]

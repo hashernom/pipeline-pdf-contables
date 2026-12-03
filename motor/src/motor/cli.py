@@ -225,7 +225,8 @@ def _verde_valor(grupo: str, estrategia: str) -> int:
     cuentas = verde_verificado.recalcular_csv(
         origen, destino, catalogo.cargar_yaml(config.CATALOGO), corpus.paginas_con_texto,
         grupo=grupo,
-        tablas_de=lambda sha, pags: tarifas_ciiu.leer_tabla(corpus.ruta_pdf(sha), pags, ciiu))
+        tablas_de=lambda sha, pags: tarifas_ciiu.leer_tabla(corpus.ruta_pdf(sha), pags, ciiu,
+                                                            corpus.paginas_digitales(sha)))
     print(f"{destino.name}: " + ", ".join(f"{k} {v}" for k, v in sorted(cuentas.items())))
     return 0
 
