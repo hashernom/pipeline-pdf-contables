@@ -1,0 +1,839 @@
+nivel,codigo,seccion,descripcion,versiones
+division,01,A,"Agricultura, ganadería, caza y actividades de servicios conexas",2020 2021 2022
+grupo,011,A,Cultivos agrícolas transitorios,2020 2021 2022
+clase,0111,A,"Cultivo de cereales (excepto arroz), legumbres y semillas oleaginosas",2020 2021 2022
+clase,0112,A,Cultivo de arroz,2020 2021 2022
+clase,0113,A,"Cultivo de hortalizas, raíces y tubérculos",2020 2021 2022
+clase,0114,A,Cultivo de tabaco,2020 2021 2022
+clase,0115,A,Cultivo de plantas textiles,2020 2021 2022
+clase,0119,A,Otros cultivos transitorios n.c.p.,2020 2021 2022
+grupo,012,A,Cultivos agrícolas permanentes,2020 2021 2022
+clase,0121,A,Cultivo de frutas tropicales y subtropicales,2020 2021 2022
+clase,0122,A,Cultivo de plátano y banano,2020 2021 2022
+clase,0123,A,Cultivo de café,2020 2021 2022
+clase,0124,A,Cultivo de caña de azúcar,2020 2021 2022
+clase,0125,A,Cultivo de flor de corte,2020 2021 2022
+clase,0126,A,Cultivo de palma para aceite (palma africana) y otros frutos oleaginosos,2020 2021 2022
+clase,0127,A,Cultivo de plantas con las que se preparan bebidas,2020 2021 2022
+clase,0128,A,Cultivo de especias y de plantas aromáticas y medicinales,2020 2021 2022
+clase,0129,A,Otros cultivos permanentes n.c.p.,2020 2021 2022
+grupo,013,A,"Propagación de plantas (actividades de los viveros, excepto viveros forestales)",2020 2021 2022
+clase,0130,A,"Propagación de plantas (actividades de los viveros, excepto viveros forestales)",2020 2021 2022
+grupo,014,A,Ganadería,2020 2021 2022
+clase,0141,A,Cría de ganado bovino y bufalino,2020 2021 2022
+clase,0142,A,Cría de caballos y otros equinos,2020 2021 2022
+clase,0143,A,Cría de ovejas y cabras,2020 2021 2022
+clase,0144,A,Cría de ganado porcino,2020 2021 2022
+clase,0145,A,Cría de aves de corral,2020 2021 2022
+clase,0149,A,Cría de otros animales n.c.p.,2020 2021 2022
+grupo,015,A,Explotación mixta (agrícola y pecuaria),2020 2021 2022
+clase,0150,A,Explotación mixta (agrícola y pecuaria),2020 2021 2022
+grupo,016,A,"Actividades de apoyo a la agricultura y la ganadería, y actividades posteriores a la cosecha",2020 2021 2022
+clase,0161,A,Actividades de apoyo a la agricultura,2020 2021 2022
+clase,0162,A,Actividades de apoyo a la ganadería,2020 2021 2022
+clase,0163,A,Actividades posteriores a la cosecha,2020 2021 2022
+clase,0164,A,Tratamiento de semillas para propagación,2020 2021 2022
+grupo,017,A,Caza ordinaria y mediante trampas y actividades de servicios conexas,2020 2021 2022
+clase,0170,A,Caza ordinaria y mediante trampas y actividades de servicios conexas,2020 2021 2022
+division,02,A,Silvicultura y extracción de madera,2020 2021 2022
+grupo,021,A,Silvicultura y otras actividades forestales,2020 2021 2022
+clase,0210,A,Silvicultura y otras actividades forestales,2020 2021 2022
+grupo,022,A,Extracción de madera,2020 2021 2022
+clase,0220,A,Extracción de madera,2020 2021 2022
+grupo,023,A,Recolección de productos forestales diferentes a la madera,2020 2021 2022
+clase,0230,A,Recolección de productos forestales diferentes a la madera,2020 2021 2022
+grupo,024,A,Servicios de apoyo a la silvicultura,2020 2021 2022
+clase,0240,A,Servicios de apoyo a la silvicultura,2020 2021 2022
+division,03,A,Pesca y acuicultura,2020 2021 2022
+grupo,031,A,Pesca,2020 2021 2022
+clase,0311,A,Pesca marítima,2020 2021 2022
+clase,0312,A,Pesca de agua dulce,2020 2021 2022
+grupo,032,A,Acuicultura,2020 2021 2022
+clase,0321,A,Acuicultura marítima,2020 2021 2022
+clase,0322,A,Acuicultura de agua dulce,2020 2021 2022
+division,05,B,Extracción de carbón de piedra y lignito,2020 2021 2022
+grupo,051,B,Extracción de hulla (carbón de piedra),2020 2021 2022
+clase,0510,B,Extracción de hulla (carbón de piedra),2020 2021 2022
+grupo,052,B,Extracción de carbón lignito,2020 2021 2022
+clase,0520,B,Extracción de carbón lignito,2020 2021 2022
+division,06,B,Extracción de petróleo crudo y gas natural,2020 2021 2022
+grupo,061,B,Extracción de petróleo crudo,2020 2021 2022
+clase,0610,B,Extracción de petróleo crudo,2020 2021 2022
+grupo,062,B,Extracción de gas natural,2020 2021 2022
+clase,0620,B,Extracción de gas natural,2020 2021 2022
+division,07,B,Extracción de minerales metalíferos,2020 2021 2022
+grupo,071,B,Extracción de minerales de hierro,2020 2021 2022
+clase,0710,B,Extracción de minerales de hierro,2020 2021 2022
+grupo,072,B,Extracción de minerales metalíferos no ferrosos,2020 2021 2022
+clase,0721,B,Extracción de minerales de uranio y de torio,2020 2021 2022
+clase,0722,B,Extracción de oro y otros metales preciosos,2020 2021 2022
+clase,0723,B,Extracción de minerales de níquel,2020 2021 2022
+clase,0729,B,Extracción de otros minerales metalíferos no ferrosos n.c.p.,2020 2021 2022
+division,08,B,Extracción de otras minas y canteras,2020 2021 2022
+grupo,081,B,"Extracción de piedra, arena, arcillas, cal, yeso, caolín, bentonitas y similares",2020 2021 2022
+clase,0811,B,"Extracción de piedra, arena, arcillas comunes, yeso y anhidrita",2020 2021 2022
+clase,0812,B,"Extracción de arcillas de uso industrial, caliza, caolín y bentonitas",2020 2021 2022
+grupo,082,B,"Extracción de esmeraldas, piedras preciosas y semipreciosas",2020 2021 2022
+clase,0820,B,"Extracción de esmeraldas, piedras preciosas y semipreciosas",2020 2021 2022
+grupo,089,B,Extracción de otros minerales no metálicos n.c.p.,2020 2021 2022
+clase,0891,B,Extracción de minerales para la fabricación de abonos y productos químicos,2020 2021 2022
+clase,0892,B,Extracción de halita (sal),2020 2021 2022
+clase,0899,B,Extracción de otros minerales no metálicos n.c.p.,2020 2021 2022
+division,09,B,Actividades de servicios de apoyo para la explotación de minas y canteras,2020 2021 2022
+grupo,091,B,Actividades de apoyo para la extracción de petróleo y de gas natural,2020 2021 2022
+clase,0910,B,Actividades de apoyo para la extracción de petróleo y de gas natural,2020 2021 2022
+grupo,099,B,Actividades de apoyo para otras actividades de explotación de minas y canteras,2020 2021 2022
+clase,0990,B,Actividades de apoyo para otras actividades de explotación de minas y canteras,2020 2021 2022
+division,10,C,Elaboración de productos alimenticios,2020 2021 2022
+grupo,101,C,"Procesamiento y conservación de carne, pescado, crustáceos y moluscos",2020 2021 2022
+clase,1011,C,Procesamiento y conservación de carne y productos cárnicos,2020 2021 2022
+clase,1012,C,"Procesamiento y conservación de pescados, crustáceos y moluscos",2020 2021 2022
+grupo,102,C,"Procesamiento y conservación de frutas, legumbres, hortalizas y tubérculos",2020 2021 2022
+clase,1020,C,"Procesamiento y conservación de frutas, legumbres, hortalizas y tubérculos",2020 2021 2022
+grupo,103,C,Elaboración de aceites y grasas de origen vegetal y animal,2020 2021 2022
+clase,1030,C,Elaboración de aceites y grasas de origen vegetal y animal,2020
+clase,1031,C,Extracción de aceites de origen vegetal crudos,2021 2022
+clase,1032,C,Elaboración de aceites y grasas de origen vegetal refinados,2021 2022
+clase,1033,C,Elaboración de aceites y grasas de origen animal,2021 2022
+grupo,104,C,Elaboración de productos lácteos,2020 2021 2022
+clase,1040,C,Elaboración de productos lácteos,2020 2021 2022
+grupo,105,C,"Elaboración de productos de molinería, almidones y productos derivados del almidón",2020 2021 2022
+clase,1051,C,Elaboración de productos de molinería,2020 2021 2022
+clase,1052,C,Elaboración de almidones y productos derivados del almidón,2020 2021 2022
+grupo,106,C,Elaboración de productos de café,2020 2021 2022
+clase,1061,C,Trilla de café,2020 2021 2022
+clase,1062,C,"Descafeinado, tostión y molienda del café",2020 2021 2022
+clase,1063,C,Otros derivados del café,2020 2021 2022
+grupo,107,C,Elaboración de azúcar y panela,2020 2021 2022
+clase,1071,C,Elaboración y refinación de azúcar,2020 2021 2022
+clase,1072,C,Elaboración de panela,2020 2021 2022
+grupo,108,C,Elaboración de otros productos alimenticios,2020 2021 2022
+clase,1081,C,Elaboración de productos de panadería,2020 2021 2022
+clase,1082,C,"Elaboración de cacao, chocolate y productos de confitería",2020 2021 2022
+clase,1083,C,"Elaboración de macarrones, fideos, alcuzcuz y productos farináceos similares",2020 2021 2022
+clase,1084,C,Elaboración de comidas y platos preparados,2020 2021 2022
+clase,1089,C,Elaboración de otros productos alimenticios n.c.p.,2020 2021 2022
+grupo,109,C,Elaboración de alimentos preparados para animales,2020 2021 2022
+clase,1090,C,Elaboración de alimentos preparados para animales,2020 2021 2022
+division,11,C,Elaboración de bebidas,2020 2021 2022
+grupo,110,C,Elaboración de bebidas,2020 2021 2022
+clase,1101,C,"Destilación, rectificación y mezcla de bebidas alcohólicas",2020 2021 2022
+clase,1102,C,Elaboración de bebidas fermentadas no destiladas,2020 2021 2022
+clase,1103,C,"Producción de malta, elaboración de cervezas y otras bebidas malteadas",2020 2021 2022
+clase,1104,C,"Elaboración de bebidas no alcohólicas, producción de aguas minerales y otras aguas embotelladas",2020 2021 2022
+division,12,C,Elaboración de productos de tabaco,2020 2021 2022
+grupo,120,C,Elaboración de productos de tabaco,2020 2021 2022
+clase,1200,C,Elaboración de productos de tabaco,2020 2021 2022
+division,13,C,Fabricación de productos textiles,2020 2021 2022
+grupo,131,C,"Preparación, hilatura, tejeduría y acabado de productos textiles",2020 2021 2022
+clase,1311,C,Preparación e hilatura de fibras textiles,2020 2021 2022
+clase,1312,C,Tejeduría de productos textiles,2020 2021 2022
+clase,1313,C,Acabado de productos textiles,2020 2021 2022
+grupo,139,C,Fabricación de otros productos textiles,2020 2021 2022
+clase,1391,C,Fabricación de tejidos de punto y ganchillo,2020 2021 2022
+clase,1392,C,"Confección de artículos con materiales textiles, excepto prendas de vestir",2020 2021 2022
+clase,1393,C,Fabricación de tapetes y alfombras para pisos,2020 2021 2022
+clase,1394,C,"Fabricación de cuerdas, cordeles, cables, bramantes y redes",2020 2021 2022
+clase,1399,C,Fabricación de otros artículos textiles n.c.p.,2020 2021 2022
+division,14,C,Confección de prendas de vestir,2020 2021 2022
+grupo,141,C,"Confección de prendas de vestir, excepto prendas de piel",2020 2021 2022
+clase,1410,C,"Confección de prendas de vestir, excepto prendas de piel",2020 2021 2022
+grupo,142,C,Fabricación de artículos de piel,2020 2021 2022
+clase,1420,C,Fabricación de artículos de piel,2020 2021 2022
+grupo,143,C,Fabricación de artículos de punto y ganchillo,2020 2021 2022
+clase,1430,C,Fabricación de artículos de punto y ganchillo,2020 2021 2022
+division,15,C,"Curtido y recurtido de cueros; fabricación de calzado; fabricación de artículos de viaje, maletas, bolsos de mano y artículos similares, y fabricación de artículos de talabartería y guarnicionería; adobo y teñido de pieles",2020 2021 2022
+grupo,151,C,"Curtido y recurtido de cueros; fabricación de artículos de viaje, bolsos de mano y artículos similares, y fabricación de artículos de talabartería y guarnicionería; adobo y teñido de pieles",2020 2021 2022
+clase,1511,C,Curtido y recurtido de cueros; recurtido y teñido de pieles,2020 2021 2022
+clase,1512,C,"Fabricación de artículos de viaje, bolsos de mano y artículos similares elaborados en cuero, y fabricación de artículos de talabartería y guarnicionería",2020 2021 2022
+clase,1513,C,"Fabricación de artículos de viaje, bolsos de mano y artículos similares; artículos de talabartería y guarnicionería elaborados en otros materiales",2020 2021 2022
+grupo,152,C,Fabricación de calzado,2020 2021 2022
+clase,1521,C,"Fabricación de calzado de cuero y piel, con cualquier tipo de suela",2020 2021 2022
+clase,1522,C,"Fabricación de otros tipos de calzado, excepto calzado de cuero y piel",2020 2021 2022
+clase,1523,C,Fabricación de partes del calzado,2020 2021 2022
+division,16,C,"Transformación de la madera y fabricación de productos de madera y de corcho, excepto muebles; fabricación de artículos de cestería y espartería",2020 2021 2022
+grupo,161,C,"Aserrado, acepillado e impregnación de la madera",2020 2021 2022
+clase,1610,C,"Aserrado, acepillado e impregnación de la madera",2020 2021 2022
+grupo,162,C,"Fabricación de hojas de madera para enchapado; fabricación de tableros contrachapados, tableros laminados, tableros de partículas y otros tableros y paneles",2020 2021 2022
+clase,1620,C,"Fabricación de hojas de madera para enchapado; fabricación de tableros contrachapados, tableros laminados, tableros de partículas y otros tableros y paneles",2020 2021 2022
+grupo,163,C,"Fabricación de partes y piezas de madera, de carpintería y ebanistería para la construcción",2020 2021 2022
+clase,1630,C,"Fabricación de partes y piezas de madera, de carpintería y ebanistería para la construcción",2020 2021 2022
+grupo,164,C,Fabricación de recipientes de madera,2020 2021 2022
+clase,1640,C,Fabricación de recipientes de madera,2020 2021 2022
+grupo,169,C,"Fabricación de otros productos de madera; fabricación de artículos de corcho, cestería y espartería",2020 2021 2022
+clase,1690,C,"Fabricación de otros productos de madera; fabricación de artículos de corcho, cestería y espartería",2020 2021 2022
+division,17,C,"Fabricación de papel, cartón y productos de papel y cartón",2020 2021 2022
+grupo,170,C,"Fabricación de papel, cartón y productos de papel y cartón",2020 2021 2022
+clase,1701,C,Fabricación de pulpas (pastas) celulósicas; papel y cartón,2020 2021 2022
+clase,1702,C,"Fabricación de papel y cartón ondulado (corrugado); fabricación de envases, empaques y de embalajes de papel y cartón",2020 2021 2022
+clase,1709,C,Fabricación de otros artículos de papel y cartón,2020 2021 2022
+division,18,C,Actividades de impresión y de producción de copias a partir de grabaciones originales,2020 2021 2022
+grupo,181,C,Actividades de impresión y actividades de servicios relacionados con la impresión,2020 2021 2022
+clase,1811,C,Actividades de impresión,2020 2021 2022
+clase,1812,C,Actividades de servicios relacionados con la impresión,2020 2021 2022
+grupo,182,C,Producción de copias a partir de grabaciones originales,2020 2021 2022
+clase,1820,C,Producción de copias a partir de grabaciones originales,2020 2021 2022
+division,19,C,"Coquización, fabricación de productos de la refinación del petróleo y actividad de mezcla de combustibles",2020 2021 2022
+grupo,191,C,Fabricación de productos de hornos de coque,2020 2021 2022
+clase,1910,C,Fabricación de productos de hornos de coque,2020 2021 2022
+grupo,192,C,Fabricación de productos de la refinación del petróleo,2020 2021 2022
+clase,1921,C,Fabricación de productos de la refinación del petróleo,2020 2021 2022
+clase,1922,C,Actividad de mezcla de combustibles,2020 2021 2022
+division,20,C,Fabricación de sustancias y productos químicos,2020 2021 2022
+grupo,201,C,"Fabricación de sustancias químicas básicas, abonos y compuestos inorgánicos nitrogenados, plásticos y caucho sintético en formas primarias",2020 2021 2022
+clase,2011,C,Fabricación de sustancias y productos químicos básicos,2020 2021 2022
+clase,2012,C,Fabricación de abonos y compuestos inorgánicos nitrogenados,2020 2021 2022
+clase,2013,C,Fabricación de plásticos en formas primarias,2020 2021 2022
+clase,2014,C,Fabricación de caucho sintético en formas primarias,2020 2021 2022
+grupo,202,C,Fabricación de otros productos químicos,2020 2021 2022
+clase,2021,C,Fabricación de plaguicidas y otros productos químicos de uso agropecuario,2020 2021 2022
+clase,2022,C,"Fabricación de pinturas, barnices y revestimientos similares, tintas para impresión y masillas",2020 2021 2022
+clase,2023,C,"Fabricación de jabones y detergentes, preparados para limpiar y pulir; perfumes y preparados de tocador",2020 2021 2022
+clase,2029,C,Fabricación de otros productos químicos n.c.p.,2020 2021 2022
+grupo,203,C,Fabricación de fibras sintéticas y artificiales,2020 2021 2022
+clase,2030,C,Fabricación de fibras sintéticas y artificiales,2020 2021 2022
+division,21,C,"Fabricación de productos farmacéuticos, sustancias químicas medicinales y productos botánicos de uso farmacéutico",2020 2021 2022
+grupo,210,C,"Fabricación de productos farmacéuticos, sustancias químicas medicinales y productos botánicos de uso farmacéutico",2020 2021 2022
+clase,2100,C,"Fabricación de productos farmacéuticos, sustancias químicas medicinales y productos botánicos de uso farmacéutico",2020 2021 2022
+division,22,C,Fabricación de productos de caucho y de plástico,2020 2021 2022
+grupo,221,C,Fabricación de productos de caucho,2020 2021 2022
+clase,2211,C,Fabricación de llantas y neumáticos de caucho,2020 2021 2022
+clase,2212,C,Reencauche de llantas usadas,2020 2021 2022
+clase,2219,C,Fabricación de formas básicas de caucho y otros productos de caucho n.c.p.,2020 2021 2022
+grupo,222,C,Fabricación de productos de plástico,2020 2021 2022
+clase,2221,C,Fabricación de formas básicas de plástico,2020 2021 2022
+clase,2229,C,Fabricación de artículos de plástico n.c.p.,2020 2021 2022
+division,23,C,Fabricación de otros productos minerales no metálicos,2020 2021 2022
+grupo,231,C,Fabricación de vidrio y productos de vidrio,2020 2021 2022
+clase,2310,C,Fabricación de vidrio y productos de vidrio,2020 2021 2022
+grupo,239,C,Fabricación de productos minerales no metálicos n.c.p.,2020 2021 2022
+clase,2391,C,Fabricación de productos refractarios,2020 2021 2022
+clase,2392,C,Fabricación de materiales de arcilla para la construcción,2020 2021 2022
+clase,2393,C,Fabricación de otros productos de cerámica y porcelana,2020 2021 2022
+clase,2394,C,"Fabricación de cemento, cal y yeso",2020 2021 2022
+clase,2395,C,"Fabricación de artículos de hormigón, cemento y yeso",2020 2021 2022
+clase,2396,C,"Corte, tallado y acabado de la piedra",2020 2021 2022
+clase,2399,C,Fabricación de otros productos minerales no metálicos n.c.p.,2020 2021 2022
+division,24,C,Fabricación de productos metalúrgicos básicos,2020 2021 2022
+grupo,241,C,Industrias básicas de hierro y de acero,2020 2021 2022
+clase,2410,C,Industrias básicas de hierro y de acero,2020 2021 2022
+grupo,242,C,Industrias básicas de metales preciosos y de metales no ferrosos,2020 2021 2022
+clase,2421,C,Industrias básicas de metales preciosos,2020 2021 2022
+clase,2429,C,Industrias básicas de otros metales no ferrosos,2020 2021 2022
+grupo,243,C,Fundición de metales,2020 2021 2022
+clase,2431,C,Fundición de hierro y de acero,2020 2021 2022
+clase,2432,C,Fundición de metales no ferrosos,2020 2021 2022
+division,25,C,"Fabricación de productos elaborados de metal, excepto maquinaria y equipo",2020 2021 2022
+grupo,251,C,"Fabricación de productos metálicos para uso estructural, tanques, depósitos y generadores de vapor",2020 2021 2022
+clase,2511,C,Fabricación de productos metálicos para uso estructural,2020 2021 2022
+clase,2512,C,"Fabricación de tanques, depósitos y recipientes de metal, excepto los utilizados para el envase o el transporte de mercancías",2020 2021 2022
+clase,2513,C,"Fabricación de generadores de vapor, excepto calderas de agua caliente para calefacción central",2020 2021 2022
+grupo,252,C,Fabricación de armas y municiones,2020 2021 2022
+clase,2520,C,Fabricación de armas y municiones,2020 2021 2022
+grupo,259,C,Fabricación de otros productos elaborados de metal y actividades de servicios relacionadas con el trabajo de metales,2020 2021 2022
+clase,2591,C,"Forja, prensado, estampado y laminado de metal; pulvimetalurgia",2020 2021 2022
+clase,2592,C,Tratamiento y revestimiento de metales; mecanizado,2020 2021 2022
+clase,2593,C,"Fabricación de artículos de cuchillería, herramientas de mano y artículos de ferretería",2020 2021 2022
+clase,2599,C,Fabricación de otros productos elaborados de metal n.c.p.,2020 2021 2022
+division,26,C,"Fabricación de productos informáticos, electrónicos y ópticos",2020 2021 2022
+grupo,261,C,Fabricación de componentes y tableros electrónicos,2020 2021 2022
+clase,2610,C,Fabricación de componentes y tableros electrónicos,2020 2021 2022
+grupo,262,C,Fabricación de computadoras y de equipo periférico,2020 2021 2022
+clase,2620,C,Fabricación de computadoras y de equipo periférico,2020 2021 2022
+grupo,263,C,Fabricación de equipos de comunicación,2020 2021 2022
+clase,2630,C,Fabricación de equipos de comunicación,2020 2021 2022
+grupo,264,C,Fabricación de aparatos electrónicos de consumo,2020 2021 2022
+clase,2640,C,Fabricación de aparatos electrónicos de consumo,2020 2021 2022
+grupo,265,C,"Fabricación de equipo de medición, prueba, navegación y control; fabricación de relojes",2020 2021 2022
+clase,2651,C,"Fabricación de equipo de medición, prueba, navegación y control",2020 2021 2022
+clase,2652,C,Fabricación de relojes,2020 2021 2022
+grupo,266,C,Fabricación de equipo de irradiación y equipo electrónico de uso médico y terapéutico,2020 2021 2022
+clase,2660,C,Fabricación de equipo de irradiación y equipo electrónico de uso médico y terapéutico,2020 2021 2022
+grupo,267,C,Fabricación de instrumentos ópticos y equipo fotográfico,2020 2021 2022
+clase,2670,C,Fabricación de instrumentos ópticos y equipo fotográfico,2020 2021 2022
+grupo,268,C,Fabricación de medios magnéticos y ópticos para almacenamiento de datos,2020 2021 2022
+clase,2680,C,Fabricación de medios magnéticos y ópticos para almacenamiento de datos,2020 2021 2022
+division,27,C,Fabricación de aparatos y equipo eléctrico,2020 2021 2022
+grupo,271,C,"Fabricación de motores, generadores y transformadores eléctricos y de aparatos de distribución y control de la energía eléctrica",2020 2021 2022
+clase,2711,C,"Fabricación de motores, generadores y transformadores eléctricos",2020 2021 2022
+clase,2712,C,Fabricación de aparatos de distribución y control de la energía eléctrica,2020 2021 2022
+grupo,272,C,"Fabricación de pilas, baterías y acumuladores eléctricos",2020 2021 2022
+clase,2720,C,"Fabricación de pilas, baterías y acumuladores eléctricos",2020 2021 2022
+grupo,273,C,Fabricación de hilos y cables aislados y sus dispositivos,2020 2021 2022
+clase,2731,C,Fabricación de hilos y cables eléctricos y de fibra óptica,2020 2021 2022
+clase,2732,C,Fabricación de dispositivos de cableado,2020 2021 2022
+grupo,274,C,Fabricación de equipos eléctricos de iluminación,2020 2021 2022
+clase,2740,C,Fabricación de equipos eléctricos de iluminación,2020 2021 2022
+grupo,275,C,Fabricación de aparatos de uso doméstico,2020 2021 2022
+clase,2750,C,Fabricación de aparatos de uso doméstico,2020 2021 2022
+grupo,279,C,Fabricación de otros tipos de equipo eléctrico n.c.p.,2020 2021 2022
+clase,2790,C,Fabricación de otros tipos de equipo eléctrico n.c.p.,2020 2021 2022
+division,28,C,Fabricación de maquinaria y equipo n.c.p.,2020 2021 2022
+grupo,281,C,Fabricación de maquinaria y equipo de uso general,2020 2021 2022
+clase,2811,C,"Fabricación de motores, turbinas, y partes para motores de combustión interna",2020 2021 2022
+clase,2812,C,Fabricación de equipos de potencia hidráulica y neumática,2020 2021 2022
+clase,2813,C,"Fabricación de otras bombas, compresores, grifos y válvulas",2020 2021 2022
+clase,2814,C,"Fabricación de cojinetes, engranajes, trenes de engranajes y piezas de transmisión",2020 2021 2022
+clase,2815,C,"Fabricación de hornos, hogares y quemadores industriales",2020 2021 2022
+clase,2816,C,Fabricación de equipo de elevación y manipulación,2020 2021 2022
+clase,2817,C,Fabricación de maquinaria y equipo de oficina (excepto computadoras y equipo periférico),2020 2021 2022
+clase,2818,C,Fabricación de herramientas manuales con motor,2020 2021 2022
+clase,2819,C,Fabricación de otros tipos de maquinaria y equipo de uso general n.c.p.,2020 2021 2022
+grupo,282,C,Fabricación de maquinaria y equipo de uso especial,2020 2021 2022
+clase,2821,C,Fabricación de maquinaria agropecuaria y forestal,2020 2021 2022
+clase,2822,C,Fabricación de máquinas formadoras de metal y de máquinas herramienta,2020 2021 2022
+clase,2823,C,Fabricación de maquinaria para la metalurgia,2020 2021 2022
+clase,2824,C,Fabricación de maquinaria para explotación de minas y canteras y para obras de construcción,2020 2021 2022
+clase,2825,C,"Fabricación de maquinaria para la elaboración de alimentos, bebidas y tabaco",2020 2021 2022
+clase,2826,C,"Fabricación de maquinaria para la elaboración de productos textiles, prendas de vestir y cueros",2020 2021 2022
+clase,2829,C,Fabricación de otros tipos de maquinaria y equipo de uso especial n.c.p.,2020 2021 2022
+division,29,C,"Fabricación de vehículos automotores, remolques y semirremolques",2020 2021 2022
+grupo,291,C,Fabricación de vehículos automotores y sus motores,2020 2021 2022
+clase,2910,C,Fabricación de vehículos automotores y sus motores,2020 2021 2022
+grupo,292,C,Fabricación de carrocerías para vehículos automotores; fabricación de remolques y semirremolques,2020 2021 2022
+clase,2920,C,Fabricación de carrocerías para vehículos automotores; fabricación de remolques y semirremolques,2020 2021 2022
+grupo,293,C,"Fabricación de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",2020 2021 2022
+clase,2930,C,"Fabricación de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",2020 2021 2022
+division,30,C,Fabricación de otros tipos de equipo de transporte,2020 2021 2022
+grupo,301,C,Construcción de barcos y otras embarcaciones,2020 2021 2022
+clase,3011,C,Construcción de barcos y de estructuras flotantes,2020 2021 2022
+clase,3012,C,Construcción de embarcaciones de recreo y deporte,2020 2021 2022
+grupo,302,C,Fabricación de locomotoras y de material rodante para ferrocarriles,2020 2021 2022
+clase,3020,C,Fabricación de locomotoras y de material rodante para ferrocarriles,2020 2021 2022
+grupo,303,C,"Fabricación de aeronaves, naves espaciales y de maquinaria conexa",2020 2021 2022
+clase,3030,C,"Fabricación de aeronaves, naves espaciales y de maquinaria conexa",2020 2021 2022
+grupo,304,C,Fabricación de vehículos militares de combate,2020 2021 2022
+clase,3040,C,Fabricación de vehículos militares de combate,2020 2021 2022
+grupo,309,C,Fabricación de otros tipos de equipo de transporte n.c.p.,2020 2021 2022
+clase,3091,C,Fabricación de motocicletas,2020 2021 2022
+clase,3092,C,Fabricación de bicicletas y de sillas de ruedas para personas con discapacidad,2020 2021 2022
+clase,3099,C,Fabricación de otros tipos de equipo de transporte n.c.p.,2020 2021 2022
+division,31,C,"Fabricación de muebles, colchones y somieres",2020 2021 2022
+grupo,311,C,Fabricación de muebles,2020 2021 2022
+clase,3110,C,Fabricación de muebles,2020 2021 2022
+grupo,312,C,Fabricación de colchones y somieres,2020 2021 2022
+clase,3120,C,Fabricación de colchones y somieres,2020 2021 2022
+division,32,C,Otras industrias manufactureras,2020 2021 2022
+grupo,321,C,"Fabricación de joyas, bisutería y artículos conexos",2020 2021 2022
+clase,3210,C,"Fabricación de joyas, bisutería y artículos conexos",2020 2021
+clase,3211,C,Fabricación de joyas y artículos conexos,2022
+clase,3212,C,Fabricación de bisutería y artículos conexos,2022
+grupo,322,C,Fabricación de instrumentos musicales,2020 2021 2022
+clase,3220,C,Fabricación de instrumentos musicales,2020 2021 2022
+grupo,323,C,Fabricación de artículos y equipo para la práctica del deporte,2020 2021 2022
+clase,3230,C,Fabricación de artículos y equipo para la práctica del deporte,2020 2021 2022
+grupo,324,C,"Fabricación de juegos, juguetes y rompecabezas",2020 2021 2022
+clase,3240,C,"Fabricación de juegos, juguetes y rompecabezas",2020 2021 2022
+grupo,325,C,"Fabricación de instrumentos, aparatos y materiales médicos y odontológicos (incluido mobiliario)",2020 2021 2022
+clase,3250,C,"Fabricación de instrumentos, aparatos y materiales médicos y odontológicos (incluido mobiliario)",2020 2021 2022
+grupo,329,C,Otras industrias manufactureras n.c.p.,2020 2021 2022
+clase,3290,C,Otras industrias manufactureras n.c.p.,2020 2021 2022
+division,33,C,"Instalación, mantenimiento y reparación especializado de maquinaria y equipo",2020 2021 2022
+grupo,331,C,Mantenimiento y reparación especializado de productos elaborados en metal y de maquinaria y equipo,2020 2021 2022
+clase,3311,C,Mantenimiento y reparación especializado de productos elaborados en metal,2020 2021 2022
+clase,3312,C,Mantenimiento y reparación especializado de maquinaria y equipo,2020 2021 2022
+clase,3313,C,Mantenimiento y reparación especializado de equipo electrónico y óptico,2020 2021 2022
+clase,3314,C,Mantenimiento y reparación especializado de equipo eléctrico,2020 2021 2022
+clase,3315,C,"Mantenimiento y reparación especializado de equipo de transporte, excepto los vehículos automotores, motocicletas y bicicletas",2020 2021 2022
+clase,3319,C,Mantenimiento y reparación de otros tipos de equipos y sus componentes n.c.p.,2020 2021 2022
+grupo,332,C,Instalación especializada de maquinaria y equipo industrial,2020 2021 2022
+clase,3320,C,Instalación especializada de maquinaria y equipo industrial,2020 2021 2022
+division,35,D,"Suministro de electricidad, gas, vapor y aire acondicionado",2020 2021 2022
+grupo,351,D,"Generación, transmisión, distribución y comercialización de energía eléctrica",2020 2021 2022
+clase,3511,D,Generación de energía eléctrica,2020 2021 2022
+clase,3512,D,Transmisión de energía eléctrica,2020 2021 2022
+clase,3513,D,Distribución de energía eléctrica,2020 2021 2022
+clase,3514,D,Comercialización de energía eléctrica,2020 2021 2022
+grupo,352,D,Producción de gas; distribución de combustibles gaseosos por tuberías,2020 2021 2022
+clase,3520,D,Producción de gas; distribución de combustibles gaseosos por tuberías,2020 2021 2022
+grupo,353,D,Suministro de vapor y aire acondicionado,2020 2021 2022
+clase,3530,D,Suministro de vapor y aire acondicionado,2020 2021 2022
+division,36,E,"Captación, tratamiento y distribución de agua",2020 2021 2022
+grupo,360,E,"Captación, tratamiento y distribución de agua",2020 2021 2022
+clase,3600,E,"Captación, tratamiento y distribución de agua",2020 2021 2022
+division,37,E,Evacuación y tratamiento de aguas residuales,2020 2021 2022
+grupo,370,E,Evacuación y tratamiento de aguas residuales,2020 2021 2022
+clase,3700,E,Evacuación y tratamiento de aguas residuales,2020 2021 2022
+division,38,E,"Recolección, tratamiento y disposición de desechos, recuperación de materiales",2020 2021 2022
+grupo,381,E,Recolección de desechos,2020 2021 2022
+clase,3811,E,Recolección de desechos no peligrosos,2020 2021 2022
+clase,3812,E,Recolección de desechos peligrosos,2020 2021 2022
+grupo,382,E,Tratamiento y disposición de desechos,2020 2021 2022
+clase,3821,E,Tratamiento y disposición de desechos no peligrosos,2020 2021 2022
+clase,3822,E,Tratamiento y disposición de desechos peligrosos,2020 2021 2022
+grupo,383,E,Recuperación de materiales,2020 2021 2022
+clase,3830,E,Recuperación de materiales,2020 2021 2022
+division,39,E,Actividades de saneamiento ambiental y otros servicios de gestión de desechos,2020 2021 2022
+grupo,390,E,Actividades de saneamiento ambiental y otros servicios de gestión de desechos,2020 2021 2022
+clase,3900,E,Actividades de saneamiento ambiental y otros servicios de gestión de desechos,2020 2021 2022
+division,41,F,Construcción de edificios,2020 2021 2022
+grupo,411,F,Construcción de edificios,2020 2021 2022
+clase,4111,F,Construcción de edificios residenciales,2020 2021 2022
+clase,4112,F,Construcción de edificios no residenciales,2020 2021 2022
+division,42,F,Obras de ingeniería civil,2020 2021 2022
+grupo,421,F,Construcción de carreteras y vías de ferrocarril,2020 2021 2022
+clase,4210,F,Construcción de carreteras y vías de ferrocarril,2020 2021 2022
+grupo,422,F,Construcción de proyectos de servicio público,2020 2021 2022
+clase,4220,F,Construcción de proyectos de servicio público,2020 2021 2022
+grupo,429,F,Construcción de otras obras de ingeniería civil,2020 2021 2022
+clase,4290,F,Construcción de otras obras de ingeniería civil,2020 2021 2022
+division,43,F,Actividades especializadas para la construcción de edificios y obras de ingeniería civil,2020 2021 2022
+grupo,431,F,Demolición y preparación del terreno,2020 2021 2022
+clase,4311,F,Demolición,2020 2021 2022
+clase,4312,F,Preparación del terreno,2020 2021 2022
+grupo,432,F,"Instalaciones eléctricas, de fontanería y otras instalaciones especializadas",2020 2021 2022
+clase,4321,F,Instalaciones eléctricas,2020 2021 2022
+clase,4322,F,"Instalaciones de fontanería, calefacción y aire acondicionado",2020 2021 2022
+clase,4329,F,Otras instalaciones especializadas,2020 2021 2022
+grupo,433,F,Terminación y acabado de edificios y obras de ingeniería civil,2020 2021 2022
+clase,4330,F,Terminación y acabado de edificios y obras de ingeniería civil,2020 2021 2022
+grupo,439,F,Otras actividades especializadas para la construcción de edificios y obras de ingeniería civil,2020 2021 2022
+clase,4390,F,Otras actividades especializadas para la construcción de edificios y obras de ingeniería civil,2020 2021 2022
+division,45,G,"Comercio, mantenimiento y reparación de vehículos automotores y motocicletas, sus partes, piezas y accesorios",2020 2021 2022
+grupo,451,G,Comercio de vehículos automotores,2020 2021 2022
+clase,4511,G,Comercio de vehículos automotores nuevos,2020 2021 2022
+clase,4512,G,Comercio de vehículos automotores usados,2020 2021 2022
+grupo,452,G,Mantenimiento y reparación de vehículos automotores,2020 2021 2022
+clase,4520,G,Mantenimiento y reparación de vehículos automotores,2020 2021 2022
+grupo,453,G,"Comercio de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",2020 2021 2022
+clase,4530,G,"Comercio de partes, piezas (autopartes) y accesorios (lujos) para vehículos automotores",2020 2021 2022
+grupo,454,G,"Comercio, mantenimiento y reparación de motocicletas y de sus partes, piezas y accesorios",2020 2021 2022
+clase,4541,G,"Comercio de motocicletas y de sus partes, piezas y accesorios",2020 2021 2022
+clase,4542,G,Mantenimiento y reparación de motocicletas y de sus partes y piezas,2020 2021 2022
+division,46,G,"Comercio al por mayor y en comisión o por contrata, excepto el comercio de vehículos automotores y motocicletas",2020 2021 2022
+grupo,461,G,Comercio al por mayor a cambio de una retribución o por contrata,2020 2021 2022
+clase,4610,G,Comercio al por mayor a cambio de una retribución o por contrata,2020 2021 2022
+grupo,462,G,Comercio al por mayor de materias primas agropecuarias; animales vivos,2020 2021 2022
+clase,4620,G,Comercio al por mayor de materias primas agropecuarias; animales vivos,2020 2021 2022
+grupo,463,G,"Comercio al por mayor de alimentos, bebidas y tabaco",2020 2021 2022
+clase,4631,G,Comercio al por mayor de productos alimenticios,2020 2021 2022
+clase,4632,G,Comercio al por mayor de bebidas y tabaco,2020 2021 2022
+grupo,464,G,Comercio al por mayor de artículos y enseres domésticos (incluidas prendas de vestir),2020 2021 2022
+clase,4641,G,"Comercio al por mayor de productos textiles, productos confeccionados para uso doméstico",2020 2021 2022
+clase,4642,G,Comercio al por mayor de prendas de vestir,2020 2021 2022
+clase,4643,G,Comercio al por mayor de calzado,2020 2021 2022
+clase,4644,G,Comercio al por mayor de aparatos y equipo de uso doméstico,2020 2021 2022
+clase,4645,G,"Comercio al por mayor de productos farmacéuticos, medicinales, cosméticos y de tocador",2020 2021 2022
+clase,4649,G,Comercio al por mayor de otros utensilios domésticos n.c.p.,2020 2021 2022
+grupo,465,G,Comercio al por mayor de maquinaria y equipo,2020 2021 2022
+clase,4651,G,"Comercio al por mayor de computadores, equipo periférico y programas de informática",2020 2021 2022
+clase,4652,G,"Comercio al por mayor de equipo, partes y piezas electrónicos y de telecomunicaciones",2020 2021 2022
+clase,4653,G,Comercio al por mayor de maquinaria y equipo agropecuarios,2020 2021 2022
+clase,4659,G,Comercio al por mayor de otros tipos de maquinaria y equipo n.c.p.,2020 2021 2022
+grupo,466,G,Comercio al por mayor especializado de otros productos,2020 2021 2022
+clase,4661,G,"Comercio al por mayor de combustibles sólidos, líquidos, gaseosos y productos conexos",2020 2021 2022
+clase,4662,G,Comercio al por mayor de metales y productos metalíferos,2020 2021 2022
+clase,4663,G,"Comercio al por mayor de materiales de construcción, artículos de ferretería, pinturas, productos de vidrio, equipo y materiales de fontanería y calefacción",2020 2021 2022
+clase,4664,G,"Comercio al por mayor de productos químicos básicos, cauchos y plásticos en formas primarias y productos químicos de uso agropecuario",2020 2021 2022
+clase,4665,G,"Comercio al por mayor de desperdicios, desechos y chatarra",2020 2021 2022
+clase,4669,G,Comercio al por mayor de otros productos n.c.p.,2020 2021 2022
+grupo,469,G,Comercio al por mayor no especializado,2020 2021 2022
+clase,4690,G,Comercio al por mayor no especializado,2020 2021 2022
+division,47,G,"Comercio al por menor (incluso el comercio al por menor de combustibles), excepto el de vehículos automotores y motocicletas",2020 2021 2022
+grupo,471,G,Comercio al por menor en establecimientos no especializados,2020 2021 2022
+clase,4711,G,"Comercio al por menor en establecimientos no especializados con surtido compuesto principalmente por alimentos, bebidas (alcohólicas y no alcohólicas) o tabaco",2020 2021 2022
+clase,4719,G,"Comercio al por menor en establecimientos no especializados, con surtido compuesto principalmente por productos diferentes de alimentos (víveres en general), bebidas (alcohólicas y no alcohólicas) y tabaco",2020 2021 2022
+grupo,472,G,"Comercio al por menor de alimentos (víveres en general), bebidas y tabaco, en establecimientos especializados",2020 2021 2022
+clase,4721,G,Comercio al por menor de productos agrícolas para el consumo en establecimientos especializados,2020 2021 2022
+clase,4722,G,"Comercio al por menor de leche, productos lácteos y huevos, en establecimientos especializados",2020 2021 2022
+clase,4723,G,"Comercio al por menor de carnes (incluye aves de corral), productos cárnicos, pescados y productos de mar, en establecimientos especializados",2020 2021 2022
+clase,4724,G,"Comercio al por menor de bebidas y productos del tabaco, en establecimientos especializados",2020 2021 2022
+clase,4729,G,"Comercio al por menor de otros productos alimenticios n.c.p., en establecimientos especializados",2020 2021 2022
+grupo,473,G,"Comercio al por menor de combustible, lubricantes, aditivos y productos de limpieza para automotores, en establecimientos especializados",2020 2021 2022
+clase,4731,G,Comercio al por menor de combustible para automotores,2020 2021 2022
+clase,4732,G,"Comercio al por menor de lubricantes (aceites, grasas), aditivos y productos de limpieza para vehículos automotores",2020 2021 2022
+grupo,474,G,Comercio al por menor de equipos de informática y de comunicaciones en establecimientos especializados,2020 2021 2022
+clase,4741,G,"Comercio al por menor de computadores, equipos periféricos, programas de informática y equipos de telecomunicaciones en establecimientos especializados",2020 2021 2022
+clase,4742,G,"Comercio al por menor de equipos y aparatos de sonido y de video, en establecimientos especializados",2020 2021 2022
+grupo,475,G,Comercio al por menor de otros enseres domésticos en establecimientos especializados,2020 2021 2022
+clase,4751,G,Comercio al por menor de productos textiles en establecimientos especializados,2020 2021 2022
+clase,4752,G,"Comercio al por menor de artículos de ferretería, pinturas y productos de vidrio en establecimientos especializados",2020 2021 2022
+clase,4753,G,"Comercio al por menor de tapices, alfombras y recubrimientos para paredes y pisos en establecimientos especializados",2020 2021 2022
+clase,4754,G,"Comercio al por menor de electrodomésticos y gasodomésticos, muebles y equipos de iluminación en establecimientos especializados",2020 2021 2022
+clase,4755,G,Comercio al por menor de artículos y utensilios de uso doméstico en establecimientos especializados,2020 2021 2022
+clase,4759,G,Comercio al por menor de otros artículos domésticos en establecimientos especializados,2020 2021 2022
+grupo,476,G,Comercio al por menor de artículos culturales y de entretenimiento en establecimientos especializados,2020 2021 2022
+clase,4761,G,"Comercio al por menor de libros, periódicos, materiales y artículos de papelería y escritorio, en establecimientos especializados",2020 2021 2022
+clase,4762,G,"Comercio al por menor de artículos deportivos, en establecimientos especializados",2020 2021 2022
+clase,4769,G,Comercio al por menor de otros artículos culturales y de entretenimiento n.c.p. en establecimientos especializados,2020 2021 2022
+grupo,477,G,Comercio al por menor de otros productos en establecimientos especializados,2020 2021 2022
+clase,4771,G,Comercio al por menor de prendas de vestir y sus accesorios (incluye artículos de piel) en establecimientos especializados,2020 2021 2022
+clase,4772,G,Comercio al por menor de todo tipo de calzado y artículos de cuero y sucedáneos del cuero en establecimientos especializados,2020 2021 2022
+clase,4773,G,"Comercio al por menor de productos farmacéuticos y medicinales, cosméticos y artículos de tocador en establecimientos especializados",2020 2021 2022
+clase,4774,G,Comercio al por menor de otros productos nuevos en establecimientos especializados,2020 2021 2022
+clase,4775,G,Comercio al por menor de artículos de segunda mano,2020 2021 2022
+grupo,478,G,Comercio al por menor en puestos de venta móviles,2020 2021 2022
+clase,4781,G,"Comercio al por menor de alimentos, bebidas y tabaco, en puestos de venta móviles",2020 2021 2022
+clase,4782,G,"Comercio al por menor de productos textiles, prendas de vestir y calzado, en puestos de venta móviles",2020 2021 2022
+clase,4789,G,Comercio al por menor de otros productos en puestos de venta móviles,2020 2021 2022
+grupo,479,G,"Comercio al por menor no realizado en establecimientos, puestos de venta o mercados",2020 2021 2022
+clase,4791,G,Comercio al por menor realizado a través de internet,2020 2021 2022
+clase,4792,G,Comercio al por menor realizado a través de casas de venta o por correo,2020 2021 2022
+clase,4799,G,"Otros tipos de comercio al por menor no realizado en establecimientos, puestos de venta o mercados",2020 2021 2022
+division,49,H,Transporte terrestre; transporte por tuberías,2020 2021 2022
+grupo,491,H,Transporte férreo,2020 2021 2022
+clase,4911,H,Transporte férreo de pasajeros,2020 2021 2022
+clase,4912,H,Transporte férreo de carga,2020 2021 2022
+grupo,492,H,Transporte terrestre público automotor,2020 2021 2022
+clase,4921,H,Transporte de pasajeros,2020 2021 2022
+clase,4922,H,Transporte mixto,2020 2021 2022
+clase,4923,H,Transporte de carga por carretera,2020 2021 2022
+grupo,493,H,Transporte por tuberías,2020 2021 2022
+clase,4930,H,Transporte por tuberías,2020 2021 2022
+division,50,H,Transporte acuático,2020 2021 2022
+grupo,501,H,Transporte marítimo y de cabotaje,2020 2021 2022
+clase,5011,H,Transporte de pasajeros marítimo y de cabotaje,2020 2021 2022
+clase,5012,H,Transporte de carga marítimo y de cabotaje,2020 2021 2022
+grupo,502,H,Transporte fluvial,2020 2021 2022
+clase,5021,H,Transporte fluvial de pasajeros,2020 2021 2022
+clase,5022,H,Transporte fluvial de carga,2020 2021 2022
+division,51,H,Transporte aéreo,2020 2021 2022
+grupo,511,H,Transporte aéreo de pasajeros,2020 2021 2022
+clase,5111,H,Transporte aéreo nacional de pasajeros,2020 2021 2022
+clase,5112,H,Transporte aéreo internacional de pasajeros,2020 2021 2022
+grupo,512,H,Transporte aéreo de carga,2020 2021 2022
+clase,5121,H,Transporte aéreo nacional de carga,2020 2021 2022
+clase,5122,H,Transporte aéreo internacional de carga,2020 2021 2022
+division,52,H,Almacenamiento y actividades complementarias al transporte,2020 2021 2022
+grupo,521,H,Almacenamiento y depósito,2020 2021 2022
+clase,5210,H,Almacenamiento y depósito,2020 2021 2022
+grupo,522,H,"Actividades de las estaciones, vías y servicios complementarios para el transporte",2020 2021 2022
+clase,5221,H,"Actividades de estaciones, vías y servicios complementarios para el transporte terrestre",2020 2021 2022
+clase,5222,H,Actividades de puertos y servicios complementarios para el transporte acuático,2020 2021 2022
+clase,5223,H,"Actividades de aeropuertos, servicios de navegación aérea y demás actividades conexas al transporte aéreo",2020 2021 2022
+clase,5224,H,Manipulación de carga,2020 2021 2022
+clase,5229,H,Otras actividades complementarias al transporte,2020 2021 2022
+division,53,H,Correo y servicios de mensajería,2020 2021 2022
+grupo,531,H,Actividades postales nacionales,2020 2021 2022
+clase,5310,H,Actividades postales nacionales,2020 2021 2022
+grupo,532,H,Actividades de mensajería,2020 2021 2022
+clase,5320,H,Actividades de mensajería,2020 2021 2022
+division,55,I,Alojamiento,2020 2021 2022
+grupo,551,I,Actividades de alojamiento de estancias cortas,2020 2021 2022
+clase,5511,I,Alojamiento en hoteles,2020 2021 2022
+clase,5512,I,Alojamiento en apartahoteles,2020 2021 2022
+clase,5513,I,Alojamiento en centros vacacionales,2020 2021 2022
+clase,5514,I,Alojamiento rural,2020 2021 2022
+clase,5519,I,Otros tipos de alojamiento para visitantes,2020 2021 2022
+grupo,552,I,Actividades de zonas de camping y parques para vehículos recreacionales,2020 2021 2022
+clase,5520,I,Actividades de zonas de camping y parques para vehículos recreacionales,2020 2021 2022
+grupo,553,I,Servicio de estancia por horas,2020 2021 2022
+clase,5530,I,Servicio de estancia por horas,2020 2021 2022
+grupo,559,I,Otros tipos de alojamiento n.c.p.,2020 2021 2022
+clase,5590,I,Otros tipos de alojamiento n.c.p.,2020 2021 2022
+division,56,I,Actividades de servicios de comidas y bebidas,2020 2021 2022
+grupo,561,I,"Actividades de restaurantes, cafeterías y servicio móvil de comidas",2020 2021 2022
+clase,5611,I,Expendio a la mesa de comidas preparadas,2020 2021 2022
+clase,5612,I,Expendio por autoservicio de comidas preparadas,2020 2021 2022
+clase,5613,I,Expendio de comidas preparadas en cafeterías,2020 2021 2022
+clase,5619,I,Otros tipos de expendio de comidas preparadas n.c.p.,2020 2021 2022
+grupo,562,I,Actividades de catering para eventos y otros servicios de comidas,2020 2021 2022
+clase,5621,I,Catering para eventos,2020 2021 2022
+clase,5629,I,Actividades de otros servicios de comidas,2020 2021 2022
+grupo,563,I,Expendio de bebidas alcohólicas para el consumo dentro del establecimiento,2020 2021 2022
+clase,5630,I,Expendio de bebidas alcohólicas para el consumo dentro del establecimiento,2020 2021 2022
+division,58,J,Actividades de edición,2020 2021 2022
+grupo,581,J,"Edición de libros, publicaciones periódicas y otras actividades de edición",2020 2021 2022
+clase,5811,J,Edición de libros,2020 2021 2022
+clase,5812,J,Edición de directorios y listas de correo,2020 2021 2022
+clase,5813,J,"Edición de periódicos, revistas y otras publicaciones periódicas",2020 2021 2022
+clase,5819,J,Otros trabajos de edición,2020 2021 2022
+grupo,582,J,Edición de programas de informática (software),2020 2021 2022
+clase,5820,J,Edición de programas de informática (software),2020 2021 2022
+division,59,J,"Actividades cinematográficas, de video y producción de programas de televisión, grabación de sonido y edición de música",2020 2021 2022
+grupo,591,J,"Actividades de producción de películas cinematográficas, video y producción de programas, anuncios y comerciales de televisión",2020 2021 2022
+clase,5911,J,"Actividades de producción de películas cinematográficas, videos, programas, anuncios y comerciales de televisión",2020 2021 2022
+clase,5912,J,"Actividades de postproducción de películas cinematográficas, videos, programas, anuncios y comerciales de televisión",2020 2021 2022
+clase,5913,J,"Actividades de distribución de películas cinematográficas, videos, programas, anuncios y comerciales de televisión",2020 2021 2022
+clase,5914,J,Actividades de exhibición de películas cinematográficas y videos,2020 2021 2022
+grupo,592,J,Actividades de grabación de sonido y edición de música,2020 2021 2022
+clase,5920,J,Actividades de grabación de sonido y edición de música,2020 2021 2022
+division,60,J,"Actividades de programación, transmisión y/o difusión",2020 2021 2022
+grupo,601,J,Actividades de programación y transmisión en el servicio de radiodifusión sonora,2020 2021 2022
+clase,6010,J,Actividades de programación y transmisión en el servicio de radiodifusión sonora,2020 2021 2022
+grupo,602,J,Actividades de programación y transmisión de televisión,2020 2021 2022
+clase,6020,J,Actividades de programación y transmisión de televisión,2020 2021 2022
+division,61,J,Telecomunicaciones,2020 2021 2022
+grupo,611,J,Actividades de telecomunicaciones alámbricas,2020 2021 2022
+clase,6110,J,Actividades de telecomunicaciones alámbricas,2020 2021 2022
+grupo,612,J,Actividades de telecomunicaciones inalámbricas,2020 2021 2022
+clase,6120,J,Actividades de telecomunicaciones inalámbricas,2020 2021 2022
+grupo,613,J,Actividades de telecomunicación satelital,2020 2021 2022
+clase,6130,J,Actividades de telecomunicación satelital,2020 2021 2022
+grupo,619,J,Otras actividades de telecomunicaciones,2020 2021 2022
+clase,6190,J,Otras actividades de telecomunicaciones,2020 2021 2022
+division,62,J,"Desarrollo de sistemas informáticos (planificación, análisis, diseño, programación, pruebas), consultoría informática y actividades relacionadas",2020 2021 2022
+grupo,620,J,"Desarrollo de sistemas informáticos (planificación, análisis, diseño, programación, pruebas), consultoría informática y actividades relacionadas",2020 2021 2022
+clase,6201,J,"Actividades de desarrollo de sistemas informáticos (planificación, análisis, diseño, programación, pruebas)",2020 2021 2022
+clase,6202,J,Actividades de consultoría informática y actividades de administración de instalaciones informáticas,2020 2021 2022
+clase,6209,J,Otras actividades de tecnologías de información y actividades de servicios informáticos,2020 2021 2022
+division,63,J,Actividades de servicios de información,2020 2021 2022
+grupo,631,J,"Procesamiento de datos, alojamiento (hosting) y actividades relacionadas; portales web",2020 2021 2022
+clase,6311,J,"Procesamiento de datos, alojamiento (hosting) y actividades relacionadas",2020 2021 2022
+clase,6312,J,Portales web,2020 2021 2022
+grupo,639,J,Otras actividades de servicios de información,2020 2021 2022
+clase,6391,J,Actividades de agencias de noticias,2020 2021 2022
+clase,6399,J,Otras actividades de servicios de información n.c.p.,2020 2021 2022
+division,64,K,"Actividades de servicios financieros, excepto las de seguros y de pensiones",2020 2021 2022
+grupo,641,K,Intermediación monetaria,2020 2021 2022
+clase,6411,K,Banco Central,2020 2021 2022
+clase,6412,K,Bancos comerciales,2020 2021 2022
+grupo,642,K,Otros tipos de intermediación monetaria,2020 2021 2022
+clase,6421,K,Actividades de las corporaciones financieras,2020 2021 2022
+clase,6422,K,Actividades de las compañías de financiamiento,2020 2021 2022
+clase,6423,K,Banca de segundo piso,2020 2021 2022
+clase,6424,K,Actividades de las cooperativas financieras,2020 2021 2022
+grupo,643,K,"Fideicomisos, fondos (incluye fondos de cesantías) y entidades financieras similares",2020 2021 2022
+clase,6431,K,"Fideicomisos, fondos y entidades financieras similares",2020 2021 2022
+clase,6432,K,Fondos de cesantías,2020 2021 2022
+grupo,649,K,"Otras actividades de servicio financiero, excepto las de seguros y pensiones",2020 2021 2022
+clase,6491,K,Leasing financiero (arrendamiento financiero),2020 2021 2022
+clase,6492,K,Actividades financieras de fondos de empleados y otras formas asociativas del sector solidario,2020 2021 2022
+clase,6493,K,Actividades de compra de cartera o factoring,2020 2021 2022
+clase,6494,K,Otras actividades de distribución de fondos,2020 2021 2022
+clase,6495,K,Instituciones especiales oficiales,2020 2021 2022
+clase,6496,K,Capitalización,2020 2021 2022
+clase,6499,K,"Otras actividades de servicio financiero, excepto las de seguros y pensiones n.c.p.",2020 2021 2022
+division,65,K,"Seguros (incluso el reaseguro), seguros sociales y fondos de pensiones, excepto la seguridad social",2020 2021 2022
+grupo,651,K,Seguros,2020 2021 2022
+clase,6511,K,Seguros generales,2020 2021 2022
+clase,6512,K,Seguros de vida,2020 2021 2022
+clase,6513,K,Reaseguros,2020 2021 2022
+clase,6515,K,Seguros de salud,2020 2021 2022
+grupo,652,K,Servicios de seguros sociales excepto los de pensiones,2020 2021 2022
+clase,6521,K,Servicios de seguros sociales de salud,2020 2021 2022
+clase,6522,K,Servicios de seguros sociales en riesgos laborales,2020 2021 2022
+clase,6523,K,Servicios de seguros sociales en riesgos familia,2020 2021 2022
+grupo,653,K,"Servicios de seguros sociales en pensiones, excepto los programas de seguridad social",2020 2021 2022
+clase,6531,K,Régimen de prima media con prestación definida (RPM),2020 2021 2022
+clase,6532,K,Régimen de ahorro individual con solidaridad (RAIS),2020 2021 2022
+division,66,K,Actividades auxiliares de las actividades de servicios financieros,2020 2021 2022
+grupo,661,K,"Actividades auxiliares de las actividades de servicios financieros, excepto las de seguros y pensiones",2020 2021 2022
+clase,6611,K,Administración de mercados financieros,2020 2021 2022
+clase,6612,K,Corretaje de valores y de contratos de productos básicos,2020 2021 2022
+clase,6613,K,Otras actividades relacionadas con el mercado de valores,2020 2021 2022
+clase,6614,K,Actividades de las sociedades de intermediación cambiaria y de servicios financieros especiales,2020 2021 2022
+clase,6615,K,Actividades de los profesionales de compra y venta de divisas,2020 2021 2022
+clase,6619,K,Otras actividades auxiliares de las actividades de servicios financieros n.c.p.,2020 2021 2022
+grupo,662,K,Actividades de servicios auxiliares de los servicios de seguros y pensiones,2020 2021 2022
+clase,6621,K,Actividades de agentes y corredores de seguros,2020 2021 2022
+clase,6629,K,"Evaluación de riesgos y daños, y otras actividades de servicios auxiliares",2020 2021 2022
+grupo,663,K,Actividades de administración de fondos,2020 2021 2022
+clase,6630,K,Actividades de administración de fondos,2020 2021 2022
+division,68,L,Actividades inmobiliarias,2020 2021 2022
+grupo,681,L,Actividades inmobiliarias realizadas con bienes propios o arrendados,2020 2021 2022
+clase,6810,L,Actividades inmobiliarias realizadas con bienes propios o arrendados,2020 2021 2022
+grupo,682,L,Actividades inmobiliarias realizadas a cambio de una retribución o por contrata,2020 2021 2022
+clase,6820,L,Actividades inmobiliarias realizadas a cambio de una retribución o por contrata,2020 2021 2022
+division,69,M,Actividades jurídicas y de contabilidad,2020 2021 2022
+grupo,691,M,Actividades jurídicas,2020 2021 2022
+clase,6910,M,Actividades jurídicas,2020 2021 2022
+grupo,692,M,"Actividades de contabilidad, teneduría de libros, auditoría financiera y asesoría tributaria",2020 2021 2022
+clase,6920,M,"Actividades de contabilidad, teneduría de libros, auditoría financiera y asesoría tributaria",2020 2021 2022
+division,70,M,Actividades de administración empresarial; actividades de consultoría de gestión,2020 2021 2022
+grupo,701,M,Actividades de administración empresarial,2020 2021 2022
+clase,7010,M,Actividades de administración empresarial,2020 2021 2022
+grupo,702,M,Actividades de consultoría de gestión,2020 2021 2022
+clase,7020,M,Actividades de consultoría de gestión,2020 2021 2022
+division,71,M,Actividades de arquitectura e ingeniería; ensayos y análisis técnicos,2020 2021 2022
+grupo,711,M,Actividades de arquitectura e ingeniería y otras actividades conexas de consultoría técnica,2020 2021 2022
+clase,7111,M,Actividades de arquitectura,2020 2021 2022
+clase,7112,M,Actividades de ingeniería y otras actividades conexas de consultoría técnica,2020 2021 2022
+grupo,712,M,Ensayos y análisis técnicos,2020 2021 2022
+clase,7120,M,Ensayos y análisis técnicos,2020 2021 2022
+division,72,M,Investigación científica y desarrollo,2020 2021 2022
+grupo,721,M,Investigaciones y desarrollo experimental en el campo de las ciencias naturales y la ingeniería,2020 2021 2022
+clase,7210,M,Investigaciones y desarrollo experimental en el campo de las ciencias naturales y la ingeniería,2020 2021 2022
+grupo,722,M,Investigaciones y desarrollo experimental en el campo de las ciencias sociales y las humanidades,2020 2021 2022
+clase,7220,M,Investigaciones y desarrollo experimental en el campo de las ciencias sociales y las humanidades,2020 2021 2022
+division,73,M,Publicidad y estudios de mercado,2020 2021 2022
+grupo,731,M,Publicidad,2020 2021 2022
+clase,7310,M,Publicidad,2020 2021 2022
+grupo,732,M,Estudios de mercado y realización de encuestas de opinión pública,2020 2021 2022
+clase,7320,M,Estudios de mercado y realización de encuestas de opinión pública,2020 2021 2022
+division,74,M,"Otras actividades profesionales, científicas y técnicas",2020 2021 2022
+grupo,741,M,Actividades especializadas de diseño,2020 2021 2022
+clase,7410,M,Actividades especializadas de diseño,2020 2021 2022
+grupo,742,M,Actividades de fotografía,2020 2021 2022
+clase,7420,M,Actividades de fotografía,2020 2021 2022
+grupo,749,M,"Otras actividades profesionales, científicas y técnicas n.c.p.",2020 2021 2022
+clase,7490,M,"Otras actividades profesionales, científicas y técnicas n.c.p.",2020 2021 2022
+division,75,M,Actividades veterinarias,2020 2021 2022
+grupo,750,M,Actividades veterinarias,2020 2021 2022
+clase,7500,M,Actividades veterinarias,2020 2021 2022
+division,77,N,Actividades de alquiler y arrendamiento,2020 2021 2022
+grupo,771,N,Alquiler y arrendamiento de vehículos automotores,2020 2021 2022
+clase,7710,N,Alquiler y arrendamiento de vehículos automotores,2020 2021 2022
+grupo,772,N,Alquiler y arrendamiento de efectos personales y enseres domésticos,2020 2021 2022
+clase,7721,N,Alquiler y arrendamiento de equipo recreativo y deportivo,2020 2021 2022
+clase,7722,N,Alquiler de videos y discos,2020 2021 2022
+clase,7729,N,Alquiler y arrendamiento de otros efectos personales y enseres domésticos n.c.p.,2020 2021 2022
+grupo,773,N,"Alquiler y arrendamiento de otros tipos de maquinaria, equipo y bienes tangibles n.c.p.",2020 2021 2022
+clase,7730,N,"Alquiler y arrendamiento de otros tipos de maquinaria, equipo y bienes tangibles n.c.p.",2020 2021 2022
+grupo,774,N,"Arrendamiento de propiedad intelectual y productos similares, excepto obras protegidas por derechos de autor",2020 2021 2022
+clase,7740,N,"Arrendamiento de propiedad intelectual y productos similares, excepto obras protegidas por derechos de autor",2020 2021 2022
+division,78,N,Actividades de empleo,2020 2021 2022
+grupo,781,N,Actividades de agencias de gestión y colocación de empleo,2020 2021 2022
+clase,7810,N,Actividades de agencias de gestión y colocación de empleo,2020 2021 2022
+grupo,782,N,Actividades de empresas de servicios temporales,2020 2021 2022
+clase,7820,N,Actividades de empresas de servicios temporales,2020 2021 2022
+grupo,783,N,Otras actividades de provisión de talento humano,2020 2021 2022
+clase,7830,N,Otras actividades de provisión de talento humano,2020 2021 2022
+division,79,N,"Actividades de las agencias de viajes, operadores turísticos, servicios de reserva y actividades relacionadas",2020 2021 2022
+grupo,791,N,Actividades de las agencias de viajes y operadores turísticos,2020 2021 2022
+clase,7911,N,Actividades de las agencias de viaje,2020 2021 2022
+clase,7912,N,Actividades de operadores turísticos,2020 2021 2022
+grupo,799,N,Otros servicios de reserva y actividades relacionadas,2020 2021 2022
+clase,7990,N,Otros servicios de reserva y actividades relacionadas,2020 2021 2022
+division,80,N,Actividades de seguridad e investigación privada,2020 2021 2022
+grupo,801,N,Actividades de seguridad privada,2020 2021 2022
+clase,8010,N,Actividades de seguridad privada,2020 2021 2022
+grupo,802,N,Actividades de servicios de sistemas de seguridad,2020 2021 2022
+clase,8020,N,Actividades de servicios de sistemas de seguridad,2020 2021 2022
+grupo,803,N,Actividades de detectives e investigadores privados,2020 2021 2022
+clase,8030,N,Actividades de detectives e investigadores privados,2020 2021 2022
+division,81,N,"Actividades de servicios a edificios y paisajismo (jardines, zonas verdes)",2020 2021 2022
+grupo,811,N,Actividades combinadas de apoyo a instalaciones,2020 2021 2022
+clase,8110,N,Actividades combinadas de apoyo a instalaciones,2020 2021 2022
+grupo,812,N,Actividades de limpieza,2020 2021 2022
+clase,8121,N,Limpieza general interior de edificios,2020 2021 2022
+clase,8129,N,Otras actividades de limpieza de edificios e instalaciones industriales,2020 2021 2022
+grupo,813,N,Actividades de paisajismo y servicios de mantenimiento conexos,2020 2021 2022
+clase,8130,N,Actividades de paisajismo y servicios de mantenimiento conexos,2020 2021 2022
+division,82,N,Actividades administrativas y de apoyo de oficina y otras actividades de apoyo a las empresas,2020 2021 2022
+grupo,821,N,Actividades administrativas y de apoyo de oficina,2020 2021 2022
+clase,8211,N,Actividades combinadas de servicios administrativos de oficina,2020 2021 2022
+clase,8219,N,"Fotocopiado, preparación de documentos y otras actividades especializadas de apoyo a oficina",2020 2021 2022
+grupo,822,N,Actividades de centros de llamadas (call center),2020 2021 2022
+clase,8220,N,Actividades de centros de llamadas (call center),2020 2021 2022
+grupo,823,N,Organización de convenciones y eventos comerciales,2020 2021 2022
+clase,8230,N,Organización de convenciones y eventos comerciales,2020 2021 2022
+grupo,829,N,Actividades de servicios de apoyo a las empresas n.c.p.,2020 2021 2022
+clase,8291,N,Actividades de agencias de cobranza y oficinas de calificación crediticia,2020 2021 2022
+clase,8292,N,Actividades de envase y empaque,2020 2021 2022
+clase,8299,N,Otras actividades de servicio de apoyo a las empresas n.c.p.,2020 2021 2022
+division,84,O,Administración pública y defensa; planes de seguridad social de afiliación obligatoria,2020 2021 2022
+grupo,841,O,Administración del Estado y aplicación de la política económica y social de la comunidad,2020 2021 2022
+clase,8411,O,Actividades legislativas de la administración pública,2020 2021 2022
+clase,8412,O,Actividades ejecutivas de la administración pública,2020 2021 2022
+clase,8413,O,"Regulación de las actividades de organismos que prestan servicios de salud, educativos, culturales y otros servicios sociales, excepto servicios de seguridad social",2020 2021 2022
+clase,8414,O,Actividades reguladoras y facilitadoras de la actividad económica,2020 2021 2022
+clase,8415,O,Actividades de los órganos de control y otras instituciones,2020 2021 2022
+grupo,842,O,Prestación de servicios a la comunidad en general,2020 2021 2022
+clase,8421,O,Relaciones exteriores,2020 2021 2022
+clase,8422,O,Actividades de defensa,2020 2021 2022
+clase,8423,O,Orden público y actividades de seguridad,2020 2021 2022
+clase,8424,O,Administración de justicia,2020 2021 2022
+grupo,843,O,Actividades de planes de seguridad social de afiliación obligatoria,2020 2021 2022
+clase,8430,O,Actividades de planes de seguridad social de afiliación obligatoria,2020 2021 2022
+division,85,P,Educación,2020 2021 2022
+grupo,851,P,"Educación de la primera infancia, preescolar y básica primaria",2020 2021 2022
+clase,8511,P,Educación de la primera infancia,2020 2021 2022
+clase,8512,P,Educación preescolar,2020 2021 2022
+clase,8513,P,Educación básica primaria,2020 2021 2022
+grupo,852,P,Educación secundaria y de formación laboral,2020 2021 2022
+clase,8521,P,Educación básica secundaria,2020 2021 2022
+clase,8522,P,Educación media académica,2020 2021 2022
+clase,8523,P,Educación media técnica,2020 2021 2022
+grupo,853,P,Establecimientos que combinan diferentes niveles de educación,2020 2021 2022
+clase,8530,P,Establecimientos que combinan diferentes niveles de educación,2020 2021 2022
+grupo,854,P,Educación superior,2020 2021 2022
+clase,8541,P,Educación técnica profesional,2020 2021 2022
+clase,8542,P,Educación tecnológica,2020 2021 2022
+clase,8543,P,Educación de instituciones universitarias o de escuelas tecnológicas,2020 2021 2022
+clase,8544,P,Educación de universidades,2020 2021 2022
+grupo,855,P,Otros tipos de educación,2020 2021 2022
+clase,8551,P,Formación para el trabajo,2020 2021 2022
+clase,8552,P,Enseñanza deportiva y recreativa,2020 2021 2022
+clase,8553,P,Enseñanza cultural,2020 2021 2022
+clase,8559,P,Otros tipos de educación n.c.p.,2020 2021 2022
+grupo,856,P,Actividades de apoyo a la educación,2020 2021 2022
+clase,8560,P,Actividades de apoyo a la educación,2020 2021 2022
+division,86,Q,Actividades de atención de la salud humana,2020 2021 2022
+grupo,861,Q,"Actividades de hospitales y clínicas, con internación",2020 2021 2022
+clase,8610,Q,"Actividades de hospitales y clínicas, con internación",2020 2021 2022
+grupo,862,Q,"Actividades de práctica médica y odontológica, sin internación",2020 2021 2022
+clase,8621,Q,"Actividades de la práctica médica, sin internación",2020 2021 2022
+clase,8622,Q,Actividades de la práctica odontológica,2020 2021 2022
+grupo,869,Q,Otras actividades de atención relacionadas con la salud humana,2020 2021 2022
+clase,8691,Q,Actividades de apoyo diagnóstico,2020 2021 2022
+clase,8692,Q,Actividades de apoyo terapéutico,2020 2021 2022
+clase,8699,Q,Otras actividades de atención de la salud humana,2020 2021 2022
+division,87,Q,Actividades de atención residencial medicalizada,2020 2021 2022
+grupo,871,Q,Actividades de atención residencial medicalizada de tipo general,2020 2021 2022
+clase,8710,Q,Actividades de atención residencial medicalizada de tipo general,2020 2021 2022
+grupo,872,Q,"Actividades de atención residencial, para el cuidado de pacientes con retardo mental, enfermedad mental y consumo de sustancias psicoactivas",2020 2021 2022
+clase,8720,Q,"Actividades de atención residencial, para el cuidado de pacientes con retardo mental, enfermedad mental y consumo de sustancias psicoactivas",2020 2021 2022
+grupo,873,Q,Actividades de atención en instituciones para el cuidado de personas mayores y/o discapacitadas,2020 2021 2022
+clase,8730,Q,Actividades de atención en instituciones para el cuidado de personas mayores y/o discapacitadas,2020 2021 2022
+grupo,879,Q,Otras actividades de atención en instituciones con alojamiento,2020 2021 2022
+clase,8790,Q,Otras actividades de atención en instituciones con alojamiento,2020 2021 2022
+division,88,Q,Actividades de asistencia social sin alojamiento,2020 2021 2022
+grupo,881,Q,Actividades de asistencia social sin alojamiento para personas mayores y discapacitadas,2020 2021 2022
+clase,8810,Q,Actividades de asistencia social sin alojamiento para personas mayores y discapacitadas,2020 2021 2022
+grupo,889,Q,Otras actividades de asistencia social sin alojamiento,2020 2021 2022
+clase,8891,Q,Actividades de guarderías para niños y niñas,2020 2021 2022
+clase,8899,Q,Otras actividades de asistencia social sin alojamiento n.c.p.,2020 2021 2022
+division,90,R,"Actividades creativas, artísticas y de entretenimiento",2020 2021 2022
+grupo,900,R,"Actividades creativas, artísticas y de entretenimiento",2020 2021 2022
+clase,9001,R,Creación literaria,2020 2021 2022
+clase,9002,R,Creación musical,2020 2021 2022
+clase,9003,R,Creación teatral,2020 2021 2022
+clase,9004,R,Creación audiovisual,2020 2021 2022
+clase,9005,R,Artes plásticas y visuales,2020 2021 2022
+clase,9006,R,Actividades teatrales,2020 2021 2022
+clase,9007,R,Actividades de espectáculos musicales en vivo,2020 2021 2022
+clase,9008,R,Otras actividades de espectáculos en vivo n.c.p.,2020 2021 2022
+division,91,R,"Actividades de bibliotecas, archivos, museos y otras actividades culturales",2020 2021 2022
+grupo,910,R,"Actividades de bibliotecas, archivos, museos y otras actividades culturales",2020 2021 2022
+clase,9101,R,Actividades de bibliotecas y archivos,2020 2021 2022
+clase,9102,R,"Actividades y funcionamiento de museos, conservación de edificios y sitios históricos",2020 2021 2022
+clase,9103,R,"Actividades de jardines botánicos, zoológicos y reservas naturales",2020 2021 2022
+division,92,R,Actividades de juegos de azar y apuestas,2020 2021 2022
+grupo,920,R,Actividades de juegos de azar y apuestas,2020 2021 2022
+clase,9200,R,Actividades de juegos de azar y apuestas,2020 2021 2022
+division,93,R,Actividades deportivas y actividades recreativas y de esparcimiento,2020 2021 2022
+grupo,931,R,Actividades deportivas,2020 2021 2022
+clase,9311,R,Gestión de instalaciones deportivas,2020 2021 2022
+clase,9312,R,Actividades de clubes deportivos,2020 2021 2022
+clase,9319,R,Otras actividades deportivas,2020 2021 2022
+grupo,932,R,Otras actividades recreativas y de esparcimiento,2020 2021 2022
+clase,9321,R,Actividades de parques de atracciones y parques temáticos,2020 2021 2022
+clase,9329,R,Otras actividades recreativas y de esparcimiento n.c.p.,2020 2021 2022
+division,94,S,Actividades de asociaciones,2020 2021 2022
+grupo,941,S,"Actividades de asociaciones empresariales y de empleadores, y asociaciones profesionales",2020 2021 2022
+clase,9411,S,Actividades de asociaciones empresariales y de empleadores,2020 2021 2022
+clase,9412,S,Actividades de asociaciones profesionales,2020 2021 2022
+grupo,942,S,Actividades de sindicatos de empleados,2020 2021 2022
+clase,9420,S,Actividades de sindicatos de empleados,2020 2021 2022
+grupo,949,S,Actividades de otras asociaciones,2020 2021 2022
+clase,9491,S,Actividades de asociaciones religiosas,2020 2021 2022
+clase,9492,S,Actividades de asociaciones políticas,2020 2021 2022
+clase,9499,S,Actividades de otras asociaciones n.c.p.,2020 2021 2022
+division,95,S,"Mantenimiento y reparación de computadores, efectos personales y enseres domésticos",2020 2021 2022
+grupo,951,S,Mantenimiento y reparación de computadores y equipo de comunicaciones,2020 2021 2022
+clase,9511,S,Mantenimiento y reparación de computadores y de equipo periférico,2020 2021 2022
+clase,9512,S,Mantenimiento y reparación de equipos de comunicación,2020 2021 2022
+grupo,952,S,Mantenimiento y reparación de efectos personales y enseres domésticos,2020 2021 2022
+clase,9521,S,Mantenimiento y reparación de aparatos electrónicos de consumo,2020 2021 2022
+clase,9522,S,Mantenimiento y reparación de aparatos y equipos domésticos y de jardinería,2020 2021 2022
+clase,9523,S,Reparación de calzado y artículos de cuero,2020 2021 2022
+clase,9524,S,Reparación de muebles y accesorios para el hogar,2020 2021 2022
+clase,9529,S,Mantenimiento y reparación de otros efectos personales y enseres domésticos,2020 2021 2022
+division,96,S,Otras actividades de servicios personales,2020 2021 2022
+grupo,960,S,Otras actividades de servicios personales,2020 2021 2022
+clase,9601,S,"Lavado y limpieza, incluso la limpieza en seco, de productos textiles y de piel",2020 2021 2022
+clase,9602,S,Peluquería y otros tratamientos de belleza,2020 2021 2022
+clase,9603,S,Pompas fúnebres y actividades relacionadas,2020 2021 2022
+clase,9609,S,Otras actividades de servicios personales n.c.p.,2020 2021 2022
+division,97,T,Actividades de los hogares individuales como empleadores de personal doméstico,2020 2021 2022
+grupo,970,T,Actividades de los hogares individuales como empleadores de personal doméstico,2020 2021 2022
+clase,9700,T,Actividades de los hogares individuales como empleadores de personal doméstico,2020 2021 2022
+division,98,T,Actividades no diferenciadas de los hogares individuales como productores de bienes y servicios para uso propio,2020 2021 2022
+grupo,981,T,Actividades no diferenciadas de los hogares individuales como productores de bienes para uso propio,2020 2021 2022
+clase,9810,T,Actividades no diferenciadas de los hogares individuales como productores de bienes para uso propio,2020 2021 2022
+grupo,982,T,Actividades no diferenciadas de los hogares individuales como productores de servicios para uso propio,2020 2021 2022
+clase,9820,T,Actividades no diferenciadas de los hogares individuales como productores de servicios para uso propio,2020 2021 2022
+division,99,U,Actividades de organizaciones y entidades extraterritoriales,2020 2021 2022
+grupo,990,U,Actividades de organizaciones y entidades extraterritoriales,2020 2021 2022
+clase,9900,U,Actividades de organizaciones y entidades extraterritoriales,2020 2021 2022
