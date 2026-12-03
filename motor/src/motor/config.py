@@ -21,6 +21,7 @@ INFORMES: Path = RAIZ / "docs/informes"
 CATALOGO: Path = RAIZ / "motor/catalogo/variables.yaml"
 CORRECCIONES_ORO: Path = RAIZ / "motor/catalogo/oro_correcciones.csv"
 CRITERIOS_ORO: Path = RAIZ / "docs/informes/criterios-oro.md"
+CIIU: Path = RAIZ / "motor/catalogo/ciiu_rev4ac.csv"
 
 HOJAS_ALCANCE: tuple[str, ...] = (
     "Elementos del tributo",

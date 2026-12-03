@@ -1,0 +1,204 @@
+"""Recálculo determinista de tarifas por sección desde tablas con códigos CIIU (Hito 2, paso 3).
+
+La sección de una fila sale de su código CIIU (lista oficial del DANE, `catalogo/ciiu_rev4ac.csv`),
+no de interpretar la descripción. Ante cualquier duda del lector, el documento no tiene tarifas
+verdes (todo o nada). Diseño: `docs/superpowers/specs/2026-12-03-tarifas-ciiu-design.md`.
+"""
+from __future__ import annotations
+
+import csv
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import pymupdf
+
+# Sección CIIU → prefijo del campo en `tarifas.tarifas_actividades_economicas` (sin _minimo/_maximo).
+SECCION_CAMPO: dict[str, str] = {
+    "A": "agricultura_ganaderia_caza_silvicultura_y_pesca",
+    "B": "explotacion_de_minas_y_canteras",
+    "C": "industrias_manufactureras",
+    "D": "suministro_de_electricidad_gas_vapor_y_aire_acondicionado",
+    "E": "distribucion_de_agua_evacuacion_y_tratamiento_de_aguas_residuales_gestion_de_desechos_y_actividades",
+    "F": "construccion",
+    "G": "comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas",
+    "H": "transporte_y_almacenamiento",
+    "I": "alojamiento_y_servicios_de_comida",
+    "J": "informacion_y_comunicaciones",
+    "K": "actividades_financieras_y_de_seguros",
+    "L": "actividades_inmobiliarias",
+    "M": "actividades_profesionales_cientificas_y_tecnicas",
+    "N": "actividades_de_servicios_administrativos_y_de_apoyo",
+    "O": "administracion_publica_y_defensa_planes_de_seguridad_social_de_afiliacion_obligatoria",
+    "P": "educacion",
+    "Q": "actividades_de_atencion_de_la_salud_humana_y_de_asistencia_social",
+    "R": "actividades_artisticas_de_entretenimiento_y_recreacion",
+    "S": "otras_actividades_de_servicios",
+}
+
+
+@dataclass(frozen=True)
+class Ciiu:
+    secciones: dict[str, str]  # código de clase (4 cifras) o grupo (3) → sección
+    descripciones: dict[str, str]
+
+
+def cargar_ciiu(ruta: Path) -> Ciiu:
+    secciones, descripciones = {}, {}
+    with open(ruta, newline="", encoding="utf-8") as fh:
+        for f in csv.DictReader(fh):
+            if f["nivel"] in ("clase", "grupo"):
+                secciones[f["codigo"]] = f["seccion"]
+                descripciones[f["codigo"]] = f["descripcion"]
+    return Ciiu(secciones, descripciones)
+
+
+_COD = re.compile(r"^(\d{3,4})([A-Z])?$")
+
+
+def seccion_de(codigo: str, ciiu: Ciiu) -> str | None:
+    """Sección de un código de clase o grupo; admite sufijo de letra (`9329A` → clase 9329)."""
+    m = _COD.match(codigo)
+    return ciiu.secciones.get(m.group(1)) if m else None
+
+
+@dataclass
+class FilaCruda:
+    codigo: str
+    descripcion: str
+    tarifas: list[str]
+    unidad: str | None
+    pagina: int
+    y: float = field(default=0.0, compare=False)
+
+
+# Una palabra que puede ser una tarifa: número, con unidad pegada o no ("10X1.000", "0,7%").
+_TARIFA = re.compile(r"^(\d+(?:[.,]\d+)?)(%|‰|[xX]\s*1\.?000|[xX]\s*mil)?$", re.IGNORECASE)
+_MARCA_POR_MIL = {"x", "por", "*"}
+_TOL_COLUMNA_COD = 4.0
+_TOL_COLUMNA_TAR = 20.0
+_MIN_FILAS = 3
+
+
+def _unidad_pegada(sufijo: str | None) -> str | None:
+    if not sufijo:
+        return None
+    return "porcentaje" if sufijo == "%" else "por_mil"
+
+
+def _unidad_siguiente(palabras: list[tuple], i: int) -> str | None:
+    """Unidad escrita después del número en la misma línea: «%», «‰», «x 1000», «por mil»."""
+    w = palabras[i]
+    siguientes = [p for p in palabras[i + 1:i + 4] if p[5:7] == w[5:7] and p[0] - w[2] < 40]
+    t = [p[4].lower() for p in siguientes]
+    if t and t[0] in ("%", "‰"):
+        return "porcentaje" if t[0] == "%" else "por_mil"
+    if t and t[0] in ("mil", "x1000", "x1.000", "x mil"):
+        return "por_mil"
+    if len(t) >= 2 and t[0] in _MARCA_POR_MIL and t[1] in ("mil", "1000", "1.000"):
+        return "por_mil"
+    return None
+
+
+def _unidad_encabezado(texto: str) -> str | None:
+    t = texto.lower()
+    if re.search(r"tarifa\W{0,5}(?:\w+\W+){0,2}?(?:x|por|\*)\s*(?:mil|1\.?000)|tarifa\W{0,5}"
+                 r"(?:\w+\W+){0,2}?‰|tarifa\s+por\s+mil", t):
+        return "por_mil"
+    if re.search(r"tarifa\W{0,5}(?:\w+\W+){0,2}?(?:%|porcentaje)", t):
+        return "porcentaje"
+    return None
+
+
+def _cluster_mayor(items: list, bordes, tol: float) -> list:
+    """El grupo más grande de `items` alineados con uno de ellos por la izquierda, el centro o la
+    derecha (`bordes(item)` = (x0, centro, x1)) dentro de `tol`."""
+    mejor: list = []
+    for it in items:
+        b = bordes(it)
+        grupo = [o for o in items if any(abs(a - c) <= tol for a, c in zip(bordes(o), b))]
+        if len(grupo) > len(mejor):
+            mejor = grupo
+    return mejor
+
+
+def leer_filas(pagina: pymupdf.Page, numero: int,
+               unidad_tabla: str | None = None) -> list[FilaCruda]:
+    """Filas `(código, descripción, tarifas)` de una tabla de tarifas, por coordenadas.
+
+    La columna de códigos es el grupo más grande de palabras con forma de código alineadas a la
+    izquierda; la de tarifas, el grupo más grande de números alineados por su centro. Cada fila va
+    desde su código hasta el siguiente: una tarifa a media altura de la celda cuenta para la fila
+    del código anterior. Una tarifa mal asignada deja a otra fila con dos tarifas o con ninguna,
+    y la validación bloquea el documento."""
+    palabras = [w for w in pagina.get_text("words") if w[4].strip()]
+    previas = {}
+    for i, w in enumerate(palabras):
+        previas[i] = palabras[i - 1] if i and palabras[i - 1][5:7] == w[5:7] else None
+
+    def tras_marca(i: int) -> bool:
+        p = previas[i]
+        return p is not None and p[4].lower() in _MARCA_POR_MIL
+
+    def bordes(i: int) -> tuple[float, float, float]:
+        w = palabras[i]
+        return (w[0], (w[0] + w[2]) / 2, w[2])
+
+    codigos = [i for i, w in enumerate(palabras) if _COD.match(w[4]) and not tras_marca(i)]
+    col_cod = _cluster_mayor(codigos, bordes, _TOL_COLUMNA_COD)
+    if len(col_cod) < _MIN_FILAS:
+        return []
+    col_cod.sort(key=lambda i: (palabras[i][1], palabras[i][0]))
+    en_col_cod = set(col_cod)
+
+    candidatas = [i for i, w in enumerate(palabras)
+                  if i not in en_col_cod and _TARIFA.match(w[4]) and not tras_marca(i)]
+    col_tar = _cluster_mayor(candidatas, lambda i: (bordes(i)[1],) * 3, _TOL_COLUMNA_TAR)
+    if len(col_tar) < 2:
+        col_tar = []
+    x_min = min((palabras[i][0] for i in col_tar), default=0) - 5
+    x_max = max((palabras[i][2] for i in col_tar), default=0) + 5
+    en_col_tar = {i for i in candidatas if col_tar and x_min <= palabras[i][0]
+                  and palabras[i][2] <= x_max}
+    unidad_pag = _unidad_encabezado(pagina.get_text()) or unidad_tabla
+
+    ys = [palabras[i][1] for i in col_cod]
+    altos = [b - a for a, b in zip(ys, ys[1:])]
+    alto_tipico = sorted(altos)[len(altos) // 2] if altos else 40.0
+    y_tope = ys[-1] + 3 * alto_tipico
+
+    def filas_de(i: int) -> list[int]:
+        """Filas a las que pertenece la palabra `i`: la del código anterior y la del más cercano.
+        Si no coinciden, la palabra es ambigua y se devuelven las dos."""
+        y = palabras[i][1]
+        if y >= y_tope or y < ys[0] - alto_tipico:
+            return []
+        cerca = min(range(len(ys)), key=lambda k: abs(ys[k] - y))
+        previas_ = [k for k, yc in enumerate(ys) if yc - 3 <= y]
+        if not previas_:
+            return [cerca]
+        prev = previas_[-1]
+        return [prev] if prev == cerca else sorted({prev, cerca})
+
+    tarifas: list[list[str]] = [[] for _ in col_cod]
+    unidades: list[str | None] = [None for _ in col_cod]
+    desc: list[list[tuple]] = [[] for _ in col_cod]
+    for i, w in enumerate(palabras):
+        if i in en_col_cod:
+            continue
+        ks = filas_de(i)
+        if i in en_col_tar:
+            m = _TARIFA.match(w[4])
+            for k in ks:
+                tarifas[k].append(m.group(1))
+                unidades[k] = (unidades[k] or _unidad_pegada(m.group(2))
+                               or _unidad_siguiente(palabras, i))
+        elif len(ks) == 1 and not (col_tar and x_min <= w[0] <= x_max):
+            desc[ks[0]].append(w)
+    filas: list[FilaCruda] = []
+    for k, ic in enumerate(col_cod):
+        d = sorted(desc[k], key=lambda w: (round(w[1]), w[0]))
+        filas.append(FilaCruda(palabras[ic][4], " ".join(w[4] for w in d), tarifas[k],
+                               (unidades[k] or unidad_pag) if tarifas[k] else None, numero,
+                               palabras[ic][1]))
+    return filas
