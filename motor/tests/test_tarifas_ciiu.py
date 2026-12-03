@@ -322,3 +322,53 @@ def test_tarifa_huerfana_bajo_la_tabla_es_fila_sin_codigo(tmp_path):
     ], extra=[(X_DESC, 400, "Demás actividades no clasificadas"), (X_TAR, 400, "10")])
     filas = leer_filas(pg, 1)
     assert [(f.codigo, f.tarifas) for f in filas][-1] == ("", ["10"])
+
+
+def test_texto_impreso_dos_veces_cuenta_una_vez(tmp_path):
+    # negrita simulada: la misma palabra dos veces en el mismo sitio
+    textos = [(480, 60, "TARIFA X MIL")]
+    for k, (cod, desc) in enumerate([("4711", "Comercio de alimentos"), ("4719", "Comercio no especializado"),
+                                     ("4721", "Comercio agrícola")]):
+        y = 100 + 30 * k
+        textos += [(60, y, cod), (200, y, desc), (480, y, "10"), (480.2, y, "10")]
+    assert [f.tarifas for f in leer_filas(_pdf_libre(tmp_path, textos), 1)] == [["10"], ["10"], ["10"]]
+
+
+def test_descripcion_para_comparar_incluye_palabras_ambiguas(tmp_path):
+    # código centrado en celda de tres líneas: «delta» queda entre dos códigos; para comparar con la
+    # descripción oficial sí cuenta (la tarifa no)
+    textos = [(480, 60, "TARIFA X MIL")]
+    for k, (cod, palabras) in enumerate([("9511", ("alfa", "beta", "gama")),
+                                         ("9512", ("delta", "epsilon", "zeta")),
+                                         ("9521", ("eta", "theta", "iota"))]):
+        y0 = 100 + 40 * k
+        for j, p in enumerate(palabras):
+            textos.append((200, y0 + 12 * j, p))
+        textos += [(60, y0 + 12, cod), (480, y0 + 12, "10")]
+    f = leer_filas(_pdf_libre(tmp_path, textos), 1)[1]
+    assert "delta" in f.descripcion_amplia.split() and "delta" not in f.descripcion.split()
+
+
+def test_tabla_con_lineas_usa_las_celdas_para_las_filas(tmp_path):
+    # como en Vegachí: celdas con bordes, la tarifa arriba de la celda y el código centrado; por
+    # distancia la tarifa quedaría más cerca del código anterior
+    doc = pymupdf.open()
+    pg = doc.new_page(width=612, height=1008)
+    filas = [("3311", "Mantenimiento de productos elaborados en metal", "10"),
+             ("3312", "Mantenimiento de maquinaria y equipo", "10"),
+             ("3313", "Mantenimiento de equipo electrónico y óptico", "12")]
+    bordes_y = [60, 90] + [90 + 40 * (k + 1) for k in range(len(filas))]
+    for x in (50, 120, 460, 520):
+        pg.draw_line((x, bordes_y[0]), (x, bordes_y[-1]))
+    for y in bordes_y:
+        pg.draw_line((50, y), (520, y))
+    pg.insert_text((60, 80), "CIIU", fontsize=9)
+    pg.insert_text((470, 80), "X MIL", fontsize=9)
+    for k, (cod, desc, tar) in enumerate(filas):
+        y0 = bordes_y[k + 1]
+        pg.insert_text((60, y0 + 26), cod, fontsize=9)
+        pg.insert_text((130, y0 + 26), desc, fontsize=9)
+        pg.insert_text((480, y0 + 11), tar, fontsize=9)
+    doc.save(tmp_path / "lineas.pdf")
+    out = leer_filas(pymupdf.open(tmp_path / "lineas.pdf")[0], 1, "por_mil")
+    assert [(f.codigo, f.tarifas) for f in out] == [("3311", ["10"]), ("3312", ["10"]), ("3313", ["12"])]

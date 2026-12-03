@@ -73,6 +73,8 @@ class FilaCruda:
     unidad: str | None
     pagina: int
     y: float = field(default=0.0, compare=False)
+    # descripción con las palabras ambiguas entre dos filas: solo para compararla con la oficial
+    descripcion_amplia: str = field(default="", compare=False)
 
 
 # Una palabra que puede ser una tarifa: número, con unidad pegada o no ("10X1.000", "0,7%").
@@ -134,7 +136,12 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
     desde su código hasta el siguiente: una tarifa a media altura de la celda cuenta para la fila
     del código anterior. Una tarifa mal asignada deja a otra fila con dos tarifas o con ninguna,
     y la validación bloquea el documento."""
-    palabras = [w for w in pagina.get_text("words") if w[4].strip()]
+    palabras, vistas = [], set()
+    for w in pagina.get_text("words"):
+        clave = (w[4], round(w[0]), round(w[1]))
+        if w[4].strip() and clave not in vistas:  # negrita simulada: texto repetido en el sitio
+            vistas.add(clave)
+            palabras.append(w)
     previas = {}
     for i, w in enumerate(palabras):
         previas[i] = palabras[i - 1] if i and palabras[i - 1][5:7] == w[5:7] else None
@@ -170,9 +177,26 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
     alto_tipico = sorted(altos)[len(altos) // 2] if altos else 40.0
     y_tope = ys[-1] + 3 * alto_tipico
 
+    # Filas con bordes dibujados: la celda decide sin ambigüedad (find_tables, estrategia «lines»).
+    try:
+        bandas = [(r.bbox[1], r.bbox[3]) for t in pagina.find_tables(strategy="lines", use_layout=False).tables
+                  for r in t.rows]
+    except Exception:  # noqa: BLE001 — una página rara no debe tumbar el recálculo
+        bandas = []
+
+    def centro(i: int) -> float:
+        return (palabras[i][1] + palabras[i][3]) / 2
+
+    def banda_de(y: float) -> tuple[float, float] | None:
+        return next((b for b in bandas if b[0] <= y < b[1]), None)
+
     def filas_de(i: int) -> list[int]:
-        """Filas a las que pertenece la palabra `i`: la del código anterior y la del más cercano.
-        Si no coinciden, la palabra es ambigua y se devuelven las dos."""
+        """Filas a las que pertenece la palabra `i`. En una tabla con bordes, los códigos de su
+        celda (ninguno: tarifa huérfana). Sin bordes, la del código anterior y la del más
+        cercano; si no coinciden, la palabra es ambigua y se devuelven las dos."""
+        b = banda_de(centro(i))
+        if b is not None:
+            return [k for k, ic in enumerate(col_cod) if b[0] <= centro(ic) < b[1]]
         y = palabras[i][1]
         if y >= y_tope or y < ys[0] - alto_tipico:
             return []
@@ -186,6 +210,7 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
     tarifas: list[list[str]] = [[] for _ in col_cod]
     unidades: list[str | None] = [None for _ in col_cod]
     desc: list[list[tuple]] = [[] for _ in col_cod]
+    desc_amplia: list[list[tuple]] = [[] for _ in col_cod]
     huerfanas: list[int] = []
     for i, w in enumerate(palabras):
         if i in en_col_cod:
@@ -199,14 +224,18 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
                 tarifas[k].append(m.group(1))
                 unidades[k] = (unidades[k] or _unidad_pegada(m.group(2))
                                or _unidad_siguiente(palabras, i))
-        elif len(ks) == 1 and not (col_tar and x_min <= w[0] <= x_max):
-            desc[ks[0]].append(w)
+        elif not (col_tar and x_min <= w[0] <= x_max):
+            if len(ks) == 1:
+                desc[ks[0]].append(w)
+            for k in ks:
+                desc_amplia[k].append(w)
     filas: list[FilaCruda] = []
     for k, ic in enumerate(col_cod):
-        d = sorted(desc[k], key=lambda w: (round(w[1]), w[0]))
-        filas.append(FilaCruda(palabras[ic][4], " ".join(w[4] for w in d), tarifas[k],
+        def texto(ws):
+            return " ".join(w[4] for w in sorted(ws, key=lambda w: (round(w[1]), w[0])))
+        filas.append(FilaCruda(palabras[ic][4], texto(desc[k]), tarifas[k],
                                (unidades[k] or unidad_pag) if tarifas[k] else None, numero,
-                               palabras[ic][1]))
+                               palabras[ic][1], texto(desc_amplia[k])))
     for i in huerfanas:  # tarifa sin código: posible fila genérica (R18); la validación bloquea
         w = palabras[i]
         linea = [p for p in palabras if p[5:7] == w[5:7] and p is not w]
@@ -270,7 +299,8 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
         if seccion is None:
             problemas.append("codigo_no_ciiu")
             continue
-        if not (_contenido(f.descripcion) & _contenido(ciiu.descripciones[_base(f.codigo)])):
+        if not (_contenido(f.descripcion_amplia or f.descripcion)
+                & _contenido(ciiu.descripciones[_base(f.codigo)])):
             problemas.append("descripcion_no_coincide")
             continue
         if not f.tarifas:
