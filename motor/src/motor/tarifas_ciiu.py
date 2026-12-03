@@ -170,98 +170,112 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
         return (w[0], (w[0] + w[2]) / 2, w[2])
 
     codigos = [i for i, w in enumerate(palabras) if _COD.match(w[4]) and not tras_marca(i)]
-    # Con columnas de grupo (3 cifras) y de clase (4), la fila es la clase: se prefiere la columna
-    # de códigos de 4 cifras si tiene filas suficientes.
-    col_cod = _cluster_mayor([i for i in codigos if len(_COD.match(palabras[i][4]).group(1)) == 4],
-                             bordes, _TOL_COLUMNA_COD)
-    if len(col_cod) < _MIN_FILAS:
-        col_cod = _cluster_mayor(codigos, bordes, _TOL_COLUMNA_COD)
-    if len(col_cod) < _MIN_FILAS:
+    def armar(col_cod: list[int]) -> list[FilaCruda]:
+        col_cod.sort(key=lambda i: (palabras[i][1], palabras[i][0]))
+        en_col_cod = set(col_cod)
+
+        candidatas = [i for i, w in enumerate(palabras)
+                      if i not in en_col_cod and _es_tarifa(w[4]) and not tras_marca(i)]
+        col_tar = _cluster_mayor(candidatas, lambda i: (bordes(i)[1],) * 3, _TOL_COLUMNA_TAR)
+        if len(col_tar) < 2:
+            col_tar = []
+        x_min = min((palabras[i][0] for i in col_tar), default=0) - 5
+        x_max = max((palabras[i][2] for i in col_tar), default=0) + 5
+        en_col_tar = {i for i in candidatas if col_tar and x_min <= palabras[i][0]
+                      and palabras[i][2] <= x_max}
+        unidad_pag = _unidad_encabezado(pagina.get_text()) or unidad_tabla
+
+        ys = [palabras[i][1] for i in col_cod]
+        altos = [b - a for a, b in zip(ys, ys[1:])]
+        alto_tipico = sorted(altos)[len(altos) // 2] if altos else 40.0
+        y_tope = ys[-1] + 3 * alto_tipico
+
+        # Filas con bordes dibujados: la celda decide sin ambigüedad (find_tables, estrategia «lines»).
+        try:
+            bandas = [(r.bbox[1], r.bbox[3]) for t in pagina.find_tables(strategy="lines", use_layout=False).tables
+                      for r in t.rows]
+        except Exception:  # noqa: BLE001 — una página rara no debe tumbar el recálculo
+            bandas = []
+
+        def centro(i: int) -> float:
+            return (palabras[i][1] + palabras[i][3]) / 2
+
+        def banda_de(y: float) -> tuple[float, float] | None:
+            return next((b for b in bandas if b[0] <= y < b[1]), None)
+
+        def filas_de(i: int) -> list[int]:
+            """Filas a las que pertenece la palabra `i`. En una tabla con bordes, los códigos de su
+            celda (ninguno: tarifa huérfana). Sin bordes, la del código anterior y la del más
+            cercano; si no coinciden, la palabra es ambigua y se devuelven las dos."""
+            b = banda_de(centro(i))
+            if b is not None:
+                return [k for k, ic in enumerate(col_cod) if b[0] <= centro(ic) < b[1]]
+            y = palabras[i][1]
+            if y >= y_tope or y < ys[0] - alto_tipico:
+                return []
+            cerca = min(range(len(ys)), key=lambda k: abs(ys[k] - y))
+            previas_ = [k for k, yc in enumerate(ys) if yc - 3 <= y]
+            if not previas_:
+                return [cerca]
+            prev = previas_[-1]
+            return [prev] if prev == cerca else sorted({prev, cerca})
+
+        tarifas: list[list[str]] = [[] for _ in col_cod]
+        unidades: list[str | None] = [None for _ in col_cod]
+        desc: list[list[tuple]] = [[] for _ in col_cod]
+        desc_amplia: list[list[tuple]] = [[] for _ in col_cod]
+        huerfanas: list[int] = []
+        for i, w in enumerate(palabras):
+            if i in en_col_cod:
+                continue
+            ks = filas_de(i)
+            if i in en_col_tar and not ks:
+                huerfanas.append(i)
+            elif i in en_col_tar:
+                m = _TARIFA.match(w[4])
+                for k in ks:
+                    tarifas[k].append(m.group(1))
+                    unidades[k] = (unidades[k] or _unidad_pegada(m.group(2))
+                                   or _unidad_siguiente(palabras, i))
+            elif not (col_tar and x_min <= w[0] <= x_max):
+                if len(ks) == 1:
+                    desc[ks[0]].append(w)
+                for k in ks:
+                    desc_amplia[k].append(w)
+        filas: list[FilaCruda] = []
+        for k, ic in enumerate(col_cod):
+            def texto(ws):
+                return " ".join(w[4] for w in sorted(ws, key=lambda w: (round(w[1]), w[0])))
+            filas.append(FilaCruda(palabras[ic][4], texto(desc[k]), tarifas[k],
+                                   (unidades[k] or unidad_pag) if tarifas[k] else None, numero,
+                                   palabras[ic][1], texto(desc_amplia[k])))
+        for i in huerfanas:  # tarifa sin código: posible fila genérica (R18); la validación bloquea
+            w = palabras[i]
+            linea = [p for p in palabras if p[5:7] == w[5:7] and p is not w]
+            filas.append(FilaCruda("", " ".join(p[4] for p in linea), [_TARIFA.match(w[4]).group(1)],
+                                   unidad_pag, numero, w[1]))
+        return filas
+
+    # Columnas candidatas de códigos: la de clases (4 cifras), la de grupos (3) y la mayor de
+    # cualquiera. Se queda la que arma las filas con menos dudas (filas sin una sola tarifa y
+    # tarifas huérfanas); a igualdad, la de clases. La validación posterior sigue siendo todo o nada.
+    def cluster(largo: int | None) -> list[int]:
+        cs = [i for i in codigos if largo is None or len(_COD.match(palabras[i][4]).group(1)) == largo]
+        return _cluster_mayor(cs, bordes, _TOL_COLUMNA_COD)
+
+    candidatos: list[list[int]] = []
+    for col in (cluster(4), cluster(3), cluster(None)):
+        if len(col) >= _MIN_FILAS and sorted(col) not in [sorted(c) for c in candidatos]:
+            candidatos.append(col)
+    if not candidatos:
         return []
-    col_cod.sort(key=lambda i: (palabras[i][1], palabras[i][0]))
-    en_col_cod = set(col_cod)
 
-    candidatas = [i for i, w in enumerate(palabras)
-                  if i not in en_col_cod and _es_tarifa(w[4]) and not tras_marca(i)]
-    col_tar = _cluster_mayor(candidatas, lambda i: (bordes(i)[1],) * 3, _TOL_COLUMNA_TAR)
-    if len(col_tar) < 2:
-        col_tar = []
-    x_min = min((palabras[i][0] for i in col_tar), default=0) - 5
-    x_max = max((palabras[i][2] for i in col_tar), default=0) + 5
-    en_col_tar = {i for i in candidatas if col_tar and x_min <= palabras[i][0]
-                  and palabras[i][2] <= x_max}
-    unidad_pag = _unidad_encabezado(pagina.get_text()) or unidad_tabla
+    def dudas(filas: list[FilaCruda]) -> int:
+        return sum(1 for f in filas if not f.codigo or len(f.tarifas) != 1)
 
-    ys = [palabras[i][1] for i in col_cod]
-    altos = [b - a for a, b in zip(ys, ys[1:])]
-    alto_tipico = sorted(altos)[len(altos) // 2] if altos else 40.0
-    y_tope = ys[-1] + 3 * alto_tipico
+    armadas = [armar(list(col)) for col in candidatos]
+    return min(armadas, key=dudas)
 
-    # Filas con bordes dibujados: la celda decide sin ambigüedad (find_tables, estrategia «lines»).
-    try:
-        bandas = [(r.bbox[1], r.bbox[3]) for t in pagina.find_tables(strategy="lines", use_layout=False).tables
-                  for r in t.rows]
-    except Exception:  # noqa: BLE001 — una página rara no debe tumbar el recálculo
-        bandas = []
-
-    def centro(i: int) -> float:
-        return (palabras[i][1] + palabras[i][3]) / 2
-
-    def banda_de(y: float) -> tuple[float, float] | None:
-        return next((b for b in bandas if b[0] <= y < b[1]), None)
-
-    def filas_de(i: int) -> list[int]:
-        """Filas a las que pertenece la palabra `i`. En una tabla con bordes, los códigos de su
-        celda (ninguno: tarifa huérfana). Sin bordes, la del código anterior y la del más
-        cercano; si no coinciden, la palabra es ambigua y se devuelven las dos."""
-        b = banda_de(centro(i))
-        if b is not None:
-            return [k for k, ic in enumerate(col_cod) if b[0] <= centro(ic) < b[1]]
-        y = palabras[i][1]
-        if y >= y_tope or y < ys[0] - alto_tipico:
-            return []
-        cerca = min(range(len(ys)), key=lambda k: abs(ys[k] - y))
-        previas_ = [k for k, yc in enumerate(ys) if yc - 3 <= y]
-        if not previas_:
-            return [cerca]
-        prev = previas_[-1]
-        return [prev] if prev == cerca else sorted({prev, cerca})
-
-    tarifas: list[list[str]] = [[] for _ in col_cod]
-    unidades: list[str | None] = [None for _ in col_cod]
-    desc: list[list[tuple]] = [[] for _ in col_cod]
-    desc_amplia: list[list[tuple]] = [[] for _ in col_cod]
-    huerfanas: list[int] = []
-    for i, w in enumerate(palabras):
-        if i in en_col_cod:
-            continue
-        ks = filas_de(i)
-        if i in en_col_tar and not ks:
-            huerfanas.append(i)
-        elif i in en_col_tar:
-            m = _TARIFA.match(w[4])
-            for k in ks:
-                tarifas[k].append(m.group(1))
-                unidades[k] = (unidades[k] or _unidad_pegada(m.group(2))
-                               or _unidad_siguiente(palabras, i))
-        elif not (col_tar and x_min <= w[0] <= x_max):
-            if len(ks) == 1:
-                desc[ks[0]].append(w)
-            for k in ks:
-                desc_amplia[k].append(w)
-    filas: list[FilaCruda] = []
-    for k, ic in enumerate(col_cod):
-        def texto(ws):
-            return " ".join(w[4] for w in sorted(ws, key=lambda w: (round(w[1]), w[0])))
-        filas.append(FilaCruda(palabras[ic][4], texto(desc[k]), tarifas[k],
-                               (unidades[k] or unidad_pag) if tarifas[k] else None, numero,
-                               palabras[ic][1], texto(desc_amplia[k])))
-    for i in huerfanas:  # tarifa sin código: posible fila genérica (R18); la validación bloquea
-        w = palabras[i]
-        linea = [p for p in palabras if p[5:7] == w[5:7] and p is not w]
-        filas.append(FilaCruda("", " ".join(p[4] for p in linea), [_TARIFA.match(w[4]).group(1)],
-                               unidad_pag, numero, w[1]))
-    return filas
 
 
 # ---- validación todo-o-nada y recálculo ----
@@ -320,7 +334,7 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
     problemas: list[str] = []
     bases_con_hijos = {_base(f.codigo) for f in filas if _COD.match(f.codigo or "")
                        and _COD.match(f.codigo).group(2)}
-    vistos: dict[str, Decimal] = {}
+    vistos: dict[tuple[str, str], Decimal] = {}
     por_seccion: dict[str, list[Decimal]] = {}
     con_tarifa = 0
     for f in filas:
@@ -331,8 +345,11 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
         if seccion is None:
             problemas.append("codigo_no_ciiu")
             continue
-        if not _coincide_descripcion(f.descripcion_amplia or f.descripcion,
-                                     ciiu.descripciones[_base(f.codigo)]):
+        base = _base(f.codigo)
+        oficiales = [d for c, d in ciiu.descripciones.items()
+                     if c == base or (len(base) == 3 and len(c) == 4 and c.startswith(base))]
+        if not any(_coincide_descripcion(f.descripcion_amplia or f.descripcion, d)
+                   for d in oficiales):
             problemas.append("descripcion_no_coincide")
             continue
         if not f.tarifas:
@@ -350,10 +367,13 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
         if valor is None:
             problemas.append("tarifa_sin_unidad")
             continue
-        if f.codigo in vistos and vistos[f.codigo] != valor:
+        # dos versiones de la tabla: mismo código y misma descripción con otra tarifa (un grupo
+        # puede repetirse en varias filas con descripciones distintas)
+        clave = (f.codigo, texto_busqueda(f.descripcion_amplia or f.descripcion))
+        if clave in vistos and vistos[clave] != valor:
             problemas.append("tabla_duplicada")
             continue
-        vistos[f.codigo] = valor
+        vistos[clave] = valor
         por_seccion.setdefault(seccion, []).append(valor)
         con_tarifa += 1
     if not nombra_ciiu and con_tarifa < _MIN_FILAS_SIN_CIIU:

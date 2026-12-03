@@ -412,3 +412,46 @@ def test_numero_mayor_que_cien_no_es_tarifa(tmp_path):
         ("4721", ["Comercio de productos agrícolas"], "8", 0),
     ], extra=[(X_TAR, 104 + 12 * 1, "2018")])
     assert leer_filas(pg, 1)[0].tarifas == ["7"]
+
+
+def test_tabla_division_grupo_clase_ancla_en_la_columna_que_cubre_todas_las_tarifas(tmp_path):
+    # el grupo se repite en cada fila; a dos filas les falta la clase: anclar en la clase dejaría
+    # tarifas huérfanas, anclar en el grupo no
+    textos = [(480, 60, "TARIFA POR MIL")]
+    filas = [("951", "9511", "Mantenimiento y reparación de computadoras", "9.0"),
+             ("951", "9512", "Mantenimiento y reparación de equipos de comunicación", "7.0"),
+             ("952", "9521", "Mantenimiento y reparación de aparatos electrónicos", "7.0"),
+             ("960", None, "Lavado y limpieza de productos textiles", "9.0"),
+             ("960", None, "Peluquería y otros tratamientos de belleza", "7.0")]
+    for k, (g, c, d, t) in enumerate(filas):
+        y = 100 + 20 * k
+        textos += [(40, y, g), (130, y, d), (480, y, t)] + ([(80, y, c)] if c else [])
+    out = leer_filas(_pdf_libre(tmp_path, textos), 1)
+    assert [(f.codigo, f.tarifas) for f in out] == [("951", ["9.0"]), ("951", ["7.0"]), ("952", ["7.0"]),
+                                                    ("960", ["9.0"]), ("960", ["7.0"])]
+
+
+def test_grupo_repetido_con_otra_descripcion_no_es_duplicado(ciiu):
+    t = validar(ALOJ + [fc("951", "Mantenimiento y reparación de computadoras", ["9"]),
+                        fc("951", "Mantenimiento y reparación de equipos de comunicación", ["7"])], ciiu, True)
+    assert t.valida and t.por_seccion["S"] == (Decimal("7"), Decimal("9"))
+
+
+def test_fila_de_grupo_se_compara_con_sus_clases(ciiu):
+    # grupo 960 «Otras actividades de servicios personales»; la fila describe la clase 9601
+    assert validar(ALOJ + [fc("960", "Lavado y limpieza de productos textiles", ["9"])], ciiu, True).valida
+
+
+def test_eleccion_de_columna_cuenta_las_tarifas_huerfanas(tmp_path):
+    # anclar en clases deja dos huérfanas (filas 960 sin clase); anclar en grupos, ninguna. Las dos
+    # opciones tienen todas sus filas con una tarifa: decide la cuenta de huérfanas
+    textos = [(480, 60, "TARIFA POR MIL")]
+    filas = [("951", "9511", "Mantenimiento de computadoras", "9.0"), ("951", "9512", "Mantenimiento de equipos", "7.0"),
+             ("952", "9521", "Mantenimiento de aparatos", "7.0"), ("952", "9522", "Reparación de aparatos", "7.0"),
+             ("960", None, "Lavado y limpieza de productos textiles", "9.0"),
+             ("960", None, "Peluquería y otros tratamientos de belleza", "7.0")]
+    for k, (g, c, d, t) in enumerate(filas):
+        y = 100 + 20 * k
+        textos += [(40, y, g), (130, y, d), (480, y, t)] + ([(80, y, c)] if c else [])
+    out = leer_filas(_pdf_libre(tmp_path, textos), 1)
+    assert all(f.codigo for f in out) and len(out) == 6
