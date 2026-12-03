@@ -96,6 +96,11 @@ def fuente_texto(sha256: str, pagina: int) -> Literal["digital", "capa_ocr", "ni
     return tipo if tipo in ("digital", "capa_ocr") else "ninguna"
 
 
+def ruta_pdf(sha256: str) -> Path:
+    """Ruta del PDF del corpus para un sha256."""
+    return config.CORPUS / _corpus_csv(config.CORPUS / "corpus.csv")[sha256]["archivo_corpus"]
+
+
 def paginas_con_texto(sha256: str) -> dict[int, str | None]:
     """Texto crudo por página (1-based); None si la página no es digital ni capa_ocr."""
     fila = _corpus_csv(config.CORPUS / "corpus.csv")[sha256]

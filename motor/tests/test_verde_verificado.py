@@ -453,3 +453,100 @@ def test_gremiales_sin_animo_de_lucro_exige_la_frase():
     d = decidir(campo, b, Evidencia("si", cita, "1", True),
                 {1: base + "las asociaciones de profesionales gremiales sin ánimo de lucro."})
     assert d.semaforo == VERDE
+
+
+# ---- tarifas con recálculo CIIU (Hito 2, paso 3) ----
+from decimal import Decimal  # noqa: E402
+
+from motor import verde_verificado  # noqa: E402
+from motor.tarifas_ciiu import Tabla  # noqa: E402
+from motor.verde_verificado import motivos_tarifa  # noqa: E402
+
+G = "comercio_al_por_mayor_y_al_por_menor_reparacion_de_vehiculos_automotores_y_motocicletas"
+G_MIN = _c(f"{G}_minimo", "Comercio · mínimo", "numero", "por_mil", TPRE)
+G_MAX = _c(f"{G}_maximo", "Comercio · máximo", "numero", "por_mil", TPRE)
+A_MIN = _c("agricultura_ganaderia_caza_silvicultura_y_pesca_minimo", "Agricultura · mínimo", "numero",
+           "por_mil", TPRE)
+ECOM = _c("publicidad_online", "Publicidad online", "numero", "por_mil", "tarifas.tarifas_de_ica_e_commerce")
+TABLA_G = Tabla(True, None, {"G": (Decimal("5"), Decimal("10"))}, [2])
+
+
+@pytest.fixture
+def tarifas_verdes(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "TARIFAS_VERDES", True)
+
+
+def test_tarifa_coincide_sin_motivo_de_tarifa(tarifas_verdes):
+    assert motivos_tarifa(G_MIN, "5", TABLA_G) == []
+    assert motivos_tarifa(G_MAX, "10", TABLA_G) == []
+
+
+def test_tarifa_7_0_igual_a_7(tarifas_verdes):
+    assert motivos_tarifa(G_MAX, "7.0", Tabla(True, None, {"G": (Decimal("7"), Decimal("7"))}, [2])) == []
+
+
+def test_tarifa_distinta(tarifas_verdes):
+    assert motivos_tarifa(G_MIN, "6", TABLA_G) == ["tarifa_recalculo_distinto:5"]
+    assert motivos_tarifa(G_MAX, "6.5", TABLA_G) == ["tarifa_recalculo_distinto:10"]
+
+
+def test_no_aplica_con_filas(tarifas_verdes):
+    assert motivos_tarifa(G_MIN, "no_aplica", TABLA_G) == ["tarifa_recalculo_distinto:5"]
+
+
+def test_seccion_sin_filas(tarifas_verdes):
+    assert motivos_tarifa(A_MIN, "5", TABLA_G) == ["tarifa_seccion_sin_filas"]
+
+
+def test_tabla_invalida(tarifas_verdes):
+    assert motivos_tarifa(G_MIN, "5", Tabla(False, "codigo_no_ciiu", {}, [2])) == [
+        "tarifa_sin_recalculo", "codigo_no_ciiu"]
+
+
+def test_sin_tabla_o_interruptor_apagado_es_v3(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "TARIFAS_VERDES", False)
+    assert motivos_tarifa(G_MIN, "5", TABLA_G) == ["tarifa_sin_recalculo"]
+    monkeypatch.setattr(verde_verificado, "TARIFAS_VERDES", True)
+    assert motivos_tarifa(G_MIN, "5", None) == ["tarifa_sin_recalculo"]
+
+
+def test_ecommerce_sigue_sin_recalculo(tarifas_verdes):
+    assert motivos_tarifa(ECOM, "5", TABLA_G) == ["tarifa_sin_recalculo"]
+
+
+TARIFAS_G = Bloque(key=TPRE, nombre="Tarifas", hoja="Tarifas", columnas={"art": "A", "pag": "B", "cita": "C"},
+                   campos=[G_MIN, G_MAX])
+
+
+def test_decidir_tarifa_igual_al_recalculo_es_verde(tarifas_verdes):
+    d = decidir(G_MIN, TARIFAS_G, ev("5", CITA_TARIFA), DOC, TABLA_G)
+    assert (d.semaforo, d.motivos) == (VERDE, [])
+
+
+def test_decidir_tarifa_verde_exige_cita_del_ica(tarifas_verdes):
+    d = decidir(G_MIN, TARIFAS_G, ev("5", CITA_PREDIAL, "1"), DOC, TABLA_G)
+    assert d.semaforo == AMARILLO and any(m.startswith("otro_tributo") for m in d.motivos)
+
+
+def test_recalcular_csv_lee_la_tabla_una_vez_por_documento(tmp_path, tarifas_verdes):
+    origen, destino = tmp_path / "ext.csv", tmp_path / "val.csv"
+    cols = ["sha256", "grupo", "bloque_key", "campo_key", "rol", "estado", "valor", "cita", "pagina"]
+    base = {"sha256": "s1", "grupo": "ajuste", "bloque_key": TPRE, "estado": "ENCONTRADO",
+            "cita": CITA_TARIFA, "pagina": "2", "rol": "campo"}
+    with open(origen, "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        w.writerows([dict(base, campo_key=G_MIN.key, valor="5"), dict(base, campo_key=G_MAX.key, valor="9")])
+    llamadas = []
+
+    def tablas_de(sha, paginas):
+        llamadas.append((sha, paginas))
+        return TABLA_G
+
+    cat = Catalogo(version="1", fuente="t", bloques=[TARIFAS_G])
+    recalcular_csv(origen, destino, cat, lambda sha: DOC, grupo="ajuste", tablas_de=tablas_de)
+    with open(destino, newline="", encoding="utf-8-sig") as fh:
+        out = {f["campo_key"]: f for f in csv.DictReader(fh)}
+    assert llamadas == [("s1", [2])]
+    assert out[G_MIN.key]["semaforo_valor"] == VERDE
+    assert out[G_MAX.key]["motivo_valor"] == "tarifa_recalculo_distinto:10"

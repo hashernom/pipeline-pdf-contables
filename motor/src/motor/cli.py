@@ -214,15 +214,18 @@ def _semaforo(archivos: list[str] | None) -> int:
 
 
 def _verde_valor(grupo: str, estrategia: str) -> int:
-    from motor import catalogo, corpus, verde_verificado
+    from motor import catalogo, corpus, tarifas_ciiu, verde_verificado
 
     origen = config.EXTRACCION / f"extracciones_{grupo}_{estrategia}.csv"
     if not origen.exists():
         print(f"No existe {origen}", file=sys.stderr)
         return 2
     destino = config.EXTRACCION / f"valores_{grupo}_{estrategia}.csv"
-    cuentas = verde_verificado.recalcular_csv(origen, destino, catalogo.cargar_yaml(config.CATALOGO),
-                                              corpus.paginas_con_texto, grupo=grupo)
+    ciiu = tarifas_ciiu.cargar_ciiu(config.CIIU)
+    cuentas = verde_verificado.recalcular_csv(
+        origen, destino, catalogo.cargar_yaml(config.CATALOGO), corpus.paginas_con_texto,
+        grupo=grupo,
+        tablas_de=lambda sha, pags: tarifas_ciiu.leer_tabla(corpus.ruta_pdf(sha), pags, ciiu))
     print(f"{destino.name}: " + ", ".join(f"{k} {v}" for k, v in sorted(cuentas.items())))
     return 0
 

@@ -10,6 +10,8 @@ b. **ICA**: el artículo de la cita no es de otro tributo (`semaforo_estricto.tr
 c. **Números**: el número aparece en la cita (sin rangos, referencias normativas ni fechas).
    Un número vacío, 0 o `no_aplica` no se comprueba: amarillo. **Tarifas: nunca verdes**
    (`tarifa_sin_recalculo`) hasta que el mínimo y el máximo se recalculen desde la tabla.
+   Con `TARIFAS_VERDES`, una tarifa por sección es verde si una tabla CIIU válida
+   (`tarifas_ciiu`, todo o nada por documento) da el mismo mínimo o máximo que el modelo.
    **Números fuera de tarifas: tampoco verdes por ahora** (`numero_sin_medir`, decisión del
    2026-12-02): en la medición del holdout `nuevos` hubo un solo número, así que su 100 % no
    está demostrado. La comprobación (c) se sigue haciendo y queda en los motivos; vuelven a
@@ -45,6 +47,7 @@ from motor.semaforo_estricto import (CAMPOS_GENERICOS, Contexto, _ENC_ARTICULO, 
                                      MAX_ENCABEZADOS, _es_encabezado_tributo, _lineas,
                                      _titulo_articulo, _titulo_superior, conceptos,
                                      tributo_ajeno, ubicar)
+from motor.tarifas_ciiu import SECCION_CAMPO, Tabla
 from motor.verificacion import ResultadoCita, verificar_cita
 
 VERDE, AMARILLO, SIN_EXTRACCION = "verde", "amarillo", "sin_extraccion"
@@ -504,8 +507,35 @@ def numero_en_cita(valor: str, cita: str, por_mil: bool) -> bool:
 NUMEROS_VERDES = False
 
 
+# Tarifas por sección verdes con recálculo CIIU. Apagado hasta congelar la regla v4 (calibrada en
+# `ajuste`): con False la regla es la v3.
+TARIFAS_VERDES = False
+BLOQUE_TARIFAS = "tarifas.tarifas_actividades_economicas"
+_CAMPO_SECCION = {v: k for k, v in SECCION_CAMPO.items()}
+
+
+def motivos_tarifa(campo: Campo, valor: str, tabla: Tabla | None) -> list[str]:
+    """Motivos de amarillo de una tarifa por sección frente al recálculo de la tabla."""
+    sufijo = campo.key.rsplit(".", 1)[-1]
+    m = re.fullmatch(r"(.+)_(minimo|maximo)", sufijo)
+    seccion = _CAMPO_SECCION.get(m.group(1)) if m else None
+    if (not TARIFAS_VERDES or tabla is None or seccion is None
+            or not campo.key.startswith(BLOQUE_TARIFAS + ".")):
+        return ["tarifa_sin_recalculo"]
+    if not tabla.valida:
+        return ["tarifa_sin_recalculo", tabla.motivo or "tabla_invalida"]
+    if seccion not in tabla.por_seccion:
+        return ["tarifa_seccion_sin_filas"]
+    esperado = tabla.por_seccion[seccion][0 if m.group(2) == "minimo" else 1]
+    try:
+        igual = Decimal(valor) == esperado
+    except InvalidOperation:
+        igual = False
+    return [] if igual else [f"tarifa_recalculo_distinto:{format(esperado.normalize(), 'f')}"]
+
+
 def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
-            paginas: dict[int, str | None]) -> Decision:
+            paginas: dict[int, str | None], tabla: Tabla | None = None) -> Decision:
     """Color de un valor. `campo` None es la presencia del bloque."""
     doc = documento(paginas)
     valor = valor_canonico(ev.valor) if ev.valor is not None else None
@@ -563,9 +593,9 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
         elif not texto_en_cita(valor, ev.cita or ""):
             motivos.append("texto_no_en_cita")
     elif tipo == "numero" and bloque.hoja == "Tarifas":
-        # el mínimo y el máximo de una sección salen de la tabla entera; mientras no haya un
-        # recálculo determinista (Hito 2), ninguna tarifa es verde
-        motivos.append("tarifa_sin_recalculo")
+        # el mínimo y el máximo de una sección salen de la tabla entera: verde solo si el
+        # recálculo de una tabla CIIU válida coincide (`motivos_tarifa`)
+        motivos.extend(motivos_tarifa(campo, valor, tabla))
     elif tipo == "numero":
         if valor in ("no_aplica",) or valor == "0" or not re.fullmatch(r"-?\d+(\.\d+)?", valor):
             motivos.append("numero_sin_valor")
@@ -734,7 +764,8 @@ COLUMNAS_VALOR = ["cita_valor", "pagina_valor", "fuente_cita", "pagina_valor_enc
 
 def recalcular_csv(origen: Path, destino: Path, cat: Catalogo,
                    paginas_de: Callable[[str], dict[int, str | None]],
-                   grupo: str | None = None) -> dict[str, int]:
+                   grupo: str | None = None,
+                   tablas_de: Callable[[str, list[int]], Tabla] | None = None) -> dict[str, int]:
     """Escribe en `destino` las filas de `origen` (del `grupo`, si se da) con el semáforo por
     valor. Una fila sin `cita_valor` toma la cita y el folio del bloque (`fuente_cita` =
     `bloque`): así se miden las extracciones viejas. Devuelve cuentas por color de valor."""
@@ -753,6 +784,11 @@ def recalcular_csv(origen: Path, destino: Path, cat: Catalogo,
         encontrado = fs[0].get("estado") == "ENCONTRADO"
         bloque = bloques.get(bkey)
         colores = []
+        tabla = None
+        if tablas_de is not None and encontrado and bkey == BLOQUE_TARIFAS:
+            pags = sorted({int(float(p)) for f in fs
+                           if re.fullmatch(r"\d+(\.0+)?", p := (f.get("pagina") or "").strip())})
+            tabla = tablas_de(sha, pags)
         for f in fs:
             fuente = (f.get("fuente_cita") or "").strip()
             propia = (fuente == "propia") if fuente else bool((f.get("cita_valor") or "").strip())
@@ -778,7 +814,7 @@ def recalcular_csv(origen: Path, destino: Path, cat: Catalogo,
             d = decidir(campo, bloque, Evidencia(f.get("valor") or None, f["cita_valor"], pag,
                                                  propia, f.get("no_regulado") == "1",
                                                  f.get("cita") or None, pag_b),
-                        cache[1])
+                        cache[1], tabla)
             f["semaforo_valor"], f["motivo_valor"] = d.semaforo, d.motivo
             f["pagina_valor_encontrada"] = "" if d.pagina_encontrada is None else d.pagina_encontrada
             colores.append(d.semaforo)
