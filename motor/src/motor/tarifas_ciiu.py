@@ -9,9 +9,12 @@ from __future__ import annotations
 import csv
 import re
 from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pymupdf
+
+from motor.normalizar import texto_busqueda
 
 # Sección CIIU → prefijo del campo en `tarifas.tarifas_actividades_economicas` (sin _minimo/_maximo).
 SECCION_CAMPO: dict[str, str] = {
@@ -183,11 +186,14 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
     tarifas: list[list[str]] = [[] for _ in col_cod]
     unidades: list[str | None] = [None for _ in col_cod]
     desc: list[list[tuple]] = [[] for _ in col_cod]
+    huerfanas: list[int] = []
     for i, w in enumerate(palabras):
         if i in en_col_cod:
             continue
         ks = filas_de(i)
-        if i in en_col_tar:
+        if i in en_col_tar and not ks:
+            huerfanas.append(i)
+        elif i in en_col_tar:
             m = _TARIFA.match(w[4])
             for k in ks:
                 tarifas[k].append(m.group(1))
@@ -201,4 +207,132 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
         filas.append(FilaCruda(palabras[ic][4], " ".join(w[4] for w in d), tarifas[k],
                                (unidades[k] or unidad_pag) if tarifas[k] else None, numero,
                                palabras[ic][1]))
+    for i in huerfanas:  # tarifa sin código: posible fila genérica (R18); la validación bloquea
+        w = palabras[i]
+        linea = [p for p in palabras if p[5:7] == w[5:7] and p is not w]
+        filas.append(FilaCruda("", " ".join(p[4] for p in linea), [_TARIFA.match(w[4]).group(1)],
+                               unidad_pag, numero, w[1]))
     return filas
+
+
+# ---- validación todo-o-nada y recálculo ----
+
+@dataclass
+class Tabla:
+    valida: bool
+    motivo: str | None
+    por_seccion: dict[str, tuple[Decimal, Decimal]]
+    paginas: list[int]
+    detalle: list[str] = field(default_factory=list)  # todos los problemas, para calibrar
+
+
+# Palabras que comparten casi todas las descripciones: no prueban que la fila sea esa clase.
+_GENERICAS = {"actividades", "actividad", "otras", "otros", "demas", "servicios", "servicio",
+              "comercio", "venta", "ventas", "productos", "producto", "general", "excepto",
+              "establecimientos", "establecimiento", "mayor", "menor", "elaboracion", "fabricacion",
+              "explotacion", "relacionadas", "conexas", "partes", "piezas", "tipos", "clases"}
+_MIN_FILAS_SIN_CIIU = 10
+_ORDEN_MOTIVOS = ("fila_sin_codigo", "codigo_no_ciiu", "descripcion_no_coincide", "fila_sin_tarifa",
+                  "varias_tarifas", "tarifa_sin_unidad", "tabla_duplicada", "pocas_filas_sin_ciiu")
+
+
+def _contenido(texto: str) -> set[str]:
+    return {p for p in texto_busqueda(texto).split()
+            if len(p) >= 4 and not p.isdigit() and p not in _GENERICAS}
+
+
+def _base(codigo: str) -> str:
+    m = _COD.match(codigo)
+    return m.group(1) if m else codigo
+
+
+def _por_mil(tarifa: str, unidad: str) -> Decimal | None:
+    try:
+        d = Decimal(tarifa.replace(",", "."))
+    except InvalidOperation:
+        return None
+    return d * 10 if unidad == "porcentaje" else d
+
+
+def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
+    """Todo o nada: una sola fila dudosa deja la tabla inválida y sin secciones."""
+    problemas: list[str] = []
+    bases_con_hijos = {_base(f.codigo) for f in filas if _COD.match(f.codigo or "")
+                       and _COD.match(f.codigo).group(2)}
+    vistos: dict[str, Decimal] = {}
+    por_seccion: dict[str, list[Decimal]] = {}
+    con_tarifa = 0
+    for f in filas:
+        if not f.codigo:
+            problemas.append("fila_sin_codigo")
+            continue
+        seccion = seccion_de(f.codigo, ciiu)
+        if seccion is None:
+            problemas.append("codigo_no_ciiu")
+            continue
+        if not (_contenido(f.descripcion) & _contenido(ciiu.descripciones[_base(f.codigo)])):
+            problemas.append("descripcion_no_coincide")
+            continue
+        if not f.tarifas:
+            es_padre = not _COD.match(f.codigo).group(2) and f.codigo in bases_con_hijos
+            if not es_padre:
+                problemas.append("fila_sin_tarifa")
+            continue
+        if len(f.tarifas) > 1:
+            problemas.append("varias_tarifas")
+            continue
+        if f.unidad is None:
+            problemas.append("tarifa_sin_unidad")
+            continue
+        valor = _por_mil(f.tarifas[0], f.unidad)
+        if valor is None:
+            problemas.append("tarifa_sin_unidad")
+            continue
+        if f.codigo in vistos and vistos[f.codigo] != valor:
+            problemas.append("tabla_duplicada")
+            continue
+        vistos[f.codigo] = valor
+        por_seccion.setdefault(seccion, []).append(valor)
+        con_tarifa += 1
+    if not nombra_ciiu and con_tarifa < _MIN_FILAS_SIN_CIIU:
+        problemas.append("pocas_filas_sin_ciiu")
+    paginas = sorted({f.pagina for f in filas})
+    if problemas:
+        motivo = min(problemas, key=_ORDEN_MOTIVOS.index)
+        return Tabla(False, motivo, {}, paginas, problemas)
+    return Tabla(True, None, {s: (min(v), max(v)) for s, v in por_seccion.items()}, paginas)
+
+
+def leer_tabla(pdf: Path, paginas_citadas: list[int], ciiu: Ciiu) -> Tabla:
+    """Lee la tabla CIIU desde las páginas citadas, extendida a las vecinas mientras tengan filas."""
+    if not paginas_citadas:
+        return Tabla(False, "tabla_sin_paginas", {}, [], ["tabla_sin_paginas"])
+    with pymupdf.open(pdf) as doc:
+        n = doc.page_count
+        tiene = {}
+
+        def con_filas(p: int) -> bool:
+            if p not in tiene:
+                tiene[p] = 1 <= p <= n and bool(leer_filas(doc[p - 1], p))
+            return tiene[p]
+
+        region: set[int] = set()
+        for p in sorted(set(paginas_citadas)):
+            if not con_filas(p):
+                continue
+            region.add(p)
+            for paso in (-1, 1):
+                q = p + paso
+                while con_filas(q) and q not in region:
+                    region.add(q)
+                    q += paso
+        if not region:
+            return Tabla(False, "tabla_no_ciiu", {}, sorted(set(paginas_citadas)), ["tabla_no_ciiu"])
+        paginas = sorted(region)
+        textos = {p: doc[p - 1].get_text() for p in paginas}
+        unidad = next((u for p in paginas if (u := _unidad_encabezado(textos[p]))), None)
+        filas = [f for p in paginas for f in leer_filas(doc[p - 1], p, unidad)]
+    nombra = any("ciiu" in texto_busqueda(textos[p]).split() for p in paginas)
+    t = validar(filas, ciiu, nombra)
+    t.paginas = paginas
+    return t

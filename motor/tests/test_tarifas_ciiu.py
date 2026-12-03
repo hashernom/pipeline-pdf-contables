@@ -185,3 +185,140 @@ def test_tarifa_equidistante_va_a_las_dos_filas(tmp_path):
               (60, 160, "4721"), (200, 160, "Comercio agrícola"), (480, 152, "6"), (480, 160, "6")]
     filas = leer_filas(_pdf_libre(tmp_path, textos), 1)
     assert [f.tarifas for f in filas] == [["5"], ["6"], ["6", "6"]]
+
+
+# ---- Task 2: validación todo-o-nada y recálculo ----
+from decimal import Decimal  # noqa: E402
+
+from motor.tarifas_ciiu import FilaCruda, Tabla, leer_tabla, validar  # noqa: E402
+
+
+def fc(codigo, descripcion, tarifas, unidad="por_mil"):
+    return FilaCruda(codigo, descripcion, tarifas, unidad, 1)
+
+
+ALOJ = [fc("5511", "Alojamiento en hoteles", ["8"]), fc("5530", "Servicio de estancia por horas", ["9"]),
+        fc("5611", "Expendio a la mesa de comidas preparadas", ["6,5"])]
+
+
+def test_tabla_valida_calcula_min_max(ciiu):
+    t = validar(ALOJ, ciiu, True)
+    assert t.valida and t.motivo is None
+    assert t.por_seccion == {"I": (Decimal("6.5"), Decimal("9"))}
+
+
+def test_porcentaje_a_por_mil(ciiu):
+    t = validar([fc("4711", "Comercio al por menor con surtido de alimentos", ["0,7"], "porcentaje")] + ALOJ,
+                ciiu, True)
+    assert t.por_seccion["G"] == (Decimal("7"), Decimal("7"))
+
+
+def test_grupo_de_tres_cifras_y_sufijo(ciiu):
+    t = validar([fc("471", "Comercio al por menor en establecimientos no especializados", ["4"]),
+                 fc("9329A", "Otras actividades recreativas", ["7"]), fc("9329B", "Otras recreativas n.c.p.", ["10"])],
+                ciiu, True)
+    assert t.por_seccion == {"G": (Decimal("4"), Decimal("4")), "R": (Decimal("7"), Decimal("10"))}
+
+
+def test_padre_sin_tarifa_con_hijos_con_sufijo_es_valido(ciiu):
+    t = validar([fc("9329", "Otras actividades recreativas", [], None),
+                 fc("9329A", "Otras actividades recreativas", ["7"]), fc("9329B", "Otras recreativas", ["10"])],
+                ciiu, True)
+    assert t.valida and t.por_seccion == {"R": (Decimal("7"), Decimal("10"))}
+
+
+def test_mismo_codigo_misma_tarifa_no_es_duplicada(ciiu):
+    assert validar(ALOJ + [fc("5511", "Alojamiento en hoteles", ["8"])], ciiu, True).valida
+
+
+@pytest.mark.parametrize("fila,motivo", [
+    (fc("", "Demás actividades", ["10"]), "fila_sin_codigo"),
+    (fc("2204", "Venta de maderas", ["7"]), "codigo_no_ciiu"),
+    (fc("4711", "Discotecas y bares", ["10"]), "descripcion_no_coincide"),
+    (fc("4711", "", ["10"]), "descripcion_no_coincide"),
+    (fc("4711", "Comercio al por menor de alimentos", [], None), "fila_sin_tarifa"),
+    (fc("4711", "Comercio al por menor de alimentos", ["5", "6"]), "varias_tarifas"),
+    (fc("4711", "Comercio al por menor de alimentos", ["5"], None), "tarifa_sin_unidad"),
+])
+def test_cualquier_duda_bloquea_el_documento(ciiu, fila, motivo):
+    t = validar(ALOJ + [fila], ciiu, True)
+    assert not t.valida and t.motivo == motivo and t.por_seccion == {}
+
+
+def test_mismo_codigo_otra_tarifa_es_duplicada(ciiu):
+    t = validar(ALOJ + [fc("5511", "Alojamiento en hoteles", ["10"])], ciiu, True)
+    assert (t.valida, t.motivo) == (False, "tabla_duplicada")
+
+
+def test_palabras_genericas_no_bastan_para_coincidir(ciiu):
+    # 4711 oficial: «Comercio al por menor ... alimentos ...»; «comercio» sola no prueba nada
+    t = validar(ALOJ + [fc("4711", "Comercio de vehículos", ["10"])], ciiu, True)
+    assert t.motivo == "descripcion_no_coincide"
+
+
+def test_sin_mencion_ciiu_exige_diez_filas(ciiu):
+    assert validar(ALOJ, ciiu, nombra_ciiu=False).motivo == "pocas_filas_sin_ciiu"
+    diez = [fc(c, d, ["8"]) for c, d in [("5511", "Alojamiento en hoteles"), ("5512", "Alojamiento en apartahoteles"),
+            ("5513", "Alojamiento en centros vacacionales"), ("5514", "Alojamiento rural"),
+            ("5519", "Otros tipos de alojamientos para visitantes"), ("5520", "Actividades de zonas de camping"),
+            ("5530", "Servicio de estancia por horas"), ("5590", "Otros tipos de alojamiento n.c.p."),
+            ("5611", "Expendio a la mesa de comidas preparadas"), ("5612", "Expendio por autoservicio de comidas")]]
+    assert validar(diez, ciiu, nombra_ciiu=False).valida
+
+
+def test_detalle_cuenta_todos_los_problemas(ciiu):
+    t = validar(ALOJ + [fc("2204", "Venta de maderas", ["7"]), fc("2205", "Venta de alimentos", ["5"])], ciiu, True)
+    assert t.detalle.count("codigo_no_ciiu") == 2
+
+
+def _pdf_tabla(tmp_path, paginas: list[list[tuple]], encabezado_en=(0,)) -> Path:
+    doc = pymupdf.open()
+    doc.new_page(width=612, height=1008).insert_text((60, 100), "ARTÍCULO 1. Generalidades.", fontsize=9)
+    for n, filas in enumerate(paginas):
+        pg = doc.new_page(width=612, height=1008)
+        y = 80
+        if n in encabezado_en:
+            pg.insert_text((60, y), "CÓDIGO CIIU", fontsize=9)
+            pg.insert_text((480, y), "TARIFA X MIL", fontsize=9)
+            y += 24
+        for cod, desc, tar in filas:
+            pg.insert_text((60, y), cod, fontsize=9)
+            pg.insert_text((130, y), desc, fontsize=9)
+            pg.insert_text((480, y), tar, fontsize=9)
+            y += 22
+    ruta = tmp_path / "tabla.pdf"
+    doc.save(ruta)
+    return ruta
+
+
+def test_leer_tabla_une_pagina_siguiente(tmp_path, ciiu):
+    pdf = _pdf_tabla(tmp_path, [
+        [("5511", "Alojamiento en hoteles", "8"), ("5530", "Servicio de estancia por horas", "9"),
+         ("5611", "Expendio a la mesa de comidas preparadas", "6")],
+        [("9602", "Peluquería y otros tratamientos de belleza", "10"), ("9603", "Pompas fúnebres", "10"),
+         ("9609", "Otras actividades de servicios personales", "12")],
+    ])
+    t = leer_tabla(pdf, [2], ciiu)
+    assert t.valida and t.paginas == [2, 3]
+    assert t.por_seccion["S"] == (Decimal("10"), Decimal("12")) and t.por_seccion["I"] == (Decimal("6"), Decimal("9"))
+
+
+def test_leer_tabla_sin_paginas(tmp_path, ciiu):
+    pdf = _pdf_tabla(tmp_path, [[("5511", "Alojamiento en hoteles", "8")] * 3])
+    assert leer_tabla(pdf, [], ciiu).motivo == "tabla_sin_paginas"
+
+
+def test_leer_tabla_sin_filas(tmp_path, ciiu):
+    pdf = _pdf_tabla(tmp_path, [[("5511", "Alojamiento en hoteles", "8")] * 3])
+    assert leer_tabla(pdf, [1], ciiu).motivo == "tabla_no_ciiu"
+
+
+def test_tarifa_huerfana_bajo_la_tabla_es_fila_sin_codigo(tmp_path):
+    # fila genérica sin código al final de la tabla («Demás actividades ... 10»), lejos del último código
+    pg = pagina_sintetica(tmp_path, [
+        ("5511", ["Alojamiento en hoteles"], "8", 0),
+        ("5530", ["Servicio de estancia por horas"], "9", 0),
+        ("5611", ["Expendio a la mesa de comidas"], "6", 0),
+    ], extra=[(X_DESC, 400, "Demás actividades no clasificadas"), (X_TAR, 400, "10")])
+    filas = leer_filas(pg, 1)
+    assert [(f.codigo, f.tarifas) for f in filas][-1] == ("", ["10"])
