@@ -171,3 +171,29 @@ archivos separados, sin verse entre ellos ni ver la clave) y el prompt exacto co
 - Antes de un plan o roadmap, carga el skill `estimacion` (esta sesión no lo hizo al reordenar el
   Hito 2; no se dieron duraciones).
 - Push a `origin main` después de cada commit, sin preguntar (autorizado).
+
+## 6. Paso 0 hecho (2026-12-03, PC Kubuntu con `datos/`)
+
+- `datos/` llegó completo. El zip de OneDrive era una copia byte a byte de `datos/fuente` (mismos
+  905 archivos y tamaños) y se mandó a la papelera. La clave de Go responde; pasan los 402 tests.
+- Respaldo de los `valores_*_completa.csv` con regla v2 en `datos/extraccion/respaldo_2026-12-03_v2/`.
+  Recalculados con v3 `ajuste`, `nuevos` y `prueba` (sin API).
+- Informe: `docs/informes/diagnostico-amarillos.md`. Conclusiones:
+  - Con la v3 la brecha casi desaparece: cobertura 24,9 % en `ajuste` y 20,9 % en `nuevos`. La
+    caída vieja (38,5 % → 22,5 %) venía sobre todo del texto libre y los números que la v2 dejaba
+    verdes en `ajuste`. Lo que queda: más sin extracción en `nuevos` (19,2 % frente a 14,8 %) y
+    mucho más `otro_tributo` (88 frente a 25) e `ica_no_nombrado` (54 frente a 8) como motivo único,
+    que bajan «Actividades No Sujetas» de 59,8 % a 40,6 %.
+  - `tarifa_sin_recalculo` es el motivo más grande (908 en `ajuste`, 1.023 en `nuevos`) y la hoja
+    Tarifas tiene 2 % de cobertura. Además el modelo acierta solo el 58,5 % de esas tarifas: es la
+    peor clase en acierto y en verde.
+  - `concepto_en_documento` es el segundo (746 / 860), con 90,6 % de acierto: es el paso 4.
+  - Los motivos de citas (paso 2) son chicos: `cita_no_verificada` 33, `cita_corta_insuficiente` 7
+    como motivo único en `ajuste`.
+  - `numero_sin_medir` como motivo único: 9 en cada grupo. Medir los números no vale la pena aún.
+- **Decisión (el usuario la delegó):** el paso siguiente es el **3 (tarifas)**. El paso 2 se baja de
+  prioridad y, si se hace, va en el mismo holdout que otro cambio.
+- **R16 y el overlay: no hay contradicción.** Tausa `f9b56568` tiene dos correcciones, las dos
+  coherentes con R16: `ips_y_eps_por_los_ingresos_del_pos` de `si` a `no` y
+  `base_gravable_especial.ips_eps_arl_y_ars` de `no` a `si`. La única corrección a `si` de no
+  sujeción (Corozal `a690518f`, art. 106 num. 3) es una no sujeción explícita.
