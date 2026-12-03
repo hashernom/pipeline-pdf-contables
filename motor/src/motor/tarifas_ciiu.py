@@ -85,6 +85,21 @@ _TOL_COLUMNA_TAR = 20.0
 _MIN_FILAS = 3
 
 
+# Ninguna tarifa del ICA pasa de 100 por mil (la ley fija topes de 7 y 10): un número mayor es
+# un código, un año o un folio.
+_TARIFA_MAX = Decimal(100)
+
+
+def _es_tarifa(texto: str) -> bool:
+    m = _TARIFA.match(texto)
+    if not m or _COD.match(texto):  # «072», «0721»: forma de código, no de tarifa
+        return False
+    try:
+        return Decimal(m.group(1).replace(",", ".")) <= _TARIFA_MAX
+    except InvalidOperation:
+        return False
+
+
 def _unidad_pegada(sufijo: str | None) -> str | None:
     if not sufijo:
         return None
@@ -155,14 +170,19 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
         return (w[0], (w[0] + w[2]) / 2, w[2])
 
     codigos = [i for i, w in enumerate(palabras) if _COD.match(w[4]) and not tras_marca(i)]
-    col_cod = _cluster_mayor(codigos, bordes, _TOL_COLUMNA_COD)
+    # Con columnas de grupo (3 cifras) y de clase (4), la fila es la clase: se prefiere la columna
+    # de códigos de 4 cifras si tiene filas suficientes.
+    col_cod = _cluster_mayor([i for i in codigos if len(_COD.match(palabras[i][4]).group(1)) == 4],
+                             bordes, _TOL_COLUMNA_COD)
+    if len(col_cod) < _MIN_FILAS:
+        col_cod = _cluster_mayor(codigos, bordes, _TOL_COLUMNA_COD)
     if len(col_cod) < _MIN_FILAS:
         return []
     col_cod.sort(key=lambda i: (palabras[i][1], palabras[i][0]))
     en_col_cod = set(col_cod)
 
     candidatas = [i for i, w in enumerate(palabras)
-                  if i not in en_col_cod and _TARIFA.match(w[4]) and not tras_marca(i)]
+                  if i not in en_col_cod and _es_tarifa(w[4]) and not tras_marca(i)]
     col_tar = _cluster_mayor(candidatas, lambda i: (bordes(i)[1],) * 3, _TOL_COLUMNA_TAR)
     if len(col_tar) < 2:
         col_tar = []
@@ -265,9 +285,21 @@ _ORDEN_MOTIVOS = ("fila_sin_codigo", "codigo_no_ciiu", "descripcion_no_coincide"
                   "varias_tarifas", "tarifa_sin_unidad", "tabla_duplicada", "pocas_filas_sin_ciiu")
 
 
+_RAIZ = 5  # letras de la raíz con que se comparan las palabras («temporal» ~ «temporales»)
+
+
 def _contenido(texto: str) -> set[str]:
-    return {p for p in texto_busqueda(texto).split()
+    return {p[:_RAIZ] for p in texto_busqueda(texto).split()
             if len(p) >= 4 and not p.isdigit() and p not in _GENERICAS}
+
+
+def _coincide_descripcion(fila: str, oficial: str) -> bool:
+    """Comparten una raíz de contenido. Si la oficial solo tiene palabras genéricas («Comercio
+    al por mayor de otros productos n.c.p.»), todas sus palabras tienen que estar en la fila."""
+    raices = _contenido(oficial)
+    if raices:
+        return bool(_contenido(fila) & raices)
+    return set(texto_busqueda(oficial).split()) <= set(texto_busqueda(fila).split())
 
 
 def _base(codigo: str) -> str:
@@ -299,8 +331,8 @@ def validar(filas: list[FilaCruda], ciiu: Ciiu, nombra_ciiu: bool) -> Tabla:
         if seccion is None:
             problemas.append("codigo_no_ciiu")
             continue
-        if not (_contenido(f.descripcion_amplia or f.descripcion)
-                & _contenido(ciiu.descripciones[_base(f.codigo)])):
+        if not _coincide_descripcion(f.descripcion_amplia or f.descripcion,
+                                     ciiu.descripciones[_base(f.codigo)]):
             problemas.append("descripcion_no_coincide")
             continue
         if not f.tarifas:

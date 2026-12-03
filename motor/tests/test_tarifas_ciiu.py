@@ -372,3 +372,43 @@ def test_tabla_con_lineas_usa_las_celdas_para_las_filas(tmp_path):
     doc.save(tmp_path / "lineas.pdf")
     out = leer_filas(pymupdf.open(tmp_path / "lineas.pdf")[0], 1, "por_mil")
     assert [(f.codigo, f.tarifas) for f in out] == [("3311", ["10"]), ("3312", ["10"]), ("3313", ["12"])]
+
+
+def test_codigos_internacionales_o_viejos_no_son_ciiu_colombiana(ciiu):
+    # la Rev. 4 A.C. divide 7110 en 7111/7112 y 8890 en 8891/8899; 6514 es de la CIIU 3
+    assert seccion_de("7110", ciiu) is None and seccion_de("8890", ciiu) is None
+    assert seccion_de("6514", ciiu) is None
+    assert seccion_de("7111", ciiu) == "M"
+
+
+def test_descripcion_coincide_por_raiz(ciiu):
+    assert validar(ALOJ + [fc("7820", "Actividades de agencias de empleo temporal", ["10"])], ciiu, True).valida
+
+
+def test_descripcion_oficial_solo_generica_se_compara_entera(ciiu):
+    assert validar(ALOJ + [fc("4669", "Comercio al por mayor de otros productos n.c.p.", ["7"])], ciiu, True).valida
+    assert not validar(ALOJ + [fc("4669", "Comercio al por mayor", ["7"])], ciiu, True).valida
+
+
+def test_tabla_con_columna_de_grupo_y_columna_de_clase(tmp_path):
+    # grupo (3 cifras) en una columna y clase (4 cifras) en otra, con más grupos que clases: la
+    # fila es la clase
+    textos = [(480, 60, "TARIFA X MIL"),
+              (40, 100, "072"), (130, 100, "Extracción de minerales metalíferos no ferrosos"),
+              (80, 120, "0721"), (130, 120, "Extracción de minerales de uranio y de torio"), (480, 120, "7"),
+              (40, 140, "081"), (130, 140, "Extracción de piedra, arena, arcillas"),
+              (80, 160, "0811"), (130, 160, "Extracción de piedra, arena, arcillas comunes"), (480, 160, "7"),
+              (40, 180, "089"), (130, 180, "Extracción de otros minerales no metálicos"),
+              (80, 200, "0899"), (130, 200, "Extracción de otros minerales no metálicos n.c.p."), (480, 200, "8"),
+              (40, 220, "099"), (130, 220, "Actividades de apoyo para otras actividades de explotación")]
+    out = leer_filas(_pdf_libre(tmp_path, textos), 1)
+    assert [(f.codigo, f.tarifas) for f in out] == [("0721", ["7"]), ("0811", ["7"]), ("0899", ["8"])]
+
+
+def test_numero_mayor_que_cien_no_es_tarifa(tmp_path):
+    pg = pagina_sintetica(tmp_path, [
+        ("4711", ["Comercio al por menor de alimentos"], "7", 0),
+        ("4719", ["Comercio no especializado"], "8", 0),
+        ("4721", ["Comercio de productos agrícolas"], "8", 0),
+    ], extra=[(X_TAR, 104 + 12 * 1, "2018")])
+    assert leer_filas(pg, 1)[0].tarifas == ["7"]
