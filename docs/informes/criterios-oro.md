@@ -232,7 +232,7 @@ en ninguna sección. Si no se puede saber a qué sección pertenece, es duda (R1
 - Los campos `cual`, `cual_2` y `cual_3` de base gravable especial son `si_no` en el catálogo y
   se rigen como `otra` (R08).
 
-## Enmienda 2 (2026-12-04), decidida por el usuario
+## Enmienda 2 (2026-12-04), recomendada por el agente y aceptada por el usuario (sin revisión de un experto tributario)
 
 Salió de la medición de la regla `verde-congelado-v6` en los holdouts `nuevos` y `nuevos2`: los
 dos revisores ciegos dejaron en duda los mismos casos, que ninguna regla resolvía.
@@ -249,3 +249,9 @@ promedio». Lo que decide la regla es el lugar de causación, no la palabra «pr
 Si el acuerdo fija el margen bruto de comercialización para «los distribuidores» sin restringir
 el tipo, valen `si` el mayorista y el minorista aunque el texto solo explique cómo se calcula uno
 de los dos márgenes.
+
+### Pendiente: base de temporales y de aseo y vigilancia
+
+El criterio de `temporales_y_aseo_y_vigilancia` pide la base del AIU; muchos acuerdos dicen
+«ingresos menos salarios y prestaciones de los trabajadores en misión». Sin decidir: esos campos
+no pueden ser verdes por título (`SUJETO_BASE` no los incluye). Revisar si hay un experto.
