@@ -1,0 +1,30 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D001,no,valor,,,Art. 102 (f31) no sujetas ICA: lista sin juegos de suerte y azar; azar solo en cap. XI (impuesto aparte). Busqué suerte/azar en todo el documento.
+D002,no,valor,,,Art. 57 (f10): periodo gravable anual; bimestral solo en declaración de retención (art. 91).
+D003,no,valor,,,Art. 103 (f31-32) no sujetas ICA no incluye juegos de suerte y azar; busqué en todo el documento.
+D004,si,valor,29,"aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. 33 sujeto pasivo ICA (f28-29) nombra la figura afirmativamente.
+D005,no,valor,,,"Art. 33 (f13): sujeto pasivo ICA solo naturales, jurídicas, sociedades de hecho, SEM y EICE; sin 'unidades administrativas con régimen especial' en todo el documento."
+D006,si,valor,29,"aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. 33 sujeto pasivo ICA (f28-29) nombra la figura afirmativamente.
+D007,si,valor,29,"aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. 33 sujeto pasivo ICA (f28-29) nombra la figura afirmativamente.
+D008,no,valor,,,"Art. 153 (f27-28) sujetos pasivos ICA no nombra sucesiones ilíquidas; la mención de f9 es del predial, y f40 retención."
+D009,no,valor,,,Art. 42 (f20) sujetos pasivos ICA; 'unidades administrativas' no aparece en el documento.
+D010,no,valor,,,"Art. 39 (f12) sujeto pasivo ICA sin SEM; SEM solo como agente de retención (art. 54, f19)."
+D011,no,valor,,,Art. 102 (f31) no sujetas ICA sin tránsito de mercancías ni Ley 26 de 1904; busqué tránsito/Ley 26/1904.
+D012,no,valor,,,Sin regla de mercancías en consignación en la base gravable; busqué 'consignación' en todo el documento (solo pagos bancarios).
+D013,no,valor,,,Art. 68 (f16) no sujetas ICA: 6 numerales sin tránsito de mercancías ni Ley 26 de 1904.
+D014,no,valor,,,Art. 67 (f15): periodo gravable es el año calendario; trimestral solo en predial/retención/intereses.
+D015,no,valor,,,Art. 59 (f33-34) no sujetas ICA sin propiedad horizontal; PH solo en predial (art. 35) y licencias.
+D016,no,valor,,,Art. 102 (f31) no sujetas ICA sin propiedad horizontal; PH solo en predial y licencias.
+D017,no,valor,,,Sin mercancías en consignación en base gravable; 'consignación' solo es pago/sanción.
+D018,no,valor,,,"Art. 42 (f20) sujetos pasivos ICA sin SEM; menciones en predial (f9), tasa pro deporte y otros tributos."
+D019,no,valor,,,Art. 64 (f32-33) exclusiones ICA: 5 numerales sin juegos de suerte y azar; Ley 643 solo en capítulo de rifas/juegos (otro tributo).
+D020,no,valor,,,Art. 47 (f9) no sujetas ICA sin tránsito de mercancías ni Ley 26 de 1904.
+D021,no,valor,,,"Art. 36 (f18): periodo anual con períodos menores por fracción de año; sin bimestral (solo retención, art. 92)."
+D022,no,valor,,,Art. 53 (f10) sujeto pasivo ICA sin sucesiones ilíquidas; mención de f3 es del predial.
+D023,no,valor,,,Art. 53 (f10) sujeto pasivo ICA sin SEM; SEM solo como agente de retención (f16) y en exclusión de avisos y tableros (f20).
+D024,no,valor,,,"Art. 33 (f28-29) sujetos pasivos ICA; 'unidades administrativas con régimen especial' solo como agentes de retención (f85), no como sujeto pasivo."
+D025,no,valor,,,Art. 103 (f31-32) no sujetas ICA sin propiedad horizontal; PH solo en predial y licencias.
+D026,no,valor,,,"Art. 29 (f11-12) bases especiales: combustibles, intermediarios, EPS, servicios públicos, financiero; sin distribuidores de productos con impuesto al consumo."
+D027,no,valor,,,Art. 33 (f28-29) sujetos pasivos ICA sin sucesiones ilíquidas; la mención de f79 es de la sobretasa bomberil (otro tributo).
+D028,no,valor,,,Art. 49 (f28) no sujetas ICA sin tránsito de mercancías ni Ley 26 de 1904.
+D029,no,valor,,,Art. 49 (f28) no sujetas ICA sin juegos de suerte y azar; rifas en capítulo aparte.

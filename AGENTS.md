@@ -92,9 +92,11 @@ nada que cambiar entre Windows y Linux.
   ítems acumula contexto y se encarece); consultar antes de lanzar controles extra caros.
 - Las extracciones en vivo las corre el agente, no el usuario.
 
-## Estado actual (2026-12-03)
+## Estado actual (2026-12-04)
 
-**Empieza por `docs/superpowers/handoffs/2026-12-03-hito2-pasos-2-y-4.md`**: los pasos 2 (cita en el folio vecino) y 4 («no» con títulos de trámite) del Hito 2 están construidos y apagados; falta calibrarlos uno por uno en `ajuste`, congelar `verde-congelado-v4` y medirlos en el holdout `nuevos2` con dos revisores. El paso 3 (tarifas CIIU) quedó construido y apagado (`docs/informes/tarifas-ciiu-calibracion.md`).
+**Regla vigente: `verde-congelado-v4`** (pasos 2 y 4 del Hito 2 encendidos). Calibrada uno por uno en `ajuste` (60 verdes nuevos, 0 errados) y medida en el holdout `nuevos2` (33 documentos): 29/29 verdes nuevos correctos, dos revisores de acuerdo en todo. Informe: `docs/informes/verde-v4.md`. Siguen: paso 3 (tarifas CIIU, construido y apagado, `docs/informes/tarifas-ciiu-calibracion.md`) y paso 5 (OCR, tablas en imagen, genéricos). Los holdouts sin usar se agotaron: `nuevos2` ya tomó todos los documentos que quedaban.
+
+Antes: `docs/superpowers/handoffs/2026-12-03-hito2-pasos-2-y-4.md` (construcción de los pasos 2 y 4).
 
 Antes: **`docs/superpowers/handoffs/2026-12-02-hito2-arranque.md`**: el Hito 2 arrancó con un orden nuevo; ahí está qué se hizo y qué sigue (el paso 0, que necesita `datos/`). El handoff anterior, `2026-12-02-hito1-verde-verificado.md`, cuenta el Hito 1; su plan del Hito 2 quedó reemplazado.
 
@@ -107,7 +109,7 @@ Antes: **`docs/superpowers/handoffs/2026-12-02-hito2-arranque.md`**: el Hito 2 a
   regex del concepto para los `si` y búsqueda en todo el documento para los `no`. Informe:
   `docs/informes/verde-verificado.md` (cuando exista). Después: corrida real con Go sobre `ajuste`,
   adjudicar cada verde errado hasta llegar a cero, congelar y medir `prueba` una vez.
-- **Regla vigente: `verde-congelado-v3`** (los números tampoco son verdes, `numero_sin_medir`, hasta medirlos).
+- Regla anterior: `verde-congelado-v3` (los números no son verdes, `numero_sin_medir`, hasta medirlos; sigue igual en la v4).
 - **Hito 2 arrancó (2026-12-02) con otro orden**, tras una revisión escéptica del plan: (0) contar los
   motivos de amarillo de la v2 en `ajuste` y `nuevos`, explicar la caída de cobertura (38,5 % → 22,5 %)
   y medir aparte los verdes numéricos (en el holdout hubo uno solo); (1) criterios ambiguos: **hecho**,

@@ -1,0 +1,30 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D001,no,valor,,,"Art. 102 (f31) no sujetas del ICA de Gámeza no nombra juegos de suerte y azar; los juegos (tragamonedas, bingo, f67 art. 273) aparecen como impuesto gravado aparte. Busqué suerte y azar/bingo/tragamonedas en todo el documento."
+D002,no,valor,,,"Art. 57 (f10): período gravable anual, con fracción de año; no hay período bimestral del ICA (bimestral solo en retención, art. 91)."
+D003,no,valor,,,Art. 103 (f31) no sujetas de Muzo no menciona juegos de suerte y azar; los juegos de f70-71 son gravados (impuesto de juegos permitidos).
+D004,si,valor,29,"Son sujetos pasivos del Impuesto de Industria y Comercio las personas naturales, jurídicas, sociedades de hecho, y aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. 33 sujeto pasivo ICA Jericó (f28-29) enumera uniones temporales.
+D005,no,valor,,,Art. 33 (f13) sujeto pasivo ICA: persona natural/jurídica o sociedad de hecho; nombra sociedades de economía mixta y EICE como contribuyentes pero no unidades administrativas ni régimen especial. Sin inferencias (R01); búsqueda de unidades administrativas/régimen especial sin resultados.
+D006,si,valor,29,"Son sujetos pasivos del Impuesto de Industria y Comercio las personas naturales, jurídicas, sociedades de hecho, y aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. 33 sujeto pasivo ICA Jericó (f28-29) enumera consorcios.
+D007,si,valor,29,"Son sujetos pasivos del Impuesto de Industria y Comercio las personas naturales, jurídicas, sociedades de hecho, y aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. 33 sujeto pasivo ICA Jericó (f28-29) enumera patrimonios autónomos.
+D008,no,valor,,,"Art. 153 (f27-28) sujetos pasivos ICA Duitama no menciona sucesiones ilíquidas; solo aparecen en predial (par. 2 art. 52), retención (art. 207) y responsables solidarios."
+D009,no,valor,,,Art. 42 (f20) sujeto pasivo ICA Tópaga no nombra unidades administrativas con régimen especial; menciones de EICE/establecimientos públicos solo en predial y retención.
+D010,no,valor,,,Art. 39 (f12) sujeto pasivo ICA Almeida: persona natural/jurídica o sociedad de hecho; sociedades de economía mixta solo aparecen en f64 como entidades públicas para retención.
+D011,no,valor,,,Art. 102 (f31) no sujetas ICA Gámeza (y art. 90 exenciones): sin tránsito de mercancías ni Ley 26 de 1904. Búsqueda en todo el documento sin resultados relevantes.
+D012,no,valor,,,"Taraira: arts. 59-65 base gravable ICA (f10-11) no incluyen mercancías en consignación; ""consignación"" solo aparece como forma de pago/ retenciones."
+D013,no,valor,,,Art. 68 (f16) no sujetas ICA Panqueba: seis numerales sin tránsito de mercancías ni Ley 26 de 1904; búsqueda en todo el documento sin resultados.
+D014,no,valor,,,"Art. 67 (f16) período gravable anual con declaración anual; ""trimestre"" solo aparece en intereses de mora y giros del predial."
+D015,no,valor,,,Art. 59 (f33-34) no sujetas ICA Galán: lista sin propiedad horizontal; Ley 675 solo en predial (art. 35) y planos de licencias.
+D016,no,valor,,,"Arts. 90 y 102 (f26, f31) no sujetas/exenciones ICA Gámeza sin propiedad horizontal; solo aparece en predial y licencias urbanísticas."
+D017,no,valor,,,"Art. 40 y siguientes (f12) base gravable ICA Almeida sin mercancías en consignación; ""consignación"" solo en sanciones y recaudo."
+D018,no,valor,,,"Art. 42 (f20) sujeto pasivo ICA Tópaga no nombra sociedades de economía mixta; solo aparecen en predial, retención y convenios."
+D019,no,valor,,,Art. 64 (f32-33) exclusiones ICA Tópaga: cinco numerales sin juegos de suerte y azar; el capítulo de rifas y juegos (art. 141) es otro tributo.
+D020,no,valor,,,"Art. 47 (f9) no sujeciones ICA Paz de Río: sin tránsito de mercancías ni Ley 26 de 1904 (solo tratados internacionales y prohibiciones sobre producción primaria, exportación, etc.)."
+D021,no,valor,,,Art. 275 (f120) declaración anual del ICA; bimestral solo para retención. No hay período bimestral del ICA; el art. 42 y siguientes no lo definen bimestral.
+D022,no,valor,,,Taraira: art. 53 (f10) sujeto pasivo ICA sin sucesiones ilíquidas; solo en predial (f3) y responsabilidad solidaria (sucesión líquida).
+D023,no,valor,,,Taraira: art. 53 (f10) sujeto pasivo ICA sin sociedades de economía mixta; solo aparecen en retención (f16) y vallas (f20).
+D024,no,valor,,,"Art. 33 (f28-29) sujeto pasivo ICA Jericó sin unidades administrativas con régimen especial; solo aparecen como agentes de retención (art. 186, f85)."
+D025,no,valor,,,"Arts. de no sujetas/exenciones ICA Muzo (f26, f31) sin propiedad horizontal; solo en predial y licencias."
+D026,no,valor,,,"Art. 29 (f11-13) bases gravables especiales de Tona: combustibles, intermediarios, EPS/IPS, servicios públicos, financiero; sin impuesto al consumo cedido a departamentos. Búsqueda de impuesto al consumo/cerveza/licores/cigarrillos solo halla tarifa por venta de licores (f15)."
+D027,no,valor,,,"Art. 33 (f28-29) sujeto pasivo ICA Jericó sin sucesiones ilíquidas; solo en sobretasa bomberil (art. 168, f78-79) y solidaridad."
+D028,no,valor,,,"La Victoria: capítulo ICA (f23-24, arts. 34-42) no tiene artículo de actividades no sujetas con tránsito de mercancías ni Ley 26 de 1904; búsqueda en todo el documento sin resultados."
+D029,no,valor,,,La Victoria: capítulo ICA (f23-24) no enumera actividades no sujetas ni juegos de suerte y azar; búsqueda sin resultados.
