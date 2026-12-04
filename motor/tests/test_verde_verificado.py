@@ -653,3 +653,57 @@ def test_cita_repartida_entre_folios_no_cuenta_como_vecina():
     assert verde_verificado.cita_en_folio_vecino(r, CITA_ICA, DOC) is True
     r = ResultadoCita("pagina_desplazada", None, 2, 100.0, {})  # sin folio anotado
     assert verde_verificado.cita_en_folio_vecino(r, CITA_ICA, DOC) is False
+
+
+# ---- Hito 2, paso 6: artículo «paraguas» de los elementos del ICA ----
+
+DOC_PARAGUAS = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\n"
+                   "ARTÍCULO 30. ELEMENTOS DEL IMPUESTO DE INDUSTRIA Y COMERCIO. Los elementos "
+                   "del impuesto son: sujeto pasivo: las personas naturales, jurídicas, los "
+                   "consorcios y uniones temporales que realicen actividades gravadas."}
+CITA_PARAGUAS = "las personas naturales, jurídicas, los consorcios y uniones temporales"
+
+
+def test_si_de_articulo_paraguas_es_verde_solo_con_la_bandera(monkeypatch):
+    assert verde_verificado.ARTICULO_PARAGUAS is False
+    d = decidir(C["consorcios"], BLOQUE, ev("si", CITA_PARAGUAS, "1"), DOC_PARAGUAS)
+    assert d.motivos == ["articulo_de_otro_elemento"]
+    monkeypatch.setattr(verde_verificado, "ARTICULO_PARAGUAS", True)
+    d = decidir(C["consorcios"], BLOQUE, ev("si", CITA_PARAGUAS, "1"), DOC_PARAGUAS)
+    assert d.semaforo == VERDE
+
+
+def test_paraguas_sigue_exigiendo_el_concepto_en_la_cita(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "ARTICULO_PARAGUAS", True)
+    d = decidir(C["sucesiones_iliquidas"], BLOQUE, ev("si", CITA_PARAGUAS, "1"), DOC_PARAGUAS)
+    assert d.semaforo == AMARILLO and "sin_soporte" in d.motivos
+
+
+def test_paraguas_no_vale_para_base_gravable_especial(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "ARTICULO_PARAGUAS", True)
+    pre = "elementos_del_tributo.base_gravable_especial"
+    campo = Campo(key=f"{pre}.patrimonios_autonomos", nombre="Patrimonios autónomos",
+                  columna="X", tipo="si_no")
+    b = Bloque(key=pre, nombre="Base especial", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 30. ELEMENTOS DEL TRIBUTO. En el caso "
+              "de los patrimonios autónomos se tomará el ingreso."}
+    d = decidir(campo, b, Evidencia("si", "En el caso de los patrimonios autónomos se tomará",
+                                    "1", True), doc)
+    assert "articulo_de_otro_elemento" in d.motivos
+
+
+@pytest.mark.parametrize("titulo, paraguas", [
+    ("elementos del impuesto de industria y comercio", True),
+    ("elementos del tributo", True),
+    ("elementos tributarios 1 hecho generador", True),
+    ("autorizacion legal", True),
+    ("autorizacion legal del impuesto de industria y comercio el impuesto de industria y", True),
+    ("el impuesto de industria y comercio autorizado por el articulo 32 de la ley 14 de 1983", True),
+    ("elementos del impuesto predial unificado", False),
+    ("declaracion", False),
+    ("base gravable", False),
+    ("", False),
+])
+def test_es_titulo_paraguas(titulo, paraguas):
+    assert verde_verificado.es_titulo_paraguas(titulo) is paraguas

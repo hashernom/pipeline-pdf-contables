@@ -752,6 +752,31 @@ TITULOS_BLOQUE: dict[str, list[list[str]]] = {
 _TITULO_EXENCION = re.compile(r"\bexen|\bexent|\bexoner")
 
 
+# Hito 2, paso 6: muchos acuerdos reúnen los elementos del ICA en un artículo «paraguas»
+# («ELEMENTOS DEL IMPUESTO DE INDUSTRIA Y COMERCIO», «AUTORIZACIÓN LEGAL»…) que define a la vez
+# el hecho generador, el sujeto pasivo, la causación y el período. Una cita de ese artículo es
+# del elemento aunque el título no lo nombre. Solo en los bloques de abajo (en `ajuste`: 53
+# correctos según el oro, 0 distintos, 24 sin oro: los 24 correctos en revisión ciega); nunca en
+# base gravable especial, cuyo criterio exige
+# que el título diga «especial». Después siguen todas las comprobaciones (concepto en la cita,
+# otro tributo, ICA). Apagado hasta calibrar y medir.
+ARTICULO_PARAGUAS = False
+_TITULO_PARAGUAS = re.compile(
+    r"^elementos (del tributo|del impuesto|tributarios)\b|^autorizacion legal\b|"
+    r"^el impuesto de industria y comercio (esta )?autorizado por")
+BLOQUES_PARAGUAS = {"hecho_generador", "sujeto_pasivos", "causacion_del_ingreso_para_el_ica",
+                    "periodo_gravable"}
+
+
+def es_titulo_paraguas(titulo: str) -> bool:
+    """True si el título (normalizado) es de un artículo que reúne los elementos del ICA y no
+    nombra otro tributo."""
+    from motor.semaforo_estricto import OTROS_TRIBUTOS
+
+    return (_TITULO_PARAGUAS.search(titulo) is not None
+            and not any(re.search(pat, titulo) for pat in OTROS_TRIBUTOS.values()))
+
+
 def motivo_articulo(ctx: Contexto, bloque: Bloque) -> str | None:
     """Motivo si el artículo citado no es el que regula el elemento del bloque; None si lo es.
 
@@ -773,6 +798,8 @@ def motivo_articulo(ctx: Contexto, bloque: Bloque) -> str | None:
     if sufijo == "base_gravable_especial" and ctx.titulos_superiores:
         textos.append(ctx.titulos_superiores[0])
     if any(apariciones(alts, tokens(t), 8) for t in textos):
+        return None
+    if ARTICULO_PARAGUAS and sufijo in BLOQUES_PARAGUAS and es_titulo_paraguas(titulo):
         return None
     if sufijo == "actividades_no_sujetas" and _TITULO_EXENCION.search(titulo):
         return "articulo_de_exenciones"
