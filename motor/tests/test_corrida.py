@@ -30,6 +30,8 @@ def entorno(entorno_corpus, monkeypatch):
     monkeypatch.setattr(config, "EXTRACCION", t / "extraccion")
     monkeypatch.setattr(config, "CATALOGO", t / "variables.yaml")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "clave-de-prueba")
+    monkeypatch.delenv("OPENCODE_GO_API_KEY", raising=False)
+    monkeypatch.delenv("MOTOR_PROVEEDOR", raising=False)
     return t
 
 
