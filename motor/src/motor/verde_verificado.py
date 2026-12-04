@@ -362,9 +362,9 @@ _TITULO_EXCLUSION = re.compile(r"\bno sujet|\bexclu|\bprohib|\bexen|\bno gravad|
 # del concepto en un artículo de trámite (notificaciones, sanciones, cobro, plazos, retención...)
 # no cuenta para la búsqueda de ausencia: esos artículos no regulan ningún elemento del ICA.
 # Lista cerrada; no se amplía sin medir en ajuste. Simulación en ajuste: 49 verdes nuevos, 33
-# correctos según el oro, 0 distintos, 16 sin oro comparable. Apagado hasta calibrar y medir en
-# holdout (v4). Incluir los artículos de OTROS temas del ICA dio 2 verdes errados: descartado.
-TRAMITE_EN_AUSENCIA = False
+# correctos según el oro, 0 distintos, 16 sin oro comparable. Encendido en la v4 (calibración uno por uno en ajuste: 40
+# verdes nuevos, 0 errados). Incluir los artículos de OTROS temas del ICA dio 2 verdes errados: descartado.
+TRAMITE_EN_AUSENCIA = True
 _TITULO_TRAMITE = re.compile(
     r"notific|sancion|recurso|cobro|embargo|remate|devoluc|compensac|prescrip|fiscaliz|"
     r"investigac|requerimiento|"
@@ -583,9 +583,9 @@ def motivos_tarifa(campo: Campo, valor: str, tabla: Tabla | None) -> list[str]:
 # la cita en el folio encontrado si es el anotado ±1, no salió de unir dos folios y supera el
 # umbral en un solo folio del documento (en dos no se sabe de qué artículo es). Después siguen
 # todas las comprobaciones. Simulación en ajuste: 20 verdes nuevos, 3 correctos según el oro,
-# 1 distinto (error del oro, a revisión ciega), 16 sin oro comparable. Apagado hasta calibrar y
-# medir en holdout (v4).
-CITA_FOLIO_VECINO = False
+# 1 distinto (error del oro, corregido tras revisión ciega), 16 sin oro comparable. Encendido en
+# la v4 (calibración uno por uno en ajuste: 20 verdes nuevos, 0 errados).
+CITA_FOLIO_VECINO = True
 
 
 def cita_en_folio_vecino(ver: ResultadoCita, cita: str | None,

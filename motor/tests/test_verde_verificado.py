@@ -66,7 +66,8 @@ def test_cita_inventada_no_es_verde():
     assert d.semaforo == AMARILLO and d.motivos[0].startswith("cita_no_verificada")
 
 
-def test_cita_en_otro_folio_no_es_verde():
+def test_cita_en_otro_folio_no_es_verde(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "CITA_FOLIO_VECINO", False)  # con la v4: ver paso 2
     d = decidir(C["persona_natural"], BLOQUE, ev("si", pagina="3"), DOC)
     assert d.semaforo == AMARILLO and "cita_no_verificada:pagina_desplazada" in d.motivos
 
@@ -567,7 +568,8 @@ DOC_TRAMITE = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\n"
 
 
 def test_no_solo_en_articulo_de_tramite_es_verde_solo_con_la_bandera(monkeypatch):
-    assert verde_verificado.TRAMITE_EN_AUSENCIA is False
+    assert verde_verificado.TRAMITE_EN_AUSENCIA is True  # v4
+    monkeypatch.setattr(verde_verificado, "TRAMITE_EN_AUSENCIA", False)
     d = decidir(C["consorcios"], BLOQUE, ev("no", pagina="1"), DOC_TRAMITE)
     assert d.motivos == ["concepto_en_documento:1"]
     monkeypatch.setattr(verde_verificado, "TRAMITE_EN_AUSENCIA", True)
@@ -619,7 +621,8 @@ def test_es_titulo_tramite(titulo, tramite):
 # ---- Hito 2, paso 2: cita literal en el folio contiguo al anotado ----
 
 def test_cita_en_folio_vecino_es_verde_solo_con_la_bandera(monkeypatch):
-    assert verde_verificado.CITA_FOLIO_VECINO is False
+    assert verde_verificado.CITA_FOLIO_VECINO is True  # v4
+    monkeypatch.setattr(verde_verificado, "CITA_FOLIO_VECINO", False)
     assert decidir(C["persona_natural"], BLOQUE, ev("si", pagina="3"), DOC).semaforo == AMARILLO
     monkeypatch.setattr(verde_verificado, "CITA_FOLIO_VECINO", True)
     for pag in ("3", "1"):  # folio siguiente y anterior al de la cita (2)
