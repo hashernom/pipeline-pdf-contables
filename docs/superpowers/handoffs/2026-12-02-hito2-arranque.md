@@ -197,3 +197,15 @@ archivos separados, sin verse entre ellos ni ver la clave) y el prompt exacto co
   coherentes con R16: `ips_y_eps_por_los_ingresos_del_pos` de `si` a `no` y
   `base_gravable_especial.ips_eps_arl_y_ars` de `no` a `si`. La única corrección a `si` de no
   sujeción (Corozal `a690518f`, art. 106 num. 3) es una no sujeción explícita.
+
+## 7. Paso 3 (tarifas CIIU) construido y apagado (2026-12-03)
+
+- Diseño `docs/superpowers/specs/2026-12-03-tarifas-ciiu-design.md` (con enmienda 1), plan
+  `docs/superpowers/plans/2026-12-03-tarifas-ciiu.md`, lista oficial `motor/catalogo/ciiu_rev4ac.csv`.
+- Calibración en `ajuste`: 11 tarifas verdes de 1.470 (5 revisadas a mano correctas; 6 que el oro
+  marca distintas son error del oro en `35a80f80`). Por debajo del umbral acordado (~100):
+  **`TARIFAS_VERDES = False`**. Informe: `docs/informes/tarifas-ciiu-calibracion.md`.
+- Pendiente: revisión ciega de las tarifas de `35a80f80` (el oro copió 8 del art. 107, informales).
+- Siguiente paso propuesto: el 4 («no» dudosos con clasificador determinista de títulos).
+- En este PC el equipo se suspende solo: para corridas largas, `systemd-inhibit` o el «mantener
+  despierto» de la app.
