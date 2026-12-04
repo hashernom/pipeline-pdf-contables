@@ -242,3 +242,16 @@ def test_cli_evaluar_con_overlay_escribe_ambas_cifras(tmp_path, cat, monkeypatch
     assert main(["evaluar"]) == 0
     t = (tmp_path / "informes" / "extraccion-piloto.md").read_text(encoding="utf-8")
     assert "0.0 % (0/1) | 100.0 % (1/1)" in t and "| R01 | 1 | 0 | 1 |" in t
+
+
+@pytest.mark.datos
+def test_toda_evidencia_del_overlay_real_aparece_en_su_folio():
+    # una evidencia demasiado corta o mal copiada hace fallar `motor evaluar` entero
+    from motor.oro_correcciones import reglas_de_criterios, verificar_evidencia
+    malas = []
+    for c in cargar(config.CORRECCIONES_ORO, reglas_de_criterios()):
+        try:
+            verificar_evidencia(c)
+        except CorreccionInvalida as exc:
+            malas.append(str(exc))
+    assert not malas, "\n".join(malas)
