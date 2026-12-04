@@ -94,7 +94,9 @@ nada que cambiar entre Windows y Linux.
 
 ## Estado actual (2026-12-04)
 
-**Regla vigente: `verde-congelado-v5`** (artículo «paraguas» de los elementos del ICA, sobre la v4). Medida en `nuevos` y `nuevos2`: 106/106 verdes nuevos correctos (Wilson ≥ 96,5 %), dos revisores de acuerdo en todo. Cobertura verde: `ajuste` 27,6 %, `nuevos` 22,8 %, `nuevos2` 21,6 %. Informe: `docs/informes/verde-v5.md`. **El OCR no es de este equipo:** solo el motor de texto digital. **No quedan documentos digitales sin usar** (9 de 638): cada regla nueva necesita decidir dónde medirse. Siguen: base gravable «para X» (`articulo_de_otro_elemento` en base gravable especial), los «no» dudosos restantes y las tarifas CIIU (paso 3, apagado, `docs/informes/tarifas-ciiu-calibracion.md`).
+**Regla vigente: `verde-congelado-v6`** (base especial por título «base gravable para <sujeto>» y causación de servicios públicos, sobre la v5). Medida en `nuevos` y `nuevos2`: 84/84 verdes nuevos correctos (78 confirmados por dos revisores, 6 dudas decididas por el usuario como reglas R20 y aclaración de R15, enmienda 2 de `criterios-oro.md`). Cobertura verde: `ajuste` 29,1 %, `nuevos` 23,5 %, `nuevos2` 22,2 %. Informe: `docs/informes/verde-v6.md`. **El OCR no es de este equipo:** solo el motor de texto digital. **No quedan documentos digitales sin usar** (9 de 638): las reglas se miden en `nuevos` y `nuevos2` si se diseñaron solo con `ajuste`. Pendiente del usuario: convención de base de temporales/aseo y vigilancia (AIU frente a ingresos menos salarios). Siguen: los «no» dudosos restantes y las tarifas CIIU (paso 3, apagado, `docs/informes/tarifas-ciiu-calibracion.md`).
+
+Antes: la v5 (artículo paraguas), `docs/informes/verde-v5.md`: 106/106 verdes nuevos correctos.
 
 Antes: la v4 (pasos 2 y 4), `docs/informes/verde-v4.md`: 29/29 verdes nuevos correctos en `nuevos2`.
 

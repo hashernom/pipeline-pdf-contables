@@ -231,3 +231,21 @@ en ninguna sección. Si no se puede saber a qué sección pertenece, es duda (R1
   verificada, no como valor (y nunca es verde).
 - Los campos `cual`, `cual_2` y `cual_3` de base gravable especial son `si_no` en el catálogo y
   se rigen como `otra` (R08).
+
+## Enmienda 2 (2026-12-04), decidida por el usuario
+
+Salió de la medición de la regla `verde-congelado-v6` en los holdouts `nuevos` y `nuevos2`: los
+dos revisores ciegos dejaron en duda los mismos casos, que ninguna regla resolvía.
+
+### R20. Causación de servicios públicos sin «ingresos promedio»
+
+`transmision_y_conexion_de_energia` y `transporte_de_gas_combustible` valen `si` cuando el
+acuerdo fija dónde se causa el impuesto (el municipio de la subestación, o el de la puerta de
+ciudad para el gas) aunque diga «ingresos obtenidos» o «ingresos brutos» en vez de «ingresos
+promedio». Lo que decide la regla es el lugar de causación, no la palabra «promedio».
+
+### R15 (aclaración). Margen bruto con una sola definición
+
+Si el acuerdo fija el margen bruto de comercialización para «los distribuidores» sin restringir
+el tipo, valen `si` el mayorista y el minorista aunque el texto solo explique cómo se calcula uno
+de los dos márgenes.
