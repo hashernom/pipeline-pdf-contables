@@ -358,6 +358,46 @@ NEGACION_EN_AUSENCIA = False
 EXCLUSION_EN_AUSENCIA = False
 _TITULO_EXCLUSION = re.compile(r"\bno sujet|\bexclu|\bprohib|\bexen|\bno gravad|\bno causan")
 
+# Hito 2, paso 4 (diseño docs/superpowers/specs/2026-12-03-pasos-2-y-4-design.md): una aparición
+# del concepto en un artículo de trámite (notificaciones, sanciones, cobro, plazos, retención...)
+# no cuenta para la búsqueda de ausencia: esos artículos no regulan ningún elemento del ICA.
+# Lista cerrada; no se amplía sin medir en ajuste. Simulación en ajuste: 49 verdes nuevos, 33
+# correctos según el oro, 0 distintos, 16 sin oro comparable. Apagado hasta calibrar y medir en
+# holdout (v4). Incluir los artículos de OTROS temas del ICA dio 2 verdes errados: descartado.
+TRAMITE_EN_AUSENCIA = False
+_TITULO_TRAMITE = re.compile(
+    r"notific|sancion|recurso|cobro|embargo|remate|devoluc|compensac|prescrip|fiscaliz|"
+    r"investigac|requerimiento|"
+    r"liquidacion (oficial|de revision|de aforo|provisional|de correccion)|aforo|firmeza|"
+    r"correccion|declaraci|plazo|facilidades|titulos? ejecutiv|solidari|subsidiari|"
+    r"prelacion|intereses|certificad|presuncion de veracidad|competencia|inspeccion|contabilidad|"
+    r"informacion|vigencia|derogatori|apoderad|representacion|direccion para|ejecutoria|"
+    r"revocatoria|transito de legislacion|computo de los terminos|^termino|terminos para|"
+    r"confesi|indivisibilidad|visitas|citacion|formulario|escritos|error aritmetico|"
+    r"contencioso|inembargab|cancelacion de las obligac|actualizacion del valor|"
+    r"cruce de cuentas|desestimacion|garantia de la reserva|reserva de|"
+    r"actos administrativ|administracion y control|\bmora\b|moratori|extemporane|"
+    r"acuerdos? de pago|"
+    r"clausura|retenc|retened|retenido")
+# Un título que nombra un elemento del ICA nunca es de trámite, aunque tenga una palabra de
+# trámite («periodo de declaración y pago», «pago anticipado», «sucesiones ilíquidas»): puede
+# regular el elemento.
+_TITULO_ELEMENTO = re.compile(
+    r"periodo|base gravable|bases gravables|base impositiva|sujeto|contribuyente|"
+    r"hecho generador|hecho imponible|materia imponible|tarifa|no sujet|exclu|exen|causac|"
+    r"anticip|actividad|territorial|tecnolog|sucesion|consorci|union|fiduc|cooperativ|"
+    r"entidad|empresa|persona|sociedad")
+# Un título más largo es casi siempre cuerpo del artículo tomado como título (artículo sin
+# título propio): nunca es de trámite.
+MAX_CHARS_TITULO_TRAMITE = 90
+
+
+def es_titulo_tramite(titulo: str) -> bool:
+    """True si el título (normalizado) del artículo es de trámite (`_TITULO_TRAMITE`)."""
+    return (0 < len(titulo) <= MAX_CHARS_TITULO_TRAMITE
+            and _TITULO_TRAMITE.search(titulo) is not None
+            and _TITULO_ELEMENTO.search(titulo) is None)
+
 
 def concepto_en_ica(alternativas: list[list[str]], doc: Documento,
                     hoja: str | None = None) -> int | None:
@@ -372,6 +412,8 @@ def concepto_en_ica(alternativas: list[list[str]], doc: Documento,
             continue
         if (filtrar and EXCLUSION_EN_AUSENCIA
                 and _TITULO_EXCLUSION.search(doc.titulo_de_linea[li])):
+            continue
+        if TRAMITE_EN_AUSENCIA and es_titulo_tramite(doc.titulo_de_linea[li]):
             continue
         return doc.lineas[li].pagina
     return None
@@ -536,6 +578,31 @@ def motivos_tarifa(campo: Campo, valor: str, tabla: Tabla | None) -> list[str]:
     return [] if igual else [f"tarifa_recalculo_distinto:{format(esperado.normalize(), 'f')}"]
 
 
+# Hito 2, paso 2 (diseño docs/superpowers/specs/2026-12-03-pasos-2-y-4-design.md): el modelo a
+# veces anota el folio corrido en uno (la cita está literal en el folio de al lado). Se acepta
+# la cita en el folio encontrado si es el anotado ±1, no salió de unir dos folios y supera el
+# umbral en un solo folio del documento (en dos no se sabe de qué artículo es). Después siguen
+# todas las comprobaciones. Simulación en ajuste: 20 verdes nuevos, 3 correctos según el oro,
+# 1 distinto (error del oro, a revisión ciega), 16 sin oro comparable. Apagado hasta calibrar y
+# medir en holdout (v4).
+CITA_FOLIO_VECINO = False
+
+
+def cita_en_folio_vecino(ver: ResultadoCita, cita: str | None,
+                         paginas: dict[int, str | None]) -> bool:
+    """True si la cita `pagina_desplazada` está en el folio contiguo al anotado y en ningún otro."""
+    if (ver.estado != "pagina_desplazada" or ver.entre_paginas or ver.pagina_anotada is None
+            or ver.pagina_encontrada is None
+            or abs(ver.pagina_encontrada - ver.pagina_anotada) != 1):
+        return False
+    from motor.config import UMBRAL_CITA
+    from motor.verificacion import MAX_CHARS_CITA, _norm, _score
+    cita_n = _norm(cita or "")[:MAX_CHARS_CITA].strip()
+    folios = sum(1 for t in paginas.values()
+                 if t is not None and _score(cita_n, _norm(t)) >= UMBRAL_CITA)
+    return folios == 1
+
+
 def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
             paginas: dict[int, str | None], tabla: Tabla | None = None) -> Decision:
     """Color de un valor. `campo` None es la presencia del bloque."""
@@ -563,7 +630,8 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
                 motivos.append(corta)
             else:
                 pag_enc, ctx = corta
-        elif ver.estado != "pasa":
+        elif ver.estado != "pasa" and not (CITA_FOLIO_VECINO
+                                            and cita_en_folio_vecino(ver, ev.cita, paginas)):
             motivos.append(f"cita_no_verificada:{ver.estado}")
         elif ver.entre_paginas:
             motivos.append("cita_entre_folios")

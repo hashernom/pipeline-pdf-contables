@@ -555,3 +555,98 @@ def test_recalcular_csv_lee_la_tabla_una_vez_por_documento(tmp_path, tarifas_ver
 def test_seccion_insegura(tarifas_verdes):
     t = Tabla(True, "fila_sin_tarifa", {}, [2], ["fila_sin_tarifa"], {"G"})
     assert motivos_tarifa(G_MIN, "5", t) == ["tarifa_seccion_insegura", "fila_sin_tarifa"]
+
+
+# ---- Hito 2, paso 4: el `no` no cuenta apariciones en artículos de trámite ----
+
+DOC_TRAMITE = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\n"
+                  "ARTÍCULO 10. SUJETO PASIVO. Son sujetos pasivos del impuesto de industria y "
+                  "comercio las personas naturales.\n"
+                  "ARTÍCULO 50. SANCIÓN POR NO DECLARAR. Los consorcios que no declaren a "
+                  "tiempo pagarán una multa."}
+
+
+def test_no_solo_en_articulo_de_tramite_es_verde_solo_con_la_bandera(monkeypatch):
+    assert verde_verificado.TRAMITE_EN_AUSENCIA is False
+    d = decidir(C["consorcios"], BLOQUE, ev("no", pagina="1"), DOC_TRAMITE)
+    assert d.motivos == ["concepto_en_documento:1"]
+    monkeypatch.setattr(verde_verificado, "TRAMITE_EN_AUSENCIA", True)
+    assert decidir(C["consorcios"], BLOQUE, ev("no", pagina="1"), DOC_TRAMITE).semaforo == VERDE
+
+
+def test_no_con_concepto_en_articulo_de_otro_tema_sigue_amarillo(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "TRAMITE_EN_AUSENCIA", True)
+    doc = {1: DOC_TRAMITE[1] + "\nARTÍCULO 60. TARIFAS. Los consorcios pagarán 5 por mil."}
+    d = decidir(C["consorcios"], BLOQUE, ev("no", pagina="1"), doc)
+    assert d.motivos == ["concepto_en_documento:1"]
+
+
+def test_no_con_concepto_antes_del_primer_articulo_sigue_amarillo(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "TRAMITE_EN_AUSENCIA", True)
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nLos consorcios también pagan.\n"
+              + DOC_TRAMITE[1].split("\n", 1)[1]}
+    d = decidir(C["consorcios"], BLOQUE, ev("no", pagina="1"), doc)
+    assert d.motivos == ["concepto_en_documento:1"]
+
+
+@pytest.mark.parametrize("titulo,tramite", [
+    ("sancion por no declarar", True),
+    ("notificacion electronica", True),
+    ("agentes de retencion del impuesto de industria y comercio", True),
+    ("facilidades para el pago", True),
+    ("responsabilidad solidaria de los socios", True),
+    ("", False),                                   # texto antes del primer artículo
+    ("sancion " + "por no declarar " * 8, False),  # cuerpo del artículo tomado como título
+    ("tarifas", False),
+    ("base gravable", False),
+    ("sujeto pasivo", False),
+    ("territorialidad del impuesto de industria y comercio", False),
+    ("contenido de las liquidaciones oficiales", False),
+    # un título que nombra un elemento del ICA nunca es de trámite, aunque tenga una palabra
+    # de trámite: puede regular el elemento
+    ("pago anticipado del impuesto", False),
+    ("periodo de declaracion y pago", False),
+    ("periodo fiscal retencion de industria y comercio", False),
+    ("sucesiones iliquidas", False),
+    ("tecnologias de la informacion y las comunicaciones", False),
+    ("sancion a contribuyentes del regimen simplificado", False),
+    ("entidades de interes publico", False),
+])
+def test_es_titulo_tramite(titulo, tramite):
+    assert verde_verificado.es_titulo_tramite(titulo) is tramite
+
+
+# ---- Hito 2, paso 2: cita literal en el folio contiguo al anotado ----
+
+def test_cita_en_folio_vecino_es_verde_solo_con_la_bandera(monkeypatch):
+    assert verde_verificado.CITA_FOLIO_VECINO is False
+    assert decidir(C["persona_natural"], BLOQUE, ev("si", pagina="3"), DOC).semaforo == AMARILLO
+    monkeypatch.setattr(verde_verificado, "CITA_FOLIO_VECINO", True)
+    for pag in ("3", "1"):  # folio siguiente y anterior al de la cita (2)
+        d = decidir(C["persona_natural"], BLOQUE, ev("si", pagina=pag), DOC)
+        assert d.semaforo == VERDE and d.pagina_encontrada == 2
+
+
+def test_cita_a_dos_folios_sigue_amarilla(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "CITA_FOLIO_VECINO", True)
+    doc = {**DOC, 4: "ARTÍCULO 13. VIGENCIA. Rige desde su publicación."}
+    d = decidir(C["persona_natural"], BLOQUE, ev("si", pagina="4"), doc)
+    assert "cita_no_verificada:pagina_desplazada" in d.motivos
+
+
+def test_cita_repetida_en_dos_folios_sigue_amarilla(monkeypatch):
+    # si la cita está en dos folios no se sabe de qué artículo es
+    monkeypatch.setattr(verde_verificado, "CITA_FOLIO_VECINO", True)
+    doc = {**DOC, 4: DOC[2]}
+    d = decidir(C["persona_natural"], BLOQUE, ev("si", pagina="3"), doc)
+    assert "cita_no_verificada:pagina_desplazada" in d.motivos
+
+
+def test_cita_repartida_entre_folios_no_cuenta_como_vecina():
+    from motor.verificacion import ResultadoCita
+    r = ResultadoCita("pagina_desplazada", 3, 2, 95.0, {}, entre_paginas=True)
+    assert verde_verificado.cita_en_folio_vecino(r, CITA_ICA, DOC) is False
+    r = ResultadoCita("pagina_desplazada", 3, 2, 100.0, {})
+    assert verde_verificado.cita_en_folio_vecino(r, CITA_ICA, DOC) is True
+    r = ResultadoCita("pagina_desplazada", None, 2, 100.0, {})  # sin folio anotado
+    assert verde_verificado.cita_en_folio_vecino(r, CITA_ICA, DOC) is False

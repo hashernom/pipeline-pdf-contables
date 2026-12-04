@@ -92,9 +92,11 @@ nada que cambiar entre Windows y Linux.
   ítems acumula contexto y se encarece); consultar antes de lanzar controles extra caros.
 - Las extracciones en vivo las corre el agente, no el usuario.
 
-## Estado actual (2026-12-02)
+## Estado actual (2026-12-03)
 
-**Empieza por `docs/superpowers/handoffs/2026-12-02-hito2-arranque.md`**: el Hito 2 arrancó con un orden nuevo; ahí está qué se hizo y qué sigue (el paso 0, que necesita `datos/`). El handoff anterior, `2026-12-02-hito1-verde-verificado.md`, cuenta el Hito 1; su plan del Hito 2 quedó reemplazado.
+**Empieza por `docs/superpowers/handoffs/2026-12-03-hito2-pasos-2-y-4.md`**: los pasos 2 (cita en el folio vecino) y 4 («no» con títulos de trámite) del Hito 2 están construidos y apagados; falta calibrarlos uno por uno en `ajuste`, congelar `verde-congelado-v4` y medirlos en el holdout `nuevos2` con dos revisores. El paso 3 (tarifas CIIU) quedó construido y apagado (`docs/informes/tarifas-ciiu-calibracion.md`).
+
+Antes: **`docs/superpowers/handoffs/2026-12-02-hito2-arranque.md`**: el Hito 2 arrancó con un orden nuevo; ahí está qué se hizo y qué sigue (el paso 0, que necesita `datos/`). El handoff anterior, `2026-12-02-hito1-verde-verificado.md`, cuenta el Hito 1; su plan del Hito 2 quedó reemplazado.
 
 - Oro corregido en ambos grupos. Acierto: `ajuste` 85,8 % ajustado; `prueba` 88,0 % ajustado (verde
   90,7 %). Ver `docs/informes/revision-oro-prueba.md`.
