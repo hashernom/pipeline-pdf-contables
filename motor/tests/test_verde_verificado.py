@@ -708,3 +708,123 @@ def test_paraguas_no_vale_para_base_gravable_especial(monkeypatch):
 ])
 def test_es_titulo_paraguas(titulo, paraguas):
     assert verde_verificado.es_titulo_paraguas(titulo) is paraguas
+
+
+# ---- Hito 2, paso 7: base especial por título «base gravable para <sujeto>» ----
+
+PRE_BE = "elementos_del_tributo.base_gravable_especial"
+
+
+def _be(sufijo, nombre):
+    campo = Campo(key=f"{PRE_BE}.{sufijo}", nombre=nombre, columna="X", tipo="si_no")
+    b = Bloque(key=PRE_BE, nombre="Base especial", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    return campo, b
+
+
+DOC_COOP = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 60. BASE GRAVABLE DE LAS COOPERATIVAS "
+               "DE TRABAJO ASOCIADO. Las cooperativas de trabajo asociado tomarán como base el "
+               "ingreso descontadas las compensaciones de los asociados."}
+CITA_COOP = "Las cooperativas de trabajo asociado tomarán como base el ingreso descontadas"
+
+
+def test_base_para_el_sujeto_del_campo_es_verde_solo_con_la_bandera(monkeypatch):
+    assert verde_verificado.BASE_ESPECIAL_POR_TITULO is True  # v6
+    monkeypatch.setattr(verde_verificado, "BASE_ESPECIAL_POR_TITULO", False)
+    campo, b = _be("cooperativas_de_trabajo_asociado", "Cooperativas de trabajo asociado")
+    d = decidir(campo, b, Evidencia("si", CITA_COOP, "1", True), DOC_COOP)
+    assert d.motivos == ["articulo_de_otro_elemento"]
+    monkeypatch.setattr(verde_verificado, "BASE_ESPECIAL_POR_TITULO", True)
+    assert decidir(campo, b, Evidencia("si", CITA_COOP, "1", True), DOC_COOP).semaforo == VERDE
+
+
+def test_base_de_otro_sujeto_sigue_amarilla(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "BASE_ESPECIAL_POR_TITULO", True)
+    campo, b = _be("cooperativas_de_trabajo_asociado", "Cooperativas de trabajo asociado")
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 61. BASE GRAVABLE DE LAS ACTIVIDADES "
+              "INDUSTRIALES. Las cooperativas de trabajo asociado tomarán como base el ingreso "
+              "descontadas las compensaciones."}
+    d = decidir(campo, b, Evidencia("si", CITA_COOP, "1", True), doc)
+    assert "articulo_de_otro_elemento" in d.motivos
+
+
+def test_base_y_otra_cosa_o_campo_excluido_sigue_amarilla(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "BASE_ESPECIAL_POR_TITULO", True)
+    campo, b = _be("patrimonios_autonomos", "Patrimonios autónomos")
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 59. BASE GRAVABLE DE LOS PATRIMONIOS "
+              "AUTÓNOMOS. En el caso de los patrimonios autónomos se tomará el ingreso."}
+    d = decidir(campo, b, Evidencia("si", "En el caso de los patrimonios autónomos se tomará",
+                                    "1", True), doc)
+    assert "articulo_de_otro_elemento" in d.motivos
+
+
+@pytest.mark.parametrize("titulo, sufijo, ok", [
+    ("base gravable de las cooperativas de trabajo asociado", "cooperativas_de_trabajo_asociado", True),
+    ("base gravable para los distribuidores de derivados del petroleo",
+     "margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_mayorista", True),
+    ("base gravable para las empresas de servicios temporales", "temporales_y_aseo_y_vigilancia", False),
+    ("base gravable para agencias de publicidad administradores y corredores",
+     "intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_corredores_de_seguros", True),
+    ("base gravable para el transporte terrestre",
+     "distribucion_de_ingresos_transporte_terrestre_entre_empresa_y_propietario", True),
+    ("base gravable de las entidades integrantes del sistema general de seguridad social en salud",
+     "ips_eps_arl_y_ars", True),
+    ("base gravable de las mercancias en consignacion", "mercancias_en_consignacion", True),
+    ("base gravable de las actividades industriales", "cooperativas_de_trabajo_asociado", False),
+    ("base gravable para", "intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_corredores_de_seguros", False),
+    ("base gravable", "cooperativas_de_trabajo_asociado", False),
+    ("base gravable y cumplimiento de las obligaciones de las cooperativas", "cooperativas_de_trabajo_asociado", False),
+    ("base gravable de los patrimonios autonomos", "patrimonios_autonomos", False),
+    ("declaracion de las cooperativas de trabajo asociado", "cooperativas_de_trabajo_asociado", False),
+])
+def test_es_titulo_de_base_del_sujeto(titulo, sufijo, ok):
+    assert verde_verificado.es_titulo_base_del_sujeto(titulo, sufijo) is ok
+
+
+# ---- Hito 2, paso 7: causación de servicios públicos citada de un artículo de base ----
+
+PRE_SP = "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica"
+
+
+@pytest.mark.parametrize("titulo, ok", [
+    ("base gravable", True),
+    ("bases gravables especiales para algunos contribuyentes", True),
+    ("base gravable para las empresas de servicios publicos", True),
+    ("normas especiales de territorialidad del ingreso", True),
+    ("causacion del impuesto", True),
+    ("deduccion o exclusion de ingresos por actividades no sujetas", False),
+    ("base gravable del impuesto predial", False),
+    ("declaracion", False),
+])
+def test_es_titulo_de_servicios_publicos(titulo, ok):
+    assert verde_verificado.es_titulo_servicios_publicos(titulo) is ok
+
+
+def test_causacion_sp_desde_base_gravable_es_verde_solo_con_la_bandera(monkeypatch):
+    assert verde_verificado.CAUSACION_SP_POR_TITULO is True  # v6
+    monkeypatch.setattr(verde_verificado, "CAUSACION_SP_POR_TITULO", False)
+    campo = Campo(key=f"{PRE_SP}.transporte_de_gas_combustible",
+                  nombre="Transporte de gas combustible", columna="X", tipo="si_no")
+    b = Bloque(key=PRE_SP, nombre="Causación servicios públicos", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 40. BASE GRAVABLE. En las actividades "
+              "de transporte de gas combustible, el impuesto se causará sobre los ingresos "
+              "promedio obtenidos por esa actividad, si la puerta de ciudad está en el municipio."}
+    cita = "de transporte de gas combustible, el impuesto se causará sobre los ingresos"
+    d = decidir(campo, b, Evidencia("si", cita, "1", True), doc)
+    assert d.motivos == ["articulo_de_otro_elemento"]
+    monkeypatch.setattr(verde_verificado, "CAUSACION_SP_POR_TITULO", True)
+    assert decidir(campo, b, Evidencia("si", cita, "1", True), doc).semaforo == VERDE
+
+
+def test_transporte_de_gas_sin_puerta_de_ciudad_no_es_verde(monkeypatch):
+    monkeypatch.setattr(verde_verificado, "CAUSACION_SP_POR_TITULO", True)
+    campo = Campo(key=f"{PRE_SP}.transporte_de_gas_combustible",
+                  nombre="Transporte de gas combustible", columna="X", tipo="si_no")
+    b = Bloque(key=PRE_SP, nombre="Causación servicios públicos", hoja="Elementos del tributo",
+               columnas={"art": "A", "pag": "B", "cita": "C"}, campos=[campo])
+    doc = {1: "IMPUESTO DE INDUSTRIA Y COMERCIO\nARTÍCULO 40. BASE GRAVABLE. Las empresas de "
+              "transporte de gas combustible pagarán sobre sus ingresos brutos."}
+    cita = "Las empresas de transporte de gas combustible pagarán sobre sus ingresos brutos"
+    d = decidir(campo, b, Evidencia("si", cita, "1", True), doc)
+    assert d.semaforo == AMARILLO and "sin_soporte" in d.motivos

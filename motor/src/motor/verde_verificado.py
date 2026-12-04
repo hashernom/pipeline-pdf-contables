@@ -94,6 +94,11 @@ CONCEPTOS_PRESENCIA: dict[str, list[list[str]]] = {
 # termina en "$" exige la palabra exacta ("nacion$" no acepta "nacional"). Calibrado con los
 # verdes errados del grupo de ajuste (ver el informe).
 CONCEPTOS_VERDE: dict[str, list[list[str]]] = {
+    # causación de servicios públicos (paso 7b): la palabra que decide cada regla, no solo
+    # «energía» o «gas» (el criterio pide la subestación, la puerta de ciudad, la Ley 56)
+    "generacion_de_energia_ley_56_de_1981": [["56", "1981"]],
+    "transmision_y_conexion_de_energia": [["subestaci"]],
+    "transporte_de_gas_combustible": [["puerta"]],
     # "industrial" suelto también es la Clasificación Industrial Internacional Uniforme (CIIU)
     "industriales": [["industriales$"], ["sede", "fabril"]],
     "empresas_industriales_y_comerciales_del_estado": [["industrial", "comercial", "estado"],
@@ -682,7 +687,7 @@ def decidir(campo: Campo | None, bloque: Bloque, ev: Evidencia,
             motivos.append("si_requiere_criterio")
         elif valor == "si":
             if campo is not None and ctx is not None:
-                m_art = motivo_articulo(ctx, bloque)
+                m_art = motivo_articulo(ctx, bloque, campo)
                 if m_art:
                     motivos.append(m_art)
             texto = texto_busqueda(ev.cita or "") + " " + (ctx.region if ctx else "")
@@ -778,7 +783,62 @@ def es_titulo_paraguas(titulo: str) -> bool:
             and not any(re.search(pat, titulo) for pat in OTROS_TRIBUTOS.values()))
 
 
-def motivo_articulo(ctx: Contexto, bloque: Bloque) -> str | None:
+# Hito 2, paso 7a: un artículo titulado «BASE GRAVABLE PARA/DE <sujeto>» fija la base de ese
+# sujeto: es una base especial aunque el título no diga «especial». Vale solo si el título
+# empieza así y nombra el sujeto del campo (`SUJETO_BASE`); «base gravable y cumplimiento de las
+# obligaciones de…» o una base de otro sujeto siguen amarillas. Fuera: patrimonios autónomos (un
+# artículo «base gravable … de los patrimonios autónomos» se juzgó no especial, W010),
+# industriales e impuesto al consumo (`CAMPOS_SI_CON_CRITERIO`) y temporales/aseo y vigilancia
+# (el criterio pide la base del AIU; los acuerdos dicen «ingresos menos salarios»: convención
+# sin cerrar en criterios-oro.md). Encendido en la v6 (en `ajuste`: 30 verdes nuevos, 0
+# errados).
+BASE_ESPECIAL_POR_TITULO = True
+_TITULO_BASE_DE = re.compile(r"^bases? gravables? (especial(es)? )?(para|de|del|en)\b")
+_COMBUSTIBLES = r"petrol|combustib"
+SUJETO_BASE: dict[str, str] = {
+    "cooperativas_de_trabajo_asociado": r"cooperativ",
+    "margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_mayorista": _COMBUSTIBLES,
+    "margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_minorista": _COMBUSTIBLES,
+    "distribuido_de_gas_propano": r"gas propano|" + _COMBUSTIBLES,
+    "intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_"
+    "corredores_de_seguros": r"publicidad|corredor|inmueble",
+    "distribucion_de_ingresos_transporte_terrestre_entre_empresa_y_propietario": r"transporte",
+    "ips_eps_arl_y_ars": r"\beps\b|\bips\b|\barl\b|\bars\b|salud|seguridad social",
+    "mercancias_en_consignacion": r"consignac",
+}
+
+# Hito 2, paso 7b: las reglas de causación de los servicios públicos (generación de energía,
+# subestaciones, gas, compraventa de energía) suelen estar dentro del artículo de base gravable,
+# de bases especiales o de territorialidad. Una cita de esos artículos es del elemento; la
+# comprobación del concepto en la cita (las palabras de cada regla) sigue. Encendido en la v6
+# (en `ajuste`: 43 verdes nuevos, 0 errados).
+CAUSACION_SP_POR_TITULO = True
+_TITULO_SP = re.compile(r"base gravable|bases gravables|territorialidad|causacion|"
+                        r"servicios publicos")
+
+
+def _nombra_otro_tributo(titulo: str) -> bool:
+    from motor.semaforo_estricto import OTROS_TRIBUTOS
+
+    return any(re.search(pat, titulo) for pat in OTROS_TRIBUTOS.values())
+
+
+def es_titulo_base_del_sujeto(titulo: str, sufijo_campo: str) -> bool:
+    """True si el título (normalizado) es «base gravable para/de …» y nombra el sujeto del
+    campo de base especial."""
+    sujeto = SUJETO_BASE.get(sufijo_campo)
+    return bool(sujeto and _TITULO_BASE_DE.search(titulo) and re.search(sujeto, titulo)
+                and not _nombra_otro_tributo(titulo))
+
+
+def es_titulo_servicios_publicos(titulo: str) -> bool:
+    """True si el título (normalizado) es de base gravable, territorialidad, causación o
+    servicios públicos, y no de otro tributo."""
+    return _TITULO_SP.search(titulo) is not None and not _nombra_otro_tributo(titulo)
+
+
+def motivo_articulo(ctx: Contexto, bloque: Bloque,
+                    campo: Campo | None = None) -> str | None:
     """Motivo si el artículo citado no es el que regula el elemento del bloque; None si lo es.
 
     - Sin título de artículo identificado (texto suelto, parágrafo sin su artículo): no se sabe
@@ -801,6 +861,13 @@ def motivo_articulo(ctx: Contexto, bloque: Bloque) -> str | None:
     if any(apariciones(alts, tokens(t), 8) for t in textos):
         return None
     if ARTICULO_PARAGUAS and sufijo in BLOQUES_PARAGUAS and es_titulo_paraguas(titulo):
+        return None
+    if (BASE_ESPECIAL_POR_TITULO and sufijo == "base_gravable_especial" and campo is not None
+            and es_titulo_base_del_sujeto(titulo, _sufijo(campo.key))):
+        return None
+    if (CAUSACION_SP_POR_TITULO
+            and sufijo == "causacion_de_los_servicios_publicos_domiciliarios_para_el_ica"
+            and es_titulo_servicios_publicos(titulo)):
         return None
     if sufijo == "actividades_no_sujetas" and _TITULO_EXENCION.search(titulo):
         return "articulo_de_exenciones"
