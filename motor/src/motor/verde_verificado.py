@@ -759,8 +759,8 @@ _TITULO_EXENCION = re.compile(r"\bexen|\bexent|\bexoner")
 # correctos según el oro, 0 distintos, 24 sin oro: los 24 correctos en revisión ciega); nunca en
 # base gravable especial, cuyo criterio exige que el
 # título diga «especial». Después siguen todas las comprobaciones (concepto en la cita,
-# otro tributo, ICA). Encendido en la v5, a medir en los holdouts `nuevos` y `nuevos2` (no se
-# usaron para diseñarla).
+# otro tributo, ICA). Encendido en la v5: en `nuevos` y `nuevos2`, 106/106
+# verdes nuevos correctos (docs/informes/verde-v5.md).
 ARTICULO_PARAGUAS = True
 _TITULO_PARAGUAS = re.compile(
     r"^elementos (del tributo|del impuesto|tributarios)\b|^autorizacion legal\b|"

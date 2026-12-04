@@ -1,0 +1,24 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D001,si,valor,17,ejercicio o realización directa o indirecta de,Art. 71 y 75 (ICA): lo dice afirmativamente
+D002,si,valor,17,con establecimientos de comercio o sin ellos,Art. 71 y 75 (ICA): lo dice afirmativamente
+D003,si,valor,19,con establecimiento o sin ello,"Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D004,si,valor,19,a través de uso de tecnologías,"Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D005,si,valor,20,a partir de la fecha de generación del primer ingreso gravable (primera venta o prestación del servicio),Art. 41 período de causación: primer ingreso gravable
+D006,si,valor,19,"las personas naturales, jurídicas, sociedades de hecho, freelance","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D007,si,valor,17,ya sea que se cumplan de forma permanente u ocasional,Art. 71 y 75 (ICA): lo dice afirmativamente
+D008,si,valor,19,con establecimiento o sin ello,"Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D009,si,valor,17,ejercicio o realización directa o indirecta de,Art. 71 y 75 (ICA): lo dice afirmativamente
+D010,si,valor,25,a partir de la fecha de generación del primer ingreso gravable (primera venta o  prestación del servicio),Art. 41 período de causación: primer ingreso gravable
+D011,si,valor,15,a partir de la fecha de generación del primer ingreso gravable (primera venta o prestación del servicio),Art. 41 período de causación: primer ingreso gravable
+D012,si,valor,17,se causa con una periodicidad anual,Art. 71 y 75 (ICA): lo dice afirmativamente
+D013,si,valor,19,"de forma permanente, temporal u ocasional","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D014,si,valor,19,en forma directa o indirecta,"Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D015,si,valor,19,"las personas naturales, jurídicas, sociedades de hecho, freelance","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D016,si,valor,19,en forma directa o indirecta,"Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D017,si,valor,17,con establecimientos de comercio o sin ellos,Art. 71 y 75 (ICA): lo dice afirmativamente
+D018,si,valor,19,"las personas naturales, jurídicas, sociedades de hecho, freelance","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D019,si,valor,19,"consorcios, uniones temporales, patrimonios","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D020,si,valor,19,"de forma permanente, temporal u ocasional","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D021,si,valor,17,ya sea que se cumplan de forma permanente u ocasional,Art. 71 y 75 (ICA): lo dice afirmativamente
+D022,si,valor,19,"consorcios, uniones temporales, patrimonios","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"
+D023,si,valor,19,"consorcios, uniones temporales, patrimonios","Art. 35 (elementos del tributo, ICA): lo nombra afirmativamente"

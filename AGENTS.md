@@ -94,7 +94,9 @@ nada que cambiar entre Windows y Linux.
 
 ## Estado actual (2026-12-04)
 
-**Regla vigente: `verde-congelado-v4`** (pasos 2 y 4 del Hito 2 encendidos). Calibrada uno por uno en `ajuste` (60 verdes nuevos, 0 errados) y medida en el holdout `nuevos2` (33 documentos): 29/29 verdes nuevos correctos, dos revisores de acuerdo en todo. Informe: `docs/informes/verde-v4.md`. Siguen: paso 3 (tarifas CIIU, construido y apagado, `docs/informes/tarifas-ciiu-calibracion.md`) y paso 5 (OCR, tablas en imagen, genéricos). Los holdouts sin usar se agotaron: `nuevos2` ya tomó todos los documentos que quedaban.
+**Regla vigente: `verde-congelado-v5`** (artículo «paraguas» de los elementos del ICA, sobre la v4). Medida en `nuevos` y `nuevos2`: 106/106 verdes nuevos correctos (Wilson ≥ 96,5 %), dos revisores de acuerdo en todo. Cobertura verde: `ajuste` 27,6 %, `nuevos` 22,8 %, `nuevos2` 21,6 %. Informe: `docs/informes/verde-v5.md`. **El OCR no es de este equipo:** solo el motor de texto digital. **No quedan documentos digitales sin usar** (9 de 638): cada regla nueva necesita decidir dónde medirse. Siguen: base gravable «para X» (`articulo_de_otro_elemento` en base gravable especial), los «no» dudosos restantes y las tarifas CIIU (paso 3, apagado, `docs/informes/tarifas-ciiu-calibracion.md`).
+
+Antes: la v4 (pasos 2 y 4), `docs/informes/verde-v4.md`: 29/29 verdes nuevos correctos en `nuevos2`.
 
 Antes: `docs/superpowers/handoffs/2026-12-03-hito2-pasos-2-y-4.md` (construcción de los pasos 2 y 4).
 

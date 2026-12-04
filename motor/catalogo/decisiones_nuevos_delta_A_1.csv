@@ -1,0 +1,50 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D001,si,valor,57,las sociedades de economía mixta de todo orden,Art. 99 num. 4 sujeto pasivo ICA
+D002,si,valor,57,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 99 num. 4 sujeto pasivo ICA
+D003,si,valor,57,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 99 num. 4 sujeto pasivo ICA
+D004,si,valor,27,ya sea que se cumplan en forma permanente u ocasional,Art. 39 hecho generador ICA
+D005,si,valor,39,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 103 num. 4 sujeto pasivo ICA
+D006,si,valor,27,"consorcios, uniones temporales, patrimonios autónomos",Art. 39 sujeto pasivo ICA
+D007,si,valor,39,"las comunidades organizadas, sucesiones ilíquidas",Art. 103 num. 4 sujeto pasivo ICA
+D008,si,valor,36,El período gravable es anual,Art. 93 num. 1 periodo gravable ICA
+D009,si,valor,39,El periodo gravable es anual,Art. 103 num. 1 periodo gravable ICA
+D010,si,valor,39,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 103 num. 4 sujeto pasivo ICA
+D011,si,valor,57,"consorcios, uniones temporales, patrimonios autónomos",Art. 99 num. 4 sujeto pasivo ICA
+D014,si,valor,27,en forma directa o indirecta,Art. 39 hecho generador ICA
+D015,si,valor,39,"las comunidades organizadas, sucesiones ilíquidas",Art. 103 num. 4 sujeto pasivo ICA
+D017,si,valor,40,"consorcios, uniones temporales, patrimonios autónomos",Art. 103 num. 4 sujeto pasivo ICA
+D018,si,valor,27,"las personas naturales, jurídicas, sociedades de hecho",Art. 39 sujeto pasivo ICA
+D019,si,valor,27,en forma directa o indirecta,Art. 39 hecho generador ICA
+D020,si,valor,37,"consorcios, uniones temporales, patrimonios autónomos",Art. 93 num. 4 sujeto pasivo ICA
+D021,si,valor,37,"consorcios, uniones temporales, patrimonios autónomos",Art. 93 num. 4 sujeto pasivo ICA
+D024,si,valor,27,"las personas naturales, jurídicas, sociedades de hecho",Art. 39 sujeto pasivo ICA
+D025,si,valor,39,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 103 num. 4 sujeto pasivo ICA
+D026,si,valor,27,"las personas naturales, jurídicas, sociedades de hecho",Art. 39 sujeto pasivo ICA
+D029,si,valor,37,"establecimientos públicos y empresas industriales y comerciales del orden nacional, departamental y municipal, las sociedades de economía mixta de todo orden",Art. 93 num. 4 sujeto pasivo ICA
+D031,si,valor,57,"consorcios, uniones temporales, patrimonios autónomos",Art. 99 num. 4 sujeto pasivo ICA
+D032,si,valor,39,a partir de la fecha de generación del primer ingreso gravable y hasta su terminación,Art. 103 num. 1 periodo gravable o de causación: causa desde el primer ingreso (R04)
+D033,si,valor,57,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 99 num. 4 sujeto pasivo ICA
+D043,si,valor,40,En los contratos de cuenta de participación el responsable del cumplimiento de la obligación de declarar es el socio gestor,"Art. 103 num. 4 sujeto pasivo ICA, dentro del artículo (R07)"
+D044,si,valor,40,Las personas jurídicas originadas en la constitución de la propiedad horizontal,Art. 103 num. 4 sujeto pasivo ICA: otros sujetos pasivos (excluye solo la residencial)
+D047,si,valor,27,"consorcios, uniones temporales, patrimonios autónomos",Art. 39 sujeto pasivo ICA
+D051,si,valor,57,establecimientos públicos y empresas industriales y comerciales del orden nacional,Art. 99 num. 4 sujeto pasivo ICA
+D052,si,valor,56,a partir de la fecha de generación del primer ingreso gravable y hasta su terminación,Art. 99 num. 1 periodo gravable o de causación: causa desde el primer ingreso (R04)
+D054,si,valor,57,"consorcios, uniones temporales, patrimonios autónomos",Art. 99 num. 4 sujeto pasivo ICA
+D057,si,valor,27,"consorcios, uniones temporales, patrimonios autónomos",Art. 39 sujeto pasivo ICA
+D058,si,valor,58,Las personas jurídicas originadas en la constitución de la propiedad horizontal,Art. 99 num. 4 sujeto pasivo ICA: otros sujetos pasivos (excluye solo la residencial)
+D060,si,valor,37,"establecimientos públicos y empresas industriales y comerciales del orden nacional, departamental y municipal, las sociedades de economía mixta de todo orden",Art. 93 num. 4 sujeto pasivo ICA
+D061,si,valor,40,"consorcios, uniones temporales, patrimonios autónomos",Art. 103 num. 4 sujeto pasivo ICA
+D063,si,valor,57,"las comunidades organizadas, sucesiones ilíquidas",Art. 99 num. 4 sujeto pasivo ICA
+D066,si,valor,37,"las comunidades organizadas, sucesiones ilíquidas",Art. 93 num. 4 sujeto pasivo ICA
+D067,si,valor,27,ya sea que se cumplan en forma permanente u ocasional,Art. 39 hecho generador ICA
+D068,si,valor,13,Período de causación. El impuesto de industria y comercio se causa a partir de la fecha de generación del primer ingreso gravable (primera venta o prestación del servicio) hasta su terminación,"Art. 41 elementos ICA, período de causación (R04)"
+D070,si,valor,37,"consorcios, uniones temporales, patrimonios autónomos",Art. 93 num. 4 sujeto pasivo ICA
+D071,si,valor,56,El periodo gravable es anual,Art. 99 num. 1 periodo gravable ICA
+D073,si,valor,36,a partir de la fecha de generación del primer ingreso gravable y hasta su terminación,Art. 93 num. 1 periodo gravable o de causación: causa desde el primer ingreso (R04)
+D075,si,valor,39,establecimientos públicos y empresas industriales y comerciales del orden nacional,Art. 103 num. 4 sujeto pasivo ICA
+D076,si,valor,57,"las comunidades organizadas, sucesiones ilíquidas",Art. 99 num. 4 sujeto pasivo ICA
+D077,si,valor,37,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 93 num. 4 sujeto pasivo ICA
+D078,si,valor,40,"consorcios, uniones temporales, patrimonios autónomos",Art. 103 num. 4 sujeto pasivo ICA
+D080,si,valor,37,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 93 num. 4 sujeto pasivo ICA
+D082,si,valor,37,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 93 num. 4 sujeto pasivo ICA
+D083,si,valor,37,"las comunidades organizadas, sucesiones ilíquidas",Art. 93 num. 4 sujeto pasivo ICA

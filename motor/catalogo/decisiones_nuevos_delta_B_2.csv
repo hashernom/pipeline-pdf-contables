@@ -1,0 +1,35 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D012,si,valor,16,"las personas naturales, jurídicas, sociedades de hecho","Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D013,si,valor,27,en forma directa o indirecta con establecimiento o sin ello,"Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D016,si,valor,65,El período gravable es anual y se entiende como el lapso,Art. 117 num. 1: período gravable anual (R17: fracción de año no cambia)
+D022,si,valor,52,"consorcios, fiducias, uniones temporales, patrimonios autónomos",Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D023,si,valor,52,"consorcios, fiducias, uniones temporales, patrimonios autónomos",Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D027,si,valor,16,"las personas naturales, jurídicas, sociedades de hecho","Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D028,si,valor,52,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D030,si,valor,27,"de forma permanente, temporal u ocasional","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D034,si,valor,27,"de forma permanente, temporal u ocasional","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D035,si,valor,27,"consorcios, uniones temporales, patrimonios autónomos","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D036,si,valor,52,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D037,si,valor,53,Las personas jurídicas originadas en la constitución de la propiedad horizontal,Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D038,si,valor,16,"a través de consorcios, uniones temporales, patrimonios autónomos","Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D039,si,valor,52,"las comunidades organizadas, sucesiones ilíquidas, establecimientos públicos",Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D040,si,valor,52,"las comunidades organizadas, sucesiones ilíquidas, establecimientos públicos",Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D041,si,valor,27,"las personas naturales, jurídicas, sociedades de hecho, freelance","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D042,si,valor,52,"consorcios, fiducias, uniones temporales, patrimonios autónomos",Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D045,si,valor,27,en forma directa o indirecta con establecimiento o sin ello,"Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D046,si,valor,27,"consorcios, uniones temporales, patrimonios autónomos","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D048,si,valor,16,"a través de consorcios, uniones temporales, patrimonios autónomos","Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D049,si,valor,16,"las personas naturales, jurídicas, sociedades de hecho","Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D050,si,valor,27,"las personas naturales, jurídicas, sociedades de hecho, freelance","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D053,si,valor,16,en forma directa o indirecta en jurisdicción del municipio de EL,"Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D055,si,valor,16,"a través de consorcios, uniones temporales, patrimonios autónomos","Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D056,si,valor,52,"las comunidades organizadas, sucesiones ilíquidas, establecimientos públicos",Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D059,si,valor,27,con establecimiento o sin ello,"Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D062,si,valor,27,con establecimiento o sin ello,"Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D064,si,valor,52,la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria,Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D065,si,valor,27,"las personas naturales, jurídicas, sociedades de hecho, freelance","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D069,si,valor,27,"consorcios, uniones temporales, patrimonios autónomos","Art. 34 (elementos del tributo, ICA): lo nombra afirmativamente"
+D072,si,valor,16,"la realización y/o desarrollo de actividades industriales, comerciales, de servicios y","Art. 28 (elementos del tributo, ICA): lo nombra afirmativamente"
+D074,si,valor,52,las sociedades de economía mixta de todo orden,Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
+D079,si,valor,65,a partir de la fecha de generación del primer ingreso gravable,Art. 117 num. 1: causación desde el primer ingreso gravable
+D081,si,valor,52,"consorcios, fiducias, uniones temporales, patrimonios autónomos",Art. 109 num. 3 ICA (folio 52-53): lo nombra afirmativamente como sujeto pasivo
