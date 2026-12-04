@@ -58,9 +58,9 @@ que antes: `tarifa_sin_recalculo` 714, `tarifa_seccion_insegura` 168, `tarifa_se
 
 Diagnóstico de la tabla por documento (30 de `ajuste`):
 
-- 13 sin tabla CIIU (`tabla_no_ciiu`), 1 en página escaneada: no hay recálculo posible.
-- 10 con códigos de 4 cifras que en su mayoría no son CIIU o no coinciden con la descripción
-  oficial (códigos municipales o CIIU 3): inválidas.
+- 10 sin tabla CIIU (`tabla_no_ciiu`), 1 en página escaneada: no hay recálculo posible.
+- 13 con códigos de 4 cifras que en su mayoría no son CIIU o no coinciden con la descripción
+  oficial (códigos municipales o CIIU 3), filas duplicadas o sin código: inválidas.
 - 6 válidas, casi todas con secciones inseguras: El Peñón (una sola fila con descripción
   distinta vuelve inseguras 16 secciones), Galán (40 filas con tarifa 0, convención sin decidir),
   Santa Bárbara (filas partidas sin código ni tarifa), y otras tres con pocas filas dudosas.
