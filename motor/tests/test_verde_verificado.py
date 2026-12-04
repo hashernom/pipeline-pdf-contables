@@ -665,7 +665,8 @@ CITA_PARAGUAS = "las personas naturales, jurídicas, los consorcios y uniones te
 
 
 def test_si_de_articulo_paraguas_es_verde_solo_con_la_bandera(monkeypatch):
-    assert verde_verificado.ARTICULO_PARAGUAS is False
+    assert verde_verificado.ARTICULO_PARAGUAS is True  # v5
+    monkeypatch.setattr(verde_verificado, "ARTICULO_PARAGUAS", False)
     d = decidir(C["consorcios"], BLOQUE, ev("si", CITA_PARAGUAS, "1"), DOC_PARAGUAS)
     assert d.motivos == ["articulo_de_otro_elemento"]
     monkeypatch.setattr(verde_verificado, "ARTICULO_PARAGUAS", True)

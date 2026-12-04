@@ -757,10 +757,11 @@ _TITULO_EXENCION = re.compile(r"\bexen|\bexent|\bexoner")
 # el hecho generador, el sujeto pasivo, la causación y el período. Una cita de ese artículo es
 # del elemento aunque el título no lo nombre. Solo en los bloques de abajo (en `ajuste`: 53
 # correctos según el oro, 0 distintos, 24 sin oro: los 24 correctos en revisión ciega); nunca en
-# base gravable especial, cuyo criterio exige
-# que el título diga «especial». Después siguen todas las comprobaciones (concepto en la cita,
-# otro tributo, ICA). Apagado hasta calibrar y medir.
-ARTICULO_PARAGUAS = False
+# base gravable especial, cuyo criterio exige que el
+# título diga «especial». Después siguen todas las comprobaciones (concepto en la cita,
+# otro tributo, ICA). Encendido en la v5, a medir en los holdouts `nuevos` y `nuevos2` (no se
+# usaron para diseñarla).
+ARTICULO_PARAGUAS = True
 _TITULO_PARAGUAS = re.compile(
     r"^elementos (del tributo|del impuesto|tributarios)\b|^autorizacion legal\b|"
     r"^el impuesto de industria y comercio (esta )?autorizado por")
