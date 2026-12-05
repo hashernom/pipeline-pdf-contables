@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pymupdf
 
-from motor.tabla_tarifas import (AMARILLO, VERDE, comprobar, limpiar_actividad, pie_de_pagina,
+from motor.tabla_tarifas import (AMARILLO, VERDE, comprobar, cortar_pie, limpiar_actividad,
+                                 lineas_de_pie, pie_de_pagina, sigue_en_la_pagina_siguiente,
                                  tarifa_en_orden, tabla_verificada)
 from motor.tarifas_ciiu import FilaCruda
 
@@ -533,3 +534,120 @@ def test_numero_de_pagina_suelto_solo_si_sigue_la_numeracion():
     # Santa Bárbara: tarifas 4, 5, 6 al pie de tres páginas seguidas imitan una numeración
     textos = {25: "Texto\n4", 26: "Texto\n5", 27: "Texto\n6"}
     assert not pie_de_pagina(textos)(26, "", ["5"])
+
+
+PIE = "Calle 10 No. 9-51 Telefax: (057-4) 849 49 21\nEmail: concejo@tamesis.gov.co"
+
+
+def test_lineas_de_pie_repetidas():
+    lineas = lineas_de_pie(_paginas({}, abajo=PIE))
+    assert ("calle", "#", "no", "# #", "telefax", "# #", "#", "#", "#") in lineas
+    # una línea que no se repite en tres páginas no es pie
+    assert not lineas_de_pie({1: "Texto\n" + PIE, 2: "Texto\n" + PIE})
+    # Medellín: una línea de la tabla repetida en 3 de 30 páginas no es pie
+    textos = {p: "Texto" for p in range(1, 31)}
+    for p in (5, 9, 14):
+        textos[p] = "Actividades complementarias al transporte\nTexto"
+    assert not lineas_de_pie(textos)
+    # una palabra larga que no es dirección web no es pie
+    assert ("industriales",) not in lineas_de_pie(_paginas({}, abajo="industriales"))
+
+
+def test_pie_pegado_a_la_actividad_se_corta():
+    # Támesis: la última fila de la página se lleva el pie
+    lineas = lineas_de_pie(_paginas({}, abajo=PIE))
+    act = "Fabricación de motocicletas. Calle 10 No. 9-51 Telefax: (057-4) 849 49 21 Email: concejo@tamesis.gov.co"
+    assert cortar_pie(act, lineas, 3) == "Fabricación de motocicletas."
+    # con raya de relleno y el número de página antes del pie (Vegachí, Mutatá)
+    assert cortar_pie("Recolección de desechos ________ Calle 10 No. 9-51 Telefax:", lineas, 3) == \
+        "Recolección de desechos"
+    assert cortar_pie("Extracción de minerales 3 Calle 10 No. 9-51 Telefax: (057-4) 849 49 21", lineas, 3) == \
+        "Extracción de minerales"
+    # el comienzo del pie corta solo si son tres palabras o más
+    assert cortar_pie("Extracción de minerales Calle 10 No.", lineas, 3) == "Extracción de minerales"
+    assert cortar_pie("Extracción de minerales Calle 10", lineas, 3) == \
+        "Extracción de minerales Calle 10"
+    # una sola palabra del pie no basta para cortar
+    assert cortar_pie("Venta en la Calle principal", lineas, 3) == "Venta en la Calle principal"
+    # sin pie no cambia
+    assert cortar_pie("Venta de víveres", lineas, 3) == "Venta de víveres"
+
+
+def test_direccion_web_sola_es_pie():
+    lineas = lineas_de_pie(_paginas({}, abajo="www.pueblorico-risaralda.gov.co"))
+    assert cortar_pie("Fabricación de armas. www.pueblorico-risaralda.gov.co", lineas, 2) == \
+        "Fabricación de armas."
+
+
+def test_actividad_con_pie_es_verde_si_el_texto_la_respalda():
+    textos = _paginas({2: "101 Producción de alimentos 5\n201 Fabricación de motocicletas. 7"},
+                      arriba=PIE)
+    filas = [fc("101", "Producción de alimentos", ["5"], pagina=2),
+             fc("201", "Fabricación de motocicletas. Calle 10 No. 9-51 Telefax: (057-4) 849 49 21",
+                ["7"], pagina=2)]
+    r = comprobar(filas, textos, lineas_pie=lineas_de_pie(textos))
+    assert [(f.actividad, f.semaforo) for f in r] == [
+        ("Producción de alimentos", VERDE), ("Fabricación de motocicletas.", VERDE)]
+
+
+def test_actividad_cortada_que_queda_incompleta_es_amarilla():
+    # Támesis: «… y otros productos de» + pie: la actividad sigue en otra parte
+    textos = _paginas({2: "101 Producción de alimentos 5\n201 Fabricación de formas de caucho y otros productos de 7"},
+                      arriba=PIE)
+    filas = [fc("101", "Producción de alimentos", ["5"], pagina=2),
+             fc("201", "Fabricación de formas de caucho y otros productos de Calle 10 No. 9-51", ["7"],
+                pagina=2)]
+    r = comprobar(filas, textos, lineas_pie=lineas_de_pie(textos))
+    assert (r[1].semaforo, r[1].motivo) == (AMARILLO, "fila_actividad_incompleta")
+
+
+def test_membrete_al_comienzo_se_quita_y_la_actividad_queda():
+    # Sucre: la primera fila de la página se lleva el membrete
+    lineas = lineas_de_pie(_paginas({}, arriba="MUNICIPIO DE SUCRE\nCONCEJO MUNICIPAL\nNIT 823-002.269.9"))
+    act = "MUNICIPIO DE SUCRE CONCEJO MUNICIPAL NIT 823-002.269.9 Confección de prendas de vestir"
+    assert cortar_pie(act, lineas, 2) == "Confección de prendas de vestir"
+
+
+def test_actividad_que_sigue_en_la_pagina_siguiente():
+    lineas = lineas_de_pie(_paginas({}, arriba="MUNICIPIO DE MARSELLA", abajo=PIE))
+    # Marsella: «… bolsos de mano y artículos» sigue arriba de la página siguiente
+    siguiente = "MUNICIPIO DE MARSELLA\nsimilares elaborados en otros materiales\n1940 Fabricación de calzado 7"
+    assert sigue_en_la_pagina_siguiente(siguiente, "1940", lineas)
+    # títulos en mayúsculas y encabezado de la tabla no son continuación
+    siguiente = "MUNICIPIO DE MARSELLA\nCÓDIGO Actividad Tarifa\nSECCIÓN C INDUSTRIAS\n1940 Fabricación 7"
+    assert not sigue_en_la_pagina_siguiente(siguiente, "1940", lineas)
+    # sin código en la página siguiente, cualquier texto cuenta
+    assert sigue_en_la_pagina_siguiente("Parágrafo. Los contribuyentes", None, lineas)
+
+
+def test_actividad_cortada_que_sigue_es_amarilla():
+    textos = _paginas({2: "101 Producción de alimentos 5\n201 Fabricación de motocicletas. 7",
+                       3: "y bicicletas\n301 Venta de víveres 7"}, arriba=PIE)
+    filas = [fc("101", "Producción de alimentos", ["5"], pagina=2),
+             fc("201", "Fabricación de motocicletas. Calle 10 No. 9-51 Telefax: (057-4) 849 49 21",
+                ["7"], pagina=2),
+             fc("301", "Venta de víveres", ["7"], pagina=3)]
+    r = comprobar(filas, textos, lineas_pie=lineas_de_pie(textos))
+    assert (r[1].semaforo, r[1].motivo) == (AMARILLO, "fila_actividad_incompleta")
+
+
+def test_actividad_terminada_en_coma_o_no_es_incompleta():
+    from motor.tabla_tarifas import incompleta
+    assert incompleta("Consultoría Profesional, Asesoría, Interventoría,")
+    assert incompleta("Todas las demás actividades comerciales no")
+    assert not incompleta("Venta de víveres")
+    # Pueblo Rico: «… (Se corrige por el Art. 273 del Dec» + pie
+    assert incompleta("Administración de justicia. (Se corrige por el Art. 273 del Dec")
+    assert not incompleta("Administración de justicia. (Se corrige por el Art. 273)")
+
+
+def test_fila_que_ya_estaba_respaldada_no_pasa_por_la_proteccion():
+    # el pie se cortó pero la actividad ya estaba respaldada sin el corte (el texto plano trae el
+    # pie en el tramo): la fila sigue como antes, aunque la página siguiente empiece con texto
+    textos = _paginas({2: "101 Producción de alimentos 5\n201 Fabricación de motocicletas. 7 Calle 10 No. 9-51 Telefax: (057-4) 849 49 21",
+                       3: "y otras cosas\n301 Venta 7"}, arriba=PIE)
+    filas = [fc("101", "Producción de alimentos", ["5"], pagina=2),
+             fc("201", "Fabricación de motocicletas. Calle 10 No. 9-51 Telefax: (057-4) 849 49 21",
+                ["7"], pagina=2)]
+    r = comprobar(filas, textos, lineas_pie=lineas_de_pie(textos))
+    assert r[1].motivo != "fila_actividad_incompleta"

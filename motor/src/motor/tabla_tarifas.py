@@ -351,14 +351,131 @@ def pie_de_pagina(textos: dict[int, str]):
     return es_pie
 
 
+def _ficha_pie(t: str) -> str:
+    return re.sub(r"\d+", "#", texto_busqueda(t))
+
+
+def lineas_de_pie(textos: dict[int, str]) -> set[tuple[str, ...]]:
+    """Líneas de membrete o pie del documento, normalizadas palabra por palabra (números como
+    «#»): entre las diez primeras o las diez últimas de la página, repetidas en tres páginas o más
+    y en un tercio de las páginas por lo menos (en un acuerdo largo la tabla del CIIU se repite y
+    sus líneas no son pie), con alguna palabra que no es de unidades, o una sola palabra que es
+    una dirección web o un correo («www.….gov.co»)."""
+    cuenta: Counter = Counter()
+    web: set[tuple[str, ...]] = set()
+    for texto in textos.values():
+        lineas = [l.strip() for l in (texto or "").splitlines() if l.strip()]
+        vistas = set()
+        for l in lineas[:_BORDE] + lineas[-_BORDE:]:
+            ficha = tuple(f for w in l.split() if (f := _ficha_pie(w)))
+            vistas.add(ficha)
+            if len(ficha) == 1 and re.search(r"www\.|@|\.(?:com|co|gov|org)\b", l, re.I):
+                web.add(ficha)
+        cuenta.update(vistas)
+    minimo = max(3, len(textos) / 3)
+    salida = set()
+    for linea, n in cuenta.items():
+        palabras = [w for f in linea for w in f.split() if w.isalpha()]
+        if n >= minimo and linea and (
+                (len(linea) >= 2 and any(len(w) >= 2 and w not in _UNIDADES for w in palabras))
+                or linea in web):
+            salida.add(linea)
+    return salida
+
+
+_CONECTOR = {"de", "del", "y", "e", "o", "u", "para", "con", "en", "a", "al", "la", "las", "el",
+             "los", "por", "que", "sin", "entre", "sobre", "como"}
+
+
+def _coincide(resto: tuple[str, ...], linea: tuple[str, ...]) -> bool:
+    return resto[:len(linea)] == linea or (
+        3 <= len(resto) < len(linea) and resto == linea[:len(resto)])
+
+
+def quitar_pie(actividad: str, lineas: set[tuple[str, ...]], folio: int) -> tuple[str, bool]:
+    """Quita el membrete del comienzo de la actividad (líneas enteras) y la corta donde empieza un
+    pie de página pegado al final (la línea entera, o sus tres primeras palabras o más si la
+    actividad se acaba antes); quita lo que queda colgando al final: rayas de relleno y el número
+    de la página. Devuelve la actividad y si se cortó un pie al final."""
+    toks = actividad.split()
+    fichas = [(i, f) for i, t in enumerate(toks) if (f := _ficha_pie(t))]
+    inicio = 0
+    while inicio < len(fichas):
+        resto = tuple(f for _, f in fichas[inicio:])
+        linea = next((l for l in lineas if resto[:len(l)] == l and len(l) < len(resto)), None)
+        if linea is None:
+            break
+        inicio += len(linea)
+    corte = None
+    for j in range(inicio + 1, len(fichas)):
+        resto = tuple(f for _, f in fichas[j:])
+        if any(_coincide(resto, linea) for linea in lineas):
+            corte = fichas[j][0]
+            break
+    desde = fichas[inicio][0] if inicio < len(fichas) else len(toks)
+    t = toks[desde:corte] if corte is not None else toks[desde:]
+    if corte is not None:
+        while t and (not _ficha_pie(t[-1]) or t[-1] == str(folio)):
+            t.pop()
+    return " ".join(t), corte is not None
+
+
+def cortar_pie(actividad: str, lineas: set[tuple[str, ...]], folio: int) -> str:
+    return quitar_pie(actividad, lineas, folio)[0]
+
+
+_CONECTOR = {"de", "del", "y", "e", "o", "u", "para", "con", "en", "a", "al", "la", "las", "el",
+             "los", "por", "que", "sin", "entre", "sobre", "como", "no"}
+
+
+def incompleta(actividad: str) -> bool:
+    """True si la actividad termina en una palabra que pide continuación («… productos de»), en
+    coma o con un paréntesis sin cerrar."""
+    palabras = texto_busqueda(actividad).split()
+    return bool(palabras) and (palabras[-1] in _CONECTOR or actividad.rstrip().endswith(",")
+                               or actividad.count("(") > actividad.count(")"))
+
+
+_ENCABEZADO = {"codigo", "codigos", "ciiu", "actividad", "actividades", "economica", "economicas",
+               "descripcion", "tarifa", "tarifas", "mil", "por", "clase", "grupo", "agrupacion",
+               "division", "seccion", "tipo"}
+
+
+def sigue_en_la_pagina_siguiente(texto: str, primer_codigo: str | None,
+                                 lineas: set[tuple[str, ...]]) -> bool:
+    """True si la página siguiente trae, antes de su primer código, texto en minúsculas que puede
+    ser el resto de la última actividad de esta página (sin membrete, pie, títulos en mayúsculas
+    ni encabezado de la tabla). Sin primer código, cualquier texto cuenta."""
+    for l in (texto or "").splitlines():
+        l = l.strip()
+        if not l:
+            continue
+        palabras = l.split()
+        if primer_codigo and primer_codigo in palabras:
+            return False
+        if tuple(f for w in palabras if (f := _ficha_pie(w))) in lineas:
+            continue
+        letras = re.sub(r"[^A-Za-zÁÉÍÓÚÑáéíóúñ]", "", l)
+        if not letras or letras.isupper():
+            continue
+        if any(len(w) >= 3 and w.isalpha() and w not in _ENCABEZADO
+               for w in texto_busqueda(l).split()):
+            return True
+    return False
+
+
 # ---- comprobación de las filas ----
 
 def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
               tributo_de: "callable | None" = None, pies: list[str] = (),
-              es_pie: "callable | None" = None) -> list[FilaTabla]:
+              es_pie: "callable | None" = None,
+              lineas_pie: set[tuple[str, ...]] = frozenset()) -> list[FilaTabla]:
     """Semáforo de cada fila. `tributo_de(folio, codigo)` da el tributo ajeno de la línea del
     código (None si es del ICA o no se sabe). `es_pie` (de `pie_de_pagina`): las filas sin código
-    que son membretes o pies de página no salen en la tabla."""
+    que son membretes o pies de página no salen en la tabla. `lineas_pie` (de `lineas_de_pie`):
+    el membrete pegado a una actividad se quita y el pie se corta; si tras cortar el pie la
+    actividad termina en «de», «y», coma…, o la página siguiente empieza con texto que puede ser
+    su continuación, es amarilla (`fila_actividad_incompleta`)."""
     tarifas_por_codigo: dict[str, set[Decimal]] = {}
     for f in filas:
         if f.codigo and len(f.tarifas) == 1 and f.unidad:
@@ -374,26 +491,41 @@ def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
         siguiente = next((g.codigo for g in filas[i + 1:] if g.pagina == f.pagina and g.codigo),
                          None)
         seg = segmento(textos.get(f.pagina) or "", f.codigo, siguiente) if f.codigo else None
-        def limpiar(texto: str) -> str:
-            return limpiar_actividad(sin_agrupacion(texto, f.agrupacion, tipo), f.codigo, pies)
-
-        actividad = limpiar(f.descripcion)
-        amplia = limpiar(f.descripcion_amplia)
-        if seg is not None:
-            actividad = sin_encabezado(actividad, seg)
-            amplia = sin_encabezado(amplia, seg)
-        if seg is not None and amplia and actividad_respaldada(amplia, seg):
-            actividad = amplia  # las palabras ambiguas que el texto plano pone en esta fila
         tarifas = [t for t in f.tarifas if t != tc.NO_APLICA]
-        actividad = sin_titulo_final(actividad)
-        if seg is not None and len(tarifas) == 1 and actividad:
-            # el texto plano trae la descripción completa antes de la tarifa: si contiene todas las
-            # palabras de la del lector y empieza igual, es la misma fila y se usa la completa
-            pre = limpiar(" ".join(antes_de_la_tarifa(seg, tarifas[0])))
-            pre = sin_titulo_final(pre)
-            if pre and _palabras(actividad) <= _palabras(pre) and \
-                    _primera(pre.split()) == _primera(actividad.split()):
-                actividad = pre
+
+        def armar(lineas: set[tuple[str, ...]]) -> tuple[str, bool]:
+            cortada = False
+
+            def limpiar(texto: str) -> str:
+                nonlocal cortada
+                sin_pie, cola = quitar_pie(texto, lineas, f.pagina) if lineas else (texto, False)
+                cortada = cortada or cola
+                return limpiar_actividad(sin_agrupacion(sin_pie, f.agrupacion, tipo), f.codigo,
+                                         pies)
+
+            actividad = limpiar(f.descripcion)
+            amplia = limpiar(f.descripcion_amplia)
+            if seg is not None:
+                actividad = sin_encabezado(actividad, seg)
+                amplia = sin_encabezado(amplia, seg)
+            if seg is not None and amplia and actividad_respaldada(amplia, seg):
+                actividad = amplia  # las palabras ambiguas que el texto plano pone en esta fila
+            actividad = sin_titulo_final(actividad)
+            if seg is not None and len(tarifas) == 1 and actividad:
+                # el texto plano trae la descripción completa antes de la tarifa: si contiene
+                # todas las palabras de la del lector y empieza igual, es la misma fila y se usa
+                # la completa
+                pre = limpiar(" ".join(antes_de_la_tarifa(seg, tarifas[0])))
+                pre = sin_titulo_final(pre)
+                if pre and _palabras(actividad) <= _palabras(pre) and \
+                        _primera(pre.split()) == _primera(actividad.split()):
+                    actividad = pre
+            return actividad, cortada
+
+        actividad, cortada = armar(lineas_pie)
+        # el corte del pie rescata la fila si sin él la actividad no estaba respaldada: solo
+        # entonces se comprueba que no quede incompleta (las demás siguen como antes)
+        rescatada = cortada and not actividad_respaldada(armar(frozenset())[0], seg or [])
         valor = _por_mil(tarifas[0], f.unidad) if len(tarifas) == 1 and f.unidad else None
         texto_valor = _formato(valor) if valor is not None else ";".join(f.tarifas)
 
@@ -426,6 +558,11 @@ def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
             salida.append(fila("fila_sin_actividad"))
         elif not actividad_respaldada(actividad, seg or []):
             salida.append(fila("fila_actividad_distinta"))
+        elif rescatada and (incompleta(actividad) or sigue_en_la_pagina_siguiente(
+                textos.get(f.pagina + 1) or "",
+                next((g.codigo for g in filas if g.pagina == f.pagina + 1 and g.codigo), None),
+                lineas_pie)):
+            salida.append(fila("fila_actividad_incompleta"))
         elif tributo_de is not None and (ajeno := tributo_de(f.pagina, f.codigo)):
             salida.append(fila(f"fila_otro_tributo:{ajeno}"))
         else:
@@ -521,7 +658,8 @@ def tabla_verificada(pdf: Path, paginas_citadas: list[int], digitales: set[int] 
                 filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad, cinco_cifras=True)]
     indice = vv.documento({k: v for k, v in textos.items()})
     return TablaVerificada(paginas, comprobar(filas, textos, _tributo_de(indice),
-                                              _pies(textos, paginas), pie_de_pagina(textos)))
+                                              _pies(textos, paginas), pie_de_pagina(textos),
+                                              lineas_de_pie(textos)))
 
 
 # ---- grupo completo ----
