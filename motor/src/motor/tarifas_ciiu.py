@@ -317,31 +317,40 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
                                    unidad_pag, numero, w[1]))
         return filas
 
-    # Columnas candidatas de códigos: la de clases (4 cifras), la de grupos (3) y la mayor de
-    # cualquiera. Se queda la que arma las filas con menos dudas (filas sin una sola tarifa y
-    # tarifas huérfanas); a igualdad, la de clases. La validación posterior sigue siendo todo o nada.
     def repetida(col: list[int]) -> bool:
         """Columna de agrupación o tipo («105» en casi todas las filas): sus valores se repiten,
         los de una columna de códigos de actividad casi nunca."""
         return len({palabras[i][4] for i in col}) * 2 < len(col)
 
-    def cluster(largo: int | None) -> list[int]:
-        """La columna mayor de códigos de ese largo que no sea de valores repetidos: una columna de
-        agrupación se descarta y se busca la siguiente."""
+    def columnas(largo: int | None) -> list[list[int]]:
+        """La columna mayor de códigos de ese largo y, si sus valores se repiten, las siguientes
+        hasta una que no se repita."""
         cs = [i for i in codigos if largo is None or len(_COD.match(palabras[i][4]).group(1)) == largo]
-        while True:
-            col = _cluster_mayor(cs, bordes, _TOL_COLUMNA_COD)
-            if not col or not repetida(col):
-                return col
-            fuera = set(col)
-            rechazadas.update(fuera)
-            cs = [i for i in cs if i not in fuera]
+        out: list[list[int]] = []
+        fuera: set[int] = set()
+        while col := _cluster_mayor([i for i in cs if i not in fuera], bordes, _TOL_COLUMNA_COD):
+            out.append(col)
+            if not repetida(col):
+                break
+            fuera |= set(col)
+        return out
 
+    # Columnas candidatas de códigos: la de clases (4 cifras), la de grupos (3) y la mayor de
+    # cualquiera. Una columna de valores repetidos (agrupación «105») se descarta si hay otra que no
+    # se repite, y sus valores quedan como agrupación de cada fila; si todas se repiten (los códigos
+    # son grupos de tarifa, Guateque), se quedan. Se queda la que arma las filas con menos dudas
+    # (filas sin una sola tarifa y tarifas huérfanas); a igualdad, la de clases. La validación
+    # posterior sigue siendo todo o nada.
     rechazadas: set[int] = set()
     candidatos: list[list[int]] = []
-    for col in (cluster(4), cluster(3), cluster(None)):
+    for col in columnas(4) + columnas(3) + columnas(None):
         if len(col) >= _MIN_FILAS and sorted(col) not in [sorted(c) for c in candidatos]:
             candidatos.append(col)
+    if any(not repetida(c) for c in candidatos):
+        for c in candidatos:
+            if repetida(c):
+                rechazadas.update(c)
+        candidatos = [c for c in candidatos if not repetida(c)]
     if not candidatos:
         return []
 

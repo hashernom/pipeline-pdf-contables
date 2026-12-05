@@ -588,3 +588,20 @@ def test_columna_de_agrupacion_repetida_no_es_la_de_codigos(tmp_path):
     assert con_codigo == [("210", ["7"]), ("311", ["7"]), ("312", ["7"]), ("321", ["5"]),
                           ("322", ["5"])]
     assert [f.agrupacion for f in out if f.codigo] == [("105",), ("105",), ("105",), ("104",), ("104",)]
+
+
+def test_columna_repetida_sin_otra_columna_de_codigos_se_queda(tmp_path):
+    # Guateque: los códigos son grupos de tarifa («202» en varias filas) y no hay otra columna de
+    # códigos; la tabla se sigue leyendo como antes (las filas quedan amarillas por código repetido)
+    textos = [(480, 60, "TARIFA X MIL")]
+    for k, (cod, desc, tar) in enumerate([("201", "Expendio de carnes", "7"), ("202", "Venta de maderas", "6"),
+                                          ("202", "Venta de insumos agrícolas", "7"),
+                                          ("202", "Ventas en supermercados", "7"),
+                                          ("202", "Venta de textos escolares", "6"),
+                                          ("202", "Venta de misceláneas", "7"),
+                                          ("203", "Venta de drogas", "7")]):
+        y = 100 + 24 * k
+        textos += [(60, y, cod), (130, y, desc), (480, y, tar)]
+    filas = leer_filas(_pdf_libre(tmp_path, textos), 1)
+    assert [f.codigo for f in filas] == ["201", "202", "202", "202", "202", "202", "203"]
+    assert all(f.agrupacion == () for f in filas)
