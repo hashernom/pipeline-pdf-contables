@@ -19,6 +19,7 @@ SUBCOMANDOS = {
     "evaluar": "Evalúa las extracciones contra el set de oro y escribe el informe.",
     "semaforo": "Recalcula el semáforo estricto sobre las extracciones existentes (sin modelo).",
     "verde-valor": "Semáforo por valor sobre una extracción existente (sin modelo).",
+    "tabla-tarifas": "Tabla de tarifas verificada fila por fila desde el PDF (sin modelo).",
     "evaluar-valor": "Precisión y cobertura del semáforo por valor contra el oro corregido.",
     "revision-verdes-armar": "Lista ciega de verdes de un holdout (con --base: solo el delta, por estrato).",
     "revision-verdes-medir": "Precisión del verde (Wilson, regla de 3); con --a y --b, dos revisores.",
@@ -231,6 +232,19 @@ def _verde_valor(grupo: str, estrategia: str) -> int:
     return 0
 
 
+def _tabla_tarifas(grupo: str) -> int:
+    from motor import tabla_tarifas
+
+    origen = config.EXTRACCION / f"extracciones_{grupo}_completa.csv"
+    if not origen.exists():
+        print(f"No existe {origen}", file=sys.stderr)
+        return 2
+    destino = config.EXTRACCION / f"tabla_tarifas_{grupo}.csv"
+    cuenta = tabla_tarifas.tablas_del_grupo(origen, destino)
+    print(f"{destino.name}: " + ", ".join(f"{k} {v}" for k, v in sorted(cuenta.items())))
+    return 0
+
+
 def _evaluar_valor(grupo: str, estrategia: str) -> int:
     from motor import catalogo, eval_valor, oro_correcciones
 
@@ -439,6 +453,9 @@ def main(argv: list[str] | None = None) -> int:
         if nombre == "semaforo":
             p.add_argument("archivos", nargs="*",
                            help="CSV de datos/extraccion (por defecto, todos los extracciones_*.csv).")
+        if nombre == "tabla-tarifas":
+            p.add_argument("--grupo", type=_grupo, default="ajuste",
+                           help="ajuste o un holdout: nuevos, nuevos2…")
         if nombre in ("verde-valor", "evaluar-valor"):
             # por defecto ajuste: el grupo de prueba no se mira mientras se calibra
             p.add_argument("--grupo", type=_grupo, default="ajuste",
@@ -484,6 +501,8 @@ def main(argv: list[str] | None = None) -> int:
         return _semaforo(args.archivos)
     elif args.comando == "verde-valor":
         return _verde_valor(args.grupo, args.estrategia)
+    elif args.comando == "tabla-tarifas":
+        return _tabla_tarifas(args.grupo)
     elif args.comando == "evaluar-valor":
         return _evaluar_valor(args.grupo, args.estrategia)
     elif args.comando == "revision-verdes-armar":

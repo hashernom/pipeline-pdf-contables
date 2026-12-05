@@ -1,0 +1,432 @@
+"""Tabla de tarifas verificada fila por fila (Hito 3, camino B).
+
+Cada fila de la tabla de tarifas del acuerdo (código, actividad, tarifa) sale del PDF, no del
+modelo: el modelo solo aporta las páginas citadas que ubican la tabla. Una fila es verde si dos
+lecturas independientes del folio coinciden (coordenadas de palabras y orden del texto plano), la
+tarifa es única y legible y la tabla está en un artículo del ICA. Diseño:
+`docs/superpowers/specs/2026-12-04-tabla-tarifas-verificada-design.md`.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter
+from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+import pymupdf
+
+from motor import tarifas_ciiu as tc
+from motor import verde_verificado as vv
+from motor.normalizar import texto_busqueda
+
+VERDE, AMARILLO = "verde", "amarillo"
+
+# La tabla se busca en las páginas citadas y cerca: el modelo suele citar el artículo que la
+# anuncia y la tabla empieza uno a tres folios después (medido en `ajuste`).
+FOLIOS_DESPUES = 3
+FOLIOS_ANTES = 1
+_TAR_MAX = Decimal(100)
+
+
+@dataclass
+class FilaTabla:
+    folio: int
+    codigo: str
+    actividad: str
+    tarifa_por_mil: str
+    semaforo: str
+    motivo: str = ""
+
+
+@dataclass
+class TablaVerificada:
+    paginas: list[int]
+    filas: list[FilaTabla] = field(default_factory=list)
+    motivo: str = ""  # por qué no hay tabla (sin_tabla, tabla_no_digital, sin_paginas)
+
+
+# ---- números ----
+
+def _decimal(texto: str) -> Decimal | None:
+    try:
+        return Decimal(texto.replace(",", "."))
+    except (InvalidOperation, AttributeError):
+        return None
+
+
+def _por_mil(tarifa: str, unidad: str) -> Decimal | None:
+    d = _decimal(tarifa)
+    if d is None:
+        return None
+    return d * 10 if unidad == "porcentaje" else d
+
+
+def _formato(d: Decimal) -> str:
+    s = format(d.normalize(), "f")
+    return s.rstrip("0").rstrip(".") if "." in s else s
+
+
+# ---- segunda lectura: orden del texto plano ----
+
+_TOKEN = re.compile(r"[^\s]+")
+
+
+def _tokens(texto: str) -> list[str]:
+    return _TOKEN.findall(texto)
+
+
+def _limpio(t: str) -> str:
+    return t.strip("().;:,")
+
+
+def _posiciones(tokens: list[str], codigo: str) -> list[int]:
+    return [i for i, t in enumerate(tokens) if _limpio(t) == codigo]
+
+
+def _valor_token(t: str) -> Decimal | None:
+    m = tc._TARIFA.match(_limpio(t))
+    return _decimal(m.group(1)) if m else None
+
+
+def segmento(texto: str, codigo: str, siguiente: str | None) -> list[str] | None:
+    """Palabras del texto plano del folio entre el código y el código de la fila siguiente (o el
+    final del texto). None si el código no aparece una sola vez o el siguiente no lo sigue."""
+    tokens = _tokens(texto)
+    pos = _posiciones(tokens, codigo)
+    if len(pos) != 1:
+        return None
+    fin = len(tokens)
+    if siguiente is not None:
+        sig = _posiciones(tokens, siguiente)
+        if len(sig) != 1 or sig[0] <= pos[0]:
+            return None
+        fin = sig[0]
+    return tokens[pos[0] + 1:fin]
+
+
+def tarifa_en_orden(texto: str, codigo: str, siguiente: str | None, tarifa: str,
+                    unidad: str) -> bool:
+    """True si, en el texto plano del folio, el código aparece una sola vez y, entre él y el código
+    de la fila siguiente (o el final del texto), la tarifa aparece una sola vez como número."""
+    seg = segmento(texto, codigo, siguiente)
+    valor = _decimal(tarifa)
+    if seg is None or valor is None:
+        return False
+    # un solo número con forma de tarifa en el tramo, y es el de la fila: si el texto plano junta
+    # las tarifas de varias filas («3.5 4.0 5.5»), no se puede saber cuál es la de esta
+    numeros = [v for t in seg if (v := _valor_token(t)) is not None and v <= _TAR_MAX
+               and not tc._COD.match(_limpio(t))]
+    return numeros == [valor]
+
+
+# Unidades que dicen que el número no es una tarifa por mil sobre ingresos: valores fijos por
+# tiempo o en UVT, salarios o pesos (tablas de vendedores ambulantes, mínimos, sanciones).
+_NO_POR_MIL = {"mes", "meses", "mensual", "dia", "dias", "diario", "ano", "anos", "anual",
+               "uvt", "smmlv", "smlmv", "smdlv", "smldv", "salario", "salarios", "pesos", "semana"}
+
+
+def unidad_no_por_mil(seg: list[str], tarifa: str) -> bool:
+    """True si, después de la tarifa en el segmento, viene una unidad de tiempo o de valor fijo
+    («1 por día», «5 por mes», «2 UVT»)."""
+    valor = _decimal(tarifa)
+    for i, t in enumerate(seg):
+        if _valor_token(t) == valor:
+            sig = [texto_busqueda(x) for x in seg[i + 1:i + 3]]
+            if sig and sig[0] in _NO_POR_MIL:
+                return True
+            if len(sig) == 2 and sig[0] in ("por", "x", "al", "/") and sig[1] in _NO_POR_MIL:
+                return True
+        if t == "$":
+            return True
+    return False
+
+
+def sin_encabezado(actividad: str, seg: list[str]) -> str:
+    """Quita del inicio las palabras en MAYÚSCULAS que no están en el texto de la fila: el
+    encabezado de la tabla («CÓDIGO ACTIVIDAD TARIFA X MIL») que el lector pega a la primera."""
+    en_seg = _palabras(" ".join(seg))
+    palabras = actividad.split()
+    while palabras and (re.sub(r"[^A-Za-zÁÉÍÓÚÑáéíóúñ]", "", palabras[0]).isupper()
+                        or len(re.sub(r"[^A-Za-zÁÉÍÓÚÑáéíóúñ]", "", palabras[0])) <= 1) \
+            and not (_palabras(palabras[0]) & en_seg):
+        palabras = palabras[1:]
+    return " ".join(palabras)
+
+
+def _mayus(p: str) -> bool:
+    letras = re.sub(r"[^A-Za-zÁÉÍÓÚÑáéíóúñ]", "", p)
+    return bool(letras) and letras.isupper()
+
+
+def sin_titulo_final(actividad: str) -> str:
+    """Quita al final las palabras en MAYÚSCULAS (título de la sección siguiente) si antes hay
+    texto en minúsculas."""
+    palabras = actividad.split()
+    if not any(not _mayus(p) and re.search(r"[a-záéíóúñ]", p) for p in palabras):
+        return actividad
+    while palabras and _mayus(palabras[-1]):
+        palabras.pop()
+    return " ".join(palabras)
+
+
+def antes_de_la_tarifa(seg: list[str], tarifa: str) -> list[str]:
+    """Palabras del segmento antes de la tarifa (la descripción en orden de lectura)."""
+    valor = _decimal(tarifa)
+    for i, t in enumerate(seg):
+        if _valor_token(t) == valor:
+            return seg[:i]
+    return []
+
+
+def _palabras(texto: str) -> set[str]:
+    return {w for w in texto_busqueda(texto).split() if len(w) >= 3}
+
+
+def _primera(palabras: list[str]) -> str | None:
+    """Primera palabra con contenido (tres letras o más, sin números)."""
+    for p in palabras:
+        w = texto_busqueda(p)
+        if len(w) >= 3 and w.isalpha():
+            return w
+    return None
+
+
+def actividad_respaldada(actividad: str, seg: list[str]) -> bool:
+    """True si la actividad empieza con la misma palabra que el texto plano de la fila y todas sus
+    palabras están entre su código y el siguiente: así una descripción tomada de la fila vecina, o
+    mutilada al inicio, queda amarilla."""
+    propias = _palabras(actividad)
+    if not propias or not propias <= _palabras(" ".join(seg)):
+        return False
+    inicio = _primera(actividad.split())
+    return inicio is not None and inicio == _primera(seg)
+
+
+# ---- descripción ----
+
+_UNIDAD = re.compile(r"\b(?:x|por|\*)\s*(?:mil|1\.?000)\b|‰|\b1\.?000\b|\bmil\b", re.IGNORECASE)
+_CATEGORIA = re.compile(r"\b(?:INDUSTRIAL(?:ES)?|COMERCIAL(?:ES)?|SERVICIOS?|FINANCIER[OA]S?)\b")
+
+
+def limpiar_actividad(descripcion: str, codigo: str, pies: list[str] = ()) -> str:
+    """Quita del texto de la actividad los restos del lector: unidades de la columna de tarifas,
+    etiquetas de categoría en mayúsculas, el código del grupo repetido al inicio y los textos de
+    encabezado o pie de página."""
+    t = re.split(r"\b(?:par[áa]grafo|art[íi]culo)\s*(?:\d|[IVXL]+\b|primero|segundo|tercero|"
+                 r"transitorio|[úu]nico)", descripcion, maxsplit=1, flags=re.IGNORECASE)[0]
+    for pie in pies:
+        if pie and pie in t:
+            t = t.replace(pie, " ")
+    t = re.sub(r"\bP[áa]gina\s+\d+(\s+de\s+\d+)?", " ", t, flags=re.IGNORECASE)
+    t = _UNIDAD.sub(" ", t)
+    t = _CATEGORIA.sub(" ", t)
+    base = re.match(r"\d+", codigo)
+    palabras = t.split()
+    if palabras and base and re.fullmatch(r"\d{2,4}", palabras[0]) and \
+            base.group(0).startswith(palabras[0]):
+        palabras = palabras[1:]
+    t = re.sub(r"[\s\-–]+$", "", " ".join(palabras))
+    return re.sub(r"\s+\.$", "", t).lstrip(" -–")
+
+
+def _pies(textos: dict[int, str], paginas: list[int]) -> list[str]:
+    """Encabezados y pies: líneas de dos palabras o más, entre las cuatro primeras o las cuatro
+    últimas de la página, que se repiten en dos páginas o más de la región. Una palabra suelta
+    («actividades») no es un pie aunque se repita."""
+    if len(paginas) < 2:
+        return []
+    cuenta: Counter = Counter()
+    for p in paginas:
+        lineas = [l.strip() for l in (textos.get(p) or "").splitlines() if l.strip()]
+        bordes = lineas[:4] + lineas[-4:]
+        cuenta.update({l for l in bordes if len(l) >= 10 and len(l.split()) >= 2})
+    return [l for l, n in cuenta.items() if n >= 2]
+
+
+# ---- comprobación de las filas ----
+
+def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
+              tributo_de: "callable | None" = None, pies: list[str] = ()) -> list[FilaTabla]:
+    """Semáforo de cada fila. `tributo_de(folio, codigo)` da el tributo ajeno de la línea del
+    código (None si es del ICA o no se sabe)."""
+    tarifas_por_codigo: dict[str, set[Decimal]] = {}
+    for f in filas:
+        if f.codigo and len(f.tarifas) == 1 and f.unidad:
+            v = _por_mil(f.tarifas[0], f.unidad)
+            if v is not None:
+                tarifas_por_codigo.setdefault(f.codigo, set()).add(v)
+    salida: list[FilaTabla] = []
+    for i, f in enumerate(filas):
+        siguiente = next((g.codigo for g in filas[i + 1:] if g.pagina == f.pagina and g.codigo),
+                         None)
+        seg = segmento(textos.get(f.pagina) or "", f.codigo, siguiente) if f.codigo else None
+        actividad = limpiar_actividad(f.descripcion, f.codigo, pies)
+        amplia = limpiar_actividad(f.descripcion_amplia, f.codigo, pies)
+        if seg is not None:
+            actividad = sin_encabezado(actividad, seg)
+            amplia = sin_encabezado(amplia, seg)
+        if seg is not None and amplia and actividad_respaldada(amplia, seg):
+            actividad = amplia  # las palabras ambiguas que el texto plano pone en esta fila
+        tarifas = [t for t in f.tarifas if t != tc.NO_APLICA]
+        actividad = sin_titulo_final(actividad)
+        if seg is not None and len(tarifas) == 1 and actividad:
+            # el texto plano trae la descripción completa antes de la tarifa: si contiene todas las
+            # palabras de la del lector y empieza igual, es la misma fila y se usa la completa
+            pre = limpiar_actividad(" ".join(antes_de_la_tarifa(seg, tarifas[0])), f.codigo, pies)
+            pre = sin_titulo_final(pre)
+            if pre and _palabras(actividad) <= _palabras(pre) and \
+                    _primera(pre.split()) == _primera(actividad.split()):
+                actividad = pre
+        valor = _por_mil(tarifas[0], f.unidad) if len(tarifas) == 1 and f.unidad else None
+        texto_valor = _formato(valor) if valor is not None else ";".join(f.tarifas)
+
+        def fila(motivo: str) -> FilaTabla:
+            return FilaTabla(f.pagina, f.codigo, actividad, texto_valor,
+                             AMARILLO if motivo else VERDE, motivo)
+
+        if not f.codigo:
+            salida.append(fila("fila_sin_codigo"))
+        elif f.tarifas and not tarifas:
+            salida.append(fila("fila_no_aplica"))
+        elif not tarifas:
+            salida.append(fila("fila_sin_tarifa"))
+        elif len(tarifas) > 1:
+            salida.append(fila("fila_varias_tarifas"))
+        elif not f.unidad:
+            salida.append(fila("fila_sin_unidad"))
+        elif valor is None or not (0 <= valor <= _TAR_MAX):
+            salida.append(fila("fila_tarifa_ilegible"))
+        elif valor == 0:
+            salida.append(fila("fila_tarifa_cero"))
+        elif len(tarifas_por_codigo.get(f.codigo, ())) > 1:
+            salida.append(fila("fila_codigo_repetido"))
+        elif not tarifa_en_orden(textos.get(f.pagina) or "", f.codigo, siguiente, tarifas[0],
+                                 f.unidad):
+            salida.append(fila("fila_orden_distinto"))
+        elif unidad_no_por_mil(seg or [], tarifas[0]):
+            salida.append(fila("fila_unidad_no_por_mil"))
+        elif not actividad:
+            salida.append(fila("fila_sin_actividad"))
+        elif not actividad_respaldada(actividad, seg or []):
+            salida.append(fila("fila_actividad_distinta"))
+        elif tributo_de is not None and (ajeno := tributo_de(f.pagina, f.codigo)):
+            salida.append(fila(f"fila_otro_tributo:{ajeno}"))
+        else:
+            salida.append(fila(""))
+    return salida
+
+
+# ---- región y tabla completa ----
+
+def _filas_utiles(filas: list[tc.FilaCruda]) -> int:
+    return sum(1 for f in filas if f.codigo and len(f.tarifas) == 1)
+
+
+def _tributo_de(doc_idx: vv.Documento):
+    def tributo(folio: int, codigo: str) -> str | None:
+        for li, l in enumerate(doc_idx.lineas):
+            if l.pagina == folio and codigo in l.crudo.split():
+                return doc_idx.tributo_de_linea[li]
+        return None
+    return tributo
+
+
+def tabla_verificada(pdf: Path, paginas_citadas: list[int], digitales: set[int] | None,
+                     textos: dict[int, str]) -> TablaVerificada:
+    """Lee la tabla de tarifas cercana a las páginas citadas y comprueba cada fila. `textos`: texto
+    de todas las páginas del documento (para el tributo y la segunda lectura). `digitales` None =
+    todas las páginas son digitales."""
+    if not paginas_citadas:
+        return TablaVerificada([], motivo="sin_paginas")
+    with pymupdf.open(pdf) as doc:
+        n = doc.page_count
+        cache: dict[int, list[tc.FilaCruda]] = {}
+
+        def es_digital(p: int) -> bool:
+            return digitales is None or p in digitales
+
+        def filas_de(p: int) -> list[tc.FilaCruda]:
+            if p not in cache:
+                cache[p] = (tc.leer_filas(doc[p - 1], p) if 1 <= p <= n and es_digital(p)
+                            else [])
+            return cache[p]
+
+        def con_tabla(p: int) -> bool:
+            return _filas_utiles(filas_de(p)) >= tc._MIN_FILAS
+
+        orden: list[int] = []
+        for p in sorted(set(paginas_citadas)):
+            for q in [p, *range(p + 1, p + FOLIOS_DESPUES + 1),
+                      *range(p - 1, p - FOLIOS_ANTES - 1, -1)]:
+                if q not in orden:
+                    orden.append(q)
+        inicio = next((q for q in orden if con_tabla(q)), None)
+        if inicio is None:
+            return TablaVerificada([], motivo="sin_tabla")
+        region = {inicio}
+        for paso in (-1, 1):
+            q = inicio + paso
+            # la tabla sigue en las páginas contiguas con al menos una fila (una página con
+            # pocas filas no corta la tabla, como en el lector del paso 3)
+            while _filas_utiles(filas_de(q)) >= 1:
+                region.add(q)
+                q += paso
+        paginas = sorted(region)
+        if any(1 <= q <= n and not es_digital(q) for q in (paginas[0] - 1, paginas[-1] + 1)):
+            return TablaVerificada(paginas, motivo="tabla_no_digital")
+        unidad = next((u for p in paginas if (u := tc._unidad_encabezado(textos.get(p) or ""))),
+                      None)
+        filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad)]
+    indice = vv.documento({k: v for k, v in textos.items()})
+    return TablaVerificada(paginas, comprobar(filas, textos, _tributo_de(indice),
+                                              _pies(textos, paginas)))
+
+
+# ---- grupo completo ----
+
+BLOQUE_TARIFAS = "tarifas.tarifas_actividades_economicas"
+COLUMNAS = ["sha256", "archivo", "folio", "codigo", "actividad", "tarifa_por_mil", "semaforo",
+            "motivo"]
+
+
+def tablas_del_grupo(extracciones_csv: Path, destino: Path) -> Counter:
+    """Tabla verificada de cada documento del CSV de extracción (páginas citadas del bloque de
+    tarifas). Escribe `destino` y devuelve el conteo de filas por semáforo y de documentos por
+    motivo sin tabla. Sin llamadas al modelo."""
+    import csv
+
+    from motor import corpus
+
+    citadas: dict[str, set[int]] = {}
+    archivos: dict[str, str] = {}
+    with open(extracciones_csv, newline="", encoding="utf-8-sig") as fh:
+        for f in csv.DictReader(fh):
+            if f["bloque_key"] != BLOQUE_TARIFAS:
+                continue
+            archivos[f["sha256"]] = f.get("archivo", "")
+            s = citadas.setdefault(f["sha256"], set())
+            p = (f.get("pagina") or "").strip()
+            if f.get("estado") == "ENCONTRADO" and re.fullmatch(r"\d+(\.0+)?", p):
+                s.add(int(float(p)))
+    cuenta: Counter = Counter()
+    filas_csv: list[dict] = []
+    for sha in sorted(citadas):
+        textos = {k: v or "" for k, v in corpus.paginas_con_texto(sha).items()}
+        t = tabla_verificada(corpus.ruta_pdf(sha), sorted(citadas[sha]),
+                             corpus.paginas_digitales(sha), textos)
+        if not t.filas:
+            cuenta[f"documento_{t.motivo}"] += 1
+            continue
+        cuenta["documento_con_tabla"] += 1
+        for f in t.filas:
+            cuenta[f.semaforo] += 1
+            filas_csv.append({"sha256": sha, "archivo": archivos.get(sha, ""), "folio": f.folio,
+                              "codigo": f.codigo, "actividad": f.actividad,
+                              "tarifa_por_mil": f.tarifa_por_mil, "semaforo": f.semaforo,
+                              "motivo": f.motivo})
+    with open(destino, "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLUMNAS)
+        w.writeheader()
+        w.writerows(filas_csv)
+    return cuenta

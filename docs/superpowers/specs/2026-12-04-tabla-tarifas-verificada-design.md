@@ -86,3 +86,24 @@ de cada fila sale del PDF, no del modelo.
 - Tablas partidas entre páginas con la fila cortada: la b debería atraparlas; se miden aparte.
 - Descripción mal limpiada: no cambia el código ni la tarifa, pero el revisor la juzga; si la
   actividad queda irreconocible, la fila es error.
+
+## Calibración en `ajuste` (2026-12-04)
+
+Seis rondas de revisión manual de filas verdes contra el texto del folio. Cada problema se volvió
+una regla con su prueba (`tests/test_tabla_tarifas.py`):
+
+1. Tenza: «5 por mes», «1 por día» (vendedores) leídos como por mil → `fila_unidad_no_por_mil`.
+2. Actividad de la fila vecina en tablas de celdas altas (Zipacón, Barranquilla, Tausa) → la
+   actividad también pasa la segunda lectura: sus palabras están en el tramo de texto plano de su
+   código y empieza con la misma palabra (`fila_actividad_distinta`).
+3. Encabezado de la tabla pegado a la primera fila y títulos en mayúsculas al final → se quitan.
+4. Última fila que arrastra el parágrafo siguiente → corte en «Parágrafo/Artículo» numerado.
+5. Una palabra suelta repetida («actividades») tomada como pie de página → los pies son líneas de
+   dos palabras o más en el borde de la página.
+6. El Roble: el texto plano junta las tarifas de varias filas («3.5 4.0 5.5 10.0») y la tarifa
+   asignada era la de otra fila → el tramo debe tener **un solo** número con forma de tarifa.
+
+Resultado congelado: 24 de 30 documentos con tabla (5 sin tabla con códigos, 1 en página
+escaneada), **3.887 filas verdes** y 1.117 amarillas. Última ronda: 42/42 filas verdes correctas
+(código, actividad y tarifa). Sin interruptor: la tabla va a `tabla_tarifas_<grupo>.csv` y no
+cambia `valores_*`.
