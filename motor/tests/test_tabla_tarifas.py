@@ -84,8 +84,8 @@ def test_tabla_de_otro_tributo_es_amarilla(tmp_path):
                            for f in t.filas)
 
 
-def fc(codigo, desc, tarifas, unidad="por_mil", pagina=1):
-    return FilaCruda(codigo, desc, tarifas, unidad, pagina)
+def fc(codigo, desc, tarifas, unidad="por_mil", pagina=1, agrupacion=()):
+    return FilaCruda(codigo, desc, tarifas, unidad, pagina, agrupacion=tuple(agrupacion))
 
 
 TEXTO = "101 Producción de alimentos 5\n201 Venta de víveres 7\n301 Cafeterías 0,8 %\n401 Bancos 0\n"
@@ -340,3 +340,82 @@ def test_articulo_nuevo_en_la_pagina_de_la_tabla_anula_la_pagina_anterior(tmp_pa
     ruta = _pdf(tmp_path, [["IMPUESTO DE INDUSTRIA Y COMERCIO", "Clase Descripción Tarifa (x 1.000)"],
                            ["ARTÍCULO 41. TARIFAS DE LA SOBRETASA. Son las siguientes:"] + FILAS3])
     assert {m for *_, m in _semaforos(ruta)} == {"fila_sin_unidad"}
+
+
+# ---- columnas vecinas (tipo de actividad y código de agrupación) ----
+
+SANTA_ROSA = ("Comercial\n201\n4711\nComercio al por menor de\nestablecimientos no\n"
+              "especializados.\n6\nComercial\n201\n4721\nComercio al por menor de\n"
+              "productos agrícolas.\n6\nComercial\n203\n4724\nComercio al por menor de\n"
+              "bebidas y tabaco.\n8\nServicios\n304\n9602\nPeluquería y otros\ntratamientos\n7\n")
+
+
+def test_tipo_y_agrupacion_a_la_izquierda_se_quitan():
+    # Santa Rosa de Osos: «Comercial 201» son las columnas de tipo y agrupación, delante del código
+    filas = [fc("4711", "Comercial 201 Comercio al por menor de", ["6"], agrupacion=["201"]),
+             fc("4721", "Comercial 201 Comercio al por menor de", ["6"], agrupacion=["201"]),
+             fc("4724", "Comercio al por menor de Comercial 203", ["8"], agrupacion=["203"]),
+             fc("9602", "Servicios 304 Peluquería y otros", ["7"], agrupacion=["304"])]
+    r = {f.codigo: f for f in comprobar(filas, {1: SANTA_ROSA})}
+    assert all(f.semaforo == VERDE for f in r.values()), [(f.codigo, f.motivo) for f in r.values()]
+    assert r["4711"].actividad == "Comercio al por menor de establecimientos no especializados."
+    assert r["4724"].actividad == "Comercio al por menor de bebidas y tabaco."
+    assert r["9602"].actividad == "Peluquería y otros tratamientos"
+
+
+MUTATA = ("111\nCultivo de cereales\n105\n7\n112\nCultivo de arroz\n105\n7\n"
+          "113\nCultivo de hortalizas\n105\n7\n114\nCultivo de tabaco\n105\n7\n")
+
+
+def test_agrupacion_a_la_derecha_se_quita():
+    # Mutatá: «105» es la columna de agrupación, entre la descripción y la tarifa
+    filas = [fc(c, d, ["7"], agrupacion=["105"]) for c, d in [
+        ("111", "Cultivo de cereales 105"), ("112", "Cultivo de arroz 105"),
+        ("113", "Cultivo de hortalizas 105"), ("114", "Cultivo de tabaco 105")]]
+    r = comprobar(filas, {1: MUTATA})
+    assert [(f.actividad, f.semaforo) for f in r] == [
+        ("Cultivo de cereales", VERDE), ("Cultivo de arroz", VERDE),
+        ("Cultivo de hortalizas", VERDE), ("Cultivo de tabaco", VERDE)]
+
+
+def test_agrupacion_en_medio_de_la_actividad_se_quita():
+    # Miraflores: la celda está centrada y el «302» queda entre las líneas de la descripción
+    filas = [fc("5630", "Expendio de bebidas dentro del 302 establecimiento", ["6"], agrupacion=["302"]),
+             fc("5819", "Otros trabajos de edición", ["5"], agrupacion=["105"])]
+    texto = "5630\nExpendio de bebidas dentro del\n302\nestablecimiento\n6\n5819\nOtros trabajos de edición\n105\n5\n"
+    assert [(f.actividad, f.semaforo) for f in comprobar(filas, {1: texto})] == [
+        ("Expendio de bebidas dentro del establecimiento", VERDE), ("Otros trabajos de edición", VERDE)]
+
+
+def test_numero_que_no_es_de_la_agrupacion_se_queda():
+    filas = [fc("111", "Actividades de la Ley 1559", ["7"]), fc("112", "Cultivo de arroz", ["7"])]
+    texto = "111\nActividades de la Ley 1559\n7\n112\nCultivo de arroz\n7\n"
+    assert comprobar(filas, {1: texto})[0].actividad == "Actividades de la Ley 1559"
+
+
+def test_servicios_sin_columna_de_tipo_se_queda():
+    # «servicios 304» en una sola fila no hace una columna de tipo: solo se quita el número
+    filas = [fc("8010", "Otras actividades de Servicios 304", ["7"], agrupacion=["304"]),
+             fc("8020", "Servicios de seguridad", ["7"], agrupacion=["304"])]
+    texto = "8010\nOtras actividades de Servicios\n304\n7\n8020\nServicios de seguridad\n304\n7\n"
+    assert [f.actividad for f in comprobar(filas, {1: texto})] == [
+        "Otras actividades de Servicios", "Servicios de seguridad"]
+
+
+def test_servicios_al_inicio_sin_agrupacion_se_queda():
+    # «Servicios» es la primera palabra de la actividad si no lo sigue un código de agrupación
+    filas = [fc("8010", "Servicios de vigilancia privada", ["7"]),
+             fc("8020", "Servicios de sistemas de seguridad", ["7"]),
+             fc("8030", "Servicios de detectives", ["7"])]
+    texto = ("8010\nServicios de vigilancia privada\n7\n8020\nServicios de sistemas de seguridad\n7\n"
+             "8030\nServicios de detectives\n7\n")
+    assert [f.actividad for f in comprobar(filas, {1: texto})] == [
+        "Servicios de vigilancia privada", "Servicios de sistemas de seguridad",
+        "Servicios de detectives"]
+
+
+def test_sigla_entre_parentesis_al_final_no_es_titulo():
+    r = comprobar([fc("6531", "Régimen de prima media con prestación definida (RPM) 402", ["10"],
+                      agrupacion=["402"])],
+                  {1: "6531\nRégimen de prima media con prestación definida (RPM)\n402\n10\n"})
+    assert r[0].actividad == "Régimen de prima media con prestación definida (RPM)"

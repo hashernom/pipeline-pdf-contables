@@ -556,3 +556,35 @@ def test_tarifa_cero_vuelve_insegura_su_seccion(ciiu):
                               fc("9602", "Peluquería y otros tratamientos de belleza", ["5"])], ciiu, True)
     assert t.inseguras == {"S"} and "S" not in t.por_seccion and t.motivo == "tarifa_cero"
     assert t.por_seccion["G"] == (Decimal("5"), Decimal("10"))
+
+
+def test_columna_de_agrupacion_repetida_no_es_la_de_codigos(tmp_path):
+    # Mutatá: CÓDIGO | DESCRIPCIÓN | AGRUPACIÓN | TARIFA, con bordes; las filas de título («Pesca»)
+    # no tienen código pero sí agrupación y tarifa. La columna de agrupación («105» en casi todas
+    # las filas) arma filas sin dudas, pero un código que se repite en casi toda la tabla no es un
+    # código de actividad.
+    doc = pymupdf.open()
+    pg = doc.new_page(width=612, height=1008)
+    filas = [("210", "Silvicultura", "105", "7"), ("", "Pesca", "105", "7"),
+             ("311", "Pesca marítima", "105", "7"), ("312", "Pesca de agua dulce", "105", "7"),
+             ("", "Acuicultura", "105", "7"), ("321", "Acuicultura marítima", "104", "5"),
+             ("322", "Acuicultura de agua dulce", "104", "5")]
+    bordes_y = [60, 90] + [90 + 24 * (k + 1) for k in range(len(filas))]
+    for x in (50, 120, 400, 460, 520):
+        pg.draw_line((x, bordes_y[0]), (x, bordes_y[-1]))
+    for y in bordes_y:
+        pg.draw_line((50, y), (520, y))
+    pg.insert_text((470, 80), "X MIL", fontsize=9)
+    for k, (cod, desc, grupo, tar) in enumerate(filas):
+        y0 = bordes_y[k + 1] + 16
+        if cod:
+            pg.insert_text((60, y0), cod, fontsize=9)
+        pg.insert_text((130, y0), desc, fontsize=9)
+        pg.insert_text((410, y0), grupo, fontsize=9)
+        pg.insert_text((480, y0), tar, fontsize=9)
+    doc.save(tmp_path / "grupo.pdf")
+    out = leer_filas(pymupdf.open(tmp_path / "grupo.pdf")[0], 1, "por_mil")
+    con_codigo = [(f.codigo, f.tarifas) for f in out if f.codigo]
+    assert con_codigo == [("210", ["7"]), ("311", ["7"]), ("312", ["7"]), ("321", ["5"]),
+                          ("322", ["5"])]
+    assert [f.agrupacion for f in out if f.codigo] == [("105",), ("105",), ("105",), ("104",), ("104",)]

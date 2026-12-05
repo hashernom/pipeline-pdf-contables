@@ -165,8 +165,8 @@ def sin_titulo_final(actividad: str) -> str:
     palabras = actividad.split()
     if not any(not _mayus(p) and re.search(r"[a-záéíóúñ]", p) for p in palabras):
         return actividad
-    while palabras and _mayus(palabras[-1]):
-        palabras.pop()
+    while palabras and _mayus(palabras[-1]) and not palabras[-1].endswith(")"):
+        palabras.pop()  # una sigla entre paréntesis («(RPM)») es de la actividad, no un título
     return " ".join(palabras)
 
 
@@ -230,6 +230,33 @@ def limpiar_actividad(descripcion: str, codigo: str, pies: list[str] = ()) -> st
     return re.sub(r"\s+\.$", "", t).lstrip(" -–")
 
 
+_TIPO = re.compile(r"^(?:Comercial(?:es)?|Industrial(?:es)?|Servicios?|Financier[oa]s?)$")
+
+
+def sin_agrupacion(actividad: str, agrupacion: tuple, tipo: bool) -> str:
+    """Quita de la actividad la primera aparición de cada valor de la columna de agrupación de la
+    fila («Cultivo de tabaco 105», «… dentro del 302 establecimiento») y, si la tabla tiene columna
+    de tipo, la palabra de tipo pegada delante («Comercial 201 …»)."""
+    p = actividad.split()
+    for valor in agrupacion:
+        if valor in p:
+            j = p.index(valor)
+            ini = j - 1 if tipo and j and _TIPO.match(p[j - 1]) else j
+            p = p[:ini] + p[j + 1:]
+    return " ".join(p)
+
+
+def columna_de_tipo(filas: list[tc.FilaCruda], minimo: int = 3) -> bool:
+    """True si en `minimo` filas o más la agrupación va precedida de una palabra de tipo
+    («Comercial 201», «Servicios 304»): la tabla tiene una columna de tipo de actividad."""
+    n = 0
+    for f in filas:
+        p = f.descripcion.split()
+        n += any(v in p and p.index(v) > 0 and _TIPO.match(p[p.index(v) - 1])
+                 for v in f.agrupacion)
+    return n >= minimo
+
+
 def _pies(textos: dict[int, str], paginas: list[int]) -> list[str]:
     """Encabezados y pies: líneas de dos palabras o más, entre las cuatro primeras o las cuatro
     últimas de la página, que se repiten en dos páginas o más de la región. Una palabra suelta
@@ -256,13 +283,18 @@ def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
             v = _por_mil(f.tarifas[0], f.unidad)
             if v is not None:
                 tarifas_por_codigo.setdefault(f.codigo, set()).add(v)
+    tipo = columna_de_tipo(filas)
+
     salida: list[FilaTabla] = []
     for i, f in enumerate(filas):
         siguiente = next((g.codigo for g in filas[i + 1:] if g.pagina == f.pagina and g.codigo),
                          None)
         seg = segmento(textos.get(f.pagina) or "", f.codigo, siguiente) if f.codigo else None
-        actividad = limpiar_actividad(f.descripcion, f.codigo, pies)
-        amplia = limpiar_actividad(f.descripcion_amplia, f.codigo, pies)
+        def limpiar(texto: str) -> str:
+            return limpiar_actividad(sin_agrupacion(texto, f.agrupacion, tipo), f.codigo, pies)
+
+        actividad = limpiar(f.descripcion)
+        amplia = limpiar(f.descripcion_amplia)
         if seg is not None:
             actividad = sin_encabezado(actividad, seg)
             amplia = sin_encabezado(amplia, seg)
@@ -273,7 +305,7 @@ def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
         if seg is not None and len(tarifas) == 1 and actividad:
             # el texto plano trae la descripción completa antes de la tarifa: si contiene todas las
             # palabras de la del lector y empieza igual, es la misma fila y se usa la completa
-            pre = limpiar_actividad(" ".join(antes_de_la_tarifa(seg, tarifas[0])), f.codigo, pies)
+            pre = limpiar(" ".join(antes_de_la_tarifa(seg, tarifas[0])))
             pre = sin_titulo_final(pre)
             if pre and _palabras(actividad) <= _palabras(pre) and \
                     _primera(pre.split()) == _primera(actividad.split()):

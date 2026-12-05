@@ -75,6 +75,9 @@ class FilaCruda:
     y: float = field(default=0.0, compare=False)
     # descripción con las palabras ambiguas entre dos filas: solo para compararla con la oficial
     descripcion_amplia: str = field(default="", compare=False)
+    # valores de una columna de agrupación («105», «201») a la altura de la fila: el lector los deja
+    # en la descripción y la tabla verificada los quita
+    agrupacion: tuple = field(default=(), compare=False)
 
 
 # Una palabra que puede ser una tarifa: número, con unidad pegada o no ("10X1.000", "0,7%").
@@ -274,11 +277,15 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
         unidades: list[str | None] = [None for _ in col_cod]
         desc: list[list[tuple]] = [[] for _ in col_cod]
         desc_amplia: list[list[tuple]] = [[] for _ in col_cod]
+        agrup: list[list[str]] = [[] for _ in col_cod]
         huerfanas: list[int] = []
         for i, w in enumerate(palabras):
             if i in en_col_cod:
                 continue
             ks = filas_de(i)
+            if i in rechazadas:
+                for k in ks:
+                    agrup[k].append(w[4])
             if i in en_col_tar and not ks:
                 if not _NO_APLICA.match(w[4]):
                     huerfanas.append(i)
@@ -302,7 +309,7 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
                 return " ".join(w[4] for w in sorted(ws, key=lambda w: (round(w[1]), w[0])))
             filas.append(FilaCruda(palabras[ic][4], texto(desc[k]), tarifas[k],
                                    (unidades[k] or unidad_pag) if tarifas[k] else None, numero,
-                                   palabras[ic][1], texto(desc_amplia[k])))
+                                   palabras[ic][1], texto(desc_amplia[k]), tuple(agrup[k])))
         for i in huerfanas:  # tarifa sin código: posible fila genérica (R18); la validación bloquea
             w = palabras[i]
             linea = [p for p in palabras if p[5:7] == w[5:7] and p is not w]
@@ -313,10 +320,24 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
     # Columnas candidatas de códigos: la de clases (4 cifras), la de grupos (3) y la mayor de
     # cualquiera. Se queda la que arma las filas con menos dudas (filas sin una sola tarifa y
     # tarifas huérfanas); a igualdad, la de clases. La validación posterior sigue siendo todo o nada.
-    def cluster(largo: int | None) -> list[int]:
-        cs = [i for i in codigos if largo is None or len(_COD.match(palabras[i][4]).group(1)) == largo]
-        return _cluster_mayor(cs, bordes, _TOL_COLUMNA_COD)
+    def repetida(col: list[int]) -> bool:
+        """Columna de agrupación o tipo («105» en casi todas las filas): sus valores se repiten,
+        los de una columna de códigos de actividad casi nunca."""
+        return len({palabras[i][4] for i in col}) * 2 < len(col)
 
+    def cluster(largo: int | None) -> list[int]:
+        """La columna mayor de códigos de ese largo que no sea de valores repetidos: una columna de
+        agrupación se descarta y se busca la siguiente."""
+        cs = [i for i in codigos if largo is None or len(_COD.match(palabras[i][4]).group(1)) == largo]
+        while True:
+            col = _cluster_mayor(cs, bordes, _TOL_COLUMNA_COD)
+            if not col or not repetida(col):
+                return col
+            fuera = set(col)
+            rechazadas.update(fuera)
+            cs = [i for i in cs if i not in fuera]
+
+    rechazadas: set[int] = set()
     candidatos: list[list[int]] = []
     for col in (cluster(4), cluster(3), cluster(None)):
         if len(col) >= _MIN_FILAS and sorted(col) not in [sorted(c) for c in candidatos]:
