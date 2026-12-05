@@ -1,7 +1,8 @@
 # Tabla de tarifas verificada fila por fila (Hito 3, camino B)
 
-Fecha: 2026-12-04 (ronda 3: 2026-12-05). Estado: **medida y aceptada**. Vigente:
-`tabla-tarifas-v3.1` (columnas de agrupación, ver «Ronda 3»). Antes: `tabla-tarifas-v2` (unidad de
+Fecha: 2026-12-04 (rondas 3 y 4: 2026-12-05). Estado: **medida y aceptada**. Vigente:
+`tabla-tarifas-v4` (orden en el texto plano, ver «Ronda 4»). Antes: `tabla-tarifas-v3.1` (columnas
+de agrupación, ver «Ronda 3»). Antes: `tabla-tarifas-v2` (unidad de
 la tabla). Antes: `tabla-tarifas-v1` (commit f2074eb). Diseño: `docs/superpowers/specs/2026-12-04-tabla-tarifas-verificada-design.md`.
 
 ## Qué es
@@ -187,14 +188,81 @@ miró una vez antes de la versión final, aunque sin revisar ningún verde.
 Además, unas 700 filas que ya eran verdes quedaron con la actividad limpia: sin el número de
 agrupación y con la sigla recuperada.
 
+## Ronda 4: orden en el texto plano (`tabla-tarifas-v4`)
+
+**Problema.** `fila_orden_distinto` era el primer motivo de amarillo en `nuevos` (443 filas) y en
+`ajuste` (299). La segunda lectura pedía que, entre el código de la fila y el siguiente, el texto
+plano trajera un solo número con forma de tarifa y que fuera el de la fila. En unas 400 de las 443
+filas había más de un número, y la tarifa de la fila era uno de ellos. Los otros eran:
+
+- el número de un título de la clasificación: «7 División 06. Extracción de petróleo…» (Támesis,
+  Entrerríos);
+- el multiplicador de la unidad: «7 X 1.000» se lee como 7 y 1 (Chinú, Sucre);
+- el título del grupo del código siguiente: «7 52 Extracción de carbón lignito» antes del 520
+  (Fusagasugá);
+- la tarifa de una fila sin código del mismo valor: «…silvicultura 105 7 Pesca y acuicultura Pesca
+  105 7» (Mutatá, título de grupo con tarifa; Miraflores, fila «SD»).
+
+**Regla (v4, diseñada con `nuevos` y `ajuste`).**
+
+1. No cuentan como tarifa: el número después de «División», «Grupo», «Sección» o «Clase»; el «1.000»
+   (o «1000», «mil») después de «x» o «por»; y, solo después de la primera tarifa del tramo, un
+   número de dos cifras que es el comienzo del código siguiente y va seguido de palabras.
+2. La fila pasa si queda al menos un número y **todos valen lo mismo que la tarifa de la fila**.
+   Si el texto plano trae tarifas distintas en el tramo, no se sabe cuál es la de la fila y sigue
+   amarilla. Si todas valen lo mismo, la de la fila es esa, sea cual sea. Es igual de exigente que
+   antes frente a un error del lector: si el lector hubiera tomado la tarifa de otra fila, la
+   verdadera aparecería en el tramo con otro valor.
+
+Se probó primero exigir, además, las tarifas de las filas sin código que el lector arma entre las
+dos. Se descartó en el diseño: esas filas a veces son pies de página («Página 26 de…») con números
+que no son tarifas, y se perdían 33 verdes en `nuevos`.
+
+Cambia una prueba vieja: «201 Venta de víveres del decreto 7 de 2001 7» con tarifa 7 antes era
+ambiguo; ahora pasa, porque los dos números valen 7. El caso con dos valores distintos sigue
+amarillo.
+
+**Medición.** Regla congelada en el commit c656e76 (tag `tabla-tarifas-v4`) antes de recalcular
+`nuevos2`.
+
+- **Sin pérdidas:** en los tres grupos no se pierde ningún verde ni cambia ninguna actividad.
+- **Medición limpia en `nuevos2`:** las 84 filas que pasaron a verde (Socorro 51, Cajamarca 17,
+  Casabianca 14, Panqueba 1, Galán 1), todas, con dos revisores ciegos en dos lotes cada uno.
+  Resultado: **84/84** confirmadas por los dos (Wilson ≥ 95,6 %).
+- **Control en `nuevos` y `ajuste`** (no limpio, porque son los grupos del diseño): 47 filas, hasta
+  3 por documento. Resultado: **47/47** (Wilson ≥ 92,4 %). 46 las confirman los dos. En una
+  (Miraflores, 5519, folio 39) un revisor anotó la actividad de la fila 5630, dos renglones más
+  abajo. Se adjudicó con la imagen: el programa tiene razón («Los centros de convenciones. (ley
+  1558 de 2012)», 6 por mil). El Roble trae cuatro columnas por tamaño de empresa; en las filas que
+  pasaron a verde las cuatro valen lo mismo, y los dos revisores las dieron por buenas.
+- Listas y decisiones: `motor/catalogo/revision_tabla_orden_{n2,ctl}.csv`,
+  `decisiones_tabla_orden_n2_{A1,A2,B1,B2}.csv`, `decisiones_tabla_orden_ctl_{A,B}.csv` y
+  `adjudicacion_tabla_orden_ctl.csv`. Las muestras salen de `revision_tabla.py armar … --base v31`.
+
+**Cobertura v4:**
+
+| Grupo | Filas | Verdes v3.1 | Verdes v4 | % v4 |
+|---|---|---|---|---|
+| `ajuste` | 5.004 | 3.896 | 4.102 | 82,0 % |
+| `nuevos` | 7.434 | 4.629 | **4.933** | 66,4 % |
+| `nuevos2` | 3.842 | 2.135 | 2.219 | 57,8 % |
+
+Detalle de forma que no cambia la cifra: en San Antonio (`ajuste`) y Cajamarca (`nuevos2`) la
+actividad empieza con la agrupación «101-02» (con guion). Ya pasaba antes en filas verdes; queda
+para una ronda de limpieza.
+
 ## Límites y pendientes
 
 - **Unidad:** hecha en la v2 (ver arriba). Quedan amarillas por falta de unidad 1.429 filas en
   `nuevos` y 902 en `nuevos2`, de tablas que no dicen la unidad en ningún lado.
 - **Columnas de agrupación y tipo:** hechas en la v3.1 (ver arriba).
-- **Motivos de amarillo que siguen** (v3.1): en `nuevos`, `fila_orden_distinto` 443,
-  `fila_sin_codigo` 441 y `fila_varias_tarifas` 126; en `nuevos2`, `fila_sin_codigo` 245,
-  `fila_orden_distinto` 193 y `fila_codigo_repetido` 127.
+- **Orden en el texto plano:** hecho en la v4 (ver arriba). Quedan 124 filas en `nuevos`, sobre
+  todo tramos con tarifas distintas (filas que el lector no arma, como el 1083 de Páez) y última
+  fila de la página seguida de parágrafos con números.
+- **Motivos de amarillo que siguen** (v4): en `nuevos`, `fila_sin_unidad` 1.429, `fila_sin_codigo`
+  441, `fila_varias_tarifas` 126 y `fila_orden_distinto` 124; en `nuevos2`, `fila_sin_codigo` 245,
+  `fila_codigo_repetido` 127 y `fila_actividad_distinta` 115; en `ajuste`,
+  `fila_actividad_distinta` 215 y `fila_sin_codigo` 160.
 - **Tarifa 0 y «N/A»** quedan amarillas (convención sin experto).
 - **«mensual»** junto a la tarifa: marcado para un experto (ver arriba).
 - `prueba` no se tocó.
