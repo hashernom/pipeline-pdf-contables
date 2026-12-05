@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pymupdf
 
-from motor.tabla_tarifas import (AMARILLO, VERDE, comprobar, limpiar_actividad,
+from motor.tabla_tarifas import (AMARILLO, VERDE, comprobar, limpiar_actividad, pie_de_pagina,
                                  tarifa_en_orden, tabla_verificada)
 from motor.tarifas_ciiu import FilaCruda
 
@@ -467,3 +467,69 @@ def test_titulo_de_grupo_con_la_misma_tarifa_no_es_ambiguo():
     assert not tarifa_en_orden(texto, "240", "311", "7", "por_mil")
     # sin ningún número con forma de tarifa tampoco
     assert not tarifa_en_orden("240 Servicios 105\n311 Pesca 7", "240", "311", "7", "por_mil")
+
+
+def _paginas(cuerpo: dict[int, str], arriba: str = "", abajo: str = "", n: int = 4) -> dict[int, str]:
+    """Páginas 1..n con membrete y pie (`{p}` se cambia por el número de la página)."""
+    return {p: "\n".join(x for x in (arriba.format(p=p), cuerpo.get(p, "Texto del acuerdo"),
+                                     abajo.format(p=p)) if x)
+            for p in range(1, n + 1)}
+
+
+def test_pie_de_pagina_se_quita_de_la_tabla():
+    # Silvania: «Página 18 de 64» al pie; el lector arma una fila sin código con «64»
+    textos = _paginas({2: "101 Producción de alimentos 5\n201 Venta de víveres 7"},
+                      arriba="CONCEJO MUNICIPAL DE SILVANIA", abajo="Página {p} de 64")
+    es_pie = pie_de_pagina(textos)
+    assert es_pie(2, "Página 2 de", ["64"])
+    assert es_pie(2, "Página de 64", ["2"])
+    filas = [fc("101", "Producción de alimentos", ["5"], pagina=2),
+             fc("201", "Venta de víveres", ["7"], pagina=2),
+             fc("", "Página 2 de", ["64"], pagina=2)]
+    r = comprobar(filas, textos, es_pie=es_pie)
+    assert [f.codigo for f in r] == ["101", "201"]
+    assert r[0].semaforo == VERDE
+    # sin `es_pie` la fila del pie sigue saliendo, amarilla
+    assert [f.motivo for f in comprobar(filas, textos)][-1] == "fila_sin_codigo"
+
+
+def test_membrete_largo_tambien_cuenta():
+    # Guateque: el pie de la tabla va en la octava línea por el membrete
+    arriba = "SECRETARIA\nGESTION\nREGISTRO\nCONCEJO\nSISTEMA\nVERSION\nFECHA\nACUERDO No. 22 DE 2017 página {p}"
+    es_pie = pie_de_pagina(_paginas({}, arriba=arriba))
+    assert es_pie(3, "ACUERDO No. 22 DE 2017 página", ["3"])
+
+
+def test_fila_sin_codigo_que_no_es_pie_se_queda():
+    textos = _paginas({2: "Demás actividades 10\nOtra cosa"}, abajo="Página {p} de 64")
+    es_pie = pie_de_pagina(textos)
+    assert not es_pie(2, "Demás actividades", ["10"])
+    r = comprobar([fc("", "Demás actividades", ["10"], pagina=2)], textos, es_pie=es_pie)
+    assert [f.motivo for f in r] == ["fila_sin_codigo"]
+
+
+def test_linea_repetida_en_dos_paginas_no_es_pie():
+    # una tabla copiada dos veces en el acuerdo no es un pie
+    textos = _paginas({1: "Agremiaciones 10 por mil", 2: "Agremiaciones 10 por mil"})
+    assert not pie_de_pagina(textos)(1, "Agremiaciones por mil", ["10"])
+
+
+def test_celda_de_tarifa_repetida_no_es_pie():
+    # Páez y Mutatá: «7 X 1000» o «7» sueltos al borde de varias páginas son celdas de la tabla
+    textos = _paginas({}, abajo="7 X 1000")
+    assert not pie_de_pagina(textos)(2, "X 1000", ["7"])
+    textos = _paginas({}, abajo="7")
+    assert not pie_de_pagina(textos)(2, "", ["7"])
+
+
+def test_numero_de_pagina_suelto_solo_si_sigue_la_numeracion():
+    # Santa Rosa de Osos: «37», «38», «39» al pie de las páginas seguidas
+    textos = _paginas({}, abajo="{p}")
+    assert pie_de_pagina(textos)(2, "", ["2"])
+    # Mutatá: «7» y «8» al pie de dos páginas seguidas son tarifas, no numeración
+    textos = {36: "Texto\n7", 37: "Texto\n7", 38: "Texto\n8", 39: "Texto\n8"}
+    assert not pie_de_pagina(textos)(37, "", ["7"])
+    assert not pie_de_pagina(textos)(38, "", ["8"])
+    # Santa Bárbara: tarifas 4, 5, 6 al pie de tres páginas seguidas imitan una numeración
+    textos = {25: "Texto\n4", 26: "Texto\n5", 27: "Texto\n6"}
+    assert not pie_de_pagina(textos)(26, "", ["5"])

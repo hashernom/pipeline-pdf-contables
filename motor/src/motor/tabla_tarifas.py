@@ -301,12 +301,64 @@ def _pies(textos: dict[int, str], paginas: list[int]) -> list[str]:
     return [l for l, n in cuenta.items() if n >= 2]
 
 
+_BORDE = 10  # líneas del membrete o del pie que se miran arriba y abajo de cada página
+_UNIDADES = {"x", "por", "mil", "mensual", "anual", "bimestral", "diario"}
+
+
+def _fichas(texto: str) -> list[str]:
+    return re.findall(r"[a-zñ]+|\d+", texto_busqueda(texto))
+
+
+def pie_de_pagina(textos: dict[int, str]):
+    """`es_pie(pagina, descripcion, tarifas)`: True si una fila sin código es un membrete o un pie
+    de página. Sale de una línea entre las diez primeras o las diez últimas de la página que se
+    repite en tres páginas o más (cambiando sus números) y tiene alguna palabra que no es de
+    unidades («Página 18 de 64», «ACUERDO No. 22 DE 2017», «Versión: 01»); todas las palabras y
+    números de la fila tienen que estar en ella. Un número suelto («37») solo es el número de la
+    página si es el folio y en tres páginas seguidas el borde trae el folio. Una celda de
+    tarifa («7 X 1000», «7») repetida al borde de varias páginas no es un pie."""
+    bordes: dict[int, list[str]] = {}
+    cuenta: Counter = Counter()
+    for p, texto in textos.items():
+        lineas = [l.strip() for l in (texto or "").splitlines() if l.strip()]
+        bordes[p] = lineas[:_BORDE] + lineas[-_BORDE:]
+        cuenta.update({re.sub(r"\d+", "#", texto_busqueda(l)) for l in bordes[p]})
+
+    def numeros(p: int) -> set[int]:
+        return {int(l) for l in bordes.get(p, []) if re.fullmatch(r"\d{1,4}", l)}
+
+    def numerada(p: int, v: int) -> bool:
+        # solo la numeración igual al folio: con otra, tarifas que suben de página en página
+        # (4, 5, 6 en Santa Bárbara) la imitan
+        return v == p and any(all(q in numeros(q) for q in range(a, a + 3))
+                              for a in (p - 2, p - 1, p))
+
+    def es_pie(pagina: int, descripcion: str, tarifas: list[str]) -> bool:
+        palabras = _fichas(descripcion)
+        numeros_fila = [n for t in tarifas for n in _fichas(t)]
+        if not palabras:
+            return (len(tarifas) == 1 and re.fullmatch(r"\d{1,4}", tarifas[0].strip()) is not None
+                    and numerada(pagina, int(tarifas[0])))
+        fila = set(palabras + numeros_fila)
+        for l in bordes.get(pagina, []):
+            fichas = _fichas(l)
+            if (cuenta[re.sub(r"\d+", "#", texto_busqueda(l))] >= 3
+                    and any(len(w) >= 2 and w.isalpha() and w not in _UNIDADES for w in fichas)
+                    and fila <= set(fichas)):
+                return True
+        return False
+
+    return es_pie
+
+
 # ---- comprobación de las filas ----
 
 def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
-              tributo_de: "callable | None" = None, pies: list[str] = ()) -> list[FilaTabla]:
+              tributo_de: "callable | None" = None, pies: list[str] = (),
+              es_pie: "callable | None" = None) -> list[FilaTabla]:
     """Semáforo de cada fila. `tributo_de(folio, codigo)` da el tributo ajeno de la línea del
-    código (None si es del ICA o no se sabe)."""
+    código (None si es del ICA o no se sabe). `es_pie` (de `pie_de_pagina`): las filas sin código
+    que son membretes o pies de página no salen en la tabla."""
     tarifas_por_codigo: dict[str, set[Decimal]] = {}
     for f in filas:
         if f.codigo and len(f.tarifas) == 1 and f.unidad:
@@ -317,6 +369,8 @@ def comprobar(filas: list[tc.FilaCruda], textos: dict[int, str],
 
     salida: list[FilaTabla] = []
     for i, f in enumerate(filas):
+        if not f.codigo and es_pie is not None and es_pie(f.pagina, f.descripcion, f.tarifas):
+            continue
         siguiente = next((g.codigo for g in filas[i + 1:] if g.pagina == f.pagina and g.codigo),
                          None)
         seg = segmento(textos.get(f.pagina) or "", f.codigo, siguiente) if f.codigo else None
@@ -467,7 +521,7 @@ def tabla_verificada(pdf: Path, paginas_citadas: list[int], digitales: set[int] 
                 filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad, cinco_cifras=True)]
     indice = vv.documento({k: v for k, v in textos.items()})
     return TablaVerificada(paginas, comprobar(filas, textos, _tributo_de(indice),
-                                              _pies(textos, paginas)))
+                                              _pies(textos, paginas), pie_de_pagina(textos)))
 
 
 # ---- grupo completo ----

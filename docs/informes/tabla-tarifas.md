@@ -1,7 +1,8 @@
 # Tabla de tarifas verificada fila por fila (Hito 3, camino B)
 
-Fecha: 2026-12-04 (rondas 3 a 5: 2026-12-05). Estado: **medida y aceptada**. Vigente:
-`tabla-tarifas-v5` (códigos de 5 cifras, ver «Ronda 5»). Antes: `tabla-tarifas-v4` (orden en el
+Fecha: 2026-12-04 (rondas 3 a 5 y limpieza: 2026-12-05). Estado: **medida y aceptada**. Vigente:
+`tabla-tarifas-v5.1` (v5 sin membretes ni pies de página en la lista, ver «Limpieza»; el verde es
+el de la v5). Antes: `tabla-tarifas-v5` (códigos de 5 cifras, ver «Ronda 5»). Antes: `tabla-tarifas-v4` (orden en el
 texto plano, ver «Ronda 4»). Antes: `tabla-tarifas-v3.1` (columnas
 de agrupación, ver «Ronda 3»). Antes: `tabla-tarifas-v2` (unidad de
 la tabla). Antes: `tabla-tarifas-v1` (commit f2074eb). Diseño: `docs/superpowers/specs/2026-12-04-tabla-tarifas-verificada-design.md`.
@@ -304,6 +305,46 @@ Las filas sin código que quedan son casi todas pies de página y títulos de gr
 verde, pero ensucian la lista que verá el estudiante: quitarlas de la ficha es una limpieza
 pendiente.
 
+## Limpieza: membretes y pies de página (`tabla-tarifas-v5.1`)
+
+**Problema.** El lector arma filas sin código con el membrete o el pie de la página: «Página 18
+de 57» sale como una fila «Página de 57» con tarifa 18; «FECHA: ABRIL 28» como «ABRIL» con 28;
+el número de página suelto «37» como una fila vacía con tarifa 37. Son amarillas y no tocan el
+verde, pero el estudiante las vería en la lista.
+
+No todas las filas sin código son basura: hay segundas tablas sin códigos (Jericó, Taraira, La
+Victoria: «x 1000» con tarifas 5, 8, 10), títulos de grupo con tarifa (Mutatá: «Pesca 105 7») y
+celdas de tarifa sueltas al borde de la página. Esas se quedan, amarillas.
+
+**Regla (diseñada con `nuevos` y `ajuste`).** Una fila sin código sale de la lista solo si se
+prueba que es membrete o pie:
+
+- tiene alguna palabra, y todas sus palabras y números están en una línea de las diez primeras o
+  las diez últimas de la página que se repite (con otros números) en tres páginas o más del
+  documento y tiene una palabra que no es de unidades («Página 18 de 57», «Versión: 01»,
+  «ACUERDO No. 22 DE 2017 página 26», la dirección de la alcaldía). «7 X 1000» o «6 por mil»
+  repetidos al borde de varias páginas son celdas de la tabla y no cuentan;
+- o es solo un número igual al folio, y en tres páginas seguidas el borde trae el folio.
+
+Con la primera versión, un número suelto contaba si seguía cualquier numeración en tres páginas
+seguidas. Se descartó: en Mutatá (8, 9, 10) y Santa Bárbara (4, 5, 6) las tarifas suben de página
+en página e imitan una numeración. Por eso solo vale la numeración igual al folio.
+
+**Comprobación.** La regla no cambia ninguna fila con código: en los tres grupos las filas con
+código son idénticas a las de la v5, y el verde también (4.173, 5.069 y 2.376 filas). Se listaron
+todas las filas quitadas con la línea de la página que las respalda. En `nuevos2`, que no se usó
+para diseñar, salen 39, todas pies o membretes: Moniquirá «Página N de 13» (13), Casabianca
+«ABRIL 28» y número de página (22), Guateque «ACUERDO No. 22 DE 2017 página N» (2), la dirección
+de Capitanejo (1) y el número de página de Cajamarca (1).
+
+| Grupo | Filas v5 → v5.1 | Sin código v5 → v5.1 | Quitadas | Verdes (sin cambio) | % verde v5.1 |
+|---|---|---|---|---|---|
+| `ajuste` | 5.004 → 5.001 | 97 → 94 | 3 | 4.173 | 83,4 % |
+| `nuevos` | 7.433 → 7.273 | 308 → 148 | 160 | 5.069 | 69,7 % |
+| `nuevos2` | 3.865 → 3.826 | 116 → 77 | 39 | 2.376 | 62,1 % |
+
+El porcentaje de verde sube solo porque la lista tiene menos filas: no hay filas verdes nuevas.
+
 ## Límites y pendientes
 
 - **Unidad:** hecha en la v2 (ver arriba). Quedan amarillas por falta de unidad 1.429 filas en
@@ -313,12 +354,14 @@ pendiente.
   todo tramos con tarifas distintas (filas que el lector no arma, como el 1083 de Páez) y última
   fila de la página seguida de parágrafos con números.
 - **Códigos de 5 cifras:** hechos en la v5 (ver arriba).
-- **Pies de página y títulos de grupo** que el lector toma por filas sin código: quitarlos de la
-  lista (limpieza, no cambia el verde).
-- **Motivos de amarillo que siguen** (v5): en `nuevos`, `fila_sin_unidad` 1.429, `fila_sin_codigo`
-  308, `fila_varias_tarifas` 128 y `fila_orden_distinto` 117; en `nuevos2`, `fila_sin_unidad` 902,
-  `fila_codigo_repetido` 129, `fila_sin_codigo` 116 y `fila_actividad_distinta` 115; en `ajuste`,
-  `fila_actividad_distinta` 217 y `fila_sin_tarifa` 130.
+- **Membretes y pies de página:** quitados en la v5.1 (ver arriba). Las filas sin código que
+  quedan (148 en `nuevos`, 77 en `nuevos2`) son títulos de grupo, segundas tablas sin códigos y
+  celdas sueltas: se quedan amarillas porque pueden traer información.
+- **Motivos de amarillo que siguen** (v5.1): en `nuevos`, `fila_sin_unidad` 1.429,
+  `fila_sin_codigo` 148, `fila_varias_tarifas` 128 y `fila_orden_distinto` 117; en `nuevos2`,
+  `fila_sin_unidad` 902, `fila_codigo_repetido` 129, `fila_actividad_distinta` 115 y
+  `fila_orden_distinto` 82; en `ajuste`, `fila_actividad_distinta` 217, `fila_sin_tarifa` 130 y
+  `fila_varias_tarifas` 102.
 - **Tarifa 0 y «N/A»** quedan amarillas (convención sin experto).
 - **«mensual»** junto a la tarifa: marcado para un experto (ver arriba).
 - `prueba` no se tocó.
