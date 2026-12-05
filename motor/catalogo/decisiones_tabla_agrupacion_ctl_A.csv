@@ -1,0 +1,51 @@
+item_id,actividad,tarifa_por_mil,decision,nota
+T001,Régimen de ahorro individual (RAI),5,valor,Sutatausa: encabezado Tarifa Por Mil
+T002,Régimen de ahorro individual (RAI),5,valor,"Guatapé: sin encabezado en el folio; cifra sola, plausible por mil"
+T003,"contratistas de estudios, diseños, consultoría",10,valor,San Rafael: 346 es la 2a columna (código de entidad); celda dice 10 x mil
+T004,"transporte de material de mina, cantera, mármol, caliza y materiales para la construcción y ensamblajes",10,valor,San Rafael: 344 en 2a columna; celda 10 x mil
+T005,Producción de gas; distribución de combustibles gaseosos por tuberías.,10,valor,Encabezado MILAJE
+T006,Fabricación de otros tipos de maquinaria y equipo de uso general n.c.p.,7,valor,Encabezado MILAJE
+T007,"Fabricación de calzado de cuero y piel, con cualquier tipo de suela.",7,valor,Encabezado MILAJE
+T008,Bancos comerciales,5,valor,Encabezado MILAJE
+T009,"Fotocopiado, preparación de documentos y otras actividades especializadas de apoyo a oficina.",7,valor,Encabezado MILAJE
+T010,Fabricación de otros tipos de equipo de transporte n.c.p.,7,valor,"Fila al tope del folio, encabezado MILAJE en la tabla siguiente del mismo folio y misma tabla continua"
+T011,Actividades de telecomunicación satelital.,10,valor,Encabezado MILAJE
+T012,"Comercio al por menor de otros productos alimenticios n.p.c., en establecimientos especializados",7,valor,Encabezado MILAJE
+T013,Régimen de ahorro individual (RAI),5,valor,Sibaté: TARIFA POR MIL.
+T014,Recuperación de materiales,10,valor,10 por mil en la celda
+T015,Peluquería y otros tratamientos de belleza,6,valor,6 por mil en la celda
+T016,Publicidad,10,valor,10 por mil
+T017,Actividades de grabación de sonido y edición de música,6,valor,6 por mil
+T018,Actividades de fotografía,10,valor,10 por mil
+T019,Extracción de petróleo crudo,5,valor,5 por mil
+T020,Actividades de atención residencial medicalizada de tipo general,10,valor,10 por mil
+T021,Actividades de juegos de azar y apuestas,10,valor,10 por mil
+T022,Actividades auxiliares de la administración financiera.,8,valor,Marsella: unidad TARIFA POR MIL en encabezado de servicios (folio 30)
+T023,"Comercio al por menor de periódicos, materiales y artículos de papelería y escritorio.",8,valor,Marsella: encabezado POR MIL en folio 28/30
+T024,Fabricación de maquinaria agropecuaria y forestal,7,valor,Marsella: TARIFA x MIL en encabezado de la tabla industrial
+T025,Elaboración de productos de molinería,6,valor,Marsella: TARIFA x MIL
+T026,Actividades relacionadas con base de datos.,8,valor,Marsella: TARIFA POR MIL en tabla de servicios
+T027,Comercialización de energía eléctrica,8,valor,"Marsella: comerciales, TARIFA POR MIL; 4010 también aparece como distribución de energía eléctrica en folio 31 (otra fila)"
+T028,"Comercio al por menor de leche, productos lácteos y huevos.",8,valor,Marsella: TARIFA POR MIIL
+T029,"Fabricación de pinturas, barnices y revestimientos similares, tintas para impresión y masillas",7,valor,Marsella
+T030,Régimen de prima media con prestación definida (RPM),5,valor,Mutatá: encabezado Tarifa (x 1.000) en folio 28
+T031,Trilla de café,4.5,valor,Mutatá
+T032,Enseñanza cultural,5,valor,Mutatá
+T033,Fabricación de equipo de elevación y manipulación,7,valor,Mutatá
+T034,"Fabricación de cuerdas, cordeles, cables, bramantes y redes",4.5,valor,Mutatá
+T035,Extracción de petróleo crudo,7,valor,Mutatá: código 610 sin cero inicial
+T036,Instalación especializada de maquinaria y equipo industrial,8,valor,Mutatá
+T037,Otros tipos de educación n.c.p.,5,valor,Mutatá
+T038,Régimen de ahorro individual (RAI),10,valor,Silvania: TARIFA X1000
+T039,Régimen de ahorro individual (RAI),10,valor,Vegachí: TARIFA X 1000
+T040,Régimen de ahorro individual (RAI),8,valor,Chimá: celda 8x1000
+T041,Régimen de ahorro individual (RAI),5,valor,Cisneros: celda 5 por mil
+T042,régimen de ahorro individual (RAI),5,valor,Galán 2021: unidad por encabezado «Tarifa por mil» (folio 78)
+T043,Fabricación de productos de la refinación del petróleo,7,valor,Sucre: columna Tarifa por mil en encabezado de la tabla
+T044,"Comercio al por mayor de combustibles sólidos, líquidos, gaseosos y productos conexos",10,valor,Sucre
+T045,Actividades de las compañías de financiamiento,5,valor,Sucre: fila partida entre folios 78 y 79; tarifa 5.0 en folio 78; TARIFA POR MIL
+T046,Peluquería y otros tratamientos de belleza,7,valor,Sucre
+T047,Reparación de calzado y artículos de cuero,7,valor,Sucre
+T048,Actividades de las corporaciones financieras,5,valor,Sucre
+T049,Pompas fúnebres y actividades relacionadas,9,valor,Sucre
+T050,"Comercio al por menor de libros, periódicos, materiales y artículos de papelería y escritorio, en establecimientos especializados",6,valor,Sucre

@@ -1,7 +1,8 @@
 # Tabla de tarifas verificada fila por fila (Hito 3, camino B)
 
-Fecha: 2026-12-04. Estado: **medida y aceptada**. Vigente: `tabla-tarifas-v2` (unidad de la tabla, ver
-al final). Antes: `tabla-tarifas-v1` (commit f2074eb). Diseño: `docs/superpowers/specs/2026-12-04-tabla-tarifas-verificada-design.md`.
+Fecha: 2026-12-04 (ronda 3: 2026-12-05). Estado: **medida y aceptada**. Vigente:
+`tabla-tarifas-v3.1` (columnas de agrupación, ver «Ronda 3»). Antes: `tabla-tarifas-v2` (unidad de
+la tabla). Antes: `tabla-tarifas-v1` (commit f2074eb). Diseño: `docs/superpowers/specs/2026-12-04-tabla-tarifas-verificada-design.md`.
 
 ## Qué es
 
@@ -121,13 +122,79 @@ pasaron a verde.
 **Anotado por los revisores, sin error:** en Siachoque el encabezado dice «Tarifa mensual» y la
 celda «6 por mil.». Es el mismo caso de «mensual» que La Victoria: queda marcado para un experto.
 
+## Ronda 3: columnas de agrupación y tipo (`tabla-tarifas-v3`, `v3.1`)
+
+**Problema.** Algunas tablas traen, además del código y la descripción, una columna de agrupación
+(un número que se repite en muchas filas, como «105» o «201») y a veces una de tipo («Comercial»,
+«Servicios»):
+
+- **Mutatá** (`nuevos`): CÓDIGO | DESCRIPCIÓN | AGRUPACIÓN | TARIFA. En la mayoría de los folios el
+  lector tomaba la columna «105» como la de códigos, porque arma filas sin dudas (las filas de
+  título también tienen agrupación y tarifa). 514 filas quedaban amarillas por `fila_orden_distinto`.
+  En el folio 29, donde sí acertaba, la actividad arrastraba el «105» al final.
+- **Santa Rosa de Osos** (`nuevos`): TIPO | AGRUPACIÓN | CÓDIGO | DESCRIPCIÓN | MILAJE. La actividad
+  empezaba con «Comercial 201», y 127 filas quedaban amarillas por `fila_actividad_distinta`.
+- **Miraflores** (`nuevos`): la celda está centrada y el número de agrupación quedaba en medio de la
+  actividad («… dentro del 302 establecimiento») o al final.
+
+**Arreglo** (sin modelo, en `tarifas_ciiu.leer_filas` y `tabla_tarifas.comprobar`):
+
+1. Una columna de códigos cuyos valores se repiten (menos de la mitad son distintos) se descarta
+   **si hay otra columna de códigos que no se repite**. En ese caso sus valores quedan anotados como
+   la agrupación de cada fila. Si no hay otra, se queda como antes: en Guateque y Bolívar los códigos
+   son grupos de tarifa, y las filas siguen en amarillo por código repetido.
+2. La tabla verificada quita de la actividad el valor de agrupación de la fila, esté donde esté, y la
+   palabra de tipo pegada delante cuando la tabla tiene columna de tipo (tres filas o más con
+   «Comercial 201», «Servicios 304», etc.).
+3. Una sigla entre paréntesis al final («(RPM)», «(RAI)») ya no se confunde con un título en
+   mayúsculas. Antes se borraba en una docena de documentos.
+
+Las dos lecturas independientes (coordenadas y orden del texto plano) siguen igual: el arreglo solo
+cambia qué columna es la de códigos y limpia la actividad.
+
+**Cómo se diseñó y midió.** Se diseñó con `nuevos` (Mutatá, Santa Rosa y Miraflores). La v3 se
+congeló (tag `tabla-tarifas-v3`) antes de recalcular `nuevos2`. Al recalcular apareció un efecto no
+deseado: en `nuevos2` desaparecían de la tabla Bolívar (53 filas, todas amarillas) y dos folios de
+Guateque (35 filas, una verde). La causa era que descartaba la columna repetida aunque no hubiera
+otra. Se corrigió en la v3.1 (punto 1, tag `tabla-tarifas-v3.1`). Esa corrección solo devuelve esas
+páginas a como estaban en la v2 y no agrega verdes. Se dice aquí para que se sepa que `nuevos2` se
+miró una vez antes de la versión final, aunque sin revisar ningún verde.
+
+- **Sin pérdidas indebidas:** en `ajuste` y `nuevos2` no se pierde ningún verde ni ninguna fila. En
+  `nuevos` se pierden 4 verdes de Marsella, y es correcto: al leer bien el folio 30, el programa ve
+  que esos códigos aparecen en otra sección con otra tarifa y los deja amarillos por
+  `fila_codigo_repetido`.
+- **Medición limpia en `nuevos2`:** 31 filas al azar entre las que pasaron a verde o cambiaron de
+  actividad respecto de la v2 (Panqueba, donde la agrupación iba pegada a la actividad, y Galán).
+  Hubo dos revisores ciegos. Resultado: **31/31** (Wilson ≥ 89,0 %). El grupo trae pocos casos y casi
+  todos son de un documento.
+- **Control en `nuevos` y `ajuste`** (no limpio, porque `nuevos` es el grupo del diseño): 50 filas,
+  hasta 8 por documento, con los mismos revisores. Resultado: **50/50** (Wilson ≥ 92,9 %). En
+  Guatapé, un revisor no buscó la unidad. El otro la ubicó y se comprobó en el texto: columna «TARIFA
+  POR MIL» del artículo 144, sin otro artículo antes del folio de la fila.
+- Listas y decisiones: `motor/catalogo/revision_tabla_agrupacion_{n2,ctl}.csv` y
+  `decisiones_tabla_agrupacion_{n2,ctl}_{A,B}.csv`. Las muestras salen de `revision_tabla.py armar
+  … --base v2`.
+
+**Cobertura v3.1:**
+
+| Grupo | Docs con tabla | Con alguna fila verde | Filas | Verdes v2 | Verdes v3.1 | % v3.1 |
+|---|---|---|---|---|---|---|
+| `ajuste` | 24 | 21 | 5.004 | 3.887 | 3.896 | 77,9 % |
+| `nuevos` | 33 | 27 | 7.434 | 4.120 | **4.629** | 62,3 % |
+| `nuevos2` | 23 | 18 | 3.842 | 2.128 | 2.135 | 55,6 % |
+
+Además, unas 700 filas que ya eran verdes quedaron con la actividad limpia: sin el número de
+agrupación y con la sigla recuperada.
+
 ## Límites y pendientes
 
 - **Unidad:** hecha en la v2 (ver arriba). Quedan amarillas por falta de unidad 1.429 filas en
   `nuevos` y 902 en `nuevos2`, de tablas que no dicen la unidad en ningún lado.
-- **Columnas de clase o grupo pegadas a la actividad:** Santa Rosa («Comercial 201 …», amarillas
-  por `fila_actividad_distinta`) y Mutatá («Cultivo de tabaco 105», verdes pero con el código
-  municipal al final). Falta pulir la limpieza de la actividad.
+- **Columnas de agrupación y tipo:** hechas en la v3.1 (ver arriba).
+- **Motivos de amarillo que siguen** (v3.1): en `nuevos`, `fila_orden_distinto` 443,
+  `fila_sin_codigo` 441 y `fila_varias_tarifas` 126; en `nuevos2`, `fila_sin_codigo` 245,
+  `fila_orden_distinto` 193 y `fila_codigo_repetido` 127.
 - **Tarifa 0 y «N/A»** quedan amarillas (convención sin experto).
 - **«mensual»** junto a la tarifa: marcado para un experto (ver arriba).
 - `prueba` no se tocó.

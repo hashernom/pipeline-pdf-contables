@@ -1,0 +1,51 @@
+item_id,actividad,tarifa_por_mil,decision,nota
+T001,Régimen de ahorro individual (RAI),5,valor,
+T002,Régimen de ahorro individual (RAI),5,valor,"Unidad en encabezado de la tabla (art. 144: «Tarifa por mil»), folio 67"
+T003,"contratistas de estudios, diseños, consultoría",10,valor,Dos columnas de código (CIIU 4290 y municipal 346); el código del ítem es el municipal; tarifa «10 x mil»
+T004,"transporte de material de mina, cantera, mármol, caliza y materiales para la construcción y ensamblajes",10,valor,Código municipal 344 (CIIU 4793); «10 x mil»
+T005,Producción de gas; distribución de combustibles gaseosos por tuberías.,10,valor,
+T006,Fabricación de otros tipos de maquinaria y equipo de uso general n.c.p.,7,valor,
+T007,"Fabricación de calzado de cuero y piel, con cualquier tipo de suela.",7,valor,
+T008,Bancos comerciales,5,valor,
+T009,"Fotocopiado, preparación de documentos y otras actividades especializadas de apoyo a oficina.",7,valor,
+T010,Fabricación de otros tipos de equipo de transporte n.c.p.,7,valor,
+T011,Actividades de telecomunicación satelital.,10,valor,
+T012,"Comercio al por menor de otros productos alimenticios n.p.c., en establecimientos especializados",7,valor,
+T013,Régimen de ahorro individual (RAI),5,valor,
+T014,Recuperación de materiales,10,valor,
+T015,Peluquería y otros tratamientos de belleza,6,valor,
+T016,Publicidad,10,valor,
+T017,Actividades de grabación de sonido y edición de música,6,valor,
+T018,Actividades de fotografía,10,valor,
+T019,Extracción de petróleo crudo,5,valor,
+T020,Actividades de atención residencial medicalizada de tipo general,10,valor,
+T021,Actividades de juegos de azar y apuestas,10,valor,
+T022,Actividades auxiliares de la administración financiera.,8,valor,Encabezado «TARIFA POR MIL» en folio 30 (misma tabla de servicios)
+T023,"Comercio al por menor de periódicos, materiales y artículos de papelería y escritorio.",8,valor,Encabezado «TARIFA POR MIL» en folio 28 (tabla comercial)
+T024,Fabricación de maquinaria agropecuaria y forestal,7,valor,Encabezado «TARIFA x MIL» en folio 25 (tabla industrial)
+T025,Elaboración de productos de molinería,6,valor,Encabezado «TARIFA x MIL» en folio 25
+T026,Actividades relacionadas con base de datos.,8,valor,
+T027,Comercialización de energía eléctrica,8,valor,"Folio 28, tabla comercial código 204/CIIU 4010; encabezado «TARIFA POR MIL»"
+T028,"Comercio al por menor de leche, productos lácteos y huevos.",8,valor,
+T029,"Fabricación de pinturas, barnices y revestimientos similares, tintas para impresión y masillas",7,valor,Encabezado «TARIFA x MIL» en folio 25
+T030,Régimen de prima media con prestación definida (RPM),5,valor,Unidad en encabezado «Tarifa (x 1.000)» en folio 28
+T031,Trilla de café,4.5,valor,Unidad en folio 28 «Tarifa (x 1.000)»
+T032,Enseñanza cultural,5,valor,Unidad en folio 28 «Tarifa (x 1.000)»
+T033,Fabricación de equipo de elevación y manipulación,7,valor,Unidad en folio 28 «Tarifa (x 1.000)»
+T034,"Fabricación de cuerdas, cordeles, cables, bramantes y redes",4.5,valor,Unidad en folio 28 «Tarifa (x 1.000)»
+T035,Extracción de petróleo crudo,7,valor,Unidad en folio 28 «Tarifa (x 1.000)»
+T036,Instalación especializada de maquinaria y equipo industrial,8,valor,Unidad en folio 28 «Tarifa (x 1.000)»
+T037,Otros tipos de educación n.c.p.,5,valor,Unidad en folio 28 «Tarifa (x 1.000)»
+T038,Régimen de ahorro individual (RAI),10,valor,«TARIFA X1000»
+T039,Régimen de ahorro individual (RAI),10,valor,«TARIFA X 1000»
+T040,Régimen de ahorro individual (RAI),8,valor,Celda «8x1000»
+T041,Régimen de ahorro individual (RAI),5,valor,Celda «5 por mil»
+T042,régimen de ahorro individual (RAI),5,valor,"Folio sin encabezado; la tabla (art. 74, folio 77) dice «Tarifa por mil»"
+T043,Fabricación de productos de la refinación del petróleo,7,valor,"Código CIIU 1920 (agrupación 191); «TARIFA POR MIL» en folio 54, sin encabezado en este folio"
+T044,"Comercio al por mayor de combustibles sólidos, líquidos, gaseosos y productos conexos",10,valor,Código CIIU 4661; «TARIFA POR MIL» en folio 54
+T045,Actividades de las compañías de,5,valor,Descripción cortada al final del folio (continúa «financiamiento» en el siguiente); encabezado «TARIFA POR MIL» en este folio
+T046,Peluquería y otros tratamientos de belleza,7,valor,Unidad «TARIFA POR MIL» en folio 54
+T047,Reparación de calzado y artículos de cuero,7,valor,Unidad «TARIFA POR MIL» en folio 54
+T048,Actividades de las corporaciones financieras,5,valor,Encabezado «TARIFA POR MIL» en este folio
+T049,Pompas fúnebres y actividades relacionadas,9,valor,Unidad «TARIFA POR MIL» en folio 54
+T050,"Comercio al por menor de libros, periódicos, materiales y artículos de papelería y escritorio, en establecimientos especializados",6,valor,Unidad «TARIFA POR MIL» en folio 54
