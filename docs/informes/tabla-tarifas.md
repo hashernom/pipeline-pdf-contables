@@ -1,7 +1,8 @@
 # Tabla de tarifas verificada fila por fila (Hito 3, camino B)
 
-Fecha: 2026-12-04 (rondas 3 y 4: 2026-12-05). Estado: **medida y aceptada**. Vigente:
-`tabla-tarifas-v4` (orden en el texto plano, ver «Ronda 4»). Antes: `tabla-tarifas-v3.1` (columnas
+Fecha: 2026-12-04 (rondas 3 a 5: 2026-12-05). Estado: **medida y aceptada**. Vigente:
+`tabla-tarifas-v5` (códigos de 5 cifras, ver «Ronda 5»). Antes: `tabla-tarifas-v4` (orden en el
+texto plano, ver «Ronda 4»). Antes: `tabla-tarifas-v3.1` (columnas
 de agrupación, ver «Ronda 3»). Antes: `tabla-tarifas-v2` (unidad de
 la tabla). Antes: `tabla-tarifas-v1` (commit f2074eb). Diseño: `docs/superpowers/specs/2026-12-04-tabla-tarifas-verificada-design.md`.
 
@@ -251,6 +252,58 @@ Detalle de forma que no cambia la cifra: en San Antonio (`ajuste`) y Cajamarca (
 actividad empieza con la agrupación «101-02» (con guion). Ya pasaba antes en filas verdes; queda
 para una ronda de limpieza.
 
+## Ronda 5: códigos de 5 cifras (`tabla-tarifas-v5`)
+
+**Problema.** `fila_sin_codigo` era el segundo motivo de amarillo en `nuevos` (441 filas). Se
+miraron sus filas y son de tres clases:
+
+- **pies y encabezados de página** que el lector toma por fila («Página de 217», «PAG.»,
+  «ACUERDO MUNICIPAL NO. DE 2022»): no son filas de la tabla;
+- **títulos de grupo sin código** con tarifa (Mutatá: «Pesca 105 7»): no tienen código, así que
+  no pueden ser una fila de la ficha;
+- **filas con código de 5 cifras**, el CIIU con una subclase municipal («18201», «40101»,
+  «10201»), mezcladas con códigos de 4 cifras en la misma columna (El Santuario, Guatapé, San
+  Antonio). El lector solo aceptaba 3 o 4 cifras. La tarifa de esas filas quedaba suelta, sin
+  código, y su actividad se perdía.
+
+Solo la tercera clase puede volverse verde.
+
+**Regla (v5, diseñada con `nuevos` y `ajuste`).** En la tabla verificada, un número de 5 cifras
+es código si forma columna con los códigos de 3 o 4 cifras: una columna hecha solo de números de
+5 cifras no cuenta, porque pueden ser valores en pesos. El paso 3 (rango por sección, apagado) no
+cambia: la opción `cinco_cifras` solo la usa la tabla verificada. Todo lo demás sigue igual: la
+fila de 5 cifras pasa por las mismas comprobaciones (orden en el texto plano, unidad, actividad).
+
+**Medición.** Regla congelada en el commit a7987a0 (tag `tabla-tarifas-v5`) antes de recalcular
+`nuevos2`.
+
+- **Pérdidas, las dos hacia amarillo:** una en `nuevos` (Guatapé 4741, folio 75: con las filas
+  nuevas, el lector le suma el número de página «75» como segunda tarifa) y una en `nuevos2`
+  (Casabianca 1741: `fila_orden_distinto`). Ninguna actividad cambia.
+- **Medición limpia en `nuevos2`:** pasaron a verde 158 filas (Cajamarca 69, Casabianca 67 y
+  California 22, un documento donde antes no se encontraba la tabla). Se revisaron 82, hasta 30
+  por documento y las 22 de California, con dos revisores ciegos en dos lotes cada uno.
+  Resultado: **82/82** (Wilson ≥ 95,5 %), 81 confirmadas por los dos. En una (Cajamarca, 51391,
+  folio 19) un revisor anotó otra fila. Se adjudicó con la imagen: el programa tiene razón
+  («206-01 Ventas de joyas», 7,0).
+- **Control en `nuevos` y `ajuste`** (no limpio): 45 filas, 15 por documento (Guatapé, El
+  Santuario, San Antonio). Resultado: **45/45** (Wilson ≥ 92,1 %), todas confirmadas por los dos.
+- Listas y decisiones: `motor/catalogo/revision_tabla_cinco_{n2,ctl}.csv`,
+  `decisiones_tabla_cinco_n2_{A1,A2,B1,B2}.csv`, `decisiones_tabla_cinco_ctl_{A,B}.csv` y
+  `adjudicacion_tabla_cinco_n2.csv`. Las muestras salen de `revision_tabla.py armar … --base v4`.
+
+**Cobertura v5:**
+
+| Grupo | Filas | Verdes v4 | Verdes v5 | % v5 | Sin código v4 → v5 |
+|---|---|---|---|---|---|
+| `ajuste` | 5.004 | 4.102 | 4.173 | 83,4 % | 160 → 97 |
+| `nuevos` | 7.433 | 4.933 | **5.069** | 68,2 % | 441 → 308 |
+| `nuevos2` | 3.865 | 2.219 | **2.376** | 61,5 % | 245 → 116 |
+
+Las filas sin código que quedan son casi todas pies de página y títulos de grupo. No dañan el
+verde, pero ensucian la lista que verá el estudiante: quitarlas de la ficha es una limpieza
+pendiente.
+
 ## Límites y pendientes
 
 - **Unidad:** hecha en la v2 (ver arriba). Quedan amarillas por falta de unidad 1.429 filas en
@@ -259,10 +312,13 @@ para una ronda de limpieza.
 - **Orden en el texto plano:** hecho en la v4 (ver arriba). Quedan 124 filas en `nuevos`, sobre
   todo tramos con tarifas distintas (filas que el lector no arma, como el 1083 de Páez) y última
   fila de la página seguida de parágrafos con números.
-- **Motivos de amarillo que siguen** (v4): en `nuevos`, `fila_sin_unidad` 1.429, `fila_sin_codigo`
-  441, `fila_varias_tarifas` 126 y `fila_orden_distinto` 124; en `nuevos2`, `fila_sin_codigo` 245,
-  `fila_codigo_repetido` 127 y `fila_actividad_distinta` 115; en `ajuste`,
-  `fila_actividad_distinta` 215 y `fila_sin_codigo` 160.
+- **Códigos de 5 cifras:** hechos en la v5 (ver arriba).
+- **Pies de página y títulos de grupo** que el lector toma por filas sin código: quitarlos de la
+  lista (limpieza, no cambia el verde).
+- **Motivos de amarillo que siguen** (v5): en `nuevos`, `fila_sin_unidad` 1.429, `fila_sin_codigo`
+  308, `fila_varias_tarifas` 128 y `fila_orden_distinto` 117; en `nuevos2`, `fila_sin_unidad` 902,
+  `fila_codigo_repetido` 129, `fila_sin_codigo` 116 y `fila_actividad_distinta` 115; en `ajuste`,
+  `fila_actividad_distinta` 217 y `fila_sin_tarifa` 130.
 - **Tarifa 0 y «N/A»** quedan amarillas (convención sin experto).
 - **«mensual»** junto a la tarifa: marcado para un experto (ver arriba).
 - `prueba` no se tocó.
