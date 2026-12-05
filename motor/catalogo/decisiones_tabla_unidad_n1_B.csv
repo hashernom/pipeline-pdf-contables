@@ -1,0 +1,32 @@
+item_id,actividad,tarifa_por_mil,decision,nota
+T001,Servicio de Notaria,8,valor,Celda dice 'x 1000' en la misma fila
+T002,Elaboración de Productos Alimenticios y de Bebidas,4,valor,Celda dice 'x 1000' en la misma fila
+T003,"Comercio al por mayor y por menor de materias primas, productos agrícolas, Drogas veterinarias en general.",4,valor,Celda dice 'x 1000' en la misma fila
+T004,Fabricación de Prendas de Vestir,4,valor,Celda dice 'x 1000' en la misma fila
+T005,Comercio al por mayor y menor de alimentos (víveres en general) y bebidas consideradas alimentos.,4,valor,Celda dice 'x 1000' en la misma fila
+T006,Actividades posteriores a la cosecha. (Se corrige por el Art. 273 del Dec. 024/2019),6,valor,Encabezado 'TARIFA X MIL' y art. 57 'milajes (valor por miles)' en folio 87
+T007,Actividades de apoyo a la ganadería. (Se corrige por el Art. 273 del Dec. 024/2019),6,valor,Encabezado 'TARIFA X MIL' y art. 57 'milajes (valor por miles)' en folio 87
+T008,Silvicultura y otras actividades forestales.,7,valor,Encabezado 'TARIFA X MIL' y art. 57 'milajes (valor por miles)' en folio 87
+T009,Recolección de productos forestales diferentes a la madera.,7,valor,Encabezado 'TARIFA X MIL' y art. 57 'milajes (valor por miles)' en folio 87
+T010,Servicios de apoyo a la silvicultura.,7,valor,Encabezado 'TARIFA X MIL' y art. 57 'milajes (valor por miles)' en folio 87
+T011,"Comercio al por menor de artículos deportivos, en establecimientos especializados",8,valor,Encabezado 'TARIFA POR MIL' del art. 144 (folio 66)
+T012,Fabricación de otros productos minerales no metálicos n.c.p.,6,valor,Encabezado 'TARIFA POR MIL' del art. 144 (folio 66)
+T013,Otras actividades de suministro de recurso humano,10,valor,Encabezado 'TARIFA POR MIL' del art. 144 (folio 66)
+T014,Comercio al por mayor de calzado,8,valor,Encabezado 'TARIFA POR MIL' del art. 144 (folio 66)
+T015,Elaboración de otros productos alimenticios n.c.p.,5,valor,Encabezado 'TARIFA POR MIL' del art. 144 (folio 66)
+T016,"Griles, Casas de Espectáculos y Casas de Lenocinio.",12,valor,Celda dice 'por Mil' en la misma fila
+T017,Heladerías.,12,valor,Celda dice 'por Mil' en la misma fila
+T018,"Consultorios, Médicos y Odontológicos",12,valor,Celda dice 'por Mil' en la misma fila
+T019,Misceláneas.,12,valor,Celda dice 'por Mil' en la misma fila
+T020,Compraventas y Casas de empeño.,12,valor,Celda dice 'por Mil' en la misma fila
+T021,Venta de productos agropecuarios víveres y abarrotes,6,valor,Celda dice '6 por mil.'; el encabezado de columna dice 'Tarifa mensual' pero la unidad por mil esta en la celda
+T022,Actividades de administración de fondos,5,valor,"Encabezado 'Tarifa (x 1.000)' en folio 28; columnas: codigo CIIU, actividad, codigo ICA, tarifa"
+T023,Actividades jurídicas,8,valor,"Encabezado 'Tarifa (x 1.000)' en folio 28; columnas: codigo CIIU, actividad, codigo ICA, tarifa"
+T024,Actividades de consultaría de gestión,8,valor,"Encabezado 'Tarifa (x 1.000)' en folio 28; columnas: codigo CIIU, actividad, codigo ICA, tarifa"
+T025,Actividades posteriores a la cosecha,7,valor,"Encabezado 'Tarifa (x 1.000)' en folio 28; columnas: codigo CIIU, actividad, codigo ICA, tarifa"
+T026,Cultivo de plantas con las que se preparan bebidas,7,valor,"Encabezado 'Tarifa (x 1.000)' en folio 28; columnas: codigo CIIU, actividad, codigo ICA, tarifa"
+T027,Actividades de apoyo a la ganadería. (Se corrige por el Art. 273 del Dec. 024/2019),6,valor,Encabezado 'MILAJE X 1000' en folio 32
+T028,"Edición de periódicos, revistas y otras publicaciones periódicas.",5,valor,Encabezado 'MILAJE X 1000' en folio 32
+T029,Fabricación de locomotoras y de material rodante para ferrocarriles.,7,valor,Encabezado 'MILAJE X 1000' en folio 32
+T030,Fabricación de herramientas manuales con motor.,7,valor,Encabezado 'MILAJE X 1000' en folio 32
+T031,Formación académica no formal.,4,valor,Encabezado 'MILAJE X 1000' en folio 32

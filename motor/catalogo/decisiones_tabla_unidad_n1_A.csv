@@ -1,0 +1,32 @@
+item_id,actividad,tarifa_por_mil,decision,nota
+T001,Servicio de Notaria,8,valor,Celda '8 x1000'; unidad en la celda.
+T002,Elaboración de Productos Alimenticios y de Bebidas,4,valor,Celda '4 x 1000'.
+T003,"Comercio al por mayor y por menor de materias primas, productos agrícolas, Drogas veterinarias en general.",4,valor,Celda '4 x1000'.
+T004,Fabricación de Prendas de Vestir,4,valor,Celda '4 x1000'.
+T005,Comercio al por mayor y menor de alimentos (víveres en general) y bebidas consideradas alimentos.,4,valor,Celda '4 x 1000'.
+T006,Actividades posteriores a la cosecha. (Se corrige por el Art. 273 del Dec. 024/2019),6,valor,Unidad no está en el folio 88; folio 87 encabezado 'TARIFA X MIL' y texto 'milajes (valor por miles)'.
+T007,Actividades de apoyo a la ganadería. (Se corrige por el Art. 273 del Dec. 024/2019),6,valor,Unidad en folio 87: 'TARIFA X MIL' / milajes.
+T008,Silvicultura y otras actividades forestales.,7,valor,Unidad en folio 87: 'TARIFA X MIL' / milajes.
+T009,Recolección de productos forestales diferentes a la madera.,7,valor,Unidad en folio 87: 'TARIFA X MIL' / milajes.
+T010,Servicios de apoyo a la silvicultura.,7,valor,Unidad en folio 87: 'TARIFA X MIL' / milajes.
+T011,"Comercio al por menor de artículos deportivos, en establecimientos especializados",8,valor,Unidad en folio 66: encabezado 'TARIFA POR MIL' de la tabla del art. 144.
+T012,Fabricación de otros productos minerales no metálicos n.c.p.,6,valor,Unidad en folio 66: 'TARIFA POR MIL'. Fila tras salto interno de tabla.
+T013,Otras actividades de suministro de recurso humano,10,valor,Unidad en folio 66: 'TARIFA POR MIL'.
+T014,Comercio al por mayor de calzado,8,valor,Unidad en folio 66: 'TARIFA POR MIL'.
+T015,Elaboración de otros productos alimenticios n.c.p.,5,valor,Unidad en folio 66: 'TARIFA POR MIL'.
+T016,"Griles, Casas de Espectáculos y Casas de Lenocinio.",12,valor,Celda '12 por Mil.'
+T017,Heladerías.,12,valor,Celda '12 por Mil.'
+T018,"Consultorios, Médicos y Odontológicos",12,valor,Celda '12 por Mil.'
+T019,Misceláneas.,12,valor,Celda '12 por Mil.'
+T020,Compraventas y Casas de empeño.,12,valor,Celda '12 por Mil.'
+T021,Venta de productos agropecuarios víveres y abarrotes,6,valor,Celda '6 por mil.'; encabezado de columna dice 'Tarifa mensual' pero la celda indica por mil.
+T022,Actividades de administración de fondos,5,valor,Tabla con columnas código/actividad/código ICA(401)/tarifa; unidad en folio 28: 'Tarifa (x 1.000)'.
+T023,Actividades jurídicas,8,valor,Tarifa es la última columna (código ICA 305 intermedio); unidad folio 28 'Tarifa (x 1.000)'.
+T024,Actividades de consultaría de gestión,8,valor,Tarifa última columna (305 es código ICA); unidad folio 28 'Tarifa (x 1.000)'.
+T025,Actividades posteriores a la cosecha,7,valor,Tarifa última columna (105 es código ICA); unidad folio 28 'Tarifa (x 1.000)'.
+T026,Cultivo de plantas con las que se preparan bebidas,7,valor,Tarifa última columna (105 es código ICA); unidad folio 28 'Tarifa (x 1.000)'.
+T027,Actividades de apoyo a la ganadería. (Se corrige por el Art. 273 del Dec. 024/2019),6,valor,Unidad en folio 32: encabezado 'MILAJE X 1000' y 'milajes (valor por miles)'.
+T028,"Edición de periódicos, revistas y otras publicaciones periódicas.",5,valor,Unidad en folio 32: 'MILAJE X 1000'.
+T029,Fabricación de locomotoras y de material rodante para ferrocarriles.,7,valor,Unidad en folio 32: 'MILAJE X 1000'.
+T030,Fabricación de herramientas manuales con motor.,7,valor,Unidad en folio 32: 'MILAJE X 1000'.
+T031,Formación académica no formal.,4,valor,Unidad en folio 32: 'MILAJE X 1000'.

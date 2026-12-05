@@ -1,0 +1,61 @@
+item_id,actividad,tarifa_por_mil,decision,nota
+T001,Educación de universidades,3,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T002,Actividades postales nacionales,10,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T003,Extracción de gas natural,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T004,Comercio de vehículos automotores usados,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T005,"Confección de Artículos con materiales textiles, excepto prendas de vestir",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T006,"Fabricación de equipo de medición, prueba, navegación y control",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T007,Creación audiovisual,5.5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T008,Industrias básicas de hierro y de acero,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T009,"Fabricación de calzado de cuero y piel, con cualquier tipo de suela",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T010,Otros trabajos de edición,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T011,Actividades de agencias de noticias,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T012,Comercio al por mayor de prendas de vestir,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T013,Industrias básicas de otros metales no ferrosos,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T014,"Actividades de desarrollo de sistemas informáticos (planificación, análisis, diseño, programación, pruebas)",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T015,Actividades de fotografía,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T016,Construcción de otras obras de ingeniería civil,7,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T017,"Extracción de arcillas de uso industrial, caliza, caolín y bentonitas",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T018,Actividades de administración empresarial,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T019,Preparación e hilatura de fibras textiles,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T020,Reaseguros,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T021,Fundición de metales no ferrosos,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T022,Actividades de envase y empaque,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T023,Comercio al por mayor de otros utensilios domésticos n.c.p.,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T024,Seguros generales,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T025,Transporte de carga marítimo y de cabotaje,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T026,Alojamiento rural,7,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T027,"Comercio al por menor en establecimientos no especializados con surtido compuesto principalmente por alimentos, bebidas o tabaco",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T028,Fabricación de componentes y tableros electrónicos,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T029,Extracción de hulla (carbón de piedra),5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T030,Bancos comerciales,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T031,Mantenimiento y reparación especializado de equipo eléctrico,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T032,"Fabricación de aeronaves, naves espaciales y de maquinaria conexa",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T033,"Actividades de jardines botánicos, zoológicos y reservas naturales",5.5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T034,Fabricación de otros productos de cerámica y porcelana,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T035,Alojamiento en centros vacacionales,7,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T036,Trilla de café,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T037,Actividades de las cooperativas financieras,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T038,Orden público y actividades de seguridad,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T039,Fabricación de equipos de comunicación,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T040,Acabado de productos textiles,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T041,Extracción de minerales de níquel,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T042,Construcción de barcos y de estructuras flotantes,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T043,"Fideicomisos, fondos y entidades financieras similares",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T044,"Forja, prensado, estampado y laminado de metal; pulvimetalurgia",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T045,"Comercio al por mayor de combustibles sólidos, líquidos, gaseosos y productos conexos",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T046,Fabricación de aparatos electrónicos de consumo,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T047,Corretaje de valores y de contratos de productos básicos,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T048,Actividades de programación y transmisión de televisión,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T049,Artes plásticas y visuales,5.5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T050,Fabricación de equipos eléctricos de iluminación,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T051,Fabricación de sustancias y productos químicos básicos,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T052,Extracción de oro y otros metales preciosos,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T053,Actividades de agencias de cobranza y oficinas de calificación crediticia,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T054,Actividades de espectáculos musicales en vivo,5.5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T055,"Destilación, rectificación y mezcla de bebidas alcohólicas",5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T056,Elaboración de panela,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T057,Comercio al por menor realizado a través de casas de venta o por correo,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T058,Fabricación de herramientas manuales con motor,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T059,Fabricación de equipos de potencia hidráulica y neumática,5,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
+T060,"Actividades de estaciones, vías y servicios complementarios para el transporte terrestre (aparcaderos)",10,valor,Tabla art. 75 con encabezado 'Tarifa por Mil' (folio 42); fila vista en imagen del folio
