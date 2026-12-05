@@ -1,6 +1,7 @@
 # Tabla de tarifas verificada fila por fila (Hito 3, camino B)
 
-Fecha: 2026-12-04 (rondas 3 a 5 y limpieza: 2026-12-05). Estado: **medida y aceptada**. Vigente:
+Fecha: 2026-12-04 (rondas 3 a 6 y limpieza: 2026-12-05). Estado: **medida y aceptada**. Vigente:
+`tabla-tarifas-v6` (membrete o pie pegado a la actividad, ver «Ronda 6»). Antes:
 `tabla-tarifas-v5.1` (v5 sin membretes ni pies de página en la lista, ver «Limpieza»; el verde es
 el de la v5). Antes: `tabla-tarifas-v5` (códigos de 5 cifras, ver «Ronda 5»). Antes: `tabla-tarifas-v4` (orden en el
 texto plano, ver «Ronda 4»). Antes: `tabla-tarifas-v3.1` (columnas
@@ -345,6 +346,61 @@ de Capitanejo (1) y el número de página de Cajamarca (1).
 
 El porcentaje de verde sube solo porque la lista tiene menos filas: no hay filas verdes nuevas.
 
+## Ronda 6: membrete o pie pegado a la actividad (`tabla-tarifas-v6`)
+
+**Problema.** `fila_actividad_distinta` era el primer motivo de amarillo en `ajuste` (217) y el
+sexto en `nuevos` (103). La causa más común: el lector pega a la última fila de la página el pie
+(dirección, teléfono, correo, lema de la alcaldía: Támesis, Páez, Sutatausa, Pueblo Rico, Mutatá,
+Marsella, Miraflores, Vegachí, El Peñón) y a la primera el membrete. Esas palabras no están en
+el tramo de la fila en el texto plano y la fila queda amarilla aunque actividad y tarifa estén
+bien. Otras causas, que siguen amarillas: el número de grupo en medio de la actividad («… y 102
+tubérculos», El Peñón) y tablas con la actividad antes del código (Santa Bárbara, Tausa).
+
+**Regla (v6, diseñada con `nuevos` y `ajuste`).**
+
+- **Líneas de membrete o pie:** entre las diez primeras o las diez últimas de la página, repetidas
+  (con otros números) en tres páginas o más y en al menos un tercio de las páginas del documento,
+  con alguna palabra que no es de unidades; o una sola palabra que es dirección web o correo. El
+  tercio hace falta porque en un acuerdo largo (Medellín, 142 folios) la tabla del CIIU se repite
+  y sus líneas no son pie: con solo «tres páginas» se cortaban actividades reales.
+- **Corte:** las líneas enteras de membrete al comienzo de la actividad se quitan; al final, la
+  actividad se corta donde empieza una línea de pie (entera, o sus tres primeras palabras si la
+  actividad se acaba antes), y se quitan las rayas de relleno («_____») y el número de la página
+  que quedan colgando.
+- **Protección:** si el corte del final rescata una fila que sin él no estaba respaldada, la fila
+  queda amarilla (`fila_actividad_incompleta`) cuando la actividad termina en «de», «y», «no»,
+  coma o paréntesis abierto, o cuando la página siguiente trae, antes de su primer código, texto en
+  minúsculas que puede ser su continuación (la fila puede seguir en la otra hoja: Marsella, «…
+  bolsos de mano y artículos»). Las filas que ya estaban respaldadas no pasan por la protección y
+  siguen como antes.
+
+**Medición.** Regla congelada en el commit c955958 (tag `tabla-tarifas-v6`) antes de recalcular
+`nuevos2`. Esta vez se pidió a los revisores la actividad **completa**, aunque siga en el folio
+siguiente, y además de `medir` se comparó palabra por palabra que a la del programa no le falte ni
+le sobre nada.
+
+- **Filas que ya eran verdes:** ninguna cambia de color en los tres grupos; una cambia de texto, a
+  mejor (Sucre 4111: se quita el «411» que quedaba tras el membrete).
+- **Medición limpia en `nuevos2`:** pasaron a verde 27 filas (Socorro, Panqueba, Cajamarca,
+  Almeida, Galán) y 13 quedaron `fila_actividad_incompleta`. Se revisaron las 27 con dos
+  revisores ciegos: **27/27** (Wilson ≥ 87,5 %), todas confirmadas por los dos. Ninguna actividad
+  sigue en el folio siguiente. Palabra por palabra, una diferencia de forma: Cajamarca 399, el PDF
+  dice «Otras actividades industriales NCP» y la regla anterior de títulos en mayúsculas al final
+  quita «NCP» (misma actividad; pendiente abajo).
+- **Control en `nuevos` y `ajuste`** (no limpio): 36 filas, hasta 3 por documento. Resultado:
+  **36/36** (Wilson ≥ 90,4 %), todas confirmadas por los dos y sin diferencias palabra por palabra.
+- Listas y decisiones: `motor/catalogo/revision_tabla_pie_{n2,ctl}.csv` y
+  `decisiones_tabla_pie_{n2,ctl}_{A,B}.csv`. Las muestras salen de `revision_tabla.py armar …
+  --base v51`.
+
+**Cobertura v6:**
+
+| Grupo | Filas | Verdes v5.1 | Verdes v6 | % v6 | Actividad distinta v5.1 → v6 | Incompleta v6 |
+|---|---|---|---|---|---|---|
+| `ajuste` | 5.001 | 4.173 | 4.193 | 83,8 % | 217 → 162 | 35 |
+| `nuevos` | 7.273 | 5.069 | **5.118** | 70,4 % | 103 → 21 | 33 |
+| `nuevos2` | 3.826 | 2.376 | **2.403** | 62,8 % | 115 → 75 | 13 |
+
 ## Límites y pendientes
 
 - **Unidad:** hecha en la v2 (ver arriba). Quedan amarillas por falta de unidad 1.429 filas en
@@ -357,11 +413,19 @@ El porcentaje de verde sube solo porque la lista tiene menos filas: no hay filas
 - **Membretes y pies de página:** quitados en la v5.1 (ver arriba). Las filas sin código que
   quedan (148 en `nuevos`, 77 en `nuevos2`) son títulos de grupo, segundas tablas sin códigos y
   celdas sueltas: se quedan amarillas porque pueden traer información.
-- **Motivos de amarillo que siguen** (v5.1): en `nuevos`, `fila_sin_unidad` 1.429,
+- **Membrete o pie pegado a la actividad:** hecho en la v6 (ver arriba). Quedan en
+  `fila_actividad_distinta` el número de grupo en medio de la actividad (El Peñón) y las tablas con
+  la actividad antes del código (Santa Bárbara, Tausa), donde la descripción queda del otro lado
+  del código en el texto plano.
+- **Detalles de forma en verdes** (misma actividad, tarifa correcta): la regla de títulos en
+  mayúsculas al final quita una sigla «NCP» (Cajamarca 399); y el código de grupo de la columna
+  vecina queda a veces dentro de la actividad («… otros productos 205 alimenticios…», Panqueba;
+  «101-02 …», San Antonio). Para la ficha del estudiante conviene limpiarlos.
+- **Motivos de amarillo que siguen** (v6): en `nuevos`, `fila_sin_unidad` 1.429,
   `fila_sin_codigo` 148, `fila_varias_tarifas` 128 y `fila_orden_distinto` 117; en `nuevos2`,
-  `fila_sin_unidad` 902, `fila_codigo_repetido` 129, `fila_actividad_distinta` 115 y
-  `fila_orden_distinto` 82; en `ajuste`, `fila_actividad_distinta` 217, `fila_sin_tarifa` 130 y
-  `fila_varias_tarifas` 102.
+  `fila_sin_unidad` 902, `fila_codigo_repetido` 129, `fila_orden_distinto` 82 y `fila_sin_codigo`
+  77; en `ajuste`, `fila_actividad_distinta` 162, `fila_sin_tarifa` 130 y `fila_varias_tarifas`
+  102.
 - **Tarifa 0 y «N/A»** quedan amarillas (convención sin experto).
 - **«mensual»** junto a la tarifa: marcado para un experto (ver arriba).
 - `prueba` no se tocó.
