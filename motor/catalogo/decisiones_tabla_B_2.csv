@@ -1,0 +1,64 @@
+item_id,actividad,tarifa_por_mil,decision,nota
+T064,"Comercio al por mayor de computadores, equipo periférico y programas de informática",4,valor,Código es CIIU de la columna CLASE; tarifa 4 por mil (código ICA 207).
+T065,Tejeduría de productos textiles,3,valor,Fila y tarifa legibles en la imagen.
+T066,Servicios de salud y educación privada,7,valor,Fila y tarifa legibles en la imagen.
+T067,"Producción de alimentos para el consumo humano y de animales, bebidas alcohólicas, despulpadoras de frutas",5,valor,Fila y tarifa legibles en la imagen.
+T068,Servicios de telefonía celular y afines,10,valor,Fila y tarifa legibles en la imagen.
+T069,Venta de insumos agrícolas y pecuarios,5,valor,Fila y tarifa legibles en la imagen.
+T070,"Lavanderías, peluquerías, salones de Belleza, laboratorios clínicos y afines, carpinterías y zapaterías",5,valor,Fila y tarifa legibles en la imagen.
+T071,Venta de muebles y equipos de oficina,6,valor,Fila y tarifa legibles en la imagen.
+T072,Venta de joyas y venta en almacenes de cadena,6,valor,Fila y tarifa legibles en la imagen.
+T073,Transporte terrestre de pasajeros y carga,3,valor,Fila y tarifa legibles en la imagen.
+T074,"Venta de prendas de vestir, y calzado en general",5,valor,Fila y tarifa legibles en la imagen.
+T075,Bancos y Corporaciones de Ahorro y Vivienda,5,valor,Fila y tarifa legibles en la imagen.
+T076,"Fabricación de productos de cerámica no refractaria, para uso no estructural",7,valor,Fila y tarifa legibles en la imagen.
+T077,Fabricación de muebles para comercio y servicios,7,valor,Fila y tarifa legibles en la imagen.
+T078,Fabricación de otros artículos textiles,7,valor,"Fila en el folio 26, grupo 103."
+T079,"Fabricación de prendas de vestir, excepto prendas de piel",6,valor,Fila y tarifa legibles en la imagen.
+T080,Actividades de juegos de azar,10,valor,Fila y tarifa legibles en la imagen.
+T081,Producción de materiales en Chircales,3,valor,Fila y tarifa legibles en la imagen.
+T082,Comercio de artesanías,3,valor,Fila y tarifa legibles en la imagen.
+T083,Demás actividades de servicios,10,valor,Fila y tarifa legibles en la imagen.
+T084,Servicio de clubes sociales,10,valor,Fila y tarifa legibles en la imagen.
+T085,Servicio de Educación Primaria y Secundaria en entidades privadas,5,valor,Fila y tarifa legibles en la imagen.
+T086,"Servicios médicos: clínicas privadas, consultorios médicos y odontológicos, laboratorios, servicios veterinarios",9,valor,Código 315 del folio 23.
+T087,"Metales: Artículos de hojalata, alambre, aluminio, puertas y ventanas metálicas; muebles metálicos; cerrajería y plomería",7,valor,Fila y tarifa legibles en la imagen.
+T088,Parqueaderos y lavaderos de vehículos,7,valor,Fila y tarifa legibles en la imagen.
+T089,"Transformación de materias primas: Cementos, talcos, cerámicas, losas, alfarería, asbesto, productos de arcilla y cascajo",7,valor,Fila y tarifa legibles en la imagen.
+T090,Servicios de diversión y esparcimiento con venta de bebidas alcohólicas en general (incluye casas de juego y casinos),10,valor,Fila y tarifa legibles en la imagen.
+T091,"Servicio de Educación Privada formal y no formal, Laboratorios Clínicos, Universidades, Institutos técnicos",5,valor,Fila y tarifa legibles en la imagen.
+T092,"Venta de Loterías, rifas, sorteos, prenderías, joyerías, lencerías, artículos de lujo y decoraciones",7,valor,Fila y tarifa legibles en la imagen.
+T093,"Fabricación y Producción de alimentos y bebidas no alcohólicas, fabricación de calzado, ropa y demás prendas de vestir",5,valor,Fila y tarifa legibles en la imagen.
+T094,"Tienda, Graneros, Depósitos mayoristas, que vendan víveres, granos y abarrotes",4,valor,Fila y tarifa legibles en la imagen.
+T095,"Distribuidores exclusivos al por mayor, de cemento, leche, Azúcar, licores, Cervezas, distribuidores y comercializadores de insumos agrícolas, incluida las semillas",3,valor,Fila y tarifa legibles en la imagen.
+T096,Fabricación de carrocerías para vehículos automotores; fabricación de remolques y semirremolques,8,valor,Fila y tarifa legibles en la imagen.
+T097,Edición de directorios y listas de correo,2,valor,Fila y tarifa legibles en la imagen.
+T098,Otras instalaciones especializadas,8,valor,Fila y tarifa legibles en la imagen.
+T099,"Actividades de práctica médica y odontológica, sin internación como empresas NO POS",7,valor,Código 862 (no 8621) en el folio 51.
+T100,"Actividades creativas, artísticas y de entretenimiento",2,valor,Fila y tarifa legibles en la imagen.
+T101,Industrias básicas de otros metales no ferrosos,7,valor,Fila y tarifa legibles en la imagen.
+T102,Construcción de proyectos de servicio público,7,valor,Fila y tarifa legibles en la imagen.
+T103,"Fabricación de motores, generadores y transformadores eléctricos",7,valor,Fila y tarifa legibles en la imagen.
+T104,Fundición de hierro y acero,7,valor,Fila y tarifa legibles en la imagen.
+T105,"Fabricación de artículos de viaje, bolsos de mano y artículos similares; artículos de talabartería y guarnicionería elaborados en otros materiales",7,valor,Fila y tarifa legibles en la imagen.
+T106,6424 Actividades de las cooperativas financieras,5,valor,Código de actividad 406 (col. CODIGO ACT); la fila trae CIIU 6424.
+T107,"2100 Fabricación de productos farmacéuticos, sustancias químicas medicinales y productos botánicos de uso farmacéutico",5,valor,Código de actividad 148; la fila trae CIIU 2100.
+T108,"0812 Extracción de arcillas de uso industrial, caliza, caolín y bentonitas",7,valor,0812 es el CIIU de la fila con código de actividad 113 (el código 0812 solo aparece como CIIU).
+T109,7111 Actividades de arquitectura,8,valor,Código de actividad 242; la fila trae CIIU 7111.
+T110,1090 Elaboración de alimentos preparados para animales,4,valor,Código de actividad 129; la fila trae CIIU 1090.
+T111,"Servicios de Transporte terrestre, sitios de recreación, clubes sociales, restaurantes, cafeterías, heladerías y fuentes de soda",8,valor,Fila y tarifa legibles en la imagen.
+T112,"Comercio Minorista (Tiendas, mini-mercados, autoservicios pequeños, misceláneas)",5,valor,Fila y tarifa legibles en la imagen.
+T113,"Venta de prendas de vestir, calzado, textiles, cristalería y misceláneas",5,valor,Fila y tarifa legibles en la imagen.
+T114,"Venta de cigarrillos, rancho y licores al por mayor y al detal",5,valor,Fila y tarifa legibles en la imagen.
+T115,Las demás actividades comerciales,8,valor,Fila y tarifa legibles en la imagen.
+T116,Fabricación de otros tipos de maquinaria de uso especial NCP,6,valor,Fila y tarifa legibles en la imagen.
+T117,Fabricación de productos metálicos para uso estructural,6,valor,"Fila en el folio 41 (2811, 103-06)."
+T118,Administración de mercados financieros,5,valor,Fila y tarifa legibles en la imagen.
+T119,Banca central,5,valor,Fila y tarifa legibles en la imagen.
+T120,Transporte Municipal de carga por carretera,10,valor,Fila y tarifa legibles en la imagen.
+T121,Prenderías,8,valor,Fila y tarifa legibles en la imagen.
+T122,Actividades de Construcción,10,valor,Fila y tarifa legibles en la imagen.
+T123,Misceláneas,5,valor,Fila y tarifa legibles en la imagen.
+T124,telecomunicaciones,10,valor,Fila y tarifa legibles en la imagen.
+T125,Servicios de empleo temporal,6,valor,Fila y tarifa legibles en la imagen.
+T126,Producción de calzado y confecciones en general,5,valor,Fila y tarifa legibles en la imagen.

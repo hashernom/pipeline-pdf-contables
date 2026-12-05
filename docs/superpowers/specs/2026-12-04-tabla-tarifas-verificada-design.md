@@ -1,6 +1,6 @@
 # Diseño: tabla de tarifas verificada fila por fila (Hito 3, camino B)
 
-Fecha: 2026-12-04. Estado: borrador para aprobación del usuario.
+Fecha: 2026-12-04. Estado: **implementado y medido** (188/188 en `nuevos`+`nuevos2`; `docs/informes/tabla-tarifas.md`).
 
 ## Por qué
 

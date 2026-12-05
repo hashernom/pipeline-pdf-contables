@@ -1,0 +1,64 @@
+item_id,actividad,tarifa_por_mil,decision,nota
+T064,"Comercio al por mayor de computadores, equipo periférico y programas de informática",4,valor,fila encontrada en el folio
+T065,Tejeduría de productos textiles,3,valor,fila encontrada en el folio
+T066,Servicios de salud y educación privada,7,valor,fila encontrada en el folio
+T067,"Producción de alimentos para el consumo humano y de animales, bebidas alcohólicas",5,valor,fila encontrada en el folio
+T068,Servicios de telefonía celular y afines,10,valor,fila encontrada en el folio
+T069,Venta de insumos agrícolas y pecuarios,5,valor,fila encontrada en el folio
+T070,"Lavanderías, peluquerías, salones de Belleza, laboratorios clínicos y afines",5,valor,fila encontrada en el folio
+T071,Venta de muebles y equipos de oficina,6,valor,fila encontrada en el folio
+T072,Venta de joyas y venta en almacenes de cadena,6,valor,fila encontrada en el folio
+T073,Transporte terrestre de pasajeros y carga,3,valor,fila encontrada en el folio
+T074,"Venta de prendas de vestir, y calzado en general",5,valor,fila encontrada en el folio
+T075,Bancos y Corporaciones de Ahorro y Vivienda,5,valor,fila encontrada en el folio
+T076,"Fabricación de productos de cerámica no refractaria, para uso no estructural",7,valor,fila encontrada en el folio
+T077,Fabricación de muebles para comercio y servicios,7,valor,fila encontrada en el folio
+T078,Fabricación de otros artículos textiles,7,valor,fila 1749 en folio 26 (cod. act. 103)
+T079,"Fabricación de prendas de vestir, excepto prendas de piel",6,valor,fila encontrada en el folio
+T080,Actividades de juegos de azar,10,valor,fila encontrada en el folio
+T081,Producción de materiales en Chircales,3,valor,fila encontrada en el folio
+T082,Comercio de artesanías,3,valor,fila encontrada en el folio
+T083,Demás actividades de servicios,10,valor,fila encontrada en el folio
+T084,Servicio de clubes sociales,10,valor,fila encontrada en el folio
+T085,Servicio de Educación Primaria y Secundaria en entidades privadas,5,valor,fila encontrada en el folio
+T086,"Servicios médicos: clínicas privadas, consultorios médicos y odontológicos, laboratorios, servicios veterinarios",9,valor,fila encontrada en el folio
+T087,"Metales: Artículos de hojalata, alambre, aluminio, puertas y ventanas metálicas",7,valor,fila encontrada en el folio
+T088,Parqueaderos y lavaderos de vehículos,7,valor,fila encontrada en el folio
+T089,"Transformación de materias primas: Cementos, talcos, cerámicas, losas, alfarería",7,valor,fila encontrada en el folio
+T090,Servicios de diversión y esparcimiento con venta de bebidas alcohólicas en general,10,valor,fila encontrada en el folio
+T091,"Servicio de Educación Privada formal y no formal, Laboratorios Clínicos, Universidades, Institutos técnicos",5,valor,fila encontrada en el folio
+T092,"Venta de Loterías, rifas, sorteos, prenderías, joyerías, lencerías, artículos de lujo y decoraciones",7,valor,fila 204 de actividad comercial
+T093,"Fabricación y Producción de alimentos y bebidas no alcohólicas, fabricación de calzado, ropa y demás prendas de vestir",5,valor,fila encontrada en el folio
+T094,"Tienda, Graneros, Depósitos mayoristas, que vendan víveres, granos y abarrotes",4,valor,fila encontrada en el folio
+T095,"Distribuidores exclusivos al por mayor, de cemento, leche, Azúcar, licores, Cervezas",3,valor,fila encontrada en el folio
+T096,Fabricación de carrocerías para vehículos automotores; fabricación de remolques y semirremolques,8,valor,fila encontrada en el folio
+T097,Edición de directorios y listas de correo,2,valor,fila encontrada en el folio
+T098,Otras instalaciones especializadas,8,valor,fila encontrada en el folio
+T099,"Actividades de práctica médica y odontológica, sin internación como empresas NO POS",7,valor,fila encontrada en el folio
+T100,"Actividades creativas, artísticas y de entretenimiento",2,valor,fila encontrada en el folio
+T101,Industrias básicas de otros metales no ferrosos,7,valor,fila encontrada en el folio
+T102,Construcción de proyectos de servicio público,7,valor,fila encontrada en el folio
+T103,"Fabricación de motores, generadores y transformadores eléctricos",7,valor,fila encontrada en el folio
+T104,Fundición de hierro y acero,7,valor,fila encontrada en el folio
+T105,"Fabricación de artículos de viaje, bolsos de mano y artículos similares; artículos de talabartería y guarnicionería elaborados en otros materiales",7,valor,fila encontrada en el folio
+T106,6424 Actividades de las cooperativas financieras,5,valor,codigo = CODIGO ACT interno (no CIIU); fila con CIIU 6424
+T107,"2100 Fabricación de productos farmacéuticos, sustancias químicas medicinales y productos botánicos de uso farmacéutico",5,valor,codigo = CODIGO ACT interno; fila con CIIU 2100
+T108,"0812 Extracción de arcillas de uso industrial, caliza, caolín y bentonitas",7,valor,0812 es el CIIU de la fila ACT 113; la tarifa es 7
+T109,7111 Actividades de arquitectura,8,valor,codigo = CODIGO ACT interno; fila con CIIU 7111
+T110,1090 Elaboración de alimentos preparados para animales,4,valor,codigo = CODIGO ACT interno; fila con CIIU 1090
+T111,"Servicios de Transporte terrestre; sitios de recreación, clubes sociales, restaurantes, cafeterías, heladerías y fuentes de soda",8,valor,fila encontrada en el folio
+T112,"Comercio Minorista (Tiendas, mini-mercados, autoservicios pequeños, misceláneas)",5,valor,fila encontrada en el folio
+T113,"Venta de prendas de vestir, calzado, textiles, cristalería y misceláneas",5,valor,fila encontrada en el folio
+T114,"Venta de cigarrillos, rancho y licores al por mayor y al detal",5,valor,fila encontrada en el folio
+T115,Las demás actividades comerciales,8,valor,fila encontrada en el folio
+T116,Fabricación de otros tipos de maquinaria de uso especial NCP,6,valor,fila encontrada en el folio
+T117,Fabricación de productos metálicos para uso estructural,6,valor,fila encontrada en el folio
+T118,Administración de mercados financieros,5,valor,fila encontrada en el folio
+T119,Banca central,5,valor,fila encontrada en el folio
+T120,Transporte Municipal de carga por carretera,10,valor,fila encontrada en el folio
+T121,Prenderías,8,valor,"fila 328 Prenderías, CIIU N/A"
+T122,Actividades de Construcción,10,valor,fila encontrada en el folio
+T123,Misceláneas,5,valor,fila encontrada en el folio
+T124,telecomunicaciones,10,valor,fila encontrada en el folio
+T125,Servicios de empleo temporal,6,valor,fila encontrada en el folio
+T126,Producción de calzado y confecciones en general,5,valor,fila encontrada en el folio
