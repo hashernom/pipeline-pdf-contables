@@ -1,0 +1,65 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D125,si,valor,27,las unidades administrativas con régimen especial y demás entidades estatales de cualquier naturaleza,Art. 47 sujeto pasivo ICA
+D126,si,valor,27,en forma directa o indirecta con establecimiento o sin ello,Hecho generador ICA Tarso
+D127,si,valor,60,de acuerdo con el artículo 33 de la Ley 14 de 1983,Art. 118 base gravable cita Ley 14
+D128,si,valor,35,"Si la subestación para la transmisión y conexión de energía eléctrica se encuentra ubicada en el Municipio de San Roque, el impuesto se causará sobre los ingresos promedio obtenidos en este Municipio","Art. de servicios públicos, base especial"
+D129,si,valor,27,que se cumplan en forma permanente u ocasional,Hecho imponible y art. 64 parágrafos regulan actividades ocasionales (f63)
+D130,si,valor,66,"Las actividades deportivas, siempre y cuando no realicen actividades industria comerciales o de servicios gravables",Art. 50 actividades no sujetas num. 7
+D131,si,valor,55,"Para el distribuidor minorista: la diferencia entre el precio de compra al distribuidor mayorista o al intermediario distribuidor, y el precio de venta al público",Art. 65
+D132,no,valor,,,"Tarso: art. 26 sujetos pasivos ICA no nombra sucesiones ilíquidas; solo en valorización, estampilla y representación procedimental (f132)"
+D133,no,valor,,,"Chiscas: sin venta de medios de pago en bases especiales; solo ingresos de tarjetas de crédito del sector financiero (f27), no es el concepto"
+D134,no,valor,,,"Villahermosa: arts. 43-47 bases especiales (combustibles, publicidad/corredores, financiero, servicios públicos) sin arrendamientos"
+D135,si,valor,38,El período gravable es anual,Art. 95 elementos ICA
+D136,si,valor,54,"en inmuebles determinados, con establecimientos de comercio o sin ellos",Hecho generador ICA
+D137,si,valor,51,"en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 55 hecho generador
+D138,si,valor,66,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación con las actividades propias de su objeto",Art. 50 num. 11 no sujetas
+D139,no,valor,,,"Nechí: sin artículo de no sujetas; buscado Ley 26/1904, tránsito de mercancías, no sujet*: ausente (R02)"
+D140,no,valor,,,Málaga: art. 28 sujeto pasivo ICA no nombra consorcios; solo aparecen en retención (art. 74) y otros tributos
+D141,si,valor,55,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación con las actividades propias de su objeto social",Art. 45 actividades excluidas num. 7
+D142,no,valor,,,San Juan del Cesar: art. 64 sujeto pasivo ICA no la nombra; la lista con unidades administrativas es de agentes de retención (art. 100)
+D143,si,valor,16,"Son sujetos pasivos del Impuesto de Industria y Comercio la personas naturales, jurídicas, sociedades de hecho",Art. 28 num. 2
+D144,si,valor,19,"en inmueble determinado, con establecimientos de comercio o sin ellos",Art. 31 hecho generador
+D145,si,valor,55,las culturales y deportivas,Art. 45 num. 4 actividades excluidas
+D146,si,valor,29,La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7º de la Ley 56 de 1981,Base especial servicios públicos num. 6a
+D147,si,valor,55,los hospitales adscritos o vinculados al sistema nacional de salud,Art. 45 num. 4
+D148,si,valor,26,"a través de consorcios, uniones temporales, patrimonios autónomos",Sujeto pasivo ICA
+D149,si,valor,66,"Las prohibiciones que consagra la Ley 26 de 1904, en cuanto al tránsito de mercancías",Art. 50 num. 2
+D150,si,valor,19,"en inmuebles determinados, con establecimientos de comercio, sin ellos",Hecho generador ICA
+D151,si,valor,19,"en inmueble determinado, con establecimientos de comercio o sin ellos",Art. 31 hecho generador
+D152,no,valor,,,"Tipacoque: período gravable ICA es número de meses del año (f22, R17), anual; sin trimestral (solo predial y otro tributo)"
+D153,no,valor,,,"Peque: impuesto mínimo en UVT (art. 326, 1,71 UVT); sin base presunta en SMMLV"
+D154,no,valor,,,Granada: solo transmisión de energía por subestación (f58); sin regla de transporte de gas ni puerta de ciudad en todo el documento
+D155,no,valor,,,San Eduardo: art. 75 período gravable anual o fracción de año; bimestral solo para SIMPLE y autorretenciones
+D156,si,valor,27,"a través de consorcios, uniones temporales, patrimonios autónomos",Sujeto pasivo ICA
+D157,no,valor,,,"Los Córdobas: art. 35 sujeto pasivo ICA solo dice personas de derecho público, genérico; departamentales solo en retención/predial"
+D158,si,valor,52,"Son sujetos pasivos las personas naturales, jurídicas, sociedades de hecho",Art. 42
+D159,si,valor,66,"Las actividades de beneficencia, siempre y cuando no realicen actividades industria comerciales o de servicios gravables",Art. 50 num. 5
+D160,si,valor,16,Son objeto de gravamen los recursos que las EPS y las IPS captan por concepto de primas de sobre aseguramiento o planes complementarios por fuera de lo previsto en el POS,"Art. 50, R16"
+D161,si,valor,27,"las empresas industriales y comerciales del Estado del orden nacional, departamental y municipal",Art. 42 sujeto pasivo ICA (continúa de f26)
+D162,si,valor,69,"En las actividades de transmisión y conexión de energía eléctrica, el impuesto se causa en el Municipio en donde se encuentre ubicada la subestación","Servicios públicos, ingresos promedios en el municipio"
+D163,no,valor,,,Moñitos: art. 56 sujeto pasivo ICA no las nombra; SEM solo en definición de descentralizadas y retención
+D164,no,valor,,,Barbosa 1998: bases especiales (arts. 30-33) sin regla para distribuidores de productos con impuesto al consumo
+D165,si,valor,37,"Si la subestación para la transmisión y conexión de energía eléctrica se encuentra ubicada en el Municipio de PUERTO NARE, el impuesto se causará sobre los ingresos promedio obtenidos en este Municipio",Servicios públicos
+D166,si,valor,55,"La explotación de canteras y minas diferentes de sal, esmeraldas y metales preciosos, cuando las regalías o participaciones para el Municipio sean iguales o superiores",Art. 45 num. 3
+D167,no,valor,,,Los Córdobas: art. 35 no nombra SEM; solo en predial (art. 10) y retención
+D168,si,valor,40,"En la actividad del transporte de gas combustible, se causa en puerta de ciudad, sobre los ingresos promedios obtenidos en el municipio",Base especial; R20
+D169,si,valor,55,Para el distribuidor mayorista: la diferencia entre el precio de compra al productor o al importador y el precio de venta al público o al distribuidor minorista,Art. 65
+D170,si,valor,35,a partir de la fecha de generación del primer ingreso gravable,Art. 95 num. 1
+D171,si,valor,68,"BASE GRAVABLE PARA MERCANCÍAS EN CONSIGNACIÓN. En el caso de mercancías en consignación, el consignante pagara sobre el valor de la mercancía",Bases especiales lit. h
+D172,si,valor,47,"directa o indirectamente, por personas naturales, jurídicas o por sociedad de hecho",Art. 91 y art. 95 num. 2 (f48)
+D173,no,valor,,,La Uvita: arts. de ICA (sujeto activo f13) sin unidades administrativas con régimen especial; buscado en todo el documento
+D174,no,valor,,,Los Córdobas: art. 35 no nombra EICE; solo predial y retención
+D175,no,valor,,,"Suratá: art. 84 base presunta mínima en 15 salarios mensuales, no UVT"
+D176,si,valor,51,"directa o indirectamente, por personas naturales, jurídicas o sociedades de hecho",Art. 55 hecho generador
+D177,no,valor,,,"Tipacoque: período gravable ICA anual (meses del año, R17); sin cuatrimestral en el documento"
+D178,si,valor,55,los partidos políticos,Art. 45 num. 4 actividades excluidas
+D179,no,valor,,,Barbosa: sin mención de patrimonios autónomos en bases gravables especiales (buscado en todo el documento)
+D180,si,valor,23,"que se cumplan en forma permanente, u ocasional",Hecho imponible/generador; actividades ocasionales mencionadas expresamente (también rifas y art. 64)
+D181,no,valor,,,"Quinchía: art. 52 sujeto pasivo no las nombra; SEM solo en retención, publicidad y tasa pro deporte"
+D182,si,valor,55,las entidades de beneficencia,Art. 45 num. 4
+D183,si,valor,34,La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7º de la Ley 56 de 1981,Base especial servicios públicos num. 7a
+D184,,duda,,,"Cogua: art. 80 dice que el período gravable es anual, pero art. 89 permite a contribuyentes de régimen común presentar de forma voluntaria declaraciones bimestrales; dos lecturas razonables"
+D185,si,valor,38,"en forma directa o indirecta, en jurisdicción del Municipio de Puerto Berrio",Art. 94 hecho imponible (actividades realizadas en la jurisdicción) y art. 95 num. 2
+X001,si,valor,21,"en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 38 hecho imponible y art. 39 hecho generador
+X002,si,valor,21,"que se cumplan en forma permanente, u ocasional",Art. 38 hecho imponible (R06)
+X003,si,valor,21,con establecimientos de comercio o sin ellos,Art. 38 hecho imponible

@@ -1,0 +1,65 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D125,si,valor,27,las unidades administrativas con régimen especial y demás entidades estatales de cualquier naturaleza,Art. 47 sujeto pasivo ICA (folios 26-27) las nombra
+D126,si,valor,27,en forma directa o indirecta con establecimiento o sin ello,Hecho generador ICA
+D127,si,valor,60,de acuerdo con el artículo 33 de la Ley 14 de 1983,Art. 118 base gravable cita la Ley 14
+D128,si,valor,35,"Si la subestación para la transmisión y conexión de energía eléctrica se encuentra ubicada en el Municipio de San Roque, el impuesto se causará sobre los ingresos promedio obtenidos en este Municipio por esas actividades",Regla de servicios públicos en la base gravable ICA
+D129,si,valor,46,realizan o realizaron la actividad de forma ocasional o temporal,"Regula inscripción, declaración y pago de actividades ocasionales o temporales; hecho generador también dice permanente u ocasional (folio 27)"
+D130,si,valor,66,"Las actividades deportivas, siempre y cuando no realicen actividades industria comerciales o de servicios gravables en el presente estatuto",Art. actividades no sujetas; actividades deportivas no sujetas (condicionado a no realizar actividades gravadas)
+D131,si,valor,55,"Para el distribuidor minorista: la diferencia entre el precio de compra al distribuidor mayorista o al intermediario distribuidor, y el precio de venta al público",Art. 65 base gravable combustibles; descuenta sobretasa
+D132,no,valor,,,"Art. 7 sujeto pasivo ICA (folio 26) no incluye sucesiones ilíquidas; solo aparecen en valorización, estampilla y responsabilidad solidaria"
+D133,no,valor,,,"No hay base gravable especial de medios de pago en el ICA; busqué medios de pago, prepago, recargas, bonos en todo el documento"
+D134,no,valor,,,Arts. 38-48 de base gravable ICA no establecen base especial de arrendamientos; arrendamiento solo aparece en otros temas
+D135,si,valor,38,El período gravable es anual y se entiende como el lapso dentro del cual se causa la obligación tributaria,Art. 95 elementos ICA
+D136,si,valor,54,con establecimientos de comercio o sin ellos,Hecho generador ICA
+D137,si,valor,51,con establecimientos de comercio o sin ellos,Hecho generador ICA
+D138,si,valor,66,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación con las actividades propias de su objeto",Art. actividades no sujetas numeral 11
+D139,no,valor,,,"Busqué Ley 26 de 1904, tránsito y mercancías en todo el documento; no hay actividades no sujetas con ese concepto"
+D140,no,valor,,,Art. 28 sujeto pasivo ICA (folio 23) no menciona consorcios; solo aparecen en retención y estampillas
+D141,si,valor,55,"La persona jurídica originada en la constitución de la propiedad horizontal, en relación con las actividades propias de su objeto social",Art. 45 actividades excluidas numeral 7
+D142,no,valor,,,Art. 64 sujeto pasivo ICA (folio 24) no las nombra; solo aparecen en el artículo de agentes de retención (folio 40)
+D143,si,valor,16,"Son sujetos pasivos del Impuesto de Industria y Comercio la personas naturales, jurídicas, sociedades de hecho","Elementos esenciales ICA, sujeto pasivo"
+D144,si,valor,19,con establecimientos de comercio o sin ellos,Hecho imponible ICA (art. 31)
+D145,si,valor,55,"las entidades de beneficencia, las culturales y deportivas",Art. 45 actividades excluidas numeral 4
+D146,si,valor,29,La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7º de la Ley 56 de 1981,Regla de servicios públicos ICA
+D147,si,valor,55,los hospitales adscritos o vinculados al sistema nacional de salud,Art. 45 actividades excluidas numeral 4
+D148,si,valor,26,"a través de consorcios, uniones temporales, patrimonios autónomos","Elementos del tributo ICA, sujeto pasivo"
+D149,si,valor,66,"Las prohibiciones que consagra la Ley 26 de 1904, en cuanto al tránsito de mercancías",Art. actividades no sujetas numeral 2
+D150,si,valor,19,"con establecimientos de comercio, sin ellos o través del uso de tecnologías de información y comunicación (TIC)",Hecho imponible ICA
+D151,si,valor,19,con establecimientos de comercio o sin ellos,Hecho imponible ICA
+D152,no,valor,,,"Período gravable ICA es el número de meses del año (folio 22, R17); no hay período trimestral en ICA (trimestral solo en cobro predial)"
+D153,no,valor,,,"Impuesto mínimo facturado en UVT (art. 326, 1,71 UVT), no en SMMLV"
+D154,no,valor,,,"Busqué transporte de gas, puerta de ciudad y gas natural; el art. de servicios públicos (folio 58) solo regula generación y subestación"
+D155,no,valor,,,Art. 75 período gravable anual o fracción de año; bimestral solo para anticipos SIMPLE
+D156,si,valor,27,"a través de consorcios, uniones temporales, patrimonios autónomos",Sujeto pasivo ICA
+D157,,duda,,,"Art. 35 ICA (folio 17) dice solo «incluidas las personas de derecho público»; no nombra entidades departamentales ni del orden departamental: genérico, parecido pero no exacto al criterio"
+D158,si,valor,52,"Son sujetos pasivos las personas naturales, jurídicas, sociedades de hecho",Art. 42 sujeto pasivo ICA
+D159,si,valor,66,"Las actividades de beneficencia, siempre y cuando no realicen actividades industria comerciales o de servicios gravables en el presente estatuto",Art. actividades no sujetas numeral 5
+D160,si,valor,16,Son objeto de gravamen los recursos que las EPS y las IPS captan por concepto de primas de sobre aseguramiento o planes complementarios por fuera de lo previsto en el POS,Art. 50 base gravable EPS/IPS; R16
+D161,si,valor,27,"las empresas industriales y comerciales del Estado del orden nacional, departamental y municipal",Art. 42 sujeto pasivo ICA
+D162,si,valor,69,el impuesto se causa en el Municipio en donde se encuentre ubicada la subestación,Regla de servicios públicos ICA; sobre ingresos promedios obtenidos en el municipio
+D163,no,valor,,,"Art. 56 sujeto pasivo ICA (folio 63) no las nombra; solo aparecen en definición de descentralizadas, retención y espacio público"
+D164,no,valor,,,"Busqué consumo, cerveza, licores, distribuidor; art. 30 solo regula combustibles"
+D165,si,valor,37,"Si la subestación para la transmisión y conexión de energía eléctrica se encuentra ubicada en el Municipio de PUERTO NARE, el impuesto se causará sobre los ingresos promedio obtenidos en este Municipio por esas actividades",Regla de servicios públicos ICA
+D166,si,valor,55,"La explotación de canteras y minas diferentes de sal, esmeraldas y metales preciosos, cuando las regalías o participaciones para el Municipio sean iguales o superiores",Art. 45 actividades excluidas numeral 3
+D167,no,valor,,,Art. 35 sujeto pasivo ICA (folio 17) no las nombra; solo aparecen en el artículo de agentes de retención (folio 29)
+D168,si,valor,40,"En la actividad del transporte de gas combustible, se causa en puerta de ciudad, sobre los ingresos promedios obtenidos en el municipio",Base gravable servicios públicos; R20
+D169,si,valor,55,Para el distribuidor mayorista: la diferencia entre el precio de compra al productor o al importador y el precio de venta al público o al distribuidor minorista,Art. 65 base gravable combustibles
+D170,si,valor,35,a partir de la fecha de generación del primer ingreso gravable,"Art. elementos ICA, período gravable o de causación (R04)"
+D171,si,valor,68,"En el caso de mercancías en consignación, el consignante pagara sobre el valor de la mercancía, deducido el pago de la comisión",Literal h bases gravables especiales
+D172,si,valor,48,"en forma directa o indirecta, en jurisdicción del Municipio de Heliconia",Hecho generador ICA
+D173,no,valor,,,Art. 33 sujeto pasivo ICA (folio 14) no las nombra; busqué unidades administrativas y régimen especial en todo el documento
+D174,no,valor,,,Art. 35 sujeto pasivo ICA (folio 17) solo dice «personas de derecho público»; EICE aparecen solo en retención (folio 29)
+D175,no,valor,,,"Art. 84 (folio 86) expresa la base presunta mínima en salarios mensuales (15 SMMLV), no en UVT"
+D176,si,valor,51,"directa o indirectamente, por personas naturales, jurídicas o sociedades de hecho",Hecho generador ICA
+D177,no,valor,,,"Período gravable ICA es el número de meses del año (folio 22, R17); no hay período cuatrimestral"
+D178,si,valor,55,los partidos políticos,Art. 45 actividades excluidas numeral 4
+D179,no,valor,,,Busqué patrimonio en todo el documento; no hay regla de base gravable especial para patrimonios autónomos
+D180,si,valor,23,"que se cumplan en forma permanente, u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 38 ICA menciona expresamente actividades ocasionales gravadas; no hay regulación más amplia (lectura por mención)
+D181,no,valor,,,"Art. 52 sujeto pasivo ICA (folios 21-22) no las nombra; solo aparecen en retención, publicidad y estampillas"
+D182,si,valor,55,las entidades de beneficencia,Art. 45 actividades excluidas numeral 4
+D183,si,valor,34,La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7º de la Ley 56 de 1981,Regla de servicios públicos ICA
+D184,,duda,,,"Art. 80 dice período gravable anual (sugiere no), pero art. 89 permite a régimen común declarar y pagar por bimestres con carácter voluntario: dos lecturas razonables"
+D185,si,valor,38,"en forma directa o indirecta, en jurisdicción del Municipio de Puerto Berrio","Hecho generador ICA, art. 95"
+X001,si,valor,21,con establecimientos de comercio o sin ellos,Art. 38 hecho imponible ICA (R06)
+X002,si,valor,21,"que se cumplan en forma permanente, u ocasional",Art. 38 hecho imponible ICA (R06)
+X003,si,valor,21,con establecimientos de comercio o sin ellos,Art. 38 hecho imponible ICA (R06)

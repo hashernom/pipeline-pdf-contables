@@ -1,0 +1,63 @@
+item_id,valor_correcto,decision,pagina,evidencia,revisor_nota
+D001,no,valor,,,Art. 60 (folio 31-32) actividades no sujetas no menciona juegos de azar; solo art. 116 de otro tributo (azar y espectaculos)
+D002,no,valor,,,"Art. sujeto pasivo ICA (f.32) no nombra SEM; f.11 SEM es predial compensatorio, f.80 retención"
+D003,si,valor,55,10. Los juegos de suerte y azar conforme a la Ley 643 de 2000;,Art. 45 actividades excluidas num. 10
+D004,no,valor,,,"Art. 34 prohibiciones (f.12) no menciona juegos; solo excluidos del impuesto a rifas y juegos de azar (otro tributo, f.39); no hay juegos en no sujetas del ICA"
+D005,,duda,,,Chima folio 59 lit. d: 'La base gravable en la generación de energía será la determinada por la Ley 56 de 1981 Art. 7' (artículo de base gravable); no dice que la generación continúa gravada/causación; parecido pero no exacto
+D006,,duda,24,,"Art. 64 f.24: periodo anual, menor en inicio/terminación (R17: fracción no cuenta) pero Art. 64-1 permite declaración bimestral voluntaria; dos lecturas razonables"
+D007,si,valor,66,"los partidos y movimientos políticos, salvo los ingresos por actividades industriales y comerciales",Art. 50 num. 8 actividades no sujetas
+D008,si,valor,55,5. La primera etapa de transformación realizada en predios rurales cuando se trate de actividades de producción agropecuaria,Art. 45 num. 5
+D009,si,valor,41,La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7º de la Ley 56 de 1981.,Art. 104
+D010,no,valor,,,"Art. 45 (f.15) sujeto pasivo: personas naturales/jurídicas, sociedades de hecho, SEM y EICE; no fiducias. Mención f.94 y f.116 son deberes formales/retención"
+D011,no,valor,22,Período gravable. Es el número de meses del año en los cuales se...,"Período gravable ICA = meses del año (anual con fracción, R17); no hay período semestral; 'semestralmente' f.72 es informe de sobretasa"
+D012,no,valor,13,ARTÍCULO 37. ... El período gravable del impuesto de Industria y Comercio es anual.,"Período único anual, sin subdivisión (los bimestres son de retención/autorretención, otro régimen)"
+D013,si,valor,55,"los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro",Art. 45 num. 4
+D014,si,valor,44,ARTÍCULO 78. TARIFAS. El gravamen se liquidará de acuerdo a las siguientes tarifas que se aplican a las actividades determinadas en la clasificación CIIU,Art. 78 (f.44-58) tabla CIIU con tarifa por mil
+D015,si,valor,66,"Las actividades culturales, siempre y cuando no realicen actividades industria comerciales o de servicios gravables",Art. 50 num. 6: actividades culturales no sujetas (salvo si realizan actividades gravadas); redacción 'actividades' en vez de 'entidades'
+D016,no,valor,,,"Art. 49 (f.48-49) sujetos pasivos no nombra sucesiones ilíquidas; menciones f.99,121,130,155 son de retención/otros"
+D017,no,valor,,,"Art. 36 (f.13) sujetos pasivos no nombra EICE; las menciones (f.25, f.83) son de retención; f.5-6 predial"
+D018,si,valor,54,"ya sea que se cumplan en forma permanente u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos",Art. 42 num. 1 hecho generador (f.53-54)
+D019,si,valor,38,Sólo pueden ser objeto de gravamen los recursos que las EPS y las IPS captan por concepto de sobre-aseguramientos o planes complementarios por fuera de lo previsto en el POS,Art. 82 base gravable sistemas generales de seguridad en salud (R16)
+D020,si,valor,7,"La base gravable para las agencias de publicidad, administradoras y corredoras de bienes inmuebles y corredores de seguros, está constituida por el promedio mensual de ingresos brutos, entendiendo como tales el valor de los honorarios, comisiones y demás ingresos propios percibidos para si.",Art. 31
+D021,si,valor,43,"Las actividades, códigos y tarifas del impuesto de Industria y Comercio en el Municipio de",Tabla de códigos CIIU y tarifas f.43-50
+D022,no,valor,,,"Art. 56 (f.18) sujetos pasivos no nombra consorcios; menciones f.42 (información exógena), f.68 (otro tributo), f.141 (solidaridad) no son enumeración de ICA"
+D023,si,valor,27,"Son sujetos pasivos del Impuesto de Industria y Comercio las personas naturales, jurídicas, sociedades de hecho, frelance, arrendatarios y aquellas en quienes se realice el hecho gravado; a través de consorcios, uniones temporales, patrimonios autónomos",Art. 35 num. 2 sujeto pasivo
+D024,si,valor,36,"son sujetos pasivos del Impuesto de Industria y Comercio las personas naturales, jurídicas, sociedades de hecho y aquellas en quienes se realicen el hecho gravado a través de consorcios, uniones temporales, patrimonios autónomos",Art. sujeto pasivo ICA (num. 4)
+D025,no,valor,,,Art. sujeto pasivo ICA (f.18) no nombra SEM; única mención f.130 es de declaración de retenciones
+D026,si,valor,16,"aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. 28 num. 2 sujeto pasivo ICA
+D027,si,valor,29,"5. La primera etapa de transformación realizada en predios rurales, cuando se trate de actividades de producción agropecuaria","Art. 62 actividades que no causan el impuesto, num. 5"
+D028,si,valor,27,"Son sujetos pasivos del Impuesto de Industria y Comercio las personas naturales, jurídicas, sociedades de hecho, frelance, arrendatarios y aquellas en quienes se realice el hecho gravado; a través de consorcios, uniones temporales, patrimonios autónomos",Art. 35 num. 2 sujeto pasivo: personas jurídicas
+D029,si,valor,23,"Está constituido por el ejercicio o realización directa o indirecta de cualquier actividad industrial, comercial o de servicios, ya sea que se cumplan de forma permanente u ocasional, en inmueble determinado, con establecimiento de comercio o sin ellos.",Art. 74 definición y naturaleza ICA
+D030,si,valor,55,las asociaciones de profesionales y gremiales sin ánimo de lucro,Art. 45 num. 4 (gremiales sin ánimo de lucro)
+D031,si,valor,29,ARTÍCULO 78. TARIFAS DEL IMPUESTO DE INDUSTRIA Y COMERCIO. A partir de la entrada en vigor del presente Estatuto se aplicarán las tarifas conforme a la siguiente tabla,Art. 78 tabla CIIU-AC con tarifa por mil f.29-34
+D032,si,valor,50,Generación de energía eléctrica continúa gravada según artículo 7 de la Ley 56 de 1981,Base gravable para servicios públicos domiciliarios num. 1
+D033,si,valor,63,"ARTÍCULO 60. TARIFAS Y CÓDIGOS DE ACTIVIDAD. Se establece la siguiente clasificación de actividades económicas, códigos y tarifas",Art. 60 con tabla CIIU y tarifas
+D034,si,valor,35,El período gravable es anual y se entiende como el lapso dentro del cual se causa la obligación tributaria,Período gravable ICA anual (con períodos menores en inicio/terminación: R17 no cambia el si); no cita fechas 1 ene-31 dic literalmente
+D035,si,valor,52,"Son sujetos pasivos las personas naturales, jurídicas, sociedades de hecho y demás entidades de derecho público o privado",Art. 42 sujeto pasivo ICA
+D036,si,valor,18,"Son sujetos pasivos del impuesto de industria las personas naturales o jurídicas, las sociedades de hecho, y aquellas en quienes se realice el hecho gravado, a través de consorcios, uniones temporales, patrimonios autónomos",Art. sujeto pasivo ICA f.18
+D037,no,valor,,,Art. 28 sujetos pasivos (f.23) no nombra fiducias; menciones f.46 (retenedores) y f.71 (delineación urbana) son otros conceptos
+D038,si,valor,54,"la base gravable para las agencias de publicidad, administradoras o corredoras de bienes inmuebles y de seguros, está constituida por el promedio mensual de ingresos brutos, entendiendo como tales el valor de los honorarios, comisiones y demás ingresos propios percibidos para sí",Art. 60
+D039,si,valor,32,"PARÁGRAFO 2º. Se causa el impuesto de Industria y Comercio para las actividades de transporte de gas combustible en Municipio, corresponda a la puerta de ciudad.",R20: fija lugar de causación (puerta de ciudad); base 'ingresos gravables totales facturados' (f.31) en vez de 'ingresos promedio'; redacción algo trunca
+D040,no,valor,,,"Sin base especial de medios de pago; solo rubros financieros (f.26, ingresos con tarjetas de crédito de compañías de financiamiento) y f.15 par.2 combustibles"
+D041,no,valor,,,Sujeto pasivo ICA (f.63) no nombra SEM; menciones f.37 (definición entidades descentralizadas) y f.89 (retención)
+D042,no,valor,,,Art. 69 (f.14-15) sujeto pasivo no nombra patrimonios autónomos; f.59 es responsabilidad solidaria en otro contexto
+D043,no,valor,,,Sujeto pasivo ICA (f.16) no nombra SEM; única mención f.32 es agentes de retención
+D044,si,valor,80,"los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos y movimientos políticos",Art. 96 actividades no sujetas num. 7 (f.79-80)
+D045,si,valor,49,"El Sujeto Pasivo del Impuesto de Industria y Comercio, es la persona natural o jurídica o sociedad de hecho generador de la obligación tributaria.",Art. sujeto pasivo ICA (num. 4)
+D046,no,valor,,,Art. 45 (f.15) no nombra patrimonios autónomos; menciones f.94 y f.116 son deberes formales/agentes de retención
+D047,,duda,25,,Macaravita f.25 lit. d: 'La base gravable en la generación de energía será la determinada por la Ley 56 de 1981 Art. 7' (en artículo de base gravable); no dice que la generación continúa gravada; parecido pero no exacto
+D048,si,valor,31,El impuesto de industria y comercio se causa a partir de la fecha de generación del primer ingreso gravable (primera venta o prestación del servicio),Período de causación (elementos del impuesto)
+D049,no,valor,,,Art. 33 (f.63) nombra SEM y EICE como contribuyentes sin hablar de unidades administrativas ni régimen especial; no hay mención en el documento
+D050,si,valor,14,"ya sea que se cumplan de forma permanente u ocasional, en inmueble determinado, con establecimientos de comercio o sin ellos.",Art. 32 hecho generador (f.13-14)
+D051,si,valor,35,"liquidarán dicho impuesto, tomando como base gravable el margen bruto de comercialización de los combustibles. Se entiende por margen bruto de comercialización de los combustibles, para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador y el precio de venta al público o al distribuidor minorista.",Base gravable especial distribuidores de derivados del petróleo; define expresamente el margen del mayorista
+D052,si,valor,66,"Los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos y movimientos políticos",Art. 50 num. 8
+D053,si,valor,40,La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7º de la Ley 56 de,Base gravable en la generación de energía eléctrica
+D054,no,valor,,,Art. 90 (f.41) sujeto pasivo: personas naturales o jurídicas incl. entidades públicas; 'unidades administrativas con régimen especial' solo aparece en f.61 como agentes de retención
+D055,si,valor,19,"Son sujetos pasivos del impuesto de industria y comercio las personas naturales o jurídicas, sucesiones ilíquidas, las sociedades de hecho",Art. sujeto pasivo ICA num. 2
+D056,no,valor,,,Art. 49 sujetos pasivos no nombra SEM; menciones f.33 (predial/entidades estatales) y f.74 (agentes de retención)
+D057,si,valor,28,Para el propietario del vehículo la parte que le corresponda en la negociación; para la empresa transportadora el valor que le corresponda una vez descontado el ingreso del propietario del vehículo,Art. 66 base gravable transporte terrestre automotor
+D058,no,valor,,,"Arts. 38-39 y 48 (f.16-19) base gravable sin remisión a Ley 1819 ni art. 28 ET; única cita de Ley 1819 en f.52 (art. 349, otro tema)"
+D059,si,valor,27,"Son sujetos pasivos del Impuesto de Industria y Comercio las personas naturales, jurídicas, sociedades de hecho, frelance, arrendatarios y aquellas en quienes se realice el hecho gravado; a través de consorcios, uniones temporales, patrimonios autónomos",Art. 35 num. 2 sujeto pasivo: patrimonios autónomos
+D060,no,valor,,,Art. 56 sujeto pasivo ICA (f.19) no nombra uniones temporales; única mención f.47 es contribución sobre contratos de obra (otro tributo)
+D061,no,valor,,,Art. 64 (f.24) sujeto pasivo ICA no nombra SEM; menciones f.40 (retención) y f.52 (alumbrado público)
+D062,si,valor,81,ARTÍCULO 63.2.1. TARIFAS APLICABLES AL RÉGIMEN ORDINARIO ... las siguientes tarifas: CIIU ... Vr x 1000,Tabla de tarifas por CIIU del régimen ordinario
