@@ -429,7 +429,7 @@ def tabla_verificada(pdf: Path, paginas_citadas: list[int], digitales: set[int] 
 
         def filas_de(p: int) -> list[tc.FilaCruda]:
             if p not in cache:
-                cache[p] = (tc.leer_filas(doc[p - 1], p) if 1 <= p <= n and es_digital(p)
+                cache[p] = (tc.leer_filas(doc[p - 1], p, cinco_cifras=True) if 1 <= p <= n and es_digital(p)
                             else [])
             return cache[p]
 
@@ -458,13 +458,13 @@ def tabla_verificada(pdf: Path, paginas_citadas: list[int], digitales: set[int] 
             return TablaVerificada(paginas, motivo="tabla_no_digital")
         unidad = next((u for p in paginas if (u := tc._unidad_encabezado(textos.get(p) or ""))),
                       None)
-        filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad)]
+        filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad, cinco_cifras=True)]
         if unidad is None:
             primero = next((f.codigo for f in filas if f.codigo and f.pagina == paginas[0]), "")
             unidad = unidad_pagina_anterior(textos.get(paginas[0] - 1) or "",
                                             textos.get(paginas[0]) or "", primero)
             if unidad:
-                filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad)]
+                filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad, cinco_cifras=True)]
     indice = vv.documento({k: v for k, v in textos.items()})
     return TablaVerificada(paginas, comprobar(filas, textos, _tributo_de(indice),
                                               _pies(textos, paginas)))

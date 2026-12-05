@@ -605,3 +605,35 @@ def test_columna_repetida_sin_otra_columna_de_codigos_se_queda(tmp_path):
     filas = leer_filas(_pdf_libre(tmp_path, textos), 1)
     assert [f.codigo for f in filas] == ["201", "202", "202", "202", "202", "202", "203"]
     assert all(f.agrupacion == () for f in filas)
+
+
+def _filas_cinco(tmp_path, extra=()):
+    # San Antonio, El Santuario: códigos CIIU de 5 cifras («18201») entre los de 4, en la misma columna
+    textos = [(480, 60, "TARIFA X MIL")] + list(extra)
+    for k, (cod, desc, tar) in enumerate([("1810", "Fabricación de prendas de vestir", "5"),
+                                          ("18201", "Fabricación de prendas de piel", "6"),
+                                          ("17501", "Fabricación de tejidos de punto", "7"),
+                                          ("1921", "Fabricación de calzado de cuero", "8")]):
+        y = 100 + 24 * k
+        textos += [(60, y, cod), (130, y, desc), (480, y, tar)]
+    return _pdf_libre(tmp_path, textos)
+
+
+def test_codigo_de_cinco_cifras_en_la_columna_de_codigos(tmp_path):
+    filas = leer_filas(_filas_cinco(tmp_path), 1, cinco_cifras=True)
+    assert [(f.codigo, f.tarifas) for f in filas] == [
+        ("1810", ["5"]), ("18201", ["6"]), ("17501", ["7"]), ("1921", ["8"])]
+    assert filas[1].descripcion == "Fabricación de prendas de piel"
+
+
+def test_codigo_de_cinco_cifras_solo_si_se_pide(tmp_path):
+    # el paso 3 (rango por sección) no cambia: sin la opción, el de 5 cifras no es código
+    filas = leer_filas(_filas_cinco(tmp_path), 1)
+    assert "18201" not in [f.codigo for f in filas]
+
+
+def test_numero_de_cinco_cifras_fuera_de_la_columna_no_es_codigo(tmp_path):
+    # un valor en pesos o un número de ley en otra columna no se vuelve código
+    filas = leer_filas(_filas_cinco(tmp_path, [(300, 100, "50000"), (130, 112, "18201")]), 1,
+                       cinco_cifras=True)
+    assert [f.codigo for f in filas] == ["1810", "18201", "17501", "1921"]

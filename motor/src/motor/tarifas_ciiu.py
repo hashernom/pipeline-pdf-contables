@@ -57,6 +57,8 @@ def cargar_ciiu(ruta: Path) -> Ciiu:
 
 
 _COD = re.compile(r"^(\d{3,4})([A-Z])?$")
+_COD5 = re.compile(r"^\d{5}$")
+_DIGITOS = re.compile(r"\d+")
 
 
 def seccion_de(codigo: str, ciiu: Ciiu) -> str | None:
@@ -196,14 +198,18 @@ def _cluster_mayor(items: list, bordes, tol: float) -> list:
 
 
 def leer_filas(pagina: pymupdf.Page, numero: int,
-               unidad_tabla: str | None = None) -> list[FilaCruda]:
+               unidad_tabla: str | None = None, cinco_cifras: bool = False) -> list[FilaCruda]:
     """Filas `(código, descripción, tarifas)` de una tabla de tarifas, por coordenadas.
 
     La columna de códigos es el grupo más grande de palabras con forma de código alineadas a la
     izquierda; la de tarifas, el grupo más grande de números alineados por su centro. Cada fila va
     desde su código hasta el siguiente: una tarifa a media altura de la celda cuenta para la fila
     del código anterior. Una tarifa mal asignada deja a otra fila con dos tarifas o con ninguna,
-    y la validación bloquea el documento."""
+    y la validación bloquea el documento.
+
+    `cinco_cifras`: también son códigos los de 5 cifras («18201», CIIU con subclase municipal; San
+    Antonio, El Santuario), solo en una columna que tenga además alguno de 3 o 4 cifras. Lo usa la
+    tabla verificada; el paso 3 (rango por sección) no."""
     palabras, vistas = [], set()
     for w in pagina.get_text("words"):
         clave = (w[4], round(w[0]), round(w[1]))
@@ -222,7 +228,10 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
         w = palabras[i]
         return (w[0], (w[0] + w[2]) / 2, w[2])
 
-    codigos = [i for i, w in enumerate(palabras) if _COD.match(w[4]) and not tras_marca(i)]
+    def es_codigo(t: str) -> bool:
+        return bool(_COD.match(t) or (cinco_cifras and _COD5.match(t)))
+
+    codigos = [i for i, w in enumerate(palabras) if es_codigo(w[4]) and not tras_marca(i)]
     def armar(col_cod: list[int]) -> list[FilaCruda]:
         col_cod.sort(key=lambda i: (palabras[i][1], palabras[i][0]))
         en_col_cod = set(col_cod)
@@ -325,7 +334,7 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
     def columnas(largo: int | None) -> list[list[int]]:
         """La columna mayor de códigos de ese largo y, si sus valores se repiten, las siguientes
         hasta una que no se repita."""
-        cs = [i for i in codigos if largo is None or len(_COD.match(palabras[i][4]).group(1)) == largo]
+        cs = [i for i in codigos if largo is None or len(_DIGITOS.match(palabras[i][4]).group()) == largo]
         out: list[list[int]] = []
         fuera: set[int] = set()
         while col := _cluster_mayor([i for i in cs if i not in fuera], bordes, _TOL_COLUMNA_COD):
@@ -344,7 +353,9 @@ def leer_filas(pagina: pymupdf.Page, numero: int,
     rechazadas: set[int] = set()
     candidatos: list[list[int]] = []
     for col in columnas(4) + columnas(3) + columnas(None):
-        if len(col) >= _MIN_FILAS and sorted(col) not in [sorted(c) for c in candidatos]:
+        # una columna solo de números de 5 cifras no es de códigos (valores en pesos)
+        if len(col) >= _MIN_FILAS and sorted(col) not in [sorted(c) for c in candidatos] \
+                and any(_COD.match(palabras[i][4]) for i in col):
             candidatos.append(col)
     if any(not repetida(c) for c in candidatos):
         for c in candidatos:
