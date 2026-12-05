@@ -110,10 +110,19 @@ def _unidad_pegada(sufijo: str | None) -> str | None:
 
 
 def _unidad_siguiente(palabras: list[tuple], i: int) -> str | None:
-    """Unidad escrita después del número en la misma línea: «%», «‰», «x 1000», «por mil»."""
+    """Unidad escrita después del número a la misma altura: «%», «‰», «x 1000», «por mil».
+    Cuenta la altura y no la línea del PDF, que a veces guarda «x 1000» como otra línea, y
+    no cuenta la puntuación final («por Mil.»)."""
     w = palabras[i]
-    siguientes = [p for p in palabras[i + 1:i + 4] if p[5:7] == w[5:7] and p[0] - w[2] < 40]
-    t = [p[4].lower() for p in siguientes]
+    misma = sorted((p for p in palabras if p is not w and abs(p[1] - w[1]) < 3
+                    and abs(p[3] - w[3]) < 3 and p[0] >= w[2] - 1), key=lambda p: p[0])
+    siguientes, borde = [], w[2]
+    for p in misma[:3]:
+        if p[0] - borde >= 40:
+            break
+        siguientes.append(p)
+        borde = p[2]
+    t = [p[4].lower().strip(".,;:()") for p in siguientes]
     if t and t[0] in ("%", "‰"):
         return "porcentaje" if t[0] == "%" else "por_mil"
     if t and t[0] in ("mil", "x1000", "x1.000", "x mil"):
@@ -123,10 +132,32 @@ def _unidad_siguiente(palabras: list[tuple], i: int) -> str | None:
     return None
 
 
+# Encabezado de la columna de tarifas partido en líneas cortas: «TARIF / A POR / MIL»,
+# «MILAJ / E X / 1000», «Tarifa / (x / 1.000)», o una columna «MILAJE».
+_ENC_CELDA = re.compile(r"^(?:tarifas?|milajes?)\(?(?:(?:x|por|\*)(?:mil|1\.?000)|‰)\)?$|^milajes?$")
+
+
+def _encabezado_partido(texto: str) -> bool:
+    lineas = [l.strip().lower() for l in texto.splitlines()]
+    for j, l in enumerate(lineas):
+        if not l.startswith(("tarif", "milaj")):
+            continue
+        junta = ""
+        for k in range(j, min(j + 3, len(lineas))):
+            junta += re.sub(r"\s+", "", lineas[k])
+            if len(junta) > 20:
+                break
+            if _ENC_CELDA.match(junta):
+                return True
+    return False
+
+
 def _unidad_encabezado(texto: str) -> str | None:
     t = texto.lower()
     if re.search(r"tarifa\W{0,5}(?:\w+\W+){0,2}?(?:x|por|\*)\s*(?:mil|1\.?000)|tarifa\W{0,5}"
                  r"(?:\w+\W+){0,2}?‰|tarifa\s+por\s+mil|tarifa\W{0,5}mil+aje", t):
+        return "por_mil"
+    if _encabezado_partido(texto):
         return "por_mil"
     if re.search(r"tarifa\W{0,5}(?:\w+\W+){0,2}?(?:%|porcentaje)", t):
         return "porcentaje"

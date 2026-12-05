@@ -9,6 +9,7 @@ medir: compara las decisiones de los revisores A y B con la clave. Una fila es c
 
 Uso (desde motor/):
   uv run python scripts/revision_tabla.py armar --grupos nuevos nuevos2 --nombre holdout --por-doc 3
+  uv run python scripts/revision_tabla.py armar --grupos nuevos2 --nombre unidad --por-doc 30 --base v1
   uv run python scripts/revision_tabla.py medir --nombre holdout --a A1.csv A2.csv --b B1.csv B2.csv
       [--adjudicacion adj.csv]
 """
@@ -39,13 +40,23 @@ def _escribir(ruta, filas: list[dict], columnas: list[str]) -> None:
         w.writerows(filas)
 
 
-def armar(grupos: list[str], nombre: str, por_doc: int) -> int:
+def _clave_fila(f: dict) -> tuple:
+    return (f["sha256"], f["folio"], f["codigo"], f["actividad"][:30])
+
+
+def armar(grupos: list[str], nombre: str, por_doc: int, base: str = "") -> int:
+    """Con `base` (sufijo de una versión anterior, p. ej. «v1»), solo las filas que pasaron a
+    verde respecto de `tabla_tarifas_<grupo>_<base>.csv`."""
     rnd = random.Random(SEMILLA)
     lista, clave = [], []
     for g in grupos:
+        antes = set()
+        if base:
+            antes = {_clave_fila(f) for f in _leer(config.EXTRACCION / f"tabla_tarifas_{g}_{base}.csv")
+                     if f["semaforo"] == "verde"}
         por_sha: dict[str, list[dict]] = {}
         for f in _leer(config.EXTRACCION / f"tabla_tarifas_{g}.csv"):
-            if f["semaforo"] == "verde":
+            if f["semaforo"] == "verde" and _clave_fila(f) not in antes:
                 por_sha.setdefault(f["sha256"], []).append(f)
         for sha in sorted(por_sha):
             for f in rnd.sample(por_sha[sha], min(por_doc, len(por_sha[sha]))):
@@ -145,6 +156,7 @@ def main() -> int:
     p.add_argument("--grupos", nargs="+", required=True)
     p.add_argument("--nombre", required=True)
     p.add_argument("--por-doc", type=int, default=3)
+    p.add_argument("--base", default="", help="sufijo de la versión anterior: solo verdes nuevos")
     m = sub.add_parser("medir")
     m.add_argument("--nombre", required=True)
     m.add_argument("--a", nargs="+", required=True)
@@ -155,7 +167,7 @@ def main() -> int:
         print("No: `prueba` no se usa.", file=sys.stderr)
         return 2
     if args.cmd == "armar":
-        return armar(args.grupos, args.nombre, args.por_doc)
+        return armar(args.grupos, args.nombre, args.por_doc, args.base)
     return medir(args.nombre, args.a, args.b, args.adjudicacion)
 
 

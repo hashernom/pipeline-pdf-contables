@@ -332,6 +332,25 @@ def _tributo_de(doc_idx: vv.Documento):
     return tributo
 
 
+_ARTICULO = re.compile(r"(?im)^\s*art[íi]culo\s+\d+")
+
+
+def unidad_pagina_anterior(texto: str, texto_inicio: str = "", primer_codigo: str = "") -> str | None:
+    """Unidad del encabezado de la tabla cuando el encabezado queda al pie de la página anterior a
+    la primera fila (Mutatá: «Tarifa (x 1.000)»; esa página no tiene filas, si las tuviera sería
+    parte de la tabla). Cuenta lo escrito después del último «Artículo N» de esa página (o toda la
+    página si no tiene ninguno), solo «por mil» y sin «%» (un porcentaje puede ser de otra tabla).
+    No cuenta si la página de la tabla abre un artículo antes de la primera fila: la tabla es de
+    ese artículo."""
+    if primer_codigo:
+        pos = re.search(rf"(?m)^\s*{re.escape(primer_codigo)}\b", texto_inicio)
+        if _ARTICULO.search(texto_inicio[:pos.start() if pos else len(texto_inicio)]):
+            return None
+    ms = list(_ARTICULO.finditer(texto))
+    resto = texto[ms[-1].start():] if ms else texto
+    return "por_mil" if tc._unidad_encabezado(resto) == "por_mil" and "%" not in resto else None
+
+
 def tabla_verificada(pdf: Path, paginas_citadas: list[int], digitales: set[int] | None,
                      textos: dict[int, str]) -> TablaVerificada:
     """Lee la tabla de tarifas cercana a las páginas citadas y comprueba cada fila. `textos`: texto
@@ -378,6 +397,12 @@ def tabla_verificada(pdf: Path, paginas_citadas: list[int], digitales: set[int] 
         unidad = next((u for p in paginas if (u := tc._unidad_encabezado(textos.get(p) or ""))),
                       None)
         filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad)]
+        if unidad is None:
+            primero = next((f.codigo for f in filas if f.codigo and f.pagina == paginas[0]), "")
+            unidad = unidad_pagina_anterior(textos.get(paginas[0] - 1) or "",
+                                            textos.get(paginas[0]) or "", primero)
+            if unidad:
+                filas = [f for p in paginas for f in tc.leer_filas(doc[p - 1], p, unidad)]
     indice = vv.documento({k: v for k, v in textos.items()})
     return TablaVerificada(paginas, comprobar(filas, textos, _tributo_de(indice),
                                               _pies(textos, paginas)))

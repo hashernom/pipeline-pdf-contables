@@ -253,3 +253,90 @@ def test_corte_solo_en_articulo_o_paragrafo_numerado():
     assert limpiar_actividad("Demás servicios no establecidas en este articulo.", "310") == \
         "Demás servicios no establecidas en este articulo."
     assert limpiar_actividad("Demás financieras ARTÍCULO 104º TARIFA", "404") == "Demás financieras"
+
+
+# ---- unidad de la tabla (Hito 3, camino B, ronda 2: diseñada con `nuevos`) ----
+
+SIN_UNIDAD = ["IMPUESTO DE INDUSTRIA Y COMERCIO", "ARTÍCULO 40. TARIFAS. Las tarifas son:",
+              "CÓDIGO ACTIVIDAD TARIFA"]
+FILAS3 = [("101", "Producción de alimentos", "5"), ("201", "Venta de víveres", "7"),
+          ("301", "Cafeterías y restaurantes", "8")]
+
+
+def _semaforos(ruta, citadas=(1,)):
+    t = tabla_verificada(ruta, list(citadas), None, _textos(ruta))
+    return [(f.codigo, f.tarifa_por_mil, f.semaforo, f.motivo) for f in t.filas]
+
+
+def test_sin_unidad_en_ningun_lado_sigue_amarilla(tmp_path):
+    ruta = _pdf(tmp_path, [SIN_UNIDAD + FILAS3])
+    assert {m for *_, m in _semaforos(ruta)} == {"fila_sin_unidad"}
+
+
+def test_unidad_en_la_celda_con_punto_final(tmp_path):
+    # Pajarito: «12 por Mil.»
+    ruta = _pdf(tmp_path, [SIN_UNIDAD + [(c, d, f"{t} por Mil.") for c, d, t in FILAS3]])
+    assert [(c, t, s) for c, t, s, _ in _semaforos(ruta)] == [
+        ("101", "5", VERDE), ("201", "7", VERDE), ("301", "8", VERDE)]
+
+
+def test_unidad_en_la_celda_guardada_como_otra_linea(tmp_path):
+    # Cucunubá: «4» y «x 1000» a la misma altura, pero el PDF los guarda como líneas distintas
+    ruta = _pdf(tmp_path, [SIN_UNIDAD + FILAS3])
+    doc = pymupdf.open(ruta)
+    pg = doc[0]
+    y = 60 + 22 * len(SIN_UNIDAD)
+    for _ in FILAS3:
+        pg.insert_text((X_TAR + 28, y), "x 1000", fontsize=9)
+        y += 22
+    ruta2 = tmp_path / "t2.pdf"
+    doc.save(ruta2)
+    assert {s for _, _, s, _ in _semaforos(ruta2)} == {VERDE}
+
+
+def test_encabezado_partido_en_lineas(tmp_path):
+    # Guatapé «TARIF / A POR / MIL», Pueblo Rico «MILAJ / E X / 1000»
+    for partes in (["TARIF", "A POR", "MIL"], ["MILAJ", "E X", "1000"], ["Tarifa", "(x", "1.000)"]):
+        ruta = _pdf(tmp_path, [SIN_UNIDAD[:2] + ["CÓDIGO ACTIVIDAD"] + partes + FILAS3])
+        assert {s for _, _, s, _ in _semaforos(ruta)} == {VERDE}, partes
+
+
+def test_encabezado_milaje(tmp_path):
+    # Santa Rosa de Osos: columna «MILAJE»
+    ruta = _pdf(tmp_path, [SIN_UNIDAD[:2] + ["CÓDIGO", "DESCRIPCIÓN ACTIVIDAD", "MILAJE"] + FILAS3])
+    assert {s for _, _, s, _ in _semaforos(ruta)} == {VERDE}
+
+
+def test_milaje_en_texto_corrido_no_es_encabezado(tmp_path):
+    ruta = _pdf(tmp_path, [SIN_UNIDAD[:2] + ["el milaje lo fija la ley para cada caso", "CÓDIGO"]
+                           + FILAS3])
+    assert {m for *_, m in _semaforos(ruta)} == {"fila_sin_unidad"}
+
+
+def test_encabezado_en_la_pagina_anterior(tmp_path):
+    # Mutatá: el artículo y el encabezado «Tarifa (x 1.000)» al final de una página, las filas en
+    # la siguiente
+    ruta = _pdf(tmp_path, [["IMPUESTO DE INDUSTRIA Y COMERCIO", "ARTÍCULO 40. TARIFAS.",
+                            "Clase Descripción Tarifa (x 1.000)"], FILAS3])
+    assert [(c, s) for c, _, s, _ in _semaforos(ruta)] == [
+        ("101", VERDE), ("201", VERDE), ("301", VERDE)]
+
+
+def test_encabezado_de_otro_articulo_en_la_pagina_anterior_no_cuenta(tmp_path):
+    ruta = _pdf(tmp_path, [["IMPUESTO DE INDUSTRIA Y COMERCIO", "ARTÍCULO 39. OTRA TABLA.",
+                            "Clase Descripción Tarifa (x 1.000)",
+                            "ARTÍCULO 40. TARIFAS. Las tarifas son las siguientes:"], FILAS3])
+    assert {m for *_, m in _semaforos(ruta)} == {"fila_sin_unidad"}
+
+
+def test_encabezado_en_la_pagina_anterior_sin_articulo_en_ella(tmp_path):
+    # Pueblo Rico: el artículo empieza dos páginas antes; el encabezado queda al pie de la anterior
+    ruta = _pdf(tmp_path, [None, ["IMPUESTO DE INDUSTRIA Y COMERCIO", "las siguientes tarifas:",
+                                  "CÓDIGO DESCRIPCIÓN", "MILAJ", "E X", "1000"], FILAS3])
+    assert {s for _, _, s, _ in _semaforos(ruta, (2,))} == {VERDE}
+
+
+def test_articulo_nuevo_en_la_pagina_de_la_tabla_anula_la_pagina_anterior(tmp_path):
+    ruta = _pdf(tmp_path, [["IMPUESTO DE INDUSTRIA Y COMERCIO", "Clase Descripción Tarifa (x 1.000)"],
+                           ["ARTÍCULO 41. TARIFAS DE LA SOBRETASA. Son las siguientes:"] + FILAS3])
+    assert {m for *_, m in _semaforos(ruta)} == {"fila_sin_unidad"}
