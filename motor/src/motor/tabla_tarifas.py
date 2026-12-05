@@ -105,19 +105,49 @@ def segmento(texto: str, codigo: str, siguiente: str | None) -> list[str] | None
     return tokens[pos[0] + 1:fin]
 
 
+# Palabras que rotulan el número de un título de la clasificación («División 06.», «Grupo 061»).
+_ROTULO = {"division", "divisiones", "grupo", "seccion", "clase"}
+_MILES = {"1.000", "1000", "1,000", "mil"}
+
+
+def _numeros_tarifa(seg: list[str], siguiente: str | None) -> list[Decimal]:
+    """Números con forma de tarifa del tramo, sin los que el texto dice que no son tarifas: el de
+    un título rotulado («División 06.»), el multiplicador («7 X 1.000», «7 por 1.000») y, después
+    de la primera tarifa, el comienzo de dos cifras del código siguiente seguido de palabras (el
+    título de su grupo: «7 52 Extracción de carbón» antes del 520)."""
+    out: list[Decimal] = []
+    for j, t in enumerate(seg):
+        v = _valor_token(t)
+        if v is None or v > _TAR_MAX or tc._COD.match(_limpio(t)):
+            continue
+        antes = texto_busqueda(_limpio(seg[j - 1])) if j else ""
+        if antes in _ROTULO:
+            continue
+        if antes in ("x", "por") and _limpio(t).lower() in _MILES:
+            continue
+        tok = _limpio(t)
+        despues = seg[j + 1] if j + 1 < len(seg) else ""
+        if (out and siguiente and len(tok) == 2 and tok.isdigit() and len(siguiente) > 2
+                and siguiente.startswith(tok) and despues[:1].isalpha()):
+            continue
+        out.append(v)
+    return out
+
+
 def tarifa_en_orden(texto: str, codigo: str, siguiente: str | None, tarifa: str,
                     unidad: str) -> bool:
     """True si, en el texto plano del folio, el código aparece una sola vez y, entre él y el código
-    de la fila siguiente (o el final del texto), la tarifa aparece una sola vez como número."""
+    de la fila siguiente (o el final del texto), hay al menos un número con forma de tarifa y todos
+    valen lo mismo que la tarifa de la fila. Si el texto plano junta tarifas distintas de varias
+    filas («3.5 4.0 5.5»), no se puede saber cuál es la de esta; si todas valen lo mismo (Mutatá:
+    «…silvicultura 105 7 Pesca y acuicultura Pesca 105 7», el título de un grupo con su propia
+    tarifa y sin código), la de esta es esa, sea cual sea de ellas."""
     seg = segmento(texto, codigo, siguiente)
     valor = _decimal(tarifa)
     if seg is None or valor is None:
         return False
-    # un solo número con forma de tarifa en el tramo, y es el de la fila: si el texto plano junta
-    # las tarifas de varias filas («3.5 4.0 5.5»), no se puede saber cuál es la de esta
-    numeros = [v for t in seg if (v := _valor_token(t)) is not None and v <= _TAR_MAX
-               and not tc._COD.match(_limpio(t))]
-    return numeros == [valor]
+    numeros = _numeros_tarifa(seg, siguiente)
+    return bool(numeros) and all(v == valor for v in numeros)
 
 
 # Unidades que dicen que el número no es una tarifa por mil sobre ingresos: valores fijos por

@@ -117,8 +117,10 @@ def test_codigo_repetido_con_otra_tarifa_es_amarillo():
 def test_tarifa_en_orden():
     texto = "101 Producción de alimentos 5\n201 Venta de víveres del decreto 7 de 2001 7\n301 Otra 8"
     assert tarifa_en_orden(texto, "101", "201", "5", "por_mil")
-    # la tarifa de la fila es el 7, pero el 7 aparece dos veces entre los códigos: ambiguo
-    assert not tarifa_en_orden(texto, "201", "301", "7", "por_mil")
+    # el 7 aparece dos veces entre los códigos: cualquiera que sea el de la fila, vale 7
+    assert tarifa_en_orden(texto, "201", "301", "7", "por_mil")
+    # dos números distintos entre los códigos: no se sabe cuál es el de la fila
+    assert not tarifa_en_orden(texto.replace("decreto 7", "decreto 8"), "201", "301", "7", "por_mil")
     # el texto plano pone otra tarifa entre los códigos
     assert not tarifa_en_orden(texto, "101", "201", "8", "por_mil")
     # última fila: hasta el final del texto
@@ -419,3 +421,49 @@ def test_sigla_entre_parentesis_al_final_no_es_titulo():
                       agrupacion=["402"])],
                   {1: "6531\nRégimen de prima media con prestación definida (RPM)\n402\n10\n"})
     assert r[0].actividad == "Régimen de prima media con prestación definida (RPM)"
+
+
+def test_numero_de_division_despues_de_la_tarifa_no_es_tarifa():
+    # Támesis: el título de la división siguiente queda entre la tarifa y el código siguiente
+    texto = ("0520 Extracción de carbón lignito. 7 División 06. Extracción de petróleo crudo.\n"
+             "0610 Extracción de petróleo crudo. 7")
+    assert tarifa_en_orden(texto, "0520", "0610", "7", "por_mil")
+    texto = "0520 Extracción. 7 Grupo 061 Petróleo\n0610 Extracción. 7"
+    assert tarifa_en_orden(texto, "0520", "0610", "7", "por_mil")
+
+
+def test_multiplicador_por_mil_no_es_tarifa():
+    # Chinú: «7 X 1.000» (el 1.000 se lee como 1)
+    texto = "101 Alimentos y Bebidas: 7 X 1.000 Productos lácteos\n102 Cerámicas 7 X 1.000"
+    assert tarifa_en_orden(texto, "101", "102", "7", "por_mil")
+    texto = "101 Alimentos 7 por 1.000\n102 Cerámicas 7"
+    assert tarifa_en_orden(texto, "101", "102", "7", "por_mil")
+    # «por 2 años» no es el multiplicador
+    assert not tarifa_en_orden("101 Alimentos 7 por 2 años\n102 B 7", "101", "102", "7", "por_mil")
+
+
+def test_prefijo_del_codigo_siguiente_despues_de_la_tarifa_no_es_tarifa():
+    # Fusagasugá: «52» es el título del grupo del código siguiente (520)
+    texto = "510 Extracción de hulla. 7 52 Extracción de carbón lignito.\n520 Extracción. 7"
+    assert tarifa_en_orden(texto, "510", "520", "7", "por_mil")
+    # antes de la tarifa no cuenta: no se sabe cuál es la tarifa de la fila
+    assert not tarifa_en_orden("510 Hulla 52 Carbón 7\n520 B 7", "510", "520", "7", "por_mil")
+    # un número que no es el comienzo del código siguiente sigue siendo ambiguo
+    assert not tarifa_en_orden("510 Hulla 7 53 Carbón\n520 B 7", "510", "520", "7", "por_mil")
+    # la tarifa misma no se toma por prefijo («10» y el código siguiente 1011)
+    assert tarifa_en_orden("0990 Apoyo 10 División 10. Alimentos\n1011 Carne 10", "0990", "1011",
+                           "10", "por_mil")
+
+
+def test_titulo_de_grupo_con_la_misma_tarifa_no_es_ambiguo():
+    # Mutatá: entre 240 y 311 queda el título del grupo («Pesca 105 7»), sin código y con la
+    # misma tarifa; el lector no arma fila para él
+    texto = "240 Servicios de apoyo 105 7\nPesca y acuicultura Pesca 105 7\n311 Pesca marítima 105 7"
+    assert tarifa_en_orden(texto, "240", "311", "7", "por_mil")
+    filas = [fc("240", "Servicios de apoyo", ["7"]), fc("311", "Pesca marítima", ["7"])]
+    assert [f.semaforo for f in comprobar(filas, {1: texto})] == [VERDE, VERDE]
+    # si el título trae otra tarifa, ya no se sabe cuál es la de la fila
+    texto = texto.replace("Pesca 105 7", "Pesca 105 9")
+    assert not tarifa_en_orden(texto, "240", "311", "7", "por_mil")
+    # sin ningún número con forma de tarifa tampoco
+    assert not tarifa_en_orden("240 Servicios 105\n311 Pesca 7", "240", "311", "7", "por_mil")
