@@ -828,3 +828,28 @@ def test_transporte_de_gas_sin_puerta_de_ciudad_no_es_verde(monkeypatch):
     cita = "Las empresas de transporte de gas combustible pagarán sobre sus ingresos brutos"
     d = decidir(campo, b, Evidencia("si", cita, "1", True), doc)
     assert d.semaforo == AMARILLO and "sin_soporte" in d.motivos
+
+
+# ---- v7: periodicidad compuesta con declaración bimestral (holdout prueba, D006) ----
+
+PPRE = "elementos_del_tributo.periodo_gravable"
+PERIODO = Bloque(
+    key=PPRE, nombre="Periodo gravable", hoja="Elementos del tributo",
+    columnas={"art": "A", "pag": "B", "cita": "C"},
+    campos=[_c("condiciones_de_periodicidad_si_son_mas_de_un_periodo",
+               "Condiciones de periodicidad si son más de un periodo", pre=PPRE)])
+DOC_BIMESTRAL = {
+    1: "IMPUESTO DE INDUSTRIA Y COMERCIO\n"
+       "ARTÍCULO 64. PERIODO GRAVABLE DEL IMPUESTO DE INDUSTRIA Y COMERCIO. El período gravable "
+       "del impuesto de industria y comercio es igual al año inmediatamente anterior.\n"
+       "ARTÍCULO 65. PAGO VOLUNTARIO. Los responsables podrán presentar de forma voluntaria la "
+       "declaración de industria y comercio de manera bimestral.",
+}
+
+
+def test_no_de_periodicidad_con_declaracion_bimestral_es_amarillo():
+    d = decidir(PERIODO.campos[0], PERIODO,
+                Evidencia("no", "El período gravable del impuesto de industria y comercio es "
+                                "igual al año inmediatamente anterior", "1", True), DOC_BIMESTRAL)
+    assert d.semaforo == AMARILLO
+    assert any(m.startswith("concepto_en_documento") for m in d.motivos)

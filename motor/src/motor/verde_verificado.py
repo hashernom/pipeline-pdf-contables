@@ -144,6 +144,10 @@ CONCEPTOS_VERDE: dict[str, list[list[str]]] = {
 # Sinónimos extra solo para la búsqueda de ausencia (amplían, nunca restringen): un `no` es
 # verde solo si tampoco aparece ninguna de estas formas.
 CONCEPTOS_AUSENCIA: dict[str, list[list[str]]] = {
+    # v7: un período menor (declaración bimestral, aunque sea voluntaria) puede hacer compuesto
+    # el período (R17); salió del único verde errado de la medición de la v6 en prueba (D006)
+    "condiciones_de_periodicidad_si_son_mas_de_un_periodo": [["bimest"], ["trimest"],
+                                                              ["cuatrimest"], ["semest"]],
     "persona_natural": [["natural"]],
     "persona_juridica": [["juridic"]],
     "sociedad_de_hecho": [["hecho", "socied"]],
