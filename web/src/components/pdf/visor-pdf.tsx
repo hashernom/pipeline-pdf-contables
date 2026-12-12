@@ -1,11 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
   Crosshair,
+  Eye,
+  EyeOff,
   Info,
   Minus,
   Plus,
@@ -31,6 +34,17 @@ export interface Marca {
   texto: string;
 }
 
+export interface MarcaDocumento {
+  id: string;
+  folio: number;
+  caja: Caja;
+  estado: "verde" | "amarillo";
+  origen: "campo" | "mencion" | "tarifa";
+  etiqueta: string;
+  detalle?: string;
+  activa?: boolean;
+}
+
 interface Props {
   url: string;
   folio: number;
@@ -38,6 +52,8 @@ interface Props {
   paginas: PaginaInfo[];
   resaltado: Resaltado | null;
   avisoSinCaja?: string | null;
+  marcas?: MarcaDocumento[];
+  onSeleccionarMarca?: (marca: MarcaDocumento) => void;
   /** Modo de marcado: arrastrar un rectángulo para fijar una cita nueva. */
   marcando?: boolean;
   onMarca?: (m: Marca) => void;
@@ -86,6 +102,8 @@ export function VisorPdf({
   paginas,
   resaltado,
   avisoSinCaja,
+  marcas,
+  onSeleccionarMarca,
   marcando = false,
   onMarca,
 }: Props) {
@@ -94,6 +112,7 @@ export function VisorPdf({
   const [zoomIdx, setZoomIdx] = useState(2);
   const [ancho, setAncho] = useState(0);
   const [tamPagina, setTamPagina] = useState<{ w: number; h: number } | null>(null);
+  const [mostrarTodas, setMostrarTodas] = useState(true);
   // Clave del último render terminado; mientras no coincida con la vista pedida, está renderizando.
   const [renderListo, setRenderListo] = useState<string | null>(null);
   const marcoRef = useRef<HTMLDivElement>(null);
@@ -257,6 +276,20 @@ export function VisorPdf({
   const infoTipoPagina = pagina ? ETIQUETA_TIPO_PAGINA[pagina.tipo] : undefined;
   const esMencion = resaltado?.tipo === "mencion";
 
+  // Orden descendente por área para que las cajas grandes no tapen clics sobre las pequeñas.
+  const marcasDelFolio = useMemo(
+    () =>
+      (marcas ?? [])
+        .filter((m) => m.folio === folio)
+        .sort((a, b) => b.caja.w * b.caja.h - a.caja.w * a.caja.h),
+    [marcas, folio],
+  );
+  const verdesFolio = useMemo(
+    () => marcasDelFolio.filter((m) => m.estado === "verde").length,
+    [marcasDelFolio],
+  );
+  const amarillosFolio = marcasDelFolio.length - verdesFolio;
+
   const rect = arrastre && {
     left: Math.min(arrastre.x0, arrastre.x1),
     top: Math.min(arrastre.y0, arrastre.y1),
@@ -325,28 +358,81 @@ export function VisorPdf({
           </span>
         )}
 
-        <div className="ml-auto flex items-center gap-0.5">
-          <button
-            type="button"
-            onClick={() => setZoomIdx((z) => Math.max(0, z - 1))}
-            disabled={zoomIdx <= 0}
-            className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet disabled:opacity-35"
-            aria-label="Alejar"
-            title="Alejar  −"
-          >
-            <Minus className="size-3.5" />
-          </button>
-          <span className="cifra w-11 text-center text-xs text-ink-2">{Math.round(ZOOMS[zoomIdx] * 100)} %</span>
-          <button
-            type="button"
-            onClick={() => setZoomIdx((z) => Math.min(ZOOMS.length - 1, z + 1))}
-            disabled={zoomIdx >= ZOOMS.length - 1}
-            className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet disabled:opacity-35"
-            aria-label="Acercar"
-            title="Acercar  +"
-          >
-            <Plus className="size-3.5" />
-          </button>
+        <div className="ml-auto flex items-center gap-2">
+          {(marcas?.length ?? 0) > 0 && (
+            <button
+              type="button"
+              aria-pressed={mostrarTodas}
+              onClick={() => setMostrarTodas((v) => !v)}
+              title={
+                mostrarTodas
+                  ? `Ocultar marcas sobre el PDF (${verdesFolio} verdes, ${amarillosFolio} por revisar en este folio)`
+                  : `Mostrar todas las marcas sobre el PDF (${verdesFolio} verdes, ${amarillosFolio} por revisar en este folio)`
+              }
+              aria-label={`${mostrarTodas ? "Ocultar" : "Mostrar"} marcas en el PDF (${marcasDelFolio.length} en este folio: ${verdesFolio} verdes, ${amarillosFolio} por revisar)`}
+              className={cx(
+                "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2 text-xs font-medium transition-colors",
+                mostrarTodas
+                  ? "border-line-strong bg-sheet text-ink"
+                  : "border-transparent text-ink-3 hover:border-line hover:bg-sheet/70 hover:text-ink-2",
+              )}
+            >
+              {mostrarTodas ? (
+                <Eye className="size-3.5 shrink-0 text-ink-2" aria-hidden />
+              ) : (
+                <EyeOff className="size-3.5 shrink-0 text-ink-3" aria-hidden />
+              )}
+              <span>
+                Marcas: <span className="cifra font-semibold">{marcasDelFolio.length}</span>
+              </span>
+              {marcasDelFolio.length > 0 && (
+                <span className="inline-flex items-center gap-1.5 border-l border-line pl-1.5 text-2xs font-semibold">
+                  <span
+                    className={cx(
+                      "cifra inline-flex items-center gap-0.5 text-verde",
+                      verdesFolio === 0 && "opacity-35",
+                    )}
+                  >
+                    <Check className="size-3 shrink-0" aria-hidden strokeWidth={2.25} />
+                    {verdesFolio}
+                  </span>
+                  <span
+                    className={cx(
+                      "cifra inline-flex items-center gap-0.5 text-ambar",
+                      amarillosFolio === 0 && "opacity-35",
+                    )}
+                  >
+                    <TriangleAlert className="size-3 shrink-0" aria-hidden strokeWidth={2.25} />
+                    {amarillosFolio}
+                  </span>
+                </span>
+              )}
+            </button>
+          )}
+
+          <div className="flex items-center gap-0.5">
+            <button
+              type="button"
+              onClick={() => setZoomIdx((z) => Math.max(0, z - 1))}
+              disabled={zoomIdx <= 0}
+              className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet disabled:opacity-35"
+              aria-label="Alejar"
+              title="Alejar  −"
+            >
+              <Minus className="size-3.5" />
+            </button>
+            <span className="cifra w-11 text-center text-xs text-ink-2">{Math.round(ZOOMS[zoomIdx] * 100)} %</span>
+            <button
+              type="button"
+              onClick={() => setZoomIdx((z) => Math.min(ZOOMS.length - 1, z + 1))}
+              disabled={zoomIdx >= ZOOMS.length - 1}
+              className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet disabled:opacity-35"
+              aria-label="Acercar"
+              title="Acercar  +"
+            >
+              <Plus className="size-3.5" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -387,11 +473,81 @@ export function VisorPdf({
                 setArrastre({ ...arrastre, x1: p.x, y1: p.y });
               }}
               onPointerUp={() => marcando && void terminarMarca()}
+              onPointerCancel={() => setArrastre(null)}
             >
               <canvas ref={canvasRef} className={cx("block transition-opacity duration-200", renderizando && "opacity-60")} />
               {!doc && (
                 <div className="absolute inset-0 animate-pulse bg-[repeating-linear-gradient(180deg,transparent_0_22px,#eef1ee_22px_30px)]" />
               )}
+
+              {!renderizando &&
+                mostrarTodas &&
+                marcasDelFolio.map((m) => {
+                  if (m.activa && resaltado && resaltado.folio === folio) {
+                    return null;
+                  }
+                  const left = m.caja.x * escala;
+                  const top = m.caja.y * escala;
+                  const width = Math.max(8, m.caja.w * escala);
+                  const height = Math.max(8, m.caja.h * escala);
+                  const esVerde = m.estado === "verde";
+                  const descripcion = `${m.etiqueta}${m.detalle ? ` — ${m.detalle}` : ""}`;
+                  const cercaArriba = top < 20;
+                  const haciaDerecha = Boolean(tamPagina && left > tamPagina.w * escala * 0.6);
+                  const claseMarca = cx(
+                    "group absolute z-[5] rounded-[2px] border-[1.5px] transition-colors",
+                    esVerde
+                      ? "border-[rgba(35,112,74,0.65)] bg-[rgba(35,112,74,0.13)] hover:z-10 hover:border-verde hover:bg-[rgba(35,112,74,0.24)] focus-visible:z-10"
+                      : cx(
+                          "border-[rgba(134,88,0,0.72)] bg-[rgba(216,152,26,0.16)] hover:z-10 hover:border-ambar hover:bg-[rgba(216,152,26,0.28)] focus-visible:z-10",
+                          m.origen === "mencion" && "border-dashed",
+                        ),
+                    !marcando && onSeleccionarMarca ? "cursor-pointer" : "pointer-events-none",
+                  );
+                  const contenidoEtiqueta = (
+                    <span
+                      aria-hidden
+                      className={cx(
+                        "pointer-events-none absolute inline-flex max-w-[260px] items-center gap-1 truncate rounded-sm px-1.5 py-0.5 text-[0.625rem] font-semibold leading-none whitespace-nowrap text-white opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100",
+                        esVerde ? "bg-verde" : "bg-ambar",
+                        cercaArriba ? "top-full mt-0.5" : "bottom-full mb-0.5",
+                        haciaDerecha ? "right-0" : "left-0",
+                      )}
+                    >
+                      {esVerde ? (
+                        <Check className="size-2.5 shrink-0" strokeWidth={2.5} />
+                      ) : (
+                        <TriangleAlert className="size-2.5 shrink-0" strokeWidth={2.5} />
+                      )}
+                      <span className="truncate">{m.etiqueta}</span>
+                    </span>
+                  );
+
+                  if (!marcando && onSeleccionarMarca) {
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => onSeleccionarMarca(m)}
+                        title={descripcion}
+                        aria-label={descripcion}
+                        className={claseMarca}
+                        style={{ left, top, width, height }}
+                      >
+                        {contenidoEtiqueta}
+                      </button>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={m.id}
+                      aria-hidden="true"
+                      className={claseMarca}
+                      style={{ left, top, width, height }}
+                    />
+                  );
+                })}
 
               {resaltado && resaltado.folio === folio && !renderizando && (
                 <div
@@ -402,7 +558,7 @@ export function VisorPdf({
                     <>
                       <div
                         ref={marcoRef}
-                        className="aparece absolute rounded-[2px] border-2 border-dashed border-ambar-mark bg-ambar-mark/15"
+                        className="aparece absolute z-20 rounded-[2px] border-2 border-dashed border-ambar-mark bg-ambar-mark/15"
                         title={resaltado.etiqueta}
                         style={{
                           left: resaltado.caja.x * escala,
@@ -412,7 +568,7 @@ export function VisorPdf({
                         }}
                       />
                       <span
-                        className="llamada-folio absolute -translate-y-full rounded-sm bg-ambar px-1.5 py-0.5 text-[0.625rem] font-bold leading-none whitespace-nowrap text-white shadow-sm"
+                        className="llamada-folio absolute z-20 -translate-y-full rounded-sm bg-ambar px-1.5 py-0.5 text-[0.625rem] font-bold leading-none whitespace-nowrap text-white shadow-sm"
                         style={{
                           left: Math.max(4, resaltado.caja.x * escala),
                           top: Math.max(18, resaltado.caja.y * escala - 3),
@@ -425,7 +581,7 @@ export function VisorPdf({
                     <>
                       <div
                         ref={marcoRef}
-                        className="marco-cita absolute"
+                        className="marco-cita absolute z-20"
                         title={resaltado.etiqueta}
                         style={{
                           left: resaltado.caja.x * escala,
@@ -435,7 +591,7 @@ export function VisorPdf({
                         }}
                       />
                       <span
-                        className="llamada-folio absolute -translate-x-full -translate-y-1/2 rounded-sm bg-sello px-1 py-0.5 text-[0.625rem] font-bold leading-none whitespace-nowrap text-white"
+                        className="llamada-folio absolute z-20 -translate-x-full -translate-y-1/2 rounded-sm bg-sello px-1 py-0.5 text-[0.625rem] font-bold leading-none whitespace-nowrap text-white"
                         style={{
                           left: resaltado.caja.x * escala - 6,
                           top: (resaltado.caja.y + resaltado.caja.h / 2) * escala,
@@ -450,7 +606,7 @@ export function VisorPdf({
 
               {rect && (
                 <div
-                  className="pointer-events-none absolute border-[1.5px] border-dashed border-sello bg-sello/10"
+                  className="pointer-events-none absolute z-30 border-[1.5px] border-dashed border-sello bg-sello/10"
                   style={rect}
                 />
               )}

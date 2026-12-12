@@ -10,7 +10,7 @@ from motor import config
 
 
 class Caja(BaseModel):
-    """Coordenadas normalizadas (0..1) de una caja sobre una página del PDF."""
+    """Rectángulo en puntos PDF con origen arriba-izquierda a escala 1 (`page.rect`)."""
 
     x: float
     y: float

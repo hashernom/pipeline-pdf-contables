@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FileUp, Loader2, OctagonX, Upload } from "lucide-react";
 import { ErrorApi, subirDocumento } from "@/lib/data";
@@ -28,6 +28,16 @@ export function SubidaPdf() {
   const [subiendo, setSubiendo] = useState(false);
   const [archivoActual, setArchivoActual] = useState<{ nombre: string; tamano: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Con cacheComponents activo en Next, navegar fuera oculta la ruta en <Activity> sin desmontarla;
+  // limpiar el estado al salir garantiza que la zona vuelva habilitada al regresar a portada.
+  useEffect(() => {
+    return () => {
+      setSubiendo(false);
+      setArrastrando(false);
+      arrastreProfundidad.current = 0;
+    };
+  }, []);
 
   const enviarArchivo = async (archivo: File) => {
     if (subiendo) return;
@@ -59,6 +69,7 @@ export function SubidaPdf() {
           "No se pudo conectar con el motor local para subir el PDF. Verifica que esté encendido e intenta de nuevo.",
         );
       }
+    } finally {
       setSubiendo(false);
     }
   };

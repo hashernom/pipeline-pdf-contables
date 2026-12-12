@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { ErrorApi, reintentarDocumento, urlPdf } from "@/lib/data";
 import { DIAGNOSTICO, HOJAS_ICA, SEMAFORO_CAMPO } from "@/lib/etapas";
-import { formatEntero } from "@/lib/format";
+import { formatEntero, formatPorMil, formatValorCampo } from "@/lib/format";
 import type {
   CampoFicha,
   DetalleDocumento,
@@ -26,7 +26,12 @@ import type {
   SemaforoCampo,
 } from "@/lib/types";
 import { Boton, BotonLink, Kbd, cx } from "@/components/ui/base";
-import { VisorPdf, type Marca, type Resaltado } from "@/components/pdf/visor-pdf";
+import {
+  VisorPdf,
+  type Marca,
+  type MarcaDocumento,
+  type Resaltado,
+} from "@/components/pdf/visor-pdf";
 import {
   esTarifaPendiente,
   esTarifaVerificada,
@@ -578,6 +583,132 @@ export function EspacioRevision({
     pulso,
   ]);
 
+  // Todas las marcas verdes y amarillas del documento (Ficha ICA + Tabla de tarifas),
+  // independientes de la pestaña o filtros activos.
+  const marcasPdf = useMemo<MarcaDocumento[]>(() => {
+    const lista: MarcaDocumento[] = [];
+
+    for (const c of campos) {
+      const d = rev.revision.campos[c.key];
+      const esActivaCita = pestana === "ficha" && activaKey === c.key && !viendoMencion;
+      const esActivaMencion = pestana === "ficha" && activaKey === c.key && viendoMencion;
+
+      if (d) {
+        if (d.estado === "no_encontrado") continue;
+        const folioMarca = d.estado === "corregido" ? (d.folio ?? null) : (d.folio ?? c.folio);
+        const cajaMarca = d.estado === "corregido" ? (d.caja ?? null) : (d.caja ?? c.caja);
+        if (cajaMarca && folioMarca && folioMarca >= 1) {
+          lista.push({
+            id: `campo:${c.key}`,
+            folio: folioMarca,
+            caja: cajaMarca,
+            estado: "verde",
+            origen: "campo",
+            etiqueta: `${c.nombre} · ${formatValorCampo(d.valor ?? c.valor, c.tipo)}`,
+            detalle: d.cita ?? c.cita ?? undefined,
+            activa: esActivaCita,
+          });
+        }
+        continue;
+      }
+
+      if (
+        c.caja &&
+        c.folio &&
+        c.folio >= 1 &&
+        (c.semaforo === "verde" || c.semaforo === "amarillo")
+      ) {
+        lista.push({
+          id: `campo:${c.key}`,
+          folio: c.folio,
+          caja: c.caja,
+          estado: c.semaforo,
+          origen: "campo",
+          etiqueta: `${c.nombre} · ${formatValorCampo(c.valor, c.tipo)}`,
+          detalle: c.motivo_texto || c.cita || undefined,
+          activa: esActivaCita,
+        });
+      }
+
+      if (c.mencion?.caja && c.mencion.folio >= 1) {
+        lista.push({
+          id: `mencion:${c.key}`,
+          folio: c.mencion.folio,
+          caja: c.mencion.caja,
+          estado: "amarillo",
+          origen: "mencion",
+          etiqueta: `Mención · ${c.nombre}`,
+          detalle: c.mencion.extracto,
+          activa: esActivaMencion,
+        });
+      }
+    }
+
+    const unidadConfirmada = Boolean(rev.revision.unidad_tarifas?.confirmada);
+    for (const f of filasTarifas) {
+      if (!f.caja || f.folio < 1) continue;
+      const dec = rev.revision.tarifas[f.id];
+      const est = obtenerEstadoEfectivoTarifa(f, dec, unidadConfirmada);
+      if (est === "descartada") continue;
+      lista.push({
+        id: `tarifa:${f.id}`,
+        folio: f.folio,
+        caja: f.caja,
+        estado: esTarifaVerificada(est) ? "verde" : "amarillo",
+        origen: "tarifa",
+        etiqueta: `${f.codigo || "Tarifa"} · ${formatPorMil(dec?.tarifa_por_mil ?? f.tarifa_por_mil)}`,
+        detalle: dec?.actividad ?? f.actividad,
+        activa: pestana === "tarifas" && filaTarifaActivaId === f.id,
+      });
+    }
+
+    return lista;
+  }, [
+    campos,
+    filasTarifas,
+    rev.revision.campos,
+    rev.revision.tarifas,
+    rev.revision.unidad_tarifas?.confirmada,
+    pestana,
+    activaKey,
+    viendoMencion,
+    filaTarifaActivaId,
+  ]);
+
+  const manejarSeleccionMarca = (m: MarcaDocumento) => {
+    setMarcando(false);
+    setEditandoKey(null);
+    setMarca(null);
+
+    if (m.origen === "tarifa") {
+      const id = m.id.slice("tarifa:".length);
+      setPestana("tarifas");
+      setFilaTarifaActivaId(id);
+      setFolioElegido(m.folio);
+      setPulso((p) => p + 1);
+      return;
+    }
+
+    const key = m.id.slice(m.origen.length + 1);
+    const campo = campoPorKey.get(key);
+    const dec = rev.revision.campos[key];
+    const visibleEnHoja = !campo || filtroHoja === "todas" || campo.hoja === filtroHoja;
+    const visibleEnFiltro =
+      !campo ||
+      filtroFicha === "todas" ||
+      (filtroFicha === "pendientes" ? !dec : campo.semaforo === filtroFicha);
+
+    setPestana("ficha");
+    if (!visibleEnHoja || !visibleEnFiltro) {
+      setFiltroFicha("todas");
+      setFiltroHoja("todas");
+    }
+    setActivaElegida(key);
+    setViendoMencion(m.origen === "mencion");
+    setFolioElegido(m.folio);
+    setPulso((p) => p + 1);
+  };
+
   if (!resultado) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-paper p-6">
@@ -1077,6 +1208,8 @@ export function EspacioRevision({
             paginas={resultado.paginas}
             resaltado={resaltado}
             avisoSinCaja={avisoSinCaja}
+            marcas={marcasPdf}
+            onSeleccionarMarca={manejarSeleccionMarca}
             marcando={marcando}
             onMarca={(m) => {
               setMarca(m);

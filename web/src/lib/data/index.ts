@@ -38,6 +38,24 @@ async function fetchJson<T>(ruta: string, init?: RequestInit): Promise<T> {
       const cuerpo = (await res.json()) as { detail?: unknown };
       if (typeof cuerpo?.detail === "string" && cuerpo.detail.trim()) {
         mensaje = cuerpo.detail;
+      } else if (Array.isArray(cuerpo?.detail)) {
+        const mensajes = cuerpo.detail
+          .map((item) => {
+            if (typeof item === "string") return item.trim();
+            if (
+              item &&
+              typeof item === "object" &&
+              "msg" in item &&
+              typeof (item as { msg?: unknown }).msg === "string"
+            ) {
+              return (item as { msg: string }).msg.trim();
+            }
+            return "";
+          })
+          .filter(Boolean);
+        if (mensajes.length > 0) {
+          mensaje = mensajes.join("; ");
+        }
       }
     } catch {
       // Respuesta sin JSON válido; se conserva el texto de estado HTTP.
