@@ -2,14 +2,25 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
-import { ChevronLeft, ChevronRight, Crosshair, Minus, Plus, ScanText } from "lucide-react";
-import type { Caja, Pagina } from "@/lib/types";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  Info,
+  Minus,
+  Plus,
+  ScanText,
+  TriangleAlert,
+} from "lucide-react";
+import type { Caja, PaginaInfo, TipoPagina } from "@/lib/types";
 import { cx, Kbd } from "@/components/ui/base";
 
 export interface Resaltado {
   folio: number;
   caja: Caja;
   etiqueta: string;
+  /** "cita" (respaldo de la ficha o fila de tarifa) o "mencion" (hallazgo sospechoso a revisar). */
+  tipo?: "cita" | "mencion";
   /** Cambia cuando el usuario pide volver a enfocar la misma cita. */
   pulso?: number;
 }
@@ -24,14 +35,40 @@ interface Props {
   url: string;
   folio: number;
   onFolio: (n: number) => void;
-  paginas: Pagina[];
+  paginas: PaginaInfo[];
   resaltado: Resaltado | null;
+  avisoSinCaja?: string | null;
   /** Modo de marcado: arrastrar un rectángulo para fijar una cita nueva. */
   marcando?: boolean;
   onMarca?: (m: Marca) => void;
 }
 
 const ZOOMS = [0.75, 0.9, 1, 1.15, 1.35, 1.6, 2];
+
+const ETIQUETA_TIPO_PAGINA: Partial<
+  Record<TipoPagina, { texto: string; clase: string; tipoIcono: "ocr" | "alerta" | "vacia" }>
+> = {
+  escaneada: {
+    texto: "Escaneada (sin texto)",
+    clase: "border-ambar-line bg-ambar-bg text-ambar",
+    tipoIcono: "ocr",
+  },
+  texto_corrupto: {
+    texto: "Texto ilegible",
+    clase: "border-ambar-line bg-ambar-bg text-ambar",
+    tipoIcono: "alerta",
+  },
+  capa_ocr: {
+    texto: "Capa OCR",
+    clase: "border-line bg-sheet text-ink-2",
+    tipoIcono: "ocr",
+  },
+  vacia: {
+    texto: "Página vacía",
+    clase: "border-line bg-sheet text-ink-3",
+    tipoIcono: "vacia",
+  },
+};
 
 let pdfjsPromise: Promise<typeof import("pdfjs-dist")> | null = null;
 function cargarPdfjs() {
@@ -42,7 +79,16 @@ function cargarPdfjs() {
   return pdfjsPromise;
 }
 
-export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = false, onMarca }: Props) {
+export function VisorPdf({
+  url,
+  folio,
+  onFolio,
+  paginas,
+  resaltado,
+  avisoSinCaja,
+  marcando = false,
+  onMarca,
+}: Props) {
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [zoomIdx, setZoomIdx] = useState(2);
@@ -65,11 +111,18 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
         tarea = t;
         return t.promise;
       })
-      .then((d) => vivo && setDoc(d))
-      .catch(() => vivo && setError("No se pudo abrir el PDF. Revise la conexión y vuelva a intentarlo."));
+      .then((d) => {
+        if (!vivo) return;
+        setError(null);
+        setDoc(d);
+      })
+      .catch(() => {
+        if (!vivo) return;
+        setError("No se pudo abrir el PDF. Revise que el motor local esté activo y vuelva a intentarlo.");
+      });
     return () => {
       vivo = false;
-      tarea?.destroy();
+      void tarea?.destroy();
     };
   }, [url]);
 
@@ -82,7 +135,7 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
     return () => ro.disconnect();
   }, []);
 
-  const total = doc?.numPages ?? paginas.length;
+  const total = Math.max(1, doc?.numPages ?? paginas.length);
   // Ancho cuantizado: evita re-renderizar por cambios mínimos (p. ej. al aparecer la barra de scroll).
   const anchoQ = Math.round(ancho / 16) * 16;
   const claveRender = `${folio}|${zoomIdx}|${anchoQ}`;
@@ -128,7 +181,7 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
     };
   }, [doc, folio, anchoQ, zoomIdx]);
 
-  // Llevar la cita a la vista.
+  // Llevar la cita o mención a la vista.
   useEffect(() => {
     if (!resaltado || resaltado.folio !== folio || renderizando) return;
     const el = marcoRef.current;
@@ -172,22 +225,38 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
     setArrastre(null);
     if (w < 6 || h < 4) return;
     const page = paginaRef.current;
-    const alto = page.getViewport({ scale: 1 }).height;
+    const vp1 = page.getViewport({ scale: 1 });
     const contenido = await page.getTextContent();
     const palabras: string[] = [];
     for (const it of contenido.items) {
       if (!("str" in it) || !it.str.trim()) continue;
-      const ix = it.transform[4];
-      const ih = it.height || Math.abs(it.transform[3]);
-      const iy = alto - it.transform[5] - ih;
-      const solapa = ix < x + w && ix + it.width > x && iy < y + h && iy + ih > y;
+      const ih = it.height || Math.abs(it.transform[3]) || 8;
+      const iw = it.width || 0;
+      const p0 = vp1.convertToViewportPoint(it.transform[4], it.transform[5]) as [number, number];
+      const p1 = vp1.convertToViewportPoint(it.transform[4] + iw, it.transform[5] + ih) as [number, number];
+      const ix = Math.min(p0[0], p1[0]);
+      const iy = Math.min(p0[1], p1[1]);
+      const ir = Math.max(p0[0], p1[0]);
+      const ib = Math.max(p0[1], p1[1]);
+      const solapa = ix < x + w && ir > x && iy < y + h && ib > y;
       if (solapa) palabras.push(it.str.trim());
     }
-    onMarca({ folio, caja: { x, y, w, h }, texto: palabras.join(" ") });
+    onMarca({
+      folio,
+      caja: {
+        x: Math.round(x * 100) / 100,
+        y: Math.round(y * 100) / 100,
+        w: Math.round(w * 100) / 100,
+        h: Math.round(h * 100) / 100,
+      },
+      texto: palabras.join(" "),
+    });
   }, [arrastre, escala, folio, onMarca]);
 
   const pagina = paginas.find((p) => p.n === folio);
-  const localizadas = paginas.filter((p) => p.localizada);
+  const infoTipoPagina = pagina ? ETIQUETA_TIPO_PAGINA[pagina.tipo] : undefined;
+  const esMencion = resaltado?.tipo === "mencion";
+
   const rect = arrastre && {
     left: Math.min(arrastre.x0, arrastre.x1),
     top: Math.min(arrastre.y0, arrastre.y1),
@@ -198,7 +267,7 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#dfe4e0]">
       {/* Barra del visor */}
-      <div className="flex h-11 shrink-0 items-center gap-1 border-b border-line bg-panel px-2">
+      <div className="flex h-11 shrink-0 items-center gap-1.5 border-b border-line bg-panel px-2.5">
         <button
           type="button"
           onClick={() => onFolio(Math.max(1, folio - 1))}
@@ -219,7 +288,13 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 const n = Number((e.target as HTMLInputElement).value);
-                if (n >= 1 && n <= total) onFolio(n);
+                if (Number.isInteger(n) && n >= 1 && n <= total) onFolio(n);
+              }
+            }}
+            onBlur={(e) => {
+              const n = Number(e.target.value);
+              if (Number.isInteger(n) && n >= 1 && n <= total && n !== folio) {
+                onFolio(n);
               }
             }}
             className="cifra h-7 w-11 rounded-md border border-line-strong bg-sheet text-center text-xs font-semibold text-ink"
@@ -237,15 +312,16 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
           <ChevronRight className="size-4" />
         </button>
 
-        {pagina && (
-          <span className="ml-2 hidden min-w-0 items-center gap-1.5 truncate text-xs text-ink-2 xl:flex">
-            {pagina.tipo === "escaneada" && (
-              <span className="inline-flex items-center gap-1 text-2xs font-semibold text-ink-2">
-                <ScanText className="size-3" aria-hidden />
-                Escaneada · OCR ·
-              </span>
+        {infoTipoPagina && (
+          <span
+            className={cx(
+              "ml-1 inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-2xs font-semibold",
+              infoTipoPagina.clase,
             )}
-            <span className="truncate">{pagina.titulo}</span>
+          >
+            {infoTipoPagina.tipoIcono === "ocr" && <ScanText className="size-3 shrink-0" aria-hidden />}
+            {infoTipoPagina.tipoIcono === "alerta" && <TriangleAlert className="size-3 shrink-0" aria-hidden />}
+            {infoTipoPagina.texto}
           </span>
         )}
 
@@ -253,17 +329,19 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
           <button
             type="button"
             onClick={() => setZoomIdx((z) => Math.max(0, z - 1))}
-            className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet"
+            disabled={zoomIdx <= 0}
+            className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet disabled:opacity-35"
             aria-label="Alejar"
             title="Alejar  −"
           >
             <Minus className="size-3.5" />
           </button>
-          <span className="cifra w-10 text-center text-xs text-ink-2">{Math.round(ZOOMS[zoomIdx] * 100)} %</span>
+          <span className="cifra w-11 text-center text-xs text-ink-2">{Math.round(ZOOMS[zoomIdx] * 100)} %</span>
           <button
             type="button"
             onClick={() => setZoomIdx((z) => Math.min(ZOOMS.length - 1, z + 1))}
-            className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet"
+            disabled={zoomIdx >= ZOOMS.length - 1}
+            className="flex size-7 items-center justify-center rounded-md text-ink-2 hover:bg-sheet disabled:opacity-35"
             aria-label="Acercar"
             title="Acercar  +"
           >
@@ -272,25 +350,14 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
         </div>
       </div>
 
-      {/* Folios localizados */}
-      {localizadas.length > 0 && (
-        <div className="flex h-9 shrink-0 items-center gap-1 overflow-x-auto border-b border-line bg-panel/60 px-2">
-          <span className="mr-1 shrink-0 text-2xs font-semibold text-ink-3">Localizados</span>
-          {localizadas.map((p) => (
-            <button
-              key={p.n}
-              type="button"
-              onClick={() => onFolio(p.n)}
-              title={p.titulo}
-              className={cx(
-                "cifra h-6 shrink-0 rounded-sm px-1.5 text-2xs font-semibold transition-colors",
-                p.n === folio ? "bg-sello text-white" : "text-sello-ink hover:bg-sello-bg",
-              )}
-            >
-              f. {p.n}
-              {p.tipo === "escaneada" && <span className="ml-0.5 opacity-70">·OCR</span>}
-            </button>
-          ))}
+      {/* Nota discreta cuando la cita o fila tiene folio pero no rectángulo exacto */}
+      {avisoSinCaja && (
+        <div
+          role="status"
+          className="flex shrink-0 items-center gap-2 border-b border-line bg-sheet/85 px-3 py-1.5 text-xs text-ink-2"
+        >
+          <Info className="size-3.5 shrink-0 text-sello" aria-hidden />
+          <span className="truncate">{avisoSinCaja}</span>
         </div>
       )}
 
@@ -302,7 +369,7 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
           <div className="flex min-h-full justify-center p-6">
             <div
               ref={superficieRef}
-              className={cx("relative shrink-0 bg-white shadow-sheet", marcando && "cursor-crosshair")}
+              className={cx("relative shrink-0 bg-white shadow-sheet", marcando && "cursor-crosshair select-none")}
               style={tamPagina ? { width: tamPagina.w * escala, height: tamPagina.h * escala } : { width: 600, height: 776 }}
               onPointerDown={(e) => {
                 if (!marcando) return;
@@ -319,7 +386,7 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
                 const p = puntoLocal(e);
                 setArrastre({ ...arrastre, x1: p.x, y1: p.y });
               }}
-              onPointerUp={() => marcando && terminarMarca()}
+              onPointerUp={() => marcando && void terminarMarca()}
             >
               <canvas ref={canvasRef} className={cx("block transition-opacity duration-200", renderizando && "opacity-60")} />
               {!doc && (
@@ -327,27 +394,57 @@ export function VisorPdf({ url, folio, onFolio, paginas, resaltado, marcando = f
               )}
 
               {resaltado && resaltado.folio === folio && !renderizando && (
-                <div key={`${resaltado.etiqueta}-${resaltado.folio}-${resaltado.pulso ?? 0}`} className="pointer-events-none">
-                  <div
-                    ref={marcoRef}
-                    className="marco-cita absolute"
-                    title={resaltado.etiqueta}
-                    style={{
-                      left: resaltado.caja.x * escala,
-                      top: resaltado.caja.y * escala,
-                      width: resaltado.caja.w * escala,
-                      height: resaltado.caja.h * escala,
-                    }}
-                  />
-                  <span
-                    className="llamada-folio absolute -translate-x-full -translate-y-1/2 rounded-sm bg-sello px-1 py-0.5 text-[0.625rem] font-bold leading-none whitespace-nowrap text-white"
-                    style={{
-                      left: resaltado.caja.x * escala - 6,
-                      top: (resaltado.caja.y + resaltado.caja.h / 2) * escala,
-                    }}
-                  >
-                    f. {resaltado.folio}
-                  </span>
+                <div
+                  key={`${resaltado.tipo ?? "cita"}-${resaltado.etiqueta}-${resaltado.folio}-${resaltado.pulso ?? 0}`}
+                  className="pointer-events-none"
+                >
+                  {esMencion ? (
+                    <>
+                      <div
+                        ref={marcoRef}
+                        className="aparece absolute rounded-[2px] border-2 border-dashed border-ambar-mark bg-ambar-mark/15"
+                        title={resaltado.etiqueta}
+                        style={{
+                          left: resaltado.caja.x * escala,
+                          top: resaltado.caja.y * escala,
+                          width: resaltado.caja.w * escala,
+                          height: resaltado.caja.h * escala,
+                        }}
+                      />
+                      <span
+                        className="llamada-folio absolute -translate-y-full rounded-sm bg-ambar px-1.5 py-0.5 text-[0.625rem] font-bold leading-none whitespace-nowrap text-white shadow-sm"
+                        style={{
+                          left: Math.max(4, resaltado.caja.x * escala),
+                          top: Math.max(18, resaltado.caja.y * escala - 3),
+                        }}
+                      >
+                        Mención · f. {resaltado.folio}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <div
+                        ref={marcoRef}
+                        className="marco-cita absolute"
+                        title={resaltado.etiqueta}
+                        style={{
+                          left: resaltado.caja.x * escala,
+                          top: resaltado.caja.y * escala,
+                          width: resaltado.caja.w * escala,
+                          height: resaltado.caja.h * escala,
+                        }}
+                      />
+                      <span
+                        className="llamada-folio absolute -translate-x-full -translate-y-1/2 rounded-sm bg-sello px-1 py-0.5 text-[0.625rem] font-bold leading-none whitespace-nowrap text-white"
+                        style={{
+                          left: resaltado.caja.x * escala - 6,
+                          top: (resaltado.caja.y + resaltado.caja.h / 2) * escala,
+                        }}
+                      >
+                        f. {resaltado.folio}
+                      </span>
+                    </>
+                  )}
                 </div>
               )}
 
