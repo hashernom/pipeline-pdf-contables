@@ -15,7 +15,7 @@ export type EstadoProceso = "procesando" | "listo" | "error";
 export type Semaforo = "verde" | "amarillo" | "rojo";
 export type ResultadoCheck = "pasa" | "alerta" | "falla" | "no_aplica";
 
-/** Coordenadas normalizadas (0..1) sobre una página del PDF. */
+/** Rectángulo en puntos PDF con origen arriba-izquierda a escala 1 (`page.rect`). */
 export interface Caja {
   x: number;
   y: number;

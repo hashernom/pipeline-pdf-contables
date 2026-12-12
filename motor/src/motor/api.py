@@ -92,7 +92,8 @@ def crear_app(
         _, tiene_clave = _estado_proveedor()
         if not tiene_clave:
             return None
-        return llm.Cliente(almacen.raiz / "_cache")
+        cache_dir = config.EXTRACCION / "cache" if raiz_datos is None else almacen.raiz / "_cache"
+        return llm.Cliente(cache_dir)
 
     def _correr_trabajo(
         doc_id: str,
@@ -145,8 +146,8 @@ def crear_app(
         except Exception as exc:  # noqa: BLE001 — propaga el fallo al stream SSE y estado del documento
             detalle = str(exc) or type(exc).__name__
             with trabajo.condicion:
-                trabajo.estado = "error"
                 trabajo.error = detalle
+                trabajo.estado = "error"
                 trabajo.eventos.append(
                     EventoProgreso(
                         etapa="error",

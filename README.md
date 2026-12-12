@@ -42,7 +42,7 @@ Responsables: Santiago Afanador Aguello y Mariana Acero.
 ├── DESIGN.md            sistema visual del frontend
 ├── motor/               Python: corpus, matriz, catálogo, API y motor (ver motor/README.md)
 ├── web/                 Next.js: interfaz Folio · ICA conectada al motor local (ver web/README.md)
-├── scripts/             scripts de arranque local (`dev.sh`) y utilidades de revisión
+├── scripts/             script de arranque local (`dev.sh`)
 ├── referencias/         material del equipo que sí va en git: DIVIPOLA, cruces, hallazgos
 ├── docs/                documentación (índice en docs/README.md)
 │   ├── arquitectura/    visión general, motor, UML, frontend, integración
@@ -120,17 +120,17 @@ Al arrancar quedan disponibles:
 ### Flujo de uso y exportación
 
 1. **Subida:** en la portada (`http://localhost:3000`) se cargan uno o varios PDFs de acuerdos municipales hacia el servidor local (`POST /api/documentos`).
-2. **Progreso en vivo (SSE):** el avance por etapas (`diagnostico` → `bloques` → `verificacion` → `tarifas` → `cajas` → `listo`) se transmite en tiempo real vía Server-Sent Events (`GET /api/documentos/{id}/progreso`).
-3. **Revisión en dos paneles:** visor PDF a la izquierda (con marco violeta sobre cada cita y salto directo por folio) y panel derecho con dos pestañas:
+2. **Progreso en vivo (SSE):** el avance por etapas (`diagnostico` → `bloques` —con verificación `verde-congelado-v7` incluida— → `tarifas` → `cajas` → `listo`) se transmite en tiempo real vía Server-Sent Events (`GET /api/documentos/{id}/progreso`).
+3. **Revisión en dos paneles:** panel **izquierdo** con dos pestañas (**Ficha ICA** y **Tabla de tarifas**) y **visor PDF a la derecha** (con marcas verdes y amarillas siempre visibles, marco violeta sobre la cita activa y salto directo por folio):
    - **Ficha ICA:** variables de `Elementos del tributo` y `Actividades No Sujetas` ordenadas por semáforo (`sin_extraccion`, `amarillo`, `verde`), para confirmar, corregir con nota o marcar como no encontrado.
    - **Tabla de tarifas:** filas extraídas con `tabla-tarifas-v6` (código, actividad, tarifa por mil y folio), incluyendo confirmación por lote para filas verificadas sin unidad explícita en el encabezado (confirmar en por mil `‰` tras verificar el encabezado en el PDF).
 4. **Exportación:** desde el menú **Exportar** se descarga el estado actual (priorizando las decisiones humanas sobre la extracción original):
    - **Excel completo (`.xlsx`):** libro con 3 hojas (`Resumen`, `Ficha ICA` y `Tabla de tarifas`).
-   - **CSV (`.csv`):** exportación separada para `Ficha ICA` o `Tabla de tarifas` en UTF-8 con BOM (`valor_final`/`estado_final`, `origen`, `folio`, `cita`, `motivo`, `nota`).
+   - **CSV (`.csv`):** exportación separada en UTF-8 con BOM para `Ficha ICA` (`valor_final`, `origen`, `folio`, `cita`, `motivo`, entre otras) y para `Tabla de tarifas` (`estado_final`, `folio`, `motivo_original`, `nota`, entre otras).
 
 ### Almacenamiento local
 
-Los documentos subidos, resultados del motor, revisiones guardadas y caché del LLM se almacenan localmente en `datos/app/` (un directorio por documento más `_cache/`), fuera de control de versiones.
+Los documentos subidos, resultados del motor y revisiones guardadas se almacenan localmente en `datos/app/` (un directorio por documento), y la caché compartida del LLM en `datos/extraccion/cache/`, fuera de control de versiones.
 
 ## Documentación
 

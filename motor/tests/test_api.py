@@ -545,3 +545,55 @@ def test_confirmar_unidad_solo_afecta_filas_sin_unidad_exclusivo(tmp_path):
         assert por_cod_xlsx["1020"] == "confirmado_unidad"
         assert por_cod_xlsx["1030"] == "pendiente"
         assert por_cod_xlsx["1040"] == "pendiente"
+
+
+def test_cache_llm_compartida_sin_raiz_datos_y_aislada_con_raiz_datos(tmp_path, monkeypatch):
+    from motor import api as mod_api
+
+    monkeypatch.setenv("OPENCODE_GO_API_KEY", "clave-prueba")
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.delenv("MOTOR_PROVEEDOR", raising=False)
+    monkeypatch.setattr(config, "APP_DATOS", tmp_path / "app_prod")
+    monkeypatch.setattr(config, "EXTRACCION", tmp_path / "extraccion")
+
+    cache_dirs = []
+
+    def _procesar_stub(*args, cliente=None, **kwargs):
+        cache_dirs.append(cliente.cache_dir if cliente is not None else None)
+        raise RuntimeError("fallo controlado")
+
+    monkeypatch.setattr(mod_api, "procesar_pdf", _procesar_stub)
+
+    pdf = _pdf_bytes([TEXTO_ICA])
+    doc_id = hashlib.sha256(pdf).hexdigest()[:12]
+
+    # Producción (raiz_datos is None) -> comparte config.EXTRACCION / "cache"
+    with TestClient(crear_app()) as client_prod:
+        r = client_prod.post(
+            "/api/documentos",
+            files={"archivo": ("prod.pdf", pdf, "application/pdf")},
+        )
+        assert r.status_code == 202
+        eventos = _parsear_sse(client_prod.get(f"/api/documentos/{doc_id}/progreso").text)
+        assert eventos[-1].estado == "error"
+        assert eventos[-1].mensaje == "fallo controlado"
+        det = client_prod.get(f"/api/documentos/{doc_id}").json()
+        assert det["estado_proceso"] == "error"
+        assert det["error"] == "fallo controlado"
+
+    # Tests (raiz_datos is not None) -> aísla en raiz_datos / "_cache"
+    raiz_test = tmp_path / "app_test"
+    with TestClient(crear_app(raiz_datos=raiz_test)) as client_test:
+        r = client_test.post(
+            "/api/documentos",
+            files={"archivo": ("test.pdf", pdf, "application/pdf")},
+        )
+        assert r.status_code == 202
+        eventos = _parsear_sse(client_test.get(f"/api/documentos/{doc_id}/progreso").text)
+        assert eventos[-1].estado == "error"
+        assert eventos[-1].mensaje == "fallo controlado"
+
+    assert cache_dirs == [
+        tmp_path / "extraccion" / "cache",
+        raiz_test / "_cache",
+    ]

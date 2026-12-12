@@ -290,12 +290,15 @@ export function VisorPdf({
   );
   const amarillosFolio = marcasDelFolio.length - verdesFolio;
 
-  const rect = arrastre && {
-    left: Math.min(arrastre.x0, arrastre.x1),
-    top: Math.min(arrastre.y0, arrastre.y1),
-    width: Math.abs(arrastre.x1 - arrastre.x0),
-    height: Math.abs(arrastre.y1 - arrastre.y0),
-  };
+  const rect =
+    marcando && arrastre
+      ? {
+          left: Math.min(arrastre.x0, arrastre.x1),
+          top: Math.min(arrastre.y0, arrastre.y1),
+          width: Math.abs(arrastre.x1 - arrastre.x0),
+          height: Math.abs(arrastre.y1 - arrastre.y0),
+        }
+      : null;
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#dfe4e0]">
@@ -604,7 +607,7 @@ export function VisorPdf({
                 </div>
               )}
 
-              {rect && (
+              {marcando && rect && (
                 <div
                   className="pointer-events-none absolute z-30 border-[1.5px] border-dashed border-sello bg-sello/10"
                   style={rect}
