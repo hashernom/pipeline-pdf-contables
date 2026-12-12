@@ -28,6 +28,7 @@ SUBCOMANDOS = {
     "revision-fusionar": "Valida y fusiona la revisión ciega llenada al overlay del oro.",
     "exportar-ejemplos": "Congela los ejemplos de producción desde el set de oro.",
     "verificar": "Verifica citas y valores contra la fuente.",
+    "servir": "Inicia el servidor HTTP local de la aplicación web.",
     "todo": "Ejecuta el pipeline completo.",
 }
 
@@ -444,6 +445,15 @@ def _verificar() -> None:
     informe.escribir(ruta, config.INFORMES / "set-de-oro-resumen.md")
 
 
+def _servir(host: str, port: int) -> int:
+    import uvicorn
+
+    from motor.api import crear_app
+
+    uvicorn.run(crear_app(), host=host, port=port)
+    return 0
+
+
 PASOS = {
     "inventario": _inventario,
     "corpus": _corpus,
@@ -519,6 +529,9 @@ def main(argv: list[str] | None = None) -> int:
                                                    "diagnostico-amarillos.md"))
         if nombre == "revision-armar":
             p.add_argument("--forzar", action="store_true", help="Rehacer una lista existente.")
+        if nombre == "servir":
+            p.add_argument("--host", default="127.0.0.1", help="Dirección de escucha.")
+            p.add_argument("--port", type=int, default=8000, help="Puerto HTTP.")
     args = parser.parse_args(argv)
     if args.comando == "todo":
         for paso in PASOS.values():
@@ -554,6 +567,8 @@ def main(argv: list[str] | None = None) -> int:
         _evaluar()
     elif args.comando == "catalogo":
         _catalogo(enriquecer=args.enriquecer)
+    elif args.comando == "servir":
+        return _servir(args.host, args.port)
     else:
         PASOS[args.comando]()
     return 0
