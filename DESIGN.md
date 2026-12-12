@@ -1,6 +1,6 @@
 ---
 name: Folio
-description: Extracción verificable de estados financieros municipales; cada cifra con su cita y su folio.
+description: Extracción verificable de acuerdos municipales del ICA (Ficha ICA y Tabla de tarifas verificada); cada dato con su cita y su folio.
 colors:
   rail: "#1f3d36"
   rail-activo: "#2a5047"
@@ -161,9 +161,9 @@ components:
 
 ## Overview
 
-**Creative North Star: "El estado financiero publicado"**
+**Creative North Star: "El acuerdo municipal publicado"**
 
-Cada cifra se lee como en un estado financiero impreso y auditado: alineada a la derecha en cifras tabulares, con su nota y su folio de origen al lado. La interfaz es una herramienta de trabajo de escritorio para sesiones largas: densa pero no apretada, tipográfica antes que cromática, con un único riel verde botella como cuerpo comprometido de la aplicación y todo lo demás en papel frío y tinta verdosa casi negra.
+Cada dato de la Ficha ICA y cada fila de la Tabla de tarifas verificada se leen como en un acuerdo municipal impreso y auditado: cada tarifa por mil y cifra comparable alineada a la derecha en cifras tabulares, con su cita literal y su folio de origen al lado. La interfaz es una herramienta de trabajo de escritorio para sesiones largas: densa pero no apretada, tipográfica antes que cromática, con un único riel verde botella como cuerpo comprometido de la aplicación y todo lo demás en papel frío y tinta verdosa casi negra.
 
 El color no decora: el verde, el ámbar y el rojo son el semáforo de verificación y siempre viajan con glifo y palabra; el violeta de sello es la tinta de la evidencia y solo aparece donde hay una cita, un folio o el foco. La jerarquía la dan el peso, las reglas contables (regla simple sobre la diferencia, doble regla bajo el total) y el orden de atención rojo > amarillo > verde, no tarjetas, insignias de colores sueltos ni métricas gigantes.
 

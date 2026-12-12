@@ -14,9 +14,9 @@ Responsables: Santiago Afanador Aguello y Mariana Acero.
 |---|---|---|
 | 0. Base y set de oro | Corpus de 638 PDFs, matriz normalizada, catálogo borrador y verificación de citas (`motor/`) | **Hecho** |
 | 1. Motor de extracción | Extraer los campos del catálogo con su cita en los PDFs digitales y medirlo contra el set de oro | **Piloto medido**, con pendientes |
-| 2. Frontend del dominio | Adaptar `web/` (hoy simula estados financieros) para revisar acuerdos tributarios | Pendiente |
+| 2. Frontend del dominio | Adaptar `web/` al dominio del ICA y conectarlo al motor local (`Folio · ICA`) | **Hecho** |
 | OCR (hito aparte) | Sacar texto de los PDFs escaneados y volver a verificar | Pendiente |
-| Backend y despliegue | API, cola, base de datos | Pendiente |
+| Backend y despliegue | API HTTP local (`motor servir`) y almacenamiento en `datos/app/` | **API local hecha** |
 
 **Resultado del hito 0:** de unos 77.000 datos de la matriz, 10.305 quedaron `confiable` (la cita está en la página anotada). Detalle en [docs/informes/set-de-oro-resumen.md](docs/informes/set-de-oro-resumen.md).
 
@@ -40,8 +40,9 @@ Responsables: Santiago Afanador Aguello y Mariana Acero.
 ├── README.md            este archivo
 ├── PRODUCT.md           usuarios, propósito y principios del producto
 ├── DESIGN.md            sistema visual del frontend
-├── motor/               Python: corpus, matriz, catálogo y set de oro (ver motor/README.md)
-├── web/                 Next.js: interfaz de revisión, hoy con datos simulados (ver web/README.md)
+├── motor/               Python: corpus, matriz, catálogo, API y motor (ver motor/README.md)
+├── web/                 Next.js: interfaz Folio · ICA conectada al motor local (ver web/README.md)
+├── scripts/             scripts de arranque local (`dev.sh`) y utilidades de revisión
 ├── referencias/         material del equipo que sí va en git: DIVIPOLA, cruces, hallazgos
 ├── docs/                documentación (índice en docs/README.md)
 │   ├── arquitectura/    visión general, motor, UML, frontend, integración
@@ -76,11 +77,60 @@ uv run motor verificar
 
 **Frontend** (Node.js, Next.js 16):
 
-```powershell
-cd web
-npm install
-npm run dev
+```bash
+npm --prefix web install
+npm --prefix web run dev
 ```
+
+## Aplicación web local (Folio · ICA)
+
+La interfaz web en `web/` se conecta directamente a la API HTTP local del motor (`motor/src/motor/api.py`) para subir acuerdos municipales en PDF, seguir el avance del procesamiento en tiempo real, revisar la ficha y la tabla de tarifas junto al PDF y exportar los resultados revisados.
+
+### Requisitos
+
+- Python 3.12+ y [uv](https://docs.astral.sh/uv/) con dependencias instaladas (`cd motor && uv sync`).
+- Node.js y `npm` con dependencias instaladas (`npm --prefix web install`).
+- **Clave API (opcional para revisar, necesaria para extracción LLM):** `OPENCODE_GO_API_KEY` (o `DEEPSEEK_API_KEY`).
+  - **Con clave:** corre el pipeline completo (diagnóstico de páginas, extracción de los 15 bloques del ICA con LLM, verificación `verde-congelado-v7`, tabla de tarifas `tabla-tarifas-v6` y ubicación de citas en el PDF).
+  - **Sin clave:** se pueden abrir, revisar y exportar documentos ya procesados, así como subir PDFs nuevos para correr el diagnóstico de páginas y la extracción determinista de la tabla de tarifas (`tabla-tarifas-v6`); los bloques que requieren LLM quedan sin extracción hasta configurar la clave y reintentar.
+
+### Cómo arrancar
+
+Desde la raíz del repositorio, en un solo comando:
+
+```bash
+./scripts/dev.sh
+```
+
+O en dos terminales por separado:
+
+```bash
+# Terminal 1: API local del motor (puerto 8000)
+uv run --directory motor motor servir --host 127.0.0.1 --port 8000
+
+# Terminal 2: Interfaz web Folio · ICA (puerto 3000)
+npm --prefix web run dev
+```
+
+Al arrancar quedan disponibles:
+
+- **Interfaz Folio · ICA:** `http://localhost:3000`
+- **API local del motor (documentación OpenAPI):** `http://127.0.0.1:8000/docs`
+
+### Flujo de uso y exportación
+
+1. **Subida:** en la portada (`http://localhost:3000`) se cargan uno o varios PDFs de acuerdos municipales hacia el servidor local (`POST /api/documentos`).
+2. **Progreso en vivo (SSE):** el avance por etapas (`diagnostico` → `bloques` → `verificacion` → `tarifas` → `cajas` → `listo`) se transmite en tiempo real vía Server-Sent Events (`GET /api/documentos/{id}/progreso`).
+3. **Revisión en dos paneles:** visor PDF a la izquierda (con marco violeta sobre cada cita y salto directo por folio) y panel derecho con dos pestañas:
+   - **Ficha ICA:** variables de `Elementos del tributo` y `Actividades No Sujetas` ordenadas por semáforo (`sin_extraccion`, `amarillo`, `verde`), para confirmar, corregir con nota o marcar como no encontrado.
+   - **Tabla de tarifas:** filas extraídas con `tabla-tarifas-v6` (código, actividad, tarifa por mil y folio), incluyendo confirmación por lote para filas verificadas sin unidad explícita en el encabezado (confirmar en por mil `‰` tras verificar el encabezado en el PDF).
+4. **Exportación:** desde el menú **Exportar** se descarga el estado actual (priorizando las decisiones humanas sobre la extracción original):
+   - **Excel completo (`.xlsx`):** libro con 3 hojas (`Resumen`, `Ficha ICA` y `Tabla de tarifas`).
+   - **CSV (`.csv`):** exportación separada para `Ficha ICA` o `Tabla de tarifas` en UTF-8 con BOM (`valor_final`/`estado_final`, `origen`, `folio`, `cita`, `motivo`, `nota`).
+
+### Almacenamiento local
+
+Los documentos subidos, resultados del motor, revisiones guardadas y caché del LLM se almacenan localmente en `datos/app/` (un directorio por documento más `_cache/`), fuera de control de versiones.
 
 ## Documentación
 
