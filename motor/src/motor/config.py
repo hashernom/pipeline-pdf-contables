@@ -22,13 +22,21 @@ CATALOGO: Path = RAIZ / "motor/catalogo/variables.yaml"
 CORRECCIONES_ORO: Path = RAIZ / "motor/catalogo/oro_correcciones.csv"
 CRITERIOS_ORO: Path = RAIZ / "docs/informes/criterios-oro.md"
 CIIU: Path = RAIZ / "motor/catalogo/ciiu_rev4ac.csv"
+EJEMPLOS_PRODUCCION: Path = RAIZ / "motor/catalogo/ejemplos_produccion.json"
+APP_DATOS: Path = RAIZ / "datos/app"
 
 HOJAS_ALCANCE: tuple[str, ...] = (
     "Elementos del tributo",
     "Actividades No Sujetas",
     "Tarifas",
 )
+HOJAS_FICHA_APP: tuple[str, ...] = (
+    "Elementos del tributo",
+    "Actividades No Sujetas",
+)
 HOJA_IDENTIDAD: str = "Principios"
+VERSION_VERDE: str = "verde-congelado-v7"
+VERSION_TARIFAS: str = "tabla-tarifas-v6"
 
 UMBRAL_CITA: float = 90.0
 MIN_CHARS_CITA: int = 30

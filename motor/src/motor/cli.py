@@ -26,6 +26,7 @@ SUBCOMANDOS = {
     "diagnostico": "Paso 0 del Hito 2: cobertura y motivos de amarillo por grupo (informe .md).",
     "revision-armar": "Arma la lista de revisión ciega del grupo de prueba (sin datos del modelo).",
     "revision-fusionar": "Valida y fusiona la revisión ciega llenada al overlay del oro.",
+    "exportar-ejemplos": "Congela los ejemplos de producción desde el set de oro.",
     "verificar": "Verifica citas y valores contra la fuente.",
     "todo": "Ejecuta el pipeline completo.",
 }
@@ -400,6 +401,36 @@ def _revision_fusionar() -> int:
     return 0
 
 
+def _exportar_ejemplos() -> int:
+    import json
+    from dataclasses import asdict
+
+    from motor import catalogo, muestras
+
+    csv_oro = config.ORO / "set_de_oro.csv"
+    ruta_part = config.EXTRACCION / "particion.csv"
+    faltan = [str(p) for p in (csv_oro, ruta_part) if not p.exists()]
+    if faltan:
+        print(f"Faltan archivos para exportar ejemplos: {', '.join(faltan)}", file=sys.stderr)
+        return 2
+    cat = catalogo.cargar_yaml(config.CATALOGO)
+    refs, _ = muestras.referencias(csv_oro)
+    part = muestras.leer_particion(ruta_part)
+    salida = {
+        b.key: [asdict(e) for e in muestras.ejemplos(refs, part, b.key)]
+        for b in cat.bloques
+        if b.hoja in config.HOJAS_FICHA_APP
+    }
+    config.EJEMPLOS_PRODUCCION.parent.mkdir(parents=True, exist_ok=True)
+    config.EJEMPLOS_PRODUCCION.write_text(
+        json.dumps(salida, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    total = sum(len(v) for v in salida.values())
+    print(f"{len(salida)} bloques, {total} ejemplos -> {config.EJEMPLOS_PRODUCCION}")
+    return 0
+
+
 def _localizar_eval() -> None:
     from motor import eval_localizar
 
@@ -515,6 +546,8 @@ def main(argv: list[str] | None = None) -> int:
         return _diagnostico(args.grupos, args.estrategia, args.salida)
     elif args.comando == "revision-fusionar":
         return _revision_fusionar()
+    elif args.comando == "exportar-ejemplos":
+        return _exportar_ejemplos()
     elif args.comando == "localizar-eval":
         _localizar_eval()
     elif args.comando == "evaluar":

@@ -1,0 +1,605 @@
+{
+  "actividades_no_sujetas.actividades_no_sujetas": [
+    {
+      "cita": "Las actividades desarrolladas en ejercicio de \nprofesiones liberales de manera individual, no son gravadas con el impuesto de industria y \ncomercio teniendo en cuenta el artículo 199 del Decreto 1333 de 1986 que compila el 36 de la \nLey 14 de 1983)._x000D_",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "actividades_no_sujetas.actividades_no_sujetas.actividades_de_beneficencia": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.asociaciones_gremiales_sin_lucro": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.asociaciones_profesionales_sin_lucro": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.entidades_culturales": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.entidades_deportivas": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.establecimientos_educativos_publicos": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.exportaciones": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.hospitales_vinculados_al_sistema_de_salud": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.ips_y_eps_por_los_ingresos_del_pos": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.juegos_de_suerte_y_azar_ley_643_de_2001_art_49": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.la_explotacion_de_canteras_y_minas_diferentes_a_las_de_sal_esmeraldas_y_metales_preciosos": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.mercancia_en_transito_ley_26_de_1904": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.otra": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.partidos_politicos": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.presencia_ausencia": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.primera_etapa_de_transformacion_de_predios_rurales_cuando_se_trate_de_actividades_agropecuarias": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.produccion_primaria_agricola_ganadera_y_avicola_sin_proceso_industrial": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.propiedad_horizontal_ley_675_de_2001_y_decreto_1060_de_2019": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.sindicatos": "no"
+      }
+    },
+    {
+      "cita": "No se gravan las siguientes actividades con el impuesto de industria y comercio:\n1. Las obligaciones contraídas por el Gobierno en virtud de tratados o convenios internacionales que haya celebrado o celebre en el futuro, y las contraídas por la Nación, los departamentos o municipios, mediante contratos celebrados en desarrollo de la legislación anterior.\n2. Las prohibiciones que consagra la Ley 26 de 1904, en cuanto al tránsito de mercancías.\n3. La producción primaria agricola, ganadera y avicola sinique se incluya en esta prohibición las fabricas de productos alimenticios o toda industria, donde haya un proceso de transformación por elemental que este sea y a la venta y comercialización de estos en sitios diferentes a donde exista la producción primaria.\n4. La primera etapa de transformación realizada en predios rurales cuando se trate de actividades de producción agropecuaria, con excepción de toda industria donde haya una transformación, por elemental que ésta sea.\n5. Los ingresos provenientes de la exportación de bienes y servicios con su correspondiente\ndiferencia en cambio.\n6. La explotación de canteras y minas diferentes a las de sal, esmeraldas y metales preciosos cuando las regalías o participaciones para el Municipio de Coloso sean iguales o superiores a lo que correspondería pagar por concepto del impuesto de industria y comercio.\n7. Las realizadas por establecimientos educativos de carácter oficial, las entidades de beneficencia, las culturales y deportivas, los sindicatos, las asociaciones de profesionales y gremiales sin ánimo de lucro, los partidos y movimientos políticos y los hospitales adscritos o vinculados al Sistema\nNacional de Salud.\n8. Los juegos de suerte y azar denominados juegos localizados, tales como bingos, video bingos, esferódromos, máquinas tragamonedas. Esta norma es aplicable para los establecimientos o locales de juegos en donde se combina la operación de juegos localizados",
+      "sha256": "14d1d1a31a47a9fb09415b0eaf4956746eaa3359a7bfcfa074fc31b634ac3323",
+      "valores": {
+        "actividades_no_sujetas.actividades_no_sujetas.actividades_de_beneficencia": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.asociaciones_gremiales_sin_lucro": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.asociaciones_profesionales_sin_lucro": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.entidades_culturales": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.entidades_deportivas": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.establecimientos_educativos_publicos": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.exportaciones": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.hospitales_vinculados_al_sistema_de_salud": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.ips_y_eps_por_los_ingresos_del_pos": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.juegos_de_suerte_y_azar_ley_643_de_2001_art_49": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.la_explotacion_de_canteras_y_minas_diferentes_a_las_de_sal_esmeraldas_y_metales_preciosos": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.mercancia_en_transito_ley_26_de_1904": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.otra": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.partidos_politicos": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.presencia_ausencia": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.primera_etapa_de_transformacion_de_predios_rurales_cuando_se_trate_de_actividades_agropecuarias": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.produccion_primaria_agricola_ganadera_y_avicola_sin_proceso_industrial": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.propiedad_horizontal_ley_675_de_2001_y_decreto_1060_de_2019": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.sindicatos": "si"
+      }
+    },
+    {
+      "cita": "Prohibiciones. Queda prohibido gravar con el impuesto de \nindustria y comercio, de conformidad con la ley, las siguientes actividades: \nA. La producción primaria, agrícola, ganadera y avícola, siempre y cuando \nsea realizada en predios rurales, sin que se entiendan dentro de ésta la \nfabricación de productos alimenticios o de toda industria donde haya un \nproceso de transformación por elemental que éste sea. \nB. La producción nacional de artículos destinados a la exportación; \nC. La explotación de canteras y minas diferentes de sal, esmeraldas y \nmetales preciosos, cuando estén sujetas al pago de regalías o \nparticipaciones para el municipio. \nD. Los servicios prestados por los establecimientos educativos públicos de \npropiedad de la Nación, del Departamento o del Municipio, las entidades de \nbeneficencia, las culturales y deportivas, los sindicatos, las asociaciones de \nprofesionales y gremiales sin ánimo de lucro y los partidos políticos, siempre \ny cuando las entidades señaladas en este inciso, no realicen actividades \nindustriales, comerciales o de servicios diferentes de su objeto, en cuyo caso \nserán sujetos del impuesto en relación con esas actividades. \nE. Las actividades artesanales, entendidas como aquellas realizadas por \npersonas naturales de manera manual y no automatizada, cuya fabricación \nen serie no sea repetitiva e idéntica, sin que en esta transformación \nintervengan más de cinco personas, simultáneamente. \nF. Las actividades comerciales y de servicios que por mandato legal deban \nrealizar la Nación, los Establecimientos Públicos Nacionales, las \nSuperintendencias y las Unidades Administrativas Especiales del orden \nNaciona",
+      "sha256": "1a1fc7efdcde0c3a32df91e0d51f191d282d5c34b29ba69580fabdacb834816c",
+      "valores": {
+        "actividades_no_sujetas.actividades_no_sujetas.actividades_de_beneficencia": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.asociaciones_gremiales_sin_lucro": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.asociaciones_profesionales_sin_lucro": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.cual": "E. Las actividades artesanales, entendidas como aquellas realizadas por personas naturales de manera manual y no automatizada, cuya fabricación en serie no sea repetitiva e idéntica, sin que en esta transformación intervengan más de cinco personas, simultáneamente.",
+        "actividades_no_sujetas.actividades_no_sujetas.entidades_culturales": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.entidades_deportivas": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.establecimientos_educativos_publicos": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.exportaciones": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.hospitales_vinculados_al_sistema_de_salud": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.ips_y_eps_por_los_ingresos_del_pos": "no",
+        "actividades_no_sujetas.actividades_no_sujetas.juegos_de_suerte_y_azar_ley_643_de_2001_art_49": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.la_explotacion_de_canteras_y_minas_diferentes_a_las_de_sal_esmeraldas_y_metales_preciosos": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.mercancia_en_transito_ley_26_de_1904": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.otra": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.partidos_politicos": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.presencia_ausencia": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.primera_etapa_de_transformacion_de_predios_rurales_cuando_se_trate_de_actividades_agropecuarias": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.produccion_primaria_agricola_ganadera_y_avicola_sin_proceso_industrial": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.propiedad_horizontal_ley_675_de_2001_y_decreto_1060_de_2019": "si",
+        "actividades_no_sujetas.actividades_no_sujetas.sindicatos": "si"
+      }
+    }
+  ],
+  "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a": [
+    {
+      "cita": "E. Las actividades artesanales, entendidas como aquellas realizadas por personas naturales de manera manual y no automatizada, cuya fabricación en serie no sea repetitiva e idéntica, sin que en esta transformación intervengan más de cinco personas, simultáneamente.",
+      "sha256": "1a1fc7efdcde0c3a32df91e0d51f191d282d5c34b29ba69580fabdacb834816c",
+      "valores": {
+        "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a.declarar_ica": "si",
+        "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a.registrarse_en_ica": "si"
+      }
+    },
+    {
+      "cita": "PARÁGRAFO 1. Cuando las entidades descritas en el numeral 6 realicen actividades industriales, \ncomerciales o de servicios, serán sujetos pasivos del impuesto de industria y comercio y su \ncomplementario de avisos y tableros y sobretasa bomberil en lo relativo a tales actividades.",
+      "sha256": "5cad2285d8896ff292f135b1b81fb47896b5e05aaee7d63410982f64d8e957ff",
+      "valores": {
+        "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a.declarar_ica": "si",
+        "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a.registrarse_en_ica": "si"
+      }
+    },
+    {
+      "cita": "PARÁGRAFO 1°. Cuando las entidades señaladas en el literal d), realicen actividades Industriales y Comerciales, serán sujetos del Impuesto de Industrias y Comercio en lo relativo a tales actividades. \"",
+      "sha256": "601a752cd26cdf0e44a44787b25c713ee857af621d680afd66bb182503ae1f4e",
+      "valores": {
+        "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a.declarar_ica": "si",
+        "actividades_no_sujetas.contribuyentes_que_realicen_actividades_no_sujetas_estan_obligados_a.registrarse_en_ica": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.actividades_ocasionales": [
+    {
+      "cita": "Para las actividades ocasionales que se realicen en un período inferior al establecido, el período gravable será el mismo de realización de la actividad; se causará al inicio de la misma y se liquidará y pagará al momento de finalizarla.",
+      "sha256": "1a1fc7efdcde0c3a32df91e0d51f191d282d5c34b29ba69580fabdacb834816c",
+      "valores": {
+        "elementos_del_tributo.actividades_ocasionales.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "Las actividades de tipo\nocasional gravadas con el impuesto de Industria y Comercio, son aquellas que no se desarrollan de\nforma permanente en el municipio de Chimá, por ser inferiores a un (1) año y no pasar de una\nvigencia a otra.\nLas personas naturales o jurídicas que realicen actividades en forma ocasional deberán pagar el\nimpuesto a través del mecanismo de declaración y pago establecido en las disposiciones procedimentales vigentes, tomando como base los ingresos gravables generados durante el\nejercicio de su actividad, bien sea anual o por fracción, según corresponda.",
+      "sha256": "2a3dd7c2e6e037732980a609ac15f752a1da25fed0598f9c5d1869648eece25a",
+      "valores": {
+        "elementos_del_tributo.actividades_ocasionales.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "Defínanse como actividades económicas de carácter informal, las realizadas por personas naturales dentro de la jurisdicción del Municipio, mediante el ofrecimiento al público de bienes, mercaderías o servicios en lugares públicos o en instalaciones de carácter provisional, bien sean ambulantes, estacionarios o vendedores temporales.",
+      "sha256": "35a80f806cbf041b4078627466c0c887c45575a0ce0d6824092a6cb8e22b68b0",
+      "valores": {
+        "elementos_del_tributo.actividades_ocasionales.presencia_ausencia": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.anticipo": [
+    {
+      "cita": "De conformidad con lo dispuesto por el articulo 47 de la ley 43 de 1987, autorizase al Tesorero del Municipio de purísima de la concepción solicitar a título de anticipo un veinte por ciento (20%) del valor determinado como impuesto en su Declaración Anual de Industria y Comercio. \nEl porcentaje de que trata el presente Artículo se cancelará en los plazos establecidos para Declarar y Pagar el Tributo, de conformidad con lo dispuesto en el Calendario Tributario del Municipio de purísima de la concepción córdoba. \nParágrafo único. - El valor equivalente como anticipo del Impuesto será descontable del Impuesto a cargo del Contribuyente en el año o periodo gravable siguiente.",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "elementos_del_tributo.anticipo.otra": "no",
+        "elementos_del_tributo.anticipo.presencia_ausencia": "si",
+        "elementos_del_tributo.anticipo.tarifa_porcentual": "20"
+      }
+    },
+    {
+      "cita": "De conformidad con lo\nestablecido por el artículo 47 de la Ley 43 de 1987, los contribuyentes del impuesto de Industria y\nComercio liquidarán y pagarán un anticipo equivalente al cuarenta por ciento (40%) del valor\ndeterminado como impuesto en su declaración anual del impuesto, suma que deberá cancelarse\ndentro de los mismos plazos establecidos para la declaración y pago del impuesto.\nPARÁGRAFO. El valor declarado y pagado a título de anticipo del impuesto, será descontable del\nimpuesto a cargo del contribuyente en el añ o o periodo gravable siguiente.",
+      "sha256": "2a3dd7c2e6e037732980a609ac15f752a1da25fed0598f9c5d1869648eece25a",
+      "valores": {
+        "elementos_del_tributo.anticipo.otra": "si",
+        "elementos_del_tributo.anticipo.presencia_ausencia": "si",
+        "elementos_del_tributo.anticipo.tarifa_porcentual": "40"
+      }
+    },
+    {
+      "cita": "\"Establézcase el cobro anticipado del impuesto de industria y comercio, con el fin de facilitar, acelerar y asegurar el recaudo del impuesto en el municipio, el \ncual deberá practicarse en el momento en que se realice el pago a toda persona natural o jurídica o sociedades de hecho que suscriban contratos de obra pública o \nde suministros u órdenes de prestación de servicios con el Municipio de Capitanejo a \nuna tarifa del tres por mil (3 x 1000).\"",
+      "sha256": "44fa7fc907c59efa3db8804208ecf80eeff6c5aa6f5e9d37e1687d5bebde7903",
+      "valores": {
+        "elementos_del_tributo.anticipo.otra": "no",
+        "elementos_del_tributo.anticipo.presencia_ausencia": "si",
+        "elementos_del_tributo.anticipo.tarifa_porcentual": "3"
+      }
+    }
+  ],
+  "elementos_del_tributo.base_gravable": [
+    {
+      "cita": "La base gravable del impuesto de Industria y Comercio está constituida por la totalidad de los ingresos ordinarios y extraordinarios percibidos en el periodo gravable por concepto de actividades industriales, comerciales o de servicios, incluidos los ingresos obtenidos por rendimientos financieros, comisiones y en general todos los que no estén expresamente exceptuados en el presente Estatuto, siempre y cuando provengan de la realización de una actividad gravada.\nPara determinar la base gravable, se resta del total de ingresos ordinarios y extraordinarios, los percibidos por concepto de exclusiones, exenciones y no sujeciones (prohibido gravamen).\nPARÁGRAFO 1. Las reglas previstas en el artículo 28 del Estatuto Tributario Nacional se aplicarán en lo pertinente para efectos de determinar los ingresos del impuesto de Industria y Comercio.\nPARÁGRAFO 2. La base gravable establecida en el presente artículo, no podrá ser afectada por los valores de que trata el parágrafo 4 del artículo 903 y el artículo 912 de la Ley 2010 de 2019, las normas que lo modifiquen o adicionen.",
+      "sha256": "0d6c42df9cd18de60404c3847afc910471b3829a2dae25528ac8fbc0ab449f3b",
+      "valores": {
+        "elementos_del_tributo.base_gravable.cuales": "no_aplica",
+        "elementos_del_tributo.base_gravable.ley_14_de_1983": "no",
+        "elementos_del_tributo.base_gravable.ley_1819_de_2016": "si",
+        "elementos_del_tributo.base_gravable.otros": "no",
+        "elementos_del_tributo.base_gravable.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "La base gravable del impuesto de industria y comercio, es definido por el Articulo 33 de la ley 14 de 1983, en concordancia con el Articulo 196 del Decreto 1333 de 1986, el cual se liquidará sobre el promedio de ingresos brutos del año inmediatamente anterior, expresados en moneda nacional y obtenido por las personas naturales y jurídicas y Sociedades de hecho indicadas en el Artículo 32 de la ley 14 de 1983 y el Artículo 195 del decreto 1333 de 1986, con exclusión de: las devoluciones, los ingresos provenientes de la venta de activos fijos, el recaudo de   impuestos de aquellos productos cuyo precio esté regulado por el Estado y la percepción de subsidios. \nLa base gravable para la declaración de industria y comercio correspondiente a cada mes, se liquidará por el monto del promedio mensual de los ingresos brutos del contribuyente obtenidos durante el período inmediatamente anterior. Para determinarlo, se restará de la totalidad de los ingresos ordinarios y extraordinarios, lo correspondiente a las actividades exentas y no sujetas, así como las devoluciones, rebajas y descuentos, las exportaciones, la venta de activos fijos y percepción de subsidios.  \nHacen parte de la base gravable, los ingresos obtenidos por rendimientos financieros, comisiones y en general todos los que no estén expresamente excluidos en este sentido. Para la liquidación no se aplicará los ajustes integrales por inflación.",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "elementos_del_tributo.base_gravable.ley_14_de_1983": "si",
+        "elementos_del_tributo.base_gravable.ley_1819_de_2016": "no",
+        "elementos_del_tributo.base_gravable.otros": "no",
+        "elementos_del_tributo.base_gravable.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "La base gravable del impuesto de industria y comercio está constituida por la totalidad de los ingresos ordinarios y extraordinarios percibidos en el respectivo año gravable, incluidos los ingresos obtenidos por rendimientos financieros, comisiones y en general to dos los que no estén expresamente excluidos en este artículo. No hacen parte de la base gravable los ingresos correspondientes a actividades exentas, excluidas o no sujetas, así como las devoluciones, rebajas y descuentos, exportaciones y la venta de activos fijos.\nSobre la base gravable definida en este artículo se aplicará la tarifa que determinen los Concejos\nMunicipales en este acuerdo dentro de los siguientes límites:\n1. Del dos al, siete por mil (2-7 x 1.000) para actividades industriales, y\n2. Del dos al, diez por mil (2-10 x 1.000) para actividades comerciales y de servicios.",
+      "sha256": "14d1d1a31a47a9fb09415b0eaf4956746eaa3359a7bfcfa074fc31b634ac3323",
+      "valores": {
+        "elementos_del_tributo.base_gravable.ley_14_de_1983": "si",
+        "elementos_del_tributo.base_gravable.ley_1819_de_2016": "si",
+        "elementos_del_tributo.base_gravable.otros": "si",
+        "elementos_del_tributo.base_gravable.presencia_ausencia": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.base_gravable_especial": [
+    {
+      "cita": "La base gravable del impuesto de industria y comercio, es definido por el Articulo 33 de la ley 14 de 1983, en concordancia con el Articulo 196 del Decreto 1333 de 1986, el cual se liquidará sobre el promedio de ingresos brutos del año inmediatamente anterior, expresados en moneda nacional y obtenido por las personas naturales y jurídicas y Sociedades de hecho indicadas en el Artículo 32 de la ley 14 de 1983 y el Artículo 195 del decreto 1333 de 1986, con exclusión de: las devoluciones, los ingresos provenientes de la venta de activos fijos, el recaudo de   impuestos de aquellos productos cuyo precio esté regulado por el Estado y la percepción de subsidios. \nLa base gravable para la declaración de industria y comercio correspondiente a cada mes, se liquidará por el monto del promedio mensual de los ingresos brutos del contribuyente obtenidos durante el período inmediatamente anterior. Para determinarlo, se restará de la totalidad de los ingresos ordinarios y extraordinarios, lo correspondiente a las actividades exentas y no sujetas, así como las devoluciones, rebajas y descuentos, las exportaciones, la venta de activos fijos y percepción de subsidios.  \nHacen parte de la base gravable, los ingresos obtenidos por rendimientos financieros, comisiones y en general todos los que no estén expresamente excluidos en este sentido. Para la liquidación no se aplicará los ajustes integrales por inflación. Parágrafo 1.- Base Gravable para empresas prestadoras de servicios Públicos: De conformidad con la ley 383 de 1997, el Impuesto de Industria y Comercio en la prestación de los servicios públicos domiciliarios, se causa en el Municipio en donde se preste el servicio al usuario final sobre el valor promedio mensual facturado. En los casos que se indica, se tendrán en cuenta las siguientes reglas: 1)\tLa generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7 de la ley 56 de 1981.\n2)\tEn las actividades de transmisión y conexión de energía eléctrica, el impuesto se causa en el Municipio en donde se encuentre ubicada la subestación y, en la de transporte de gas combustible, en puerta de ciudad.1 En ambos casos, sobre los ingresos promedios obtenidos en dicho municipio.\n3)\tEn la compraventa de energía eléctrica realizada por empresas no generadoras y cuyos destinatarios no sean usuarios finales, el impuesto se causa en el Municipio que corresponda al domicilio del vendedor, sobre el valor promedio mensual facturado.\nParágrafo 2.- Base Gravable de las Entidades Integrantes del Sistema General de Seguridad Social en Salud: De conformidad con lo dispuesto por el Articulo 111 de la ley 788 de 2002, señala que en su condición de Recursos de la seguridad, no forman parte de la base gravable del Impuesto de Industria y Comercio, los recursos de las entidades integrantes del Sistema General de Seguridad Social en Salud, conforme a su destinación especifica como lo prevé el articulo 48 de la Constitución Nacional, pero si son objeto del Impuesto los recursos que las EPS y las IPS captan por concepto de primas de sobre-aseguramiento o planes complementarios por fuera de lo previsto en el POS y todos",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "elementos_del_tributo.base_gravable_especial.arrendamientos": "no",
+        "elementos_del_tributo.base_gravable_especial.cooperativas_de_trabajo_asociado": "no",
+        "elementos_del_tributo.base_gravable_especial.distribucion_de_ingresos_transporte_terrestre_entre_empresa_y_propietario": "no",
+        "elementos_del_tributo.base_gravable_especial.distribuido_de_gas_propano": "no",
+        "elementos_del_tributo.base_gravable_especial.impuesto_al_consumo": "no",
+        "elementos_del_tributo.base_gravable_especial.industriales": "si",
+        "elementos_del_tributo.base_gravable_especial.intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_corredores_de_seguros": "si",
+        "elementos_del_tributo.base_gravable_especial.ips_eps_arl_y_ars": "si",
+        "elementos_del_tributo.base_gravable_especial.margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_mayorista": "si",
+        "elementos_del_tributo.base_gravable_especial.margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_minorista": "si",
+        "elementos_del_tributo.base_gravable_especial.mercancias_en_consignacion": "no",
+        "elementos_del_tributo.base_gravable_especial.otra": "no",
+        "elementos_del_tributo.base_gravable_especial.patrimonios_autonomos": "no",
+        "elementos_del_tributo.base_gravable_especial.presencia_ausencia": "si",
+        "elementos_del_tributo.base_gravable_especial.temporales_y_aseo_y_vigilancia": "no",
+        "elementos_del_tributo.base_gravable_especial.venta_de_medios_de_pago": "no"
+      }
+    },
+    {
+      "cita": "\"Bases Gravables Especiales. En los casos que se detallan a continuación se seguirán las siguientes reglas:                                                                                                1. Los distribuidores de derivados del petróleo y demás combustibles, liquidarán el impuesto de industria, comercio y avisos, tomando como base gravable el margen bruto de comercialización de los combustibles. Se entiende por margen bruto de comercialización de los combustibles, para el distribuidor mayorista, la diferencia entre el precio de compra al productor o al importador y el precio de venta al público o al distribuidor minorista. Para el distribuidor minorista, se entiende por margen bruto de comercialización, la diferencia entre el precio de compra al distribuidor mayorista o al intermediario distribuidor, y el precio de venta al público. En ambos casos, se descontarán las sobretasas y otros gravámenes adicionales que se establezcan sobre la venta de los combustibles.                                                                                                            2. Para los sujetos pasivos que realicen actividades de intermediación, la base gravable estará constituida por el total de ingresos brutos percibidos para sí, entendiendo como tales el valor de los honorarios, comisiones y demás ingresos                                             3. Para las Empresas Promotoras de Salud, EPS, las Instituciones \nPrestadoras de Servicios, IPS, las Administradoras de Riesgos \nProfesionales, ARP, y las administradoras del Régimen Subsidiado, ARS, la base gravable esta constituida por el total de ingresos propios, cuyas actividades no se encuentren excluidas. \n4. Para las empresas de servicios públicos domiciliarios la base gravable será el valor promedio mensual facturado. \n4.1 En los casos que a continuación se indican, se tendrán en cuenta las siguientes reglas: \n4.1.1 En las actividades de transmisión y conexión de energía eléctrica, la base gravable son los ingresos promedios obtenidos en el municipio, siempre y cuando se encuentre ubicada la subestación. \n4.1.2 En las actividades de transporte de gas combustible, la base gravable son los ingresos promedios obtenidos en la puerta o sede del municipio en la cual se entrega el producto al distribuidor. \n4.1.3 En la compraventa de energía eléctrica realizada por empresas no generadoras y cuyos destinatarios no sean usuarios finales, la base gravable será el valor promedio mensual facturado. \n4.1.4 La generación de energía eléctrica, continuará gravada de acuerdo con lo previsto en el artículo 7 de la ley 56 de 1981. \nPARÁGRAFO. En ningún caso los ingresos obtenidos por la prestación de los servicios públicos aquí mencionados, se gravarán más de una vez por la misma actividad. \"",
+      "sha256": "1a1fc7efdcde0c3a32df91e0d51f191d282d5c34b29ba69580fabdacb834816c",
+      "valores": {
+        "elementos_del_tributo.base_gravable_especial.arrendamientos": "no",
+        "elementos_del_tributo.base_gravable_especial.cooperativas_de_trabajo_asociado": "no",
+        "elementos_del_tributo.base_gravable_especial.distribucion_de_ingresos_transporte_terrestre_entre_empresa_y_propietario": "no",
+        "elementos_del_tributo.base_gravable_especial.distribuido_de_gas_propano": "si",
+        "elementos_del_tributo.base_gravable_especial.impuesto_al_consumo": "no",
+        "elementos_del_tributo.base_gravable_especial.industriales": "si",
+        "elementos_del_tributo.base_gravable_especial.intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_corredores_de_seguros": "si",
+        "elementos_del_tributo.base_gravable_especial.ips_eps_arl_y_ars": "si",
+        "elementos_del_tributo.base_gravable_especial.margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_mayorista": "si",
+        "elementos_del_tributo.base_gravable_especial.margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_minorista": "si",
+        "elementos_del_tributo.base_gravable_especial.mercancias_en_consignacion": "no",
+        "elementos_del_tributo.base_gravable_especial.otra": "no",
+        "elementos_del_tributo.base_gravable_especial.patrimonios_autonomos": "no",
+        "elementos_del_tributo.base_gravable_especial.presencia_ausencia": "si",
+        "elementos_del_tributo.base_gravable_especial.temporales_y_aseo_y_vigilancia": "no",
+        "elementos_del_tributo.base_gravable_especial.venta_de_medios_de_pago": "no"
+      }
+    },
+    {
+      "cita": "Los siguientes contribuyentes tendrán reglas especiales para la determinación de la\nbase gravable del impuesto, así:\n1. Las agencias de publicidad, y corredores de bienes inmuebles y corredores de seguros, los\ncuales pagarán el impuesto de Industria y Comercio sobre los ingresos brutos ordinarios y\nextraordinarios, entendiendo como tales, el valor de los honorarios, comisiones y demás\ningresos propios percibidos para sí , los cuales deben estar soportados de conformidad con las\nnormas contables vigentes.\n2. Los distribuidores de derivados del petróleo y demás combustibles, liquidarán dicho impuesto\ntomando como base gravable el margen bruto de comercialización de los combustibles.Se entiende por margen bruto de comercialización de los combustibles, para el distribuidor\nmayorista, la diferencia entre el precio de compra al productor o al importador y el precio de\nventa al público o al distribuidor minorista.\nPara el distribuidor minorista, se entiende por margen bruto de comercialización, la diferencia\nentre el precio de compra al distribuidor mayorista o al intermediario distribuidor y el precio\nde venta al público.\nLo anterior se entiende sin perjuicio de la determinación de la base gravable respectiva, de\nconformidad con las normas generales, cuando los distribuidores desarrollen paralelamente\notras actividades sometidas al impuesto.",
+      "sha256": "2a3dd7c2e6e037732980a609ac15f752a1da25fed0598f9c5d1869648eece25a",
+      "valores": {
+        "elementos_del_tributo.base_gravable_especial.arrendamientos": "no",
+        "elementos_del_tributo.base_gravable_especial.cooperativas_de_trabajo_asociado": "no",
+        "elementos_del_tributo.base_gravable_especial.distribucion_de_ingresos_transporte_terrestre_entre_empresa_y_propietario": "si",
+        "elementos_del_tributo.base_gravable_especial.distribuido_de_gas_propano": "no",
+        "elementos_del_tributo.base_gravable_especial.impuesto_al_consumo": "no",
+        "elementos_del_tributo.base_gravable_especial.industriales": "no",
+        "elementos_del_tributo.base_gravable_especial.intermediacion_agencias_de_publicidad_administradoras_y_corredoras_de_bienes_inmuebles_y_corredores_de_seguros": "no",
+        "elementos_del_tributo.base_gravable_especial.ips_eps_arl_y_ars": "no",
+        "elementos_del_tributo.base_gravable_especial.margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_mayorista": "no",
+        "elementos_del_tributo.base_gravable_especial.margen_bruto_de_comercializacion_de_los_combustibles_distribuidor_minorista": "no",
+        "elementos_del_tributo.base_gravable_especial.mercancias_en_consignacion": "no",
+        "elementos_del_tributo.base_gravable_especial.otra": "no",
+        "elementos_del_tributo.base_gravable_especial.patrimonios_autonomos": "no",
+        "elementos_del_tributo.base_gravable_especial.presencia_ausencia": "si",
+        "elementos_del_tributo.base_gravable_especial.temporales_y_aseo_y_vigilancia": "si",
+        "elementos_del_tributo.base_gravable_especial.venta_de_medios_de_pago": "no"
+      }
+    }
+  ],
+  "elementos_del_tributo.base_presunta_minima": [
+    {
+      "cita": "\"PARÁGRAFO VI se \nprocederá con la liquidación del impuesto por la Tarifa mínima, que corresponde a 2.0 UVT derivando de dicha base adicional el cálculo de los impuestos complementarios de avisos y tableros y sobretasa bomberil. El valor de la UVT será la establecida por la DIAN para la vigencia respectiva.\"",
+      "sha256": "35a80f806cbf041b4078627466c0c887c45575a0ce0d6824092a6cb8e22b68b0",
+      "valores": {
+        "elementos_del_tributo.base_presunta_minima.cuantas_uvt": "2",
+        "elementos_del_tributo.base_presunta_minima.equivalente_en_pesos": "94130",
+        "elementos_del_tributo.base_presunta_minima.equivalente_en_pesos_2": "0",
+        "elementos_del_tributo.base_presunta_minima.otra": "no",
+        "elementos_del_tributo.base_presunta_minima.presencia_ausencia": "si",
+        "elementos_del_tributo.base_presunta_minima.valor_expresado_smmlv": "no",
+        "elementos_del_tributo.base_presunta_minima.valor_expresado_uvt": "si"
+      }
+    },
+    {
+      "cita": "\"El contribuyente del Impuesto de Industria y Comercio del sector urbano que registre y liquide en su declaración privada durante el año a presentar un monto inferior o igual a once millones cuatrocientos un mil doscientos pesos ($11.401.200), deberá cancelar como impuesto mínimo la suma correspondiente a tres (3,0) UVT; para el sector rural, los contribuyentes del Impuesto de Industria y Comercio que registren y liquiden en su declaración privada durante el año a presentar un monto igual o inferior a tres millones ochocientos mil cuatrocientos pesos ($3.800.400) , deberán cancelar como impuesto mínimo la suma correspondiente a una (1) UVT.",
+      "sha256": "5cad2285d8896ff292f135b1b81fb47896b5e05aaee7d63410982f64d8e957ff",
+      "valores": {
+        "elementos_del_tributo.base_presunta_minima.cual": "1UVT",
+        "elementos_del_tributo.base_presunta_minima.cuantas_uvt": "3",
+        "elementos_del_tributo.base_presunta_minima.equivalente_en_pesos": "141195",
+        "elementos_del_tributo.base_presunta_minima.equivalente_en_pesos_2": "0",
+        "elementos_del_tributo.base_presunta_minima.otra": "si",
+        "elementos_del_tributo.base_presunta_minima.presencia_ausencia": "si",
+        "elementos_del_tributo.base_presunta_minima.valor_expresado_smmlv": "no",
+        "elementos_del_tributo.base_presunta_minima.valor_expresado_uvt": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica": [
+    {
+      "cita": "De conformidad con artículo 51 de la Ley 383 de 1997, el Impuesto de Industria y Comercio en la prestación de los servicios públicos domiciliarios, se causa en el Municipio en donde se preste el servicio al usuario final sobre el valor promedio mensual facturado. En los casos que se indica, se tendrán en cuenta las siguientes reglas:\n1) La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo\n7 de la ley 56 de 1981.\n2) En las actividades de transmisión y conexión de energía eléctrica, el impuesto se causa en el Municipio en donde se encuentre ubicada la subestación y, en la de transporte de gas combustible, en puerta de ciudad. En ambos casos, sobre los ingresos promedios obtenidos en dicho municipio.\n3) En la compraventa de energía eléctrica realizada por empresas no generadoras y cuyos destinatarios no sean usuarios finales, el impuesto se causa en el Municipio que corresponda al domicilio del vendedor, sobre el valor promedio mensual facturado.\nEn ningún caso los ingresos obtenidos por la prestación de los servicios públicos aquí mencionados se gravarán más de una vez por la misma actividad.",
+      "sha256": "14d1d1a31a47a9fb09415b0eaf4956746eaa3359a7bfcfa074fc31b634ac3323",
+      "valores": {
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.energia_electrica_de_empresas_no_generadoras": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.generacion_de_energia_ley_56_de_1981": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.otros": "no",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.presencia_ausencia": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transmision_y_conexion_de_energia": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transporte_de_gas_combustible": "no"
+      }
+    },
+    {
+      "cita": "EL PEÑON\t72\t58\tPara efectos del artículo 24-1 de la Ley 142 de 1994, el impuesto de industria y comercio en la prestación de los servicios públicos domiciliarios se causa en el Municipio en donde se preste el servicio al usuario final sobre el valor promedio mensual facturado. En los casos que a continuación se indica, se tendrán en cuenta las siguientes reglas:                                                                                          1. La generación de energía eléctrica continuará gravada de acuerdo con lo previsto en el artículo 7º de la Ley 56 de 1981.                                                                                  2. En las actividades de transmisión y conexión de energía eléctrica, el impuesto se causa en el Municipio en donde se encuentre ubicada la subestación y, en la de transporte de gas combustible, en puerta de ciudad. En ambos casos, sobre los ingresos promedios obtenidos en dicho Municipio                                                                                        3. En la compraventa de energía eléctrica realizada por empresas no generadoras y cuyos destinatarios no sean usuarios finales, el impuesto se causa en el Municipio que corresponda al domicilio del vendedor, sobre el valor promedio mensual facturado. \tSI\tSI\tSI\tSI\tSI",
+      "sha256": "35a80f806cbf041b4078627466c0c887c45575a0ce0d6824092a6cb8e22b68b0",
+      "valores": {
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.energia_electrica_de_empresas_no_generadoras": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.generacion_de_energia_ley_56_de_1981": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.otros": "no",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.presencia_ausencia": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transmision_y_conexion_de_energia": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transporte_de_gas_combustible": "si"
+      }
+    },
+    {
+      "cita": "La generación de energía eléctrica se grava de acuerdo con lo previsto en el artículo 7º de la Ley 56 de 1981. II. Si la subestación para la transmisión y conexión de energía eléctrica se  encuentra ubicada en el Distrito Especial de Ciencia, Tecnología e Innovación  de Medellín, el impuesto se causará sobre los ingresos promedio obtenidos en  este Distrito por esas actividades . En las actividades de transporte de gas combustible, el impuesto se causará sobre los ingresos promedio obtenidos por esta actividad, siempre y cuando la  puerta de ciudad se encuentre situada en jurisdicción del Distrito Especial de Ciencia, Tecnología e Innovación de Medellín. IV. En la compraventa de energía eléctrica realizada por empresas no generadoras y cuyos destinatarios no sean usuarios finales, el impuesto se causará siempre y cuando el domicilio del vendedor sea el Distrito Especial de Ciencia, Tecnología e Innovación de Medellín y la base gravable será el valor promedio mensual facturado.",
+      "sha256": "3d832cb2a3519e1570cd2052573d26e6a3aab3b15f24b52a2ebed51c67e95931",
+      "valores": {
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.energia_electrica_de_empresas_no_generadoras": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.generacion_de_energia_ley_56_de_1981": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.otros": "no",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.presencia_ausencia": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transmision_y_conexion_de_energia": "si",
+        "elementos_del_tributo.causacion_de_los_servicios_publicos_domiciliarios_para_el_ica.transporte_de_gas_combustible": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.causacion_del_ingreso_para_el_ica": [
+    {
+      "cita": "El Impuesto de Industria y Comercio se causa desde el inicio de la actividad gravada siempre y cuando confluyan los elementos esenciales del gravamen.",
+      "sha256": "0d6c42df9cd18de60404c3847afc910471b3829a2dae25528ac8fbc0ab449f3b",
+      "valores": {
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.cuales": "Inicio de la actividad gravada",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.faccion_del_ano_inicio_fin": "no",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.fecha_de_generacion_del_primer_ingreso_gravable": "no",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.otros": "si",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.presencia_ausencia": "si",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.realizacion_del_ingreso_art_28_et": "no"
+      }
+    },
+    {
+      "cita": "La retención en la fuente del Impuesto de Industria y Comercio (Reteica) se causa en el momento de la compra del servicio, o en el momento de la adquisición del bien, según sea el caso.",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.faccion_del_ano_inicio_fin": "no",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.fecha_de_generacion_del_primer_ingreso_gravable": "si",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.otros": "no",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.presencia_ausencia": "si",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.realizacion_del_ingreso_art_28_et": "no"
+      }
+    },
+    {
+      "cita": "El Impuesto de Industria y Comercio se causa al último día del año o período gravable.",
+      "sha256": "14d1d1a31a47a9fb09415b0eaf4956746eaa3359a7bfcfa074fc31b634ac3323",
+      "valores": {
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.faccion_del_ano_inicio_fin": "si",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.fecha_de_generacion_del_primer_ingreso_gravable": "no",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.otros": "no",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.presencia_ausencia": "si",
+        "elementos_del_tributo.causacion_del_ingreso_para_el_ica.realizacion_del_ingreso_art_28_et": "no"
+      }
+    }
+  ],
+  "elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable": [
+    {
+      "cita": "Toda detracción o disminución de la base gravable del impuesto de Industria y Comercio, deberá estar sustentada en los documentos y soportes contables en que se fundamenten, los que deberá conservar el contribuyente y exhibir cuando la autoridad tributaria así lo exija. El incumplimiento de estas obligaciones, dará lugar al desconocimiento de dichos valores y a la imposición de las sanciones respectivas, sin perjuicio de la liquidación de los nuevos valores por impuestos e intereses que se hayan causado.",
+      "sha256": "0d6c42df9cd18de60404c3847afc910471b3829a2dae25528ac8fbc0ab449f3b",
+      "valores": {
+        "elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "Toda disminucion de la base gravable del impuesto de industria y comercio, debefa estar sustentada en los documentos y soportes contables en que se fundamenten, los que debefa conservar el contribuyente y exhibir cuando las autoridades tributarias municipales asi lo exijan. EI incumplimiento de estas obligaciones, da fa lugar al desconocimiento del beneficio fiscal y a la imposici6n de las sanciones respectivas, sin perjuicio de la liquidaci6n de los nuevos valores por impuestos e intereses que se hayan causado",
+      "sha256": "14d1d1a31a47a9fb09415b0eaf4956746eaa3359a7bfcfa074fc31b634ac3323",
+      "valores": {
+        "elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "Toda detracción o\ndisminución de la base gravable del impuesto de Industria y Comercio, deberá estar sustentada en\nlos documentos y soportes contables en que se fundamenten, los que deberá conservar el\ncontribuyente y exhibir cuando la autoridad tributaria así lo exija. El incumplimiento de estas\nobligaciones, dará lugar al desconocimiento de dichos valores y a la imposición de las sanciones\nrespectivas, sin perjuicio de la liquidación de los nuevos valores por impuestos e intereses que se\nhayan causado.",
+      "sha256": "2a3dd7c2e6e037732980a609ac15f752a1da25fed0598f9c5d1869648eece25a",
+      "valores": {
+        "elementos_del_tributo.evidencia_de_la_disminucion_de_la_base_gravable.presencia_ausencia": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.hecho_generador": [
+    {
+      "cita": "El impuesto de Industria y Comercio es un gravamen de carácter obligatorio, el cual recaerá, en cuanto a materia imponible, sobre todas las actividades industriales, comerciales, de servicios y financieras que se realicen por el sujeto pasivo en la jurisdicción del Municipio de Vegachí, ya sea directa o indirectamente, en forma permanente u ocasional, con establecimiento de comercio o sin ellos, o a través del uso de tecnologías de información y comunicación (TIC).",
+      "sha256": "0d6c42df9cd18de60404c3847afc910471b3829a2dae25528ac8fbc0ab449f3b",
+      "valores": {
+        "elementos_del_tributo.hecho_generador.a_traves_del_uso_de_las_tic": "si",
+        "elementos_del_tributo.hecho_generador.con_establecimiento": "si",
+        "elementos_del_tributo.hecho_generador.cuales": "no_aplica",
+        "elementos_del_tributo.hecho_generador.de_forma_ocasional": "si",
+        "elementos_del_tributo.hecho_generador.de_forma_permanente": "si",
+        "elementos_del_tributo.hecho_generador.otros": "no",
+        "elementos_del_tributo.hecho_generador.presencia_ausencia": "si",
+        "elementos_del_tributo.hecho_generador.realizacion_directa": "si",
+        "elementos_del_tributo.hecho_generador.realizacion_indirecta": "si",
+        "elementos_del_tributo.hecho_generador.sin_establecimiento": "si"
+      }
+    },
+    {
+      "cita": "El hecho generador es el presupuesto o causa establecida por el presente Acuerdo, el cual tipifica jurídicamente la Causación del tributo y cuya ocurrencia origina el nacimiento de la obligación tributaria.",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "elementos_del_tributo.hecho_generador.a_traves_del_uso_de_las_tic": "no",
+        "elementos_del_tributo.hecho_generador.con_establecimiento": "no",
+        "elementos_del_tributo.hecho_generador.cuales": "Presupuesto",
+        "elementos_del_tributo.hecho_generador.de_forma_ocasional": "no",
+        "elementos_del_tributo.hecho_generador.de_forma_permanente": "no",
+        "elementos_del_tributo.hecho_generador.otros": "si",
+        "elementos_del_tributo.hecho_generador.presencia_ausencia": "si",
+        "elementos_del_tributo.hecho_generador.realizacion_directa": "no",
+        "elementos_del_tributo.hecho_generador.realizacion_indirecta": "no",
+        "elementos_del_tributo.hecho_generador.sin_establecimiento": "no"
+      }
+    },
+    {
+      "cita": "El Hecho generador es el presupuesto establecido por la Ley para tipificar el tributo y cuya realización origina el nacimiento de la obligación tributaria.",
+      "sha256": "14d1d1a31a47a9fb09415b0eaf4956746eaa3359a7bfcfa074fc31b634ac3323",
+      "valores": {
+        "elementos_del_tributo.hecho_generador.a_traves_del_uso_de_las_tic": "no",
+        "elementos_del_tributo.hecho_generador.con_establecimiento": "no",
+        "elementos_del_tributo.hecho_generador.cuales": "Presupuesto",
+        "elementos_del_tributo.hecho_generador.de_forma_ocasional": "no",
+        "elementos_del_tributo.hecho_generador.de_forma_permanente": "no",
+        "elementos_del_tributo.hecho_generador.otros": "no",
+        "elementos_del_tributo.hecho_generador.presencia_ausencia": "si",
+        "elementos_del_tributo.hecho_generador.realizacion_directa": "no",
+        "elementos_del_tributo.hecho_generador.realizacion_indirecta": "no",
+        "elementos_del_tributo.hecho_generador.sin_establecimiento": "no"
+      }
+    }
+  ],
+  "elementos_del_tributo.hecho_imponible": [
+    {
+      "cita": "El impuesto de industria y comercio recaerá en cuanto a materia imponible, sobre todas las actividades comerciales, industriales y de servicios   que se  ejerzan o realicen en la jurisdicción del Municipio de Gámbita, Santander,",
+      "sha256": "1a1fc7efdcde0c3a32df91e0d51f191d282d5c34b29ba69580fabdacb834816c",
+      "valores": {
+        "elementos_del_tributo.hecho_imponible.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "El impuesto de industria y comercio es un gravamen de carácter obligatorio, el cual recaerá, en cuanto materia imponible, sobre todas las actividades industriales, comerciales, de servicios y financieras, que se ejerzan o realicen dentro de la jurisdicción del Municipio de Capitanejo, que se cumplan en forma permanente, u ocasional, en inmuebles determinados, con establecimientos de comercio o sin ellos.",
+      "sha256": "44fa7fc907c59efa3db8804208ecf80eeff6c5aa6f5e9d37e1687d5bebde7903",
+      "valores": {
+        "elementos_del_tributo.hecho_imponible.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "El impuesto de Industria y Comercio recaerá, en cuanto a materia imponible, sobre todas las actividades comerciales, industriales y de servicios que se ejerzan o realicen en la jurisdicción del Municipio de Vetas",
+      "sha256": "5cad2285d8896ff292f135b1b81fb47896b5e05aaee7d63410982f64d8e957ff",
+      "valores": {
+        "elementos_del_tributo.hecho_imponible.presencia_ausencia": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.periodo_gravable": [
+    {
+      "cita": "El impuesto de Industria y Comercio es un impuesto de período y éste es anual. El año o período gravable es el año calendario durante el cual se perciben los ingresos como contraprestación a la realización de las actividades Industriales, Comerciales o De Servicios. Pueden existir períodos menores (Fracción de año) en el año de iniciación y en el de terminación de actividades.",
+      "sha256": "14d1d1a31a47a9fb09415b0eaf4956746eaa3359a7bfcfa074fc31b634ac3323",
+      "valores": {
+        "elementos_del_tributo.periodo_gravable.anual": "si",
+        "elementos_del_tributo.periodo_gravable.bimestral": "no",
+        "elementos_del_tributo.periodo_gravable.cuatrimestral": "no",
+        "elementos_del_tributo.periodo_gravable.mensual": "no",
+        "elementos_del_tributo.periodo_gravable.presencia_ausencia": "si",
+        "elementos_del_tributo.periodo_gravable.semestral": "no",
+        "elementos_del_tributo.periodo_gravable.trimestral": "no"
+      }
+    },
+    {
+      "cita": "Causación y Periodo Gravable. El Impuesto de Industria y Comercio y su Complementario de Avisos y Tableros comenzará a causarse desde la fecha de iniciación de las actividades objeto del gravamen  y su periodo gravable se efectuara de forma bimestral",
+      "sha256": "1a1fc7efdcde0c3a32df91e0d51f191d282d5c34b29ba69580fabdacb834816c",
+      "valores": {
+        "elementos_del_tributo.periodo_gravable.anual": "no",
+        "elementos_del_tributo.periodo_gravable.bimestral": "si",
+        "elementos_del_tributo.periodo_gravable.cuatrimestral": "no",
+        "elementos_del_tributo.periodo_gravable.mensual": "no",
+        "elementos_del_tributo.periodo_gravable.presencia_ausencia": "si",
+        "elementos_del_tributo.periodo_gravable.semestral": "no",
+        "elementos_del_tributo.periodo_gravable.trimestral": "no"
+      }
+    },
+    {
+      "cita": "El período gravable del impuesto de\nIndustria y Comercio es anual y comprende desde el 1º de enero al 31 de diciembre de cada año.",
+      "sha256": "2a3dd7c2e6e037732980a609ac15f752a1da25fed0598f9c5d1869648eece25a",
+      "valores": {
+        "elementos_del_tributo.periodo_gravable.anual": "si",
+        "elementos_del_tributo.periodo_gravable.bimestral": "no",
+        "elementos_del_tributo.periodo_gravable.cuatrimestral": "no",
+        "elementos_del_tributo.periodo_gravable.mensual": "no",
+        "elementos_del_tributo.periodo_gravable.presencia_ausencia": "si",
+        "elementos_del_tributo.periodo_gravable.semestral": "no",
+        "elementos_del_tributo.periodo_gravable.trimestral": "no"
+      }
+    }
+  ],
+  "elementos_del_tributo.sujeto_activo": [
+    {
+      "cita": "El Municipio de Vegachí es el sujeto activo del impuesto de Industria y Comercio que se genere dentro de su jurisdicción, sobre el cual tendrá las potestades tributarias de administración, control, fiscalización, investigación, determinación, discusión, liquidación, cobro, recaudo, devolución e imposición de sanciones.",
+      "sha256": "0d6c42df9cd18de60404c3847afc910471b3829a2dae25528ac8fbc0ab449f3b",
+      "valores": {
+        "elementos_del_tributo.sujeto_activo.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "El Impuesto de Industria y Comercio, establecido por el Artículo 32 de la Ley 014 de 1983, gravará toda actividad comercial, industrial y de servicios con o sin ánimo de lucro, que se ejerza dentro de la jurisdicción del Municipio de PURISIMA DE LA CONCEPCION.",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "elementos_del_tributo.sujeto_activo.presencia_ausencia": "si"
+      }
+    },
+    {
+      "cita": "El Municipio de Chimá es el sujeto activo del Impuesto de Industria\ny Comercio que se genere dentro de su jurisdicción, y por ende en su cabeza radican las potestades\nde gestión, administración, recaudación, fiscalización, determinación, discusión, devolución,\ncompensación y cobro además de las demás actuaciones que resulten necesarias para el adecuado\nejercicio de la misma.",
+      "sha256": "2a3dd7c2e6e037732980a609ac15f752a1da25fed0598f9c5d1869648eece25a",
+      "valores": {
+        "elementos_del_tributo.sujeto_activo.presencia_ausencia": "si"
+      }
+    }
+  ],
+  "elementos_del_tributo.sujeto_pasivos": [
+    {
+      "cita": "Es toda persona natural o jurídica que suscriba contratos,\nconvenios o negocie en forma ocasional, temporal o permanente los suministros, obras, asesorías, consultorías, provisiones e intermediaciones y demás formas contractuales que celebren con la Administración Central del Departamento, Municipio o Distrito, sus Establecimientos Públicos, las Empresas Industriales y Comerciales, y Sociales del Estado de la Entidad Territorial respectiva y/o sus entidades descentralizadas que posean capital social superior al 50% y las entidades descentralizadas indirectas. \nPARÁGRAFO. Las entidades señaladas en el presente artículo se constituirán en agentes recaudadores de la Tasa Pro Deporte y Recreación. Así mismo, serán agentes recaudadores de la Tasa Pro Deporte y Recreación las entidades objeto del parágrafo 2 del artículo 4o de la ley 2023 de 2020.",
+      "sha256": "0daa9849a906efc6bf3dd7cd314218a73a04b9d85e5f2eb4fbdc580cb3fc4da0",
+      "valores": {
+        "elementos_del_tributo.sujeto_pasivos.comunidades_organizadas": "si",
+        "elementos_del_tributo.sujeto_pasivos.consorcios": "si",
+        "elementos_del_tributo.sujeto_pasivos.cuentas_de_participacion": "no",
+        "elementos_del_tributo.sujeto_pasivos.departamento": "no",
+        "elementos_del_tributo.sujeto_pasivos.empresas_industriales_y_comerciales_del_estado": "no",
+        "elementos_del_tributo.sujeto_pasivos.empresas_unipersonales": "si",
+        "elementos_del_tributo.sujeto_pasivos.entidades_sin_animo_de_lucro": "no",
+        "elementos_del_tributo.sujeto_pasivos.establecimientos_publicos": "no",
+        "elementos_del_tributo.sujeto_pasivos.fiducias": "no",
+        "elementos_del_tributo.sujeto_pasivos.nacion": "no",
+        "elementos_del_tributo.sujeto_pasivos.otros": "no",
+        "elementos_del_tributo.sujeto_pasivos.patrimonios_autonomos": "no",
+        "elementos_del_tributo.sujeto_pasivos.persona_juridica": "si",
+        "elementos_del_tributo.sujeto_pasivos.persona_natural": "si",
+        "elementos_del_tributo.sujeto_pasivos.presencia_ausencia": "si",
+        "elementos_del_tributo.sujeto_pasivos.propiedad_horizontal": "no",
+        "elementos_del_tributo.sujeto_pasivos.sociedad_de_hecho": "si",
+        "elementos_del_tributo.sujeto_pasivos.sociedades_de_economia_mixta": "no",
+        "elementos_del_tributo.sujeto_pasivos.sucesiones_iliquidas": "si",
+        "elementos_del_tributo.sujeto_pasivos.unidades_administrativas_con_regimen_especial": "no",
+        "elementos_del_tributo.sujeto_pasivos.uniones_temporales": "no"
+      }
+    },
+    {
+      "cita": "Son sujetos pasivos las personas naturales, jurídicas, sociedades de hecho, sucesiones ilíquidas, empresas unipersonales, patrimonios autónomos, y demás entidades de derecho público o privado, incluidas las entidades que conforman el sistema financiero y asegurador, que realicen el hecho generador del impuesto.",
+      "sha256": "1a1fc7efdcde0c3a32df91e0d51f191d282d5c34b29ba69580fabdacb834816c",
+      "valores": {
+        "elementos_del_tributo.sujeto_pasivos.comunidades_organizadas": "no",
+        "elementos_del_tributo.sujeto_pasivos.consorcios": "no",
+        "elementos_del_tributo.sujeto_pasivos.cuentas_de_participacion": "no",
+        "elementos_del_tributo.sujeto_pasivos.departamento": "no",
+        "elementos_del_tributo.sujeto_pasivos.empresas_industriales_y_comerciales_del_estado": "no",
+        "elementos_del_tributo.sujeto_pasivos.empresas_unipersonales": "si",
+        "elementos_del_tributo.sujeto_pasivos.entidades_sin_animo_de_lucro": "no",
+        "elementos_del_tributo.sujeto_pasivos.establecimientos_publicos": "no",
+        "elementos_del_tributo.sujeto_pasivos.fiducias": "no",
+        "elementos_del_tributo.sujeto_pasivos.nacion": "no",
+        "elementos_del_tributo.sujeto_pasivos.otros": "no",
+        "elementos_del_tributo.sujeto_pasivos.patrimonios_autonomos": "si",
+        "elementos_del_tributo.sujeto_pasivos.persona_juridica": "si",
+        "elementos_del_tributo.sujeto_pasivos.persona_natural": "si",
+        "elementos_del_tributo.sujeto_pasivos.presencia_ausencia": "si",
+        "elementos_del_tributo.sujeto_pasivos.propiedad_horizontal": "no",
+        "elementos_del_tributo.sujeto_pasivos.sociedad_de_hecho": "si",
+        "elementos_del_tributo.sujeto_pasivos.sociedades_de_economia_mixta": "no",
+        "elementos_del_tributo.sujeto_pasivos.sucesiones_iliquidas": "si",
+        "elementos_del_tributo.sujeto_pasivos.unidades_administrativas_con_regimen_especial": "no",
+        "elementos_del_tributo.sujeto_pasivos.uniones_temporales": "no"
+      }
+    },
+    {
+      "cita": "Son sujetos pasivos del Impuesto de Industria y Comercio las\npersonas naturales, jurídicas, sociedades de hecho y aquellas en quienes se realice el hecho gravado,\nconsistente en el ejercicio de actividades industriales, comerciales y de servicios en la jurisdicción\ndel municipio de Chimá, a través de consorcios, uniones temporales, patrimonios autónomos.",
+      "sha256": "2a3dd7c2e6e037732980a609ac15f752a1da25fed0598f9c5d1869648eece25a",
+      "valores": {
+        "elementos_del_tributo.sujeto_pasivos.comunidades_organizadas": "no",
+        "elementos_del_tributo.sujeto_pasivos.consorcios": "si",
+        "elementos_del_tributo.sujeto_pasivos.cuentas_de_participacion": "no",
+        "elementos_del_tributo.sujeto_pasivos.departamento": "no",
+        "elementos_del_tributo.sujeto_pasivos.empresas_industriales_y_comerciales_del_estado": "no",
+        "elementos_del_tributo.sujeto_pasivos.empresas_unipersonales": "no",
+        "elementos_del_tributo.sujeto_pasivos.entidades_sin_animo_de_lucro": "no",
+        "elementos_del_tributo.sujeto_pasivos.establecimientos_publicos": "no",
+        "elementos_del_tributo.sujeto_pasivos.fiducias": "no",
+        "elementos_del_tributo.sujeto_pasivos.nacion": "no",
+        "elementos_del_tributo.sujeto_pasivos.otros": "no",
+        "elementos_del_tributo.sujeto_pasivos.patrimonios_autonomos": "no",
+        "elementos_del_tributo.sujeto_pasivos.persona_juridica": "si",
+        "elementos_del_tributo.sujeto_pasivos.persona_natural": "si",
+        "elementos_del_tributo.sujeto_pasivos.presencia_ausencia": "si",
+        "elementos_del_tributo.sujeto_pasivos.propiedad_horizontal": "no",
+        "elementos_del_tributo.sujeto_pasivos.sociedad_de_hecho": "si",
+        "elementos_del_tributo.sujeto_pasivos.sociedades_de_economia_mixta": "no",
+        "elementos_del_tributo.sujeto_pasivos.sucesiones_iliquidas": "no",
+        "elementos_del_tributo.sujeto_pasivos.unidades_administrativas_con_regimen_especial": "no",
+        "elementos_del_tributo.sujeto_pasivos.uniones_temporales": "no"
+      }
+    }
+  ]
+}
