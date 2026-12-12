@@ -10,7 +10,7 @@ const franklin = Libre_Franklin({
 
 export const metadata: Metadata = {
   title: { default: "Folio", template: "%s · Folio" },
-  description: "Extracción verificable de estados financieros municipales: cada dato con su cita y su folio.",
+  description: "Extracción verificable de acuerdos municipales del ICA: cada dato con su cita y su folio.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
